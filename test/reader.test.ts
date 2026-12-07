@@ -41,8 +41,12 @@ describe('the reader', () => {
 
   it('renders headings, paragraphs, lists and quotes', () => {
     expect(html('## Findings\n\nTwo lines\nof one paragraph.\n\n- one\n- two\n\n1. first\n2. second\n\n> A note.')).toBe(
-      '<h3>Findings</h3><p>Two lines of one paragraph.</p><ul><li>one</li><li>two</li></ul><ol><li>first</li><li>second</li></ol><blockquote>A note.</blockquote>',
+      '<h2>Findings</h2><p>Two lines of one paragraph.</p><ul><li>one</li><li>two</li></ul><ol><li>first</li><li>second</li></ol><blockquote>A note.</blockquote>',
     );
+  });
+
+  it('keeps heading levels in order under the title, which the reader shows as the first heading', () => {
+    expect(html('# Title again\n\n## Section\n\n### Part\n\n#### Detail')).toBe('<h2>Title again</h2><h2>Section</h2><h3>Part</h3><h4>Detail</h4>');
   });
 
   it('renders bold, italic, code and links', () => {

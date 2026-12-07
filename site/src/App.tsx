@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { JobStatus } from '../../src/events.ts';
 import type { Recording, RecordedWork, RunSummary } from '../../src/recording.ts';
+import { HowItWorks, REPOSITORY } from './HowItWorks.tsx';
+import { RunPicker } from './RunPicker.tsx';
 import { OwnKeyDialog } from './live/OwnKeyDialog.tsx';
 import { useLiveRun } from './live/useLiveRun.ts';
 import { Office } from './office/Office.tsx';
@@ -50,7 +52,8 @@ function useRuns(): { runs: RunSummary[]; recording: Recording | null; pick: (id
 export function App() {
   const { runs, recording, pick } = useRuns();
   if (!recording) return <p className="loading">Opening the office…</p>;
-  return <Site runs={runs} recording={recording} pick={pick} />;
+  // A different run may be a different company, so everything on the page starts again.
+  return <Site key={recording.summary.id} runs={runs} recording={recording} pick={pick} />;
 }
 
 const ENDINGS: Record<JobStatus, string> = {
@@ -71,6 +74,8 @@ function headlineFor(state: OfficeState, nameOf: (id: string) => string): string
     const next = state.upNext.map(nameOf).join(' and ');
     return next ? `${nameOf(state.busyTeam)} is working. ${next} is up next.` : `${nameOf(state.busyTeam)} is working.`;
   }
+  // Between the request arriving and the first team starting, nobody is busy yet.
+  if (state.status === 'running') return 'The request has arrived.';
   return state.result ? ENDINGS[state.result.status] : 'The job is done.';
 }
 
@@ -93,6 +98,7 @@ function Site({ runs, recording, pick }: SiteProps) {
   const [team, setTeam] = useState<string | null>(null);
   const [reading, setReading] = useState<RecordedWork | null>(null);
   const [askingForKey, setAskingForKey] = useState(false);
+  const [explaining, setExplaining] = useState(false);
 
   const isLive = mode === 'live';
   const state = isLive ? live.state : replay.state;
@@ -122,52 +128,88 @@ function Site({ runs, recording, pick }: SiteProps) {
       ? 'Scripted demo: these replies were written by hand, not by a model'
       : `Recorded run: written by ${summary.source.model} on ${summary.source.recordedOn}`;
 
-  const playRecording = (id?: string) => {
+  const playRecording = () => {
     setMode('replay');
-    if (id && id !== summary.id) pick(id);
-    else replay.play();
+    replay.play();
   };
+  // Until something has been played, the card introduces the project to a first-time visitor.
+  const welcome = !isLive && replay.state.status === 'waiting';
+  const headline = !isLive && replay.paused ? `Paused. ${headlineFor(state, nameOf)}` : headlineFor(state, nameOf);
 
   return (
     <div className="app">
       <header className="bar">
         <strong className="brand">cubby</strong>
         <span className="company">{company.name}</span>
+        <nav className="links" aria-label="About">
+          <button type="button" onClick={() => setExplaining(true)}>
+            How it works
+          </button>
+          <a href={REPOSITORY}>Code on GitHub</a>
+        </nav>
       </header>
 
       <main className="stage">
-        <Office company={company} state={state} selectedTeam={team} onSelectTeam={setTeam} />
-
-        <section className="intro">
-          <h1 aria-live="polite">{headlineFor(state, nameOf)}</h1>
-          {state.result?.reason && <p className="problem">{explain(state.result.reason)}</p>}
-          {isLive && live.problem && <p className="problem">{live.problem}</p>}
-          <div className="meter" role="img" aria-label={`$${state.costUsd.toFixed(4)} of a $${capUsd.toFixed(2)} cap for this job${simulated}`}>
-            <span style={{ width: `${Math.min(100, (state.costUsd / capUsd) * 100)}%` }} />
-          </div>
-          <p className="cost">
-            <b>${state.costUsd.toFixed(4)}</b> of ${capUsd.toFixed(2)} for this job{simulated}
+        <section className="intro" aria-label={welcome ? 'Welcome' : 'This run'}>
+          {welcome ? (
+            <>
+              <h1>A small company of AI teams</h1>
+              <p className="lede">
+                Each room is a team. Pick a request and watch it go from the front desk, through the teams, to finished work.
+              </p>
+            </>
+          ) : (
+            <>
+              <h1>{headline}</h1>
+              {state.result?.reason && <p className="problem">{explain(state.result.reason)}</p>}
+              {isLive && live.problem && <p className="problem">{live.problem}</p>}
+              <div className="meter" role="img" aria-label={`$${state.costUsd.toFixed(4)} of a $${capUsd.toFixed(2)} cap for this job${simulated}`}>
+                <span style={{ width: `${Math.min(100, (state.costUsd / capUsd) * 100)}%` }} />
+              </div>
+              <p className="cost">
+                <b>${state.costUsd.toFixed(4)}</b> of ${capUsd.toFixed(2)} for this job{simulated}
+              </p>
+            </>
+          )}
+          {/* Read out when it changes, for visitors who cannot see the office. */}
+          <p className="sr-only" role="status">
+            {welcome ? '' : headline}
           </p>
+
+          <RunPicker
+            runs={runs}
+            current={isLive ? null : summary.id}
+            disabled={live.running}
+            onPick={(id) => {
+              // Choosing a recording leaves a live run, even when it is the recording already loaded.
+              setMode('replay');
+              pick(id);
+            }}
+          />
+
           <div className="actions">
-            <button type="button" className="primary" onClick={() => playRecording()} disabled={live.running}>
-              {isLive || replay.state.status === 'waiting' ? 'Play the recording' : replay.playing ? 'Restart' : 'Play again'}
-            </button>
+            {!isLive && replay.playing ? (
+              <>
+                <button type="button" className="primary" onClick={replay.paused ? replay.resume : replay.pause}>
+                  {replay.paused ? 'Resume' : 'Pause'}
+                </button>
+                <button type="button" onClick={playRecording}>
+                  Restart
+                </button>
+              </>
+            ) : (
+              <button type="button" className="primary" onClick={playRecording} disabled={live.running}>
+                {isLive || replay.state.status === 'waiting' ? 'Play this run' : 'Play again'}
+              </button>
+            )}
             <button type="button" onClick={() => setAskingForKey(true)} disabled={live.running}>
               {live.running ? 'Running…' : 'Use your own key'}
             </button>
           </div>
-
-          {runs.length > 1 && (
-            <div className="presets">
-              <h2>Pick a request</h2>
-              {runs.map((run) => (
-                <button key={run.id} type="button" aria-pressed={!isLive && run.id === summary.id} onClick={() => playRecording(run.id)} disabled={live.running}>
-                  {run.label}
-                </button>
-              ))}
-            </div>
-          )}
         </section>
+
+        {/* After the introduction in the page, so a keyboard or a screen reader reaches "play" before the view controls. */}
+        <Office company={company} state={state} selectedTeam={team} onSelectTeam={setTeam} />
 
         <aside className="panel">
           {selected ? (
@@ -192,6 +234,7 @@ function Site({ runs, recording, pick }: SiteProps) {
       </main>
 
       {reading && <Reader work={reading} teamName={nameOf(reading.team)} colour={colourOf(reading.team)} imageFor={imageFor} onClose={() => setReading(null)} />}
+      {explaining && <HowItWorks company={company} onClose={() => setExplaining(false)} />}
       {askingForKey && (
         <OwnKeyDialog
           company={company}

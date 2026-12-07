@@ -29,7 +29,7 @@ export function Reader({ work, teamName, colour, imageFor, onClose }: Props) {
   const text = body.replace(/^#\s+.*\n?/m, '');
 
   return (
-    <dialog ref={dialog} className="reader" onClose={onClose} onClick={(event) => event.target === dialog.current && dialog.current.close()}>
+    <dialog ref={dialog} className="reader" aria-labelledby="reader-title" onClose={onClose} onClick={(event) => event.target === dialog.current && dialog.current.close()}>
       <article style={{ borderColor: colour }}>
         <header>
           <p className="by">
@@ -38,11 +38,9 @@ export function Reader({ work, teamName, colour, imageFor, onClose }: Props) {
             {meta['checked_by'] && <> · checked by {meta['checked_by']}</>}
             {work.status === 'blocked' && <> · blocked by a house rule</>}
           </p>
-          <h1>{meta['title'] ?? work.title}</h1>
+          <h1 id="reader-title">{meta['title'] ?? work.title}</h1>
           <form method="dialog">
-            <button type="submit" aria-label="Close">
-              Close
-            </button>
+            <button type="submit">Close</button>
           </form>
         </header>
         {renderMarkdown(text, imageFor)}

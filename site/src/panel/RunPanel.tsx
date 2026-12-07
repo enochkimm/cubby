@@ -2,6 +2,9 @@ import type { OfficeState } from '../replay/state.ts';
 import { Face, WorkCards } from './parts.tsx';
 import type { Directory } from './parts.tsx';
 
+/** How many of the latest activity lines are shown. */
+const SHOWN = 4;
+
 interface Props {
   state: OfficeState;
   directory: Directory;
@@ -21,15 +24,17 @@ export function RunPanel({ state, directory, request, source, simulated, onOpen 
 
   return (
     <>
-      <h3>The request</h3>
+      <h2 className="label">The request</h2>
       <p className="request">{request ? `“${request}”` : 'Waiting for a request.'}</p>
       <p className="source">{source}.</p>
 
-      <h3>Activity</h3>
+      <h2 className="label">Activity</h2>
       {state.feed.length === 0 && <p className="quiet">Nothing has happened yet.</p>}
       <ol className="feed" aria-live="polite">
-        {state.feed.slice(-4).map((line, i) => (
-          <li key={`${state.feed.length}-${i}`} className={line.tone} style={{ borderColor: colourOf(line.team) }}>
+        {state.feed.slice(-SHOWN).map((line, i) => (
+          // Keyed by its place in the whole list, so a new line is added and announced by itself
+          // and the lines already on screen are left alone.
+          <li key={Math.max(0, state.feed.length - SHOWN) + i} className={line.tone} style={{ borderColor: colourOf(line.team) }}>
             <Face src={directory.faceOf(line.team, line.who)} colour={colourOf(line.team)} />
             <b>{line.who}</b> {line.text}
             {line.excerpt && <q>{line.excerpt}</q>}
@@ -39,14 +44,14 @@ export function RunPanel({ state, directory, request, source, simulated, onOpen 
 
       {state.work.length > 0 && (
         <>
-          <h3>Work</h3>
+          <h2 className="label">Work</h2>
           <WorkCards work={state.work} directory={directory} showTeam onOpen={onOpen} />
         </>
       )}
 
       {state.approvals.length > 0 && (
         <>
-          <h3>Waiting for a person</h3>
+          <h2 className="label">Waiting for a person</h2>
           <ul className="approvals">
             {state.approvals.map((approval) => (
               <li key={approval.id} style={{ borderColor: colourOf(approval.team ?? '') }}>
@@ -64,7 +69,7 @@ export function RunPanel({ state, directory, request, source, simulated, onOpen 
 
       {spending.length > 0 && (
         <>
-          <h3>Costs</h3>
+          <h2 className="label">Costs</h2>
           <table className="costs">
             <tbody>
               {spending.map(([id, spent]) => (
@@ -73,7 +78,7 @@ export function RunPanel({ state, directory, request, source, simulated, onOpen 
                     <i style={{ background: colourOf(id) }} />
                     {nameOf(id)}
                   </th>
-                  <td>{spent.calls} calls</td>
+                  <td>{count(spent.calls)}</td>
                   <td>${spent.usd.toFixed(4)}</td>
                 </tr>
               ))}
@@ -81,7 +86,7 @@ export function RunPanel({ state, directory, request, source, simulated, onOpen 
             <tfoot>
               <tr>
                 <th scope="row">This job</th>
-                <td>{calls} calls</td>
+                <td>{count(calls)}</td>
                 <td>${state.costUsd.toFixed(4)}</td>
               </tr>
             </tfoot>
@@ -95,4 +100,8 @@ export function RunPanel({ state, directory, request, source, simulated, onOpen 
       )}
     </>
   );
+}
+
+function count(calls: number): string {
+  return `${calls} ${calls === 1 ? 'call' : 'calls'}`;
 }

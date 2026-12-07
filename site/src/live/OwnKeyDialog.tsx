@@ -42,9 +42,9 @@ export function OwnKeyDialog({ company, suggestion, onRun, onClose }: Props) {
   };
 
   return (
-    <dialog ref={dialog} className="reader own-key" onClose={onClose} onClick={(event) => event.target === dialog.current && dialog.current.close()}>
+    <dialog ref={dialog} className="reader own-key" aria-labelledby="own-key-title" onClose={onClose} onClick={(event) => event.target === dialog.current && dialog.current.close()}>
       <form onSubmit={submit}>
-        <h1>Run a request on your own key</h1>
+        <h1 id="own-key-title">Run a request on your own key</h1>
         <p>
           This runs in your browser. Your key is sent only to Anthropic&apos;s API, is never stored, and is gone when you close this tab. The cost goes
           on your Anthropic account, and this job stops before it could pass <b>{cap}</b>.

@@ -31,6 +31,7 @@ export interface CourierOptions {
   room: Room;
   colour: string;
   light: THREE.MeshStandardMaterial | undefined;
+  /** Whether the coordinator starts out staying put. It can be changed later with setStill. */
   still: boolean;
   /** Called when a hand-off reaches a room, with where the coordinator is standing. */
   onDeliver: (room: Room, at: THREE.Vector3) => void;
@@ -64,9 +65,11 @@ export class Courier {
   private heading: Place | null = null;
   private carrying = false;
   private idle = 0;
+  private still: boolean;
 
   constructor(scene: THREE.Scene, options: CourierOptions) {
     this.options = options;
+    this.still = options.still;
     this.rooms = new Map(options.floor.rooms.map((room) => [room.team.id, room]));
     const place = options.room.desks[0];
     const at = new THREE.Vector3(place?.x ?? options.room.x, FLOOR, place?.z ?? options.room.z);
@@ -89,12 +92,16 @@ export class Courier {
     this.actor.figure.add(this.page);
   }
 
+  setStill(still: boolean): void {
+    this.still = still;
+  }
+
   update(state: OfficeState | null, dt: number, time: number): void {
     const { actor } = this;
     const activity = state?.activity[actor.key];
     const working = activity?.kind === 'working';
 
-    if (this.options.still) {
+    if (this.still) {
       // Nobody walks: the coordinator stays at their desk, and the hand-offs are in the activity list.
       actor.bubble.visible = working;
       if (actor.light) actor.light.emissiveIntensity = working ? 1.4 : 0;

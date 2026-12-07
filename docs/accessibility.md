@@ -1,0 +1,52 @@
+# Accessibility
+
+What was checked on the website, what was changed because of it, and what has not been checked. The aim is WCAG 2.2 level AA. This is a record of a review, not a claim of conformance: no one who relies on a screen reader has used the site yet.
+
+## How the office is made usable without seeing it
+
+The 3D office is a picture of things the page also says in words. Nothing is shown only in the canvas.
+
+| In the office | The same thing in the page |
+| --- | --- |
+| Which team is working | The heading ("Strategy is working."), read out when it changes, and a ring on that team's button |
+| A team waiting its turn (the "up next" sign) | "up next" beside the team's button, and in the heading |
+| Who is doing what | The activity list, where each new line is read out as it arrives |
+| Work pinned on a team's board | The work list, where each piece opens as a page |
+| Clicking a room | The row of room buttons |
+| Dragging to look around | The turn-left, turn-right and reset buttons |
+
+## Motion
+
+- A visitor whose system asks for reduced motion gets a still office: nobody walks, nothing sways, and the camera cuts where it would glide. Lamps and thought bubbles still show who is working.
+- Everyone gets a **Stop motion** button that does the same thing, because the office moves for as long as the page is open.
+- A run that is playing can be **paused** and resumed, so the activity list can be read at any speed.
+
+## What was checked, and how
+
+All of this was done on the built site in headless Chrome.
+
+- **Automated rules** (axe-core, WCAG 2 A and AA, 2.1, 2.2 and best practices) on seven states: the welcome, a finished run, a team page, the reader, "how it works", the own-key form, and a phone-sized window. No violations remain.
+- **Keyboard.** Every control is reached with Tab, in this order: the header links, the run menu, play, the view controls, the side panel, the room buttons. Each shows a focus ring. Dialogs take focus when they open, keep it while open, close on Escape, and hand focus back to the button that opened them.
+- **Contrast.** Every piece of text was measured against what is behind it. The lowest is 4.6 to 1, for the grey secondary text on the page background; the minimum for text this size is 4.5.
+- **Target size.** No button, link or field is smaller than 24 by 24 CSS pixels.
+- **Narrow screens.** At 320 pixels wide nothing scrolls sideways.
+- **Stillness.** With motion stopped and the run paused, two pictures of the office three seconds apart are identical.
+
+## What the review changed
+
+- Headings skipped a level in the side panel and in the reader. They now go in order.
+- Each new line of activity used to replace the whole list, which would make a screen reader repeat all four lines every time. Lines are now added one at a time.
+- The introduction and the play button now come before the view controls in reading and tab order.
+- The canvas is marked as an image with a description that points to the words beside it.
+- Dialogs are named by their headings.
+- The link to the code says where it goes.
+- The stop-motion button and pause were added.
+- The header no longer breaks words apart on a narrow screen.
+
+## Not checked
+
+- **A real screen reader.** The live regions and labels are written to the spec and pass automated rules, but nobody has listened to them in VoiceOver, NVDA or TalkBack.
+- **Real devices.** Touch, zoom to 200%, and text spacing overrides have not been tried on a phone or tablet.
+- **High contrast and forced colours modes.**
+- **The 3D view's own content.** Text painted inside the office (room names, the "up next" sign, the name plate) is small and decorative. It is repeated in the page, but it is not itself readable by assistive technology.
+- **Colour vision.** Team colours are never the only way a team is identified, since the name is always beside the colour, but the palette has not been tested with a simulator.

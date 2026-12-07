@@ -37,36 +37,66 @@ function pause(event: Stamped): number {
  * their timing, because a scripted run takes milliseconds; the pauses here are chosen so a
  * person can follow who is doing what.
  */
-export function useReplay(events: Stamped[] | null): { state: OfficeState; playing: boolean; play: () => void } {
+export interface Replay {
+  state: OfficeState;
+  playing: boolean;
+  /** True while a run is part-way through and held there. */
+  paused: boolean;
+  /** Starts the run from the beginning. */
+  play: () => void;
+  pause: () => void;
+  resume: () => void;
+}
+
+export function useReplay(events: Stamped[] | null): Replay {
   const [state, setState] = useState<OfficeState>(initialState);
   const [playing, setPlaying] = useState(false);
+  const [paused, setPaused] = useState(false);
   const timer = useRef<number | undefined>(undefined);
+  /** The event to show next, so a paused run picks up where it stopped. */
+  const next = useRef(0);
+
+  const step = useCallback(
+    (index: number) => {
+      const event = events?.[index];
+      if (!event) {
+        setPlaying(false);
+        return;
+      }
+      setState((current) => applyEvent(current, event));
+      next.current = index + 1;
+      timer.current = window.setTimeout(() => step(index + 1), pause(event));
+    },
+    [events],
+  );
 
   const play = useCallback(() => {
     if (!events) return;
     window.clearTimeout(timer.current);
     setState(initialState);
     setPlaying(true);
-
-    const step = (index: number) => {
-      const event = events[index];
-      if (!event) {
-        setPlaying(false);
-        return;
-      }
-      setState((current) => applyEvent(current, event));
-      timer.current = window.setTimeout(() => step(index + 1), pause(event));
-    };
+    setPaused(false);
     step(0);
-  }, [events]);
+  }, [events, step]);
+
+  const hold = useCallback(() => {
+    window.clearTimeout(timer.current);
+    setPaused(true);
+  }, []);
+
+  const resume = useCallback(() => {
+    setPaused(false);
+    step(next.current);
+  }, [step]);
 
   // A different recording starts from a quiet office; a half-played one must not carry over.
   useEffect(() => {
     window.clearTimeout(timer.current);
     setState(initialState);
     setPlaying(false);
+    setPaused(false);
     return () => window.clearTimeout(timer.current);
   }, [events]);
 
-  return { state, playing, play };
+  return { state, playing, paused, play, pause: hold, resume };
 }

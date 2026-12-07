@@ -35,7 +35,7 @@ interface Member extends Actor {
 export class Cast {
   private readonly members: Member[] = [];
   private readonly rooms = new Map<string, Room>();
-  private readonly still: boolean;
+  private still: boolean;
 
   constructor(still: boolean) {
     this.still = still;
@@ -70,6 +70,10 @@ export class Cast {
       const actor = makeActor(scene, { key: memberKey(room.team.id, place.member), team: room.team.id, name: place.member, colour, ...optional(looks[names.indexOf(place.member)]), home, light: deskLights.get(place.member) });
       this.members.push({ ...actor, huddle, visit, restless: 2 + Math.random() * 20 });
     });
+  }
+
+  setStill(still: boolean): void {
+    this.still = still;
   }
 
   /** Everyone on a team jumps for a moment. */

@@ -32,6 +32,7 @@ export interface OfficeOptions {
   /** The company's name, for the sign at the front. */
   name: string;
   /** True when the visitor has asked for reduced motion: nobody walks, bobs or pulses. */
+  /** Whether the office starts with nothing moving. It can be changed later with setStill. */
   still: boolean;
   onSelectTeam: (team: string | null) => void;
   /** Asked each time the view is framed, because the page layout changes with the window. */
@@ -59,6 +60,7 @@ export class OfficeScene {
   private readonly cat: Cat;
   private readonly floor: Floor;
   private readonly options: OfficeOptions;
+  private still: boolean;
   private readonly timer = new THREE.Timer();
   /** Where the camera looks from, relative to what it looks at. Steeper when there are rows to see over. */
   private readonly viewDirection: THREE.Vector3;
@@ -75,6 +77,7 @@ export class OfficeScene {
 
   constructor(canvas: HTMLCanvasElement, floor: Floor, options: OfficeOptions) {
     this.options = options;
+    this.still = options.still;
     this.floor = floor;
     this.viewDirection = (floor.rows > 1 ? new THREE.Vector3(0.2, 0.76, 0.62) : new THREE.Vector3(0.3, 0.62, 0.72)).normalize();
 
@@ -85,7 +88,7 @@ export class OfficeScene {
 
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enablePan = false;
-    this.controls.enableDamping = !options.still;
+    this.controls.enableDamping = !this.still;
     this.controls.minDistance = 7;
     this.controls.maxDistance = Math.max(floor.width, floor.depth) * 6;
     // Keep the camera above the floor and short of straight down, where rooms are hard to read.
@@ -93,7 +96,7 @@ export class OfficeScene {
     this.controls.maxPolarAngle = 1.3;
     this.controls.addEventListener('start', () => (this.glide = null));
 
-    this.cast = new Cast(options.still);
+    this.cast = new Cast(this.still);
     this.effects = new Effects(this.scene);
     this.addLights();
     this.addSlab();
@@ -107,7 +110,7 @@ export class OfficeScene {
           room,
           colour: parts.colour,
           light: parts.deskLights.get(room.desks[0]?.member ?? ''),
-          still: options.still,
+          still: this.still,
           onDeliver: (to, at) => this.deliver(to.team.id, at),
         });
       } else {
@@ -136,12 +139,24 @@ export class OfficeScene {
 
     // Open from a little further back and glide in.
     this.focus(null);
-    if (!options.still && this.glide) {
+    if (!this.still && this.glide) {
       const start = this.glide.position.clone().sub(this.glide.target).multiplyScalar(1.45).add(this.glide.target);
       this.camera.position.copy(start);
       this.controls.target.copy(this.glide.target);
     }
     this.frame = requestAnimationFrame(this.tick);
+  }
+
+  /**
+   * Stops or restarts everything that moves by itself: people, lamps, the cat, the glide of
+   * the camera. Lamps and thought bubbles still show who is working, so the office stays
+   * readable with nothing moving.
+   */
+  setStill(still: boolean): void {
+    this.still = still;
+    this.controls.enableDamping = !still;
+    this.cast.setStill(still);
+    this.courier?.setStill(still);
   }
 
   setState(state: OfficeState): void {
@@ -154,7 +169,7 @@ export class OfficeScene {
       parts.workCount = count;
       parts.setCards(count);
       parts.setCaption(count === 0 ? 'No work yet' : count === 1 ? '1 piece of work' : `${count} pieces of work`);
-      if (saved && !this.options.still) {
+      if (saved && !this.still) {
         this.cast.celebrate(parts.room.team.id);
         this.effects.confetti(new THREE.Vector3(parts.room.x - 0.2, 1.6, parts.room.z + 0.6), parts.colour);
       }
@@ -181,7 +196,7 @@ export class OfficeScene {
       : new THREE.Box3(new THREE.Vector3(-half.x, -0.4, -half.z - 0.2), new THREE.Vector3(half.x, TALL_WALL + 1.2, half.z + APRON));
 
     const framed = this.frameBox(bounds);
-    if (this.options.still) {
+    if (this.still) {
       this.camera.position.copy(framed.position);
       this.controls.target.copy(framed.target);
       this.glide = null;
@@ -196,7 +211,7 @@ export class OfficeScene {
     const offset = (this.glide?.position ?? this.camera.position).clone().sub(target);
     offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), direction * 0.5);
     const position = target.clone().add(offset);
-    if (this.options.still) this.camera.position.copy(position);
+    if (this.still) this.camera.position.copy(position);
     else this.glide = { position, target: target.clone() };
   }
 
@@ -330,7 +345,7 @@ export class OfficeScene {
     this.timer.update();
     const dt = Math.min(this.timer.getDelta(), 0.1);
     const time = this.timer.getElapsed();
-    const still = this.options.still;
+    const still = this.still;
 
     if (this.glide) {
       const ease = 1 - Math.exp(-dt * 4.5);
@@ -374,7 +389,7 @@ export class OfficeScene {
    */
   private setClocks(): void {
     const now = new Date();
-    const minutes = now.getMinutes() + (this.options.still ? 0 : now.getSeconds() / 60);
+    const minutes = now.getMinutes() + (this.still ? 0 : now.getSeconds() / 60);
     const hours = (now.getHours() % 12) + minutes / 60;
     for (const { hour, minute } of this.clockHands) {
       minute.rotation.z = -(minutes / 60) * Math.PI * 2;

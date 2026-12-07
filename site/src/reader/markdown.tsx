@@ -106,8 +106,9 @@ export function renderMarkdown(body: string, imageFor: ImageSource = () => undef
       blocks.push(<pre key={key}>{code.join('\n')}</pre>);
     } else if (HEADING.test(line)) {
       const [, hashes = '#', text = ''] = HEADING.exec(line) ?? [];
-      // The reader shows the title itself as h1, so headings in the text start one level down.
-      const Tag = (['h2', 'h3', 'h4', 'h5'] as const)[hashes.length - 1] ?? 'h5';
+      // The reader shows the work's title as h1 and drops it from the text, so "##" is the
+      // first level left and becomes h2. A stray second "#" is treated the same way.
+      const Tag = (['h2', 'h2', 'h3', 'h4'] as const)[hashes.length - 1] ?? 'h4';
       blocks.push(<Tag key={key}>{renderInline(text)}</Tag>);
       i++;
     } else if (IMAGE.test(line)) {

@@ -51,8 +51,9 @@ button:focus-visible {
 
 .bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 1rem;
+  gap: 0.2rem 1rem;
   padding: 0.8rem 1.5rem;
   border-bottom: 1px solid var(--line);
 }
@@ -63,7 +64,11 @@ button:focus-visible {
 }
 
 .company {
+  min-width: 0;
+  overflow: hidden;
   color: var(--quiet);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 
@@ -96,7 +101,7 @@ button:focus-visible {
   position: absolute;
   top: 1.2rem;
   left: 1.2rem;
-  width: min(19rem, 30%);
+  width: min(21rem, 30%);
   padding: 1rem 1.2rem 1.1rem;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -179,6 +184,17 @@ button:focus-visible {
   background: none;
 }
 
+.motion {
+  margin-left: 0.4rem;
+  padding: 0.45rem 0.9rem;
+}
+
+.motion[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
 .view p {
   margin: 0.35rem 0.4rem 0;
   color: var(--quiet);
@@ -207,8 +223,12 @@ button:focus-visible {
   font: 600 1.15rem/1.3 var(--serif);
 }
 
-.panel h3 {
+.panel h3,
+.panel h2.label {
   margin: 0 0 0.45rem;
+  padding: 0;
+  border: 0;
+  font-family: inherit;
   color: var(--quiet);
   font-size: 0.75rem;
   font-weight: 600;
@@ -216,7 +236,8 @@ button:focus-visible {
   text-transform: uppercase;
 }
 
-.panel h3:not(:first-child) {
+.panel h3:not(:first-child),
+.panel h2.label:not(:first-child) {
   margin-top: 1.1rem;
 }
 
@@ -341,16 +362,13 @@ button:focus-visible {
   quotes: none;
 }
 
-.presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 1.4rem;
+.runs {
+  display: grid;
+  gap: 0.3rem;
+  margin: 1rem 0 0.9rem;
 }
 
-.presets h2 {
-  width: 100%;
-  margin: 0;
+.runs label {
   color: var(--quiet);
   font-size: 0.75rem;
   font-weight: 600;
@@ -358,12 +376,108 @@ button:focus-visible {
   text-transform: uppercase;
 }
 
-.presets button {
-  padding: 0.35rem 0.8rem;
+.runs select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-overflow: ellipsis;
 }
 
-.presets button[aria-pressed='true'] {
-  border-color: var(--ink);
+.runs select:focus-visible {
+  outline: 3px solid #4f6d8f;
+  outline-offset: 2px;
+}
+
+.lede {
+  margin: 0;
+  color: var(--quiet);
+}
+
+/* For text that is read out but not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.links {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+.links button,
+.links a {
+  padding: 0.3rem 0.8rem;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.2em;
+}
+
+.links button:hover,
+.links a:hover {
+  border-color: var(--line);
+  background: #fff;
+}
+
+a:focus-visible {
+  outline: 3px solid #4f6d8f;
+  outline-offset: 2px;
+}
+
+/* The "how it works" page, which shares the reader's dialog. */
+.how .steps {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.2rem 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.how .steps li {
+  position: relative;
+  padding-left: 2.6rem;
+  counter-increment: step;
+}
+
+.how .steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0.1rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--quiet);
+  font: 600 0.85rem/1 system-ui, sans-serif;
+}
+
+.how .steps h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.how .steps p {
+  margin: 0.15rem 0 0;
 }
 
 /* The reader: one piece of work, set like a page. */
@@ -541,7 +655,7 @@ button:focus-visible {
  * Phones and narrow windows: the office takes the top of the screen and the rest reads as a
  * page below it, instead of floating over a canvas too small to share.
  */
-@media (max-width: 1100px) {
+@media (max-width: 1240px) {
   .app {
     height: auto;
   }
