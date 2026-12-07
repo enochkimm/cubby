@@ -3,9 +3,14 @@
 # (see "ignoreCommand" in vercel.json) and reads the exit code the opposite way round from
 # most tools: 0 means skip the build, anything else means build.
 #
-# The site is deployed only from the production branch, and only when a file it is built
-# from has changed since the last successful deployment. Work the teams save lives in
-# workspace/, which git ignores, so saving work can never start a deployment.
+# The site is built only when a file it is made from has changed since the last successful
+# deployment. Work the teams save lives in workspace/, which git ignores, so saving work can
+# never start a deployment.
+#
+# A skipped build still counts as a deployment against the account's daily limit. So work
+# branches are switched off altogether in vercel.json ("git.deploymentEnabled"), which stops
+# a deployment being created at all; the check for the production branch below is a second
+# guard in case that setting is ever lost.
 
 SKIP=0
 BUILD=1

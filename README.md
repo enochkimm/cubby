@@ -166,7 +166,13 @@ npm run record -- --real --yes --images 4    # the same, and make at most 4 imag
 
 Real recordings are made by hand, within the company's cost caps, and committed; that is what visitors see. A key in `.env` is not enough to make images: the number allowed has to be given each time. Pictures are copied into `site/public/runs/<recording>/`, so the site serves its own files. Nothing on the site can start a model call on anyone's money but the visitor's own.
 
-It is set up to deploy on Vercel ([`vercel.json`](vercel.json)), from the main branch only, and only when files the site is built from have changed since the last deployment ([`scripts/should-deploy.sh`](scripts/should-deploy.sh)). Work the teams save goes to `workspace/`, which git ignores, so saving work never causes a deployment. Any static host works: `npm run build` writes the whole site to `dist/site`.
+It is set up to deploy on Vercel ([`vercel.json`](vercel.json)) in a way that spends as few deployments as possible:
+
+- Only `main` deploys. Every other branch is switched off, so pushing work in progress creates nothing.
+- A push to `main` is built only when a file the site is made from has changed since the last successful deployment ([`scripts/should-deploy.sh`](scripts/should-deploy.sh)). A skipped build still counts as a deployment on Vercel, so small changes are worth merging together.
+- Work the teams save goes to `workspace/`, which git ignores, so saving work never causes a deployment.
+
+Any static host works: `npm run build` writes the whole site to `dist/site`.
 
 ## Development
 
