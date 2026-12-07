@@ -31,6 +31,7 @@ export function App() {
   const { company } = recording;
   const colourOf = (id: string) => teamColour(company.teams.findIndex((t) => t.id === id));
   const nameOf = (id: string) => company.teams.find((t) => t.id === id)?.name ?? id;
+  const selected = company.teams.find((t) => t.id === team);
 
   return (
     <div className="app">
@@ -46,7 +47,37 @@ export function App() {
       <main className="stage">
         <Office company={company} state={state} selectedTeam={team} onSelectTeam={setTeam} />
 
-        <aside className="panel" aria-live="polite">
+        {selected && (
+          <aside className="panel">
+            <button type="button" className="back" onClick={() => setTeam(null)}>
+              Whole office
+            </button>
+            <h2 style={{ borderColor: colourOf(selected.id) }} className="team-name">
+              {selected.name}
+            </h2>
+            <p className="request">{selected.does}</p>
+            <ul className="people">
+              {selected.members.map((member) => (
+                <li key={member.name}>
+                  <b>{member.name}</b> <span className="role">{member.role}</span>
+                  <br />
+                  {member.focus}
+                </li>
+              ))}
+            </ul>
+            <h3>Work</h3>
+            <ul className="cards">
+              {state.work.filter((work) => work.team === selected.id).map((work) => (
+                <li key={work.file} style={{ borderColor: colourOf(work.team) }}>
+                  {work.title}
+                </li>
+              ))}
+            </ul>
+            {state.work.every((work) => work.team !== selected.id) && <p className="request">Nothing yet in this run.</p>}
+          </aside>
+        )}
+
+        <aside className="panel" aria-live="polite" hidden={selected !== undefined}>
           <h2>{state.status === 'waiting' ? 'The office is quiet' : state.busyTeam ? `${nameOf(state.busyTeam)} is working` : 'Finished'}</h2>
           {state.request && <p className="request">“{state.request}”</p>}
 

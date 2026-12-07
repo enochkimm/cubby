@@ -151,6 +151,33 @@ button:focus-visible {
   font-size: 0.78rem;
 }
 
+.back {
+  margin-bottom: 0.9rem;
+  padding: 0.3rem 0.7rem;
+  background: transparent;
+  color: var(--ink);
+}
+
+.team-name {
+  padding-left: 0.6rem;
+  border-left: 4px solid var(--line);
+}
+
+.people {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.role {
+  margin-left: 0.3rem;
+  color: var(--quiet);
+  font-size: 0.78rem;
+}
+
 .cost {
   margin-top: 1.2rem;
   color: var(--quiet);

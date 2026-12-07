@@ -47,6 +47,7 @@ export class OfficeScene {
   private readonly options: OfficeOptions;
   private readonly timer = new THREE.Timer();
   private state: OfficeState | null = null;
+  private pressedAt = { x: 0, y: 0 };
   private frame = 0;
 
   constructor(canvas: HTMLCanvasElement, floor: Floor, options: OfficeOptions) {
@@ -74,6 +75,7 @@ export class OfficeScene {
     this.addGround(floor);
     for (const room of floor.rooms) this.addRoom(room);
 
+    canvas.addEventListener('pointerdown', this.onPointerDown);
     canvas.addEventListener('click', this.onClick);
     this.resize();
     this.focus(null);
@@ -110,6 +112,7 @@ export class OfficeScene {
 
   dispose(): void {
     cancelAnimationFrame(this.frame);
+    this.renderer.domElement.removeEventListener('pointerdown', this.onPointerDown);
     this.renderer.domElement.removeEventListener('click', this.onClick);
     this.controls.dispose();
     this.renderer.dispose();
@@ -198,7 +201,13 @@ export class OfficeScene {
     }
   }
 
+  private readonly onPointerDown = (event: PointerEvent): void => {
+    this.pressedAt = { x: event.clientX, y: event.clientY };
+  };
+
   private readonly onClick = (event: MouseEvent): void => {
+    // The browser also sends a click at the end of a drag. Rotating the view must not select a room.
+    if (Math.hypot(event.clientX - this.pressedAt.x, event.clientY - this.pressedAt.y) > 5) return;
     const canvas = this.renderer.domElement;
     const box = canvas.getBoundingClientRect();
     const pointer = new THREE.Vector2(((event.clientX - box.left) / box.width) * 2 - 1, -((event.clientY - box.top) / box.height) * 2 + 1);
