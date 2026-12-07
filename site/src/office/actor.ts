@@ -26,6 +26,8 @@ export interface Actor {
   arms: THREE.Object3D[];
   eyes: THREE.Object3D | undefined;
   bubble: THREE.Sprite;
+  /** A tag with their name, floating over their head. Hidden until someone decides it is wanted. */
+  tag: THREE.Sprite;
   /** The lamp on this person's desk, if they have one. */
   light: THREE.MeshStandardMaterial | undefined;
   home: Station;
@@ -49,9 +51,13 @@ export function makeActor(scene: THREE.Scene, options: { key: string; team: stri
 
   const bubble = new THREE.Sprite(new THREE.SpriteMaterial({ map: bubbleTexture(), transparent: true, depthTest: false }));
   bubble.scale.set(0.5, 0.36, 1);
-  bubble.position.set(0.3, 1.22, 0);
+  bubble.position.set(0.5, 1.2, 0);
   bubble.visible = false;
-  figure.add(bubble);
+
+  const tag = nameTag(options.name);
+  tag.position.set(0, 1.34, 0);
+  tag.visible = false;
+  figure.add(bubble, tag);
   scene.add(figure);
 
   return {
@@ -61,6 +67,7 @@ export function makeActor(scene: THREE.Scene, options: { key: string; team: stri
     arms: [figure.getObjectByName('arm-left'), figure.getObjectByName('arm-right')].filter((arm): arm is THREE.Object3D => arm !== undefined),
     eyes: figure.getObjectByName('eyes'),
     bubble,
+    tag,
     light: options.light,
     home: options.home,
     station: options.home,
@@ -129,7 +136,7 @@ export function rest(actor: Actor, working: boolean, dt: number, time: number): 
       arm.rotation.x = -0.9 + Math.sin(time * 14 + i * Math.PI) * 0.35;
       arm.rotation.z = (i === 0 ? -1 : 1) * 0.5;
     });
-    actor.bubble.position.y = 1.22 + Math.sin(time * 4) * 0.03;
+    actor.bubble.position.y = 1.2 + Math.sin(time * 4) * 0.03;
   } else {
     // Look about a little, and sometimes wave.
     facing += Math.sin(time * 0.6 + actor.phase) * 0.22;
@@ -159,6 +166,36 @@ export function setLamp(actor: Actor, on: boolean, dt: number): void {
 export function turnTowards(current: number, target: number, amount: number): number {
   const difference = Math.atan2(Math.sin(target - current), Math.cos(target - current));
   return current + THREE.MathUtils.clamp(difference, -amount, amount);
+}
+
+/**
+ * A dark pill with the member's name in it. It always faces the viewer and is drawn over
+ * walls and furniture, so a name can be read wherever its owner is standing.
+ */
+function nameTag(name: string): THREE.Sprite {
+  const height = 96;
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d');
+  const font = '600 54px system-ui, -apple-system, "Segoe UI", sans-serif';
+  if (context) context.font = font;
+  canvas.width = Math.ceil((context?.measureText(name).width ?? name.length * 30) + 64);
+  canvas.height = height;
+  if (context) {
+    context.fillStyle = INK;
+    context.beginPath();
+    context.roundRect(0, 0, canvas.width, height, height / 2);
+    context.fill();
+    context.font = font;
+    context.fillStyle = '#ffffff';
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.fillText(name, canvas.width / 2, height / 2 + 3);
+  }
+  const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true, depthTest: false }));
+  const tall = 0.3;
+  tag.scale.set((canvas.width / height) * tall, tall, 1);
+  tag.renderOrder = 10;
+  return tag;
 }
 
 let sharedBubble: THREE.CanvasTexture | undefined;

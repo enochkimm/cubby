@@ -193,6 +193,8 @@ export class OfficeScene {
 
   /** Frames one team's room, or the whole office, clear of the panels that float over the view. */
   focus(team: string | null): void {
+    this.cast.watch(team);
+    this.courier?.watch(team);
     this.focused = team;
     const room = team ? this.rooms.get(team)?.room : undefined;
     const half = new THREE.Vector3(this.floor.width / 2 + 0.6, 0, this.floor.depth / 2);

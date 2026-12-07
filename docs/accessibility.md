@@ -8,9 +8,11 @@ The 3D office is a picture of things the page also says in words. Nothing is sho
 
 | In the office | The same thing in the page |
 | --- | --- |
-| Which team is working | The heading ("Strategy is working."), read out when it changes, and a ring on that team's button |
+| Who is doing what | The heading ("Quill is checking the draft."), read out when it changes |
+| Where the job has got to | The list of steps under it, with the current one marked for assistive technology, and a ring on that team's button |
 | A team waiting its turn (the "up next" sign) | "up next" beside the team's button, and in the heading |
-| Who is doing what | The activity list, where each new line is read out as it arrives |
+| What each agent wrote | The activity list, where each new line is read out as it arrives |
+| Name tags over figures | The same names in the heading, the activity list and the team page |
 | Work pinned on a team's board | The work list, where each piece opens as a page |
 | Clicking a room | The row of room buttons |
 | Dragging to look around | The turn-left, turn-right and reset buttons |
@@ -20,6 +22,7 @@ The 3D office is a picture of things the page also says in words. Nothing is sho
 - A visitor whose system asks for reduced motion gets a still office: nobody walks, nothing sways, and the camera cuts where it would glide. Lamps and thought bubbles still show who is working.
 - Everyone gets a **Stop motion** button that does the same thing, because the office moves for as long as the page is open.
 - A run that is playing can be **paused** and resumed, so the activity list can be read at any speed.
+- During a run the view **follows the action** from room to room. "Follow the action" turns that off, and so does choosing a room. With motion stopped the view cuts between rooms and nothing glides.
 - The **guided tour** never moves on by itself. Each stop waits for Next, its words are read out when it changes, and Skip or the Escape key leaves it. With motion stopped, the camera cuts from room to room and the coordinator stays at the front desk.
 
 ## What was checked, and how
