@@ -12,6 +12,7 @@ import { scriptedModel } from '../src/model/scripted.ts';
 import { readRequest } from '../src/request/read.ts';
 import { memoryStore } from '../src/store/memory.ts';
 import { standardTeams } from '../src/company/template.ts';
+import { teamColour } from '../site/src/theme.ts';
 import { tinyCompany } from './helpers.ts';
 
 describe('the office floor plan', () => {
@@ -111,6 +112,14 @@ describe('ways into a room', () => {
     const trip = tripTo(nine, from, to);
     expect(Math.max(...trip.points.map((p) => Math.abs(p.x)))).toBeGreaterThan(nine.width / 2);
     expect(lengthOf(trip.points)).toBeGreaterThan(nine.depth / 2);
+  });
+});
+
+describe('team colours', () => {
+  it('gives the front desk a colour no other team has, wherever it comes in the company', () => {
+    const others = Array.from({ length: 12 }, (_, index) => teamColour(index));
+    for (const index of [0, 3, 7]) expect(others).not.toContain(teamColour(index, 'front-desk'));
+    expect(teamColour(2, 'research')).toBe(teamColour(2));
   });
 });
 

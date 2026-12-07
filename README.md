@@ -155,7 +155,7 @@ npm run build    # the static site, in dist/site
 npm run record   # re-record the scripted demo the site replays
 ```
 
-The site replays files in `site/public/runs/`. A visitor picks a recorded run, plays it, and can pause it. Each room is furnished for the kind of team in it, each member has a face of their own, and the coordinator carries every hand-off down the corridor. "How it works" explains the engine in six steps. A visitor can also run a request on their own Anthropic key: that happens in their browser, the key goes only to Anthropic's API, and it is never stored.
+The site replays files in `site/public/runs/`. A first-time visitor is offered a guided tour: the camera goes to each room in the order work reaches it, the coordinator walks the route with a page in hand, and a caption written from the company file says who does what. It moves only when the visitor presses Next, and can be skipped at any stop. After it, a visitor picks a recorded run, plays it, and can pause it. Each room is furnished for the kind of team in it, each member has a face of their own, and the coordinator carries every hand-off down the corridor. "How it works" explains the engine in six steps. A visitor can also run a request on their own Anthropic key: that happens in their browser, the key goes only to Anthropic's API, and it is never stored.
 
 The office can be stopped with a button, and starts still for anyone whose system asks for reduced motion. [`docs/accessibility.md`](docs/accessibility.md) says what was checked and what was not.
 
@@ -166,7 +166,13 @@ npm run record -- --real --yes --images 4    # the same, and make at most 4 imag
 
 Real recordings are made by hand, within the company's cost caps, and committed; that is what visitors see. A key in `.env` is not enough to make images: the number allowed has to be given each time. Pictures are copied into `site/public/runs/<recording>/`, so the site serves its own files. Nothing on the site can start a model call on anyone's money but the visitor's own.
 
-It is set up to deploy on Vercel ([`vercel.json`](vercel.json)), from the main branch only, and only when files the site is built from have changed since the last deployment ([`scripts/should-deploy.sh`](scripts/should-deploy.sh)). Work the teams save goes to `workspace/`, which git ignores, so saving work never causes a deployment. Any static host works: `npm run build` writes the whole site to `dist/site`.
+It is set up to deploy on Vercel ([`vercel.json`](vercel.json)) in a way that spends as few deployments as possible:
+
+- Only `main` deploys. Every other branch is switched off, so pushing work in progress creates nothing.
+- A push to `main` is built only when a file the site is made from has changed since the last successful deployment ([`scripts/should-deploy.sh`](scripts/should-deploy.sh)). A skipped build still counts as a deployment on Vercel, so small changes are worth merging together.
+- Work the teams save goes to `workspace/`, which git ignores, so saving work never causes a deployment.
+
+Any static host works: `npm run build` writes the whole site to `dist/site`.
 
 ## Development
 

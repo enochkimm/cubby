@@ -32,7 +32,7 @@ export interface RoomParts {
  * `wallHeight` is lower for rooms that have another row behind them, so they do not hide it.
  */
 export function buildRoom(scene: THREE.Scene, room: Room, wallHeight: number): RoomParts {
-  const colour = teamColour(room.colour);
+  const colour = teamColour(room.colour, room.team.kind);
   const back = room.z - room.depth / 2;
   const front = room.z + room.depth / 2;
   const left = room.x - room.width / 2;

@@ -8,6 +8,8 @@ interface Props {
   company: Company;
   state: OfficeState;
   selectedTeam: string | null;
+  /** The room the coordinator should walk to, while the guided tour is at a team's stop. */
+  escort: string | null;
   onSelectTeam: (team: string | null) => void;
 }
 
@@ -15,7 +17,7 @@ interface Props {
  * The 3D office as a React component: it owns the canvas, keeps the scene up to date, and
  * offers buttons for everything a drag can do, so the view also works from a keyboard.
  */
-export function Office({ company, state, selectedTeam, onSelectTeam }: Props) {
+export function Office({ company, state, selectedTeam, escort, onSelectTeam }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<OfficeScene | null>(null);
   const floor = useMemo(() => layoutOffice(company), [company]);
@@ -61,6 +63,7 @@ export function Office({ company, state, selectedTeam, onSelectTeam }: Props) {
   useEffect(() => scene.current?.setStill(still), [still]);
   useEffect(() => scene.current?.setState(state), [state]);
   useEffect(() => scene.current?.focus(selectedTeam), [selectedTeam]);
+  useEffect(() => scene.current?.setEscort(escort), [escort]);
 
   return (
     <div className="office">

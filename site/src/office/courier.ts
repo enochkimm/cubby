@@ -44,6 +44,7 @@ export interface CourierOptions {
  *   grading a team's work     they walk to that team's room and look it over there
  *   a hand-off                they collect a page from the team that finished and carry it
  *                             down the corridor to each team that builds on it
+ *   the guided tour           they carry a page to whichever room the tour is showing
  *   writing the summary       they are back at their own desk, lamp on
  *   nothing to do, mid-job    they step out and wait on the walkway, where the next thing
  *                             to do is never far
@@ -65,6 +66,8 @@ export class Courier {
   private heading: Place | null = null;
   private carrying = false;
   private idle = 0;
+  /** The room the guided tour has asked them to walk to, if it is running. */
+  private escorting: Room | null = null;
   private still: boolean;
 
   constructor(scene: THREE.Scene, options: CourierOptions) {
@@ -96,6 +99,11 @@ export class Courier {
     this.still = still;
   }
 
+  /** Sends the coordinator to a team's room, page in hand, for the guided tour. Null lets them go. */
+  escort(team: string | null): void {
+    this.escorting = (team && this.rooms.get(team)) || null;
+  }
+
   update(state: OfficeState | null, dt: number, time: number): void {
     const { actor } = this;
     const activity = state?.activity[actor.key];
@@ -118,8 +126,9 @@ export class Courier {
       this.decide(grading, working, state?.status !== 'running', dt);
     }
 
-    this.page.visible = this.carrying;
-    if (this.carrying) {
+    const holding = this.carrying || (this.escorting !== null && this.escorting !== this.options.room);
+    this.page.visible = holding;
+    if (holding) {
       // Both arms out in front, under the page.
       actor.arms.forEach((arm, i) => arm.rotation.set(-1.25, 0, (i === 0 ? -1 : 1) * 0.25));
     }
@@ -174,6 +183,12 @@ export class Courier {
     if (grading) {
       this.idle = 0;
       if (inRoom !== grading) this.goTo(grading);
+      return;
+    }
+
+    if (this.escorting && this.escorting !== this.options.room) {
+      this.idle = 0;
+      if (inRoom !== this.escorting) this.goTo(this.escorting);
       return;
     }
 
