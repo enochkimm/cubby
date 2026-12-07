@@ -1,18 +1,18 @@
 import * as THREE from 'three';
 import { INK } from '../theme.ts';
-import { box, cylinder, dark, paper, plant, wood } from './props.ts';
+import { box, cylinder, dark, paper, wood } from './props.ts';
 
 /**
- * Decoration: the things that make six rooms look like six different rooms. None of it
- * means anything to the engine. Which pieces a room gets is decided by its position in the
- * office (see `furnish`), so every company gets a varied office without describing one.
+ * Decoration that any room might have, and the pieces of the walls and the front of the
+ * office. None of it means anything to the engine. Furniture that belongs to one kind of
+ * team is in team-decor.ts, and furnish.ts decides which room gets what.
  *
  * Every builder returns a group standing on y = 0 at the origin, facing +z.
  */
 
-const cream = new THREE.MeshStandardMaterial({ color: '#f1ebdf', roughness: 1 });
-const card = new THREE.MeshStandardMaterial({ color: '#c9a878', roughness: 0.95 });
-const tinted = (colour: string, lighten = 0) => new THREE.MeshStandardMaterial({ color: new THREE.Color(colour).offsetHSL(0, -0.05, lighten), roughness: 0.9 });
+export const cream = new THREE.MeshStandardMaterial({ color: '#f1ebdf', roughness: 1 });
+export const card = new THREE.MeshStandardMaterial({ color: '#c9a878', roughness: 0.95 });
+export const tinted = (colour: string, lighten = 0) => new THREE.MeshStandardMaterial({ color: new THREE.Color(colour).offsetHSL(0, -0.05, lighten), roughness: 0.9 });
 
 export function bookcase(colour: string): THREE.Group {
   const group = new THREE.Group();
@@ -96,8 +96,8 @@ export function equipmentRack(colour: string): THREE.Group {
   return group;
 }
 
-/** A board on legs with notes and a few drawn lines. */
-export function standingBoard(colour: string): THREE.Group {
+/** A blank board on two legs. What goes on it is up to the caller; its face is at z = 0.025, centred at y = 1. */
+export function boardOnLegs(): THREE.Group {
   const group = new THREE.Group();
   const surface = box(1.3, 0.85, 0.04, paper);
   surface.position.y = 1.0;
@@ -111,6 +111,12 @@ export function standingBoard(colour: string): THREE.Group {
     foot.position.set(side * 0.6, 0.02, 0);
     group.add(leg, foot);
   }
+  return group;
+}
+
+/** A board on legs with notes and a few drawn lines. */
+export function standingBoard(colour: string): THREE.Group {
+  const group = boardOnLegs();
   const ink = new THREE.MeshBasicMaterial({ color: INK });
   [0.42, 0.3, 0.38].forEach((width, i) => {
     const line = new THREE.Mesh(new THREE.BoxGeometry(width, 0.018, 0.005), ink);
@@ -278,37 +284,4 @@ export function bench(): THREE.Group {
     group.add(leg);
   }
   return group;
-}
-
-/** What a room is given besides its desks, chosen by the room's place in the office. */
-export interface Furnishing {
-  /** Stands against the left wall. */
-  side: THREE.Group;
-  /** Stands in the back right corner. */
-  corner: THREE.Group;
-  /** Lamp shades in these pieces, which brighten while the room is busy. */
-  shades: THREE.MeshStandardMaterial[];
-}
-
-export function furnish(kit: number, colour: string): Furnishing {
-  const shades: THREE.MeshStandardMaterial[] = [];
-  const lampHere = () => {
-    const { lamp, shade } = floorLamp();
-    shades.push(shade);
-    return lamp;
-  };
-  switch (kit % 6) {
-    case 0:
-      return { side: bookcase(colour), corner: lampHere(), shades };
-    case 1:
-      return { side: standingBoard(colour), corner: plant(true), shades };
-    case 2:
-      return { side: sofa(colour), corner: lampHere(), shades };
-    case 3:
-      return { side: filingCabinet(colour), corner: waterCooler(), shades };
-    case 4:
-      return { side: boxStack(), corner: plant(true), shades };
-    default:
-      return { side: equipmentRack(colour), corner: filingCabinet(colour), shades };
-  }
 }

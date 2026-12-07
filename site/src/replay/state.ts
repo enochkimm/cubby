@@ -22,6 +22,14 @@ export interface FeedLine {
   tone: 'plain' | 'rule' | 'saved' | 'approval';
 }
 
+/** One finished piece of work on its way from the team that made it to a team that builds on it. */
+export interface Handoff {
+  from: string;
+  to: string;
+  /** The coordinator who carries it, when the company has one. */
+  by?: string;
+}
+
 /**
  * Everything the website shows about a job in progress. It is derived from the event stream
  * alone, so a live run and a replayed recording drive the office in exactly the same way.
@@ -31,6 +39,8 @@ export interface OfficeState {
   request: string;
   /** The team whose turn it is, if any. Its room is the busy one. */
   busyTeam: string | null;
+  /** Teams that go after the busy one in the same stage, working from the same hand-off. */
+  upNext: string[];
   /** Keyed by memberKey(team, name). Members not listed are idle. */
   activity: Record<string, Activity>;
   feed: FeedLine[];
@@ -41,14 +51,17 @@ export interface OfficeState {
   spending: Record<string, { calls: number; usd: number }>;
   /** How the job ended, once it has. */
   result: { status: JobStatus; reason?: string } | null;
-  /** The latest hand-off between teams. `count` goes up each time, so the office can tell a new one from the last. */
-  handoff: { from: string; to: string; count: number } | null;
+  /** Every hand-off so far, oldest first. The office acts on the ones it has not seen yet. */
+  handoffs: Handoff[];
+  /** Pictures made so far, by the team that asked for them. */
+  images: { team: string; file: string; brief: string }[];
 }
 
 export const initialState: OfficeState = {
   status: 'waiting',
   request: '',
   busyTeam: null,
+  upNext: [],
   activity: {},
   feed: [],
   work: [],
@@ -56,7 +69,8 @@ export const initialState: OfficeState = {
   costUsd: 0,
   spending: {},
   result: null,
-  handoff: null,
+  handoffs: [],
+  images: [],
 };
 
 export function memberKey(team: string, name: string): string {
@@ -69,6 +83,9 @@ const DID: Record<Phase, string> = {
   draft: 'wrote the draft',
   review: 'reviewed the draft',
   revise: 'revised the draft',
+  grade: 'graded the work',
+  redo: 'reworked it',
+  summary: 'wrote the summary',
 };
 
 /** The first line of real content in a reply, shortened to fit the feed. */
@@ -77,7 +94,7 @@ export function excerptOf(text: string, limit = 150): string {
     text
       .split('\n')
       .map((l) => l.replace(/^[#>\-*\s]+/, '').replace(/\*\*/g, '').trim())
-      .find((l) => l && !/^verdict\s*:/i.test(l)) ?? '';
+      .find((l) => l && !/^(?:verdict|grade)\s*:/i.test(l)) ?? '';
   return line.length <= limit ? line : `${line.slice(0, limit - 1).trimEnd()}…`;
 }
 
@@ -89,8 +106,19 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
     case 'job-started':
       return { ...initialState, status: 'running', request: event.request };
 
+    case 'routed':
+      return {
+        ...state,
+        feed: say({
+          team: '',
+          who: event.by ?? 'Routed',
+          text: event.route === 'default' ? 'sent the request round every team, since it names none' : 'sent the request to the teams it names, in that order',
+          tone: 'plain',
+        }),
+      };
+
     case 'step-started':
-      return { ...state, busyTeam: event.team, activity: {} };
+      return { ...state, busyTeam: event.team, upNext: event.upNext, activity: {} };
 
     case 'speaking':
       return { ...state, activity: { ...state.activity, [memberKey(event.team, event.member)]: { kind: 'working', phase: event.phase } } };
@@ -99,8 +127,8 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
       return {
         ...state,
         activity: { ...state.activity, [memberKey(event.team, event.member)]: { kind: 'idle' } },
-        // The checker's reply is shown by the "reviewed" event that follows it.
-        feed: event.phase === 'review' ? state.feed : say({ team: event.team, who: event.member, text: DID[event.phase], excerpt: excerptOf(event.text), tone: 'plain' }),
+        // A review or a grade is shown by the "reviewed" or "graded" event that follows it.
+        feed: event.phase === 'review' || event.phase === 'grade' ? state.feed : say({ team: event.team, who: event.member, text: DID[event.phase], excerpt: excerptOf(event.text), tone: 'plain' }),
       };
 
     case 'rule-broken':
@@ -129,6 +157,28 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
         }),
       };
 
+    case 'graded':
+      return {
+        ...state,
+        feed: say({
+          team: event.team,
+          who: event.by,
+          text: event.verdict === 'pass' ? 'graded the work: pass' : 'graded the work and sent it back once',
+          ...(event.notes ? { excerpt: excerptOf(event.notes) } : {}),
+          tone: 'plain',
+        }),
+      };
+
+    case 'image-made':
+      return {
+        ...state,
+        images: [...state.images, { team: event.team, file: event.file, brief: event.brief }],
+        feed: say({ team: event.team, who: 'Image made', text: `for $${event.usd.toFixed(2)}`, excerpt: excerptOf(event.brief), tone: 'saved' }),
+      };
+
+    case 'image-skipped':
+      return { ...state, feed: say({ team: event.team, who: 'Image not made', text: event.reason, tone: 'rule' }) };
+
     case 'work-saved':
       return {
         ...state,
@@ -153,12 +203,13 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
         ...state,
         status: 'finished',
         busyTeam: null,
+        upNext: [],
         activity: {},
         result: event.reason ? { status: event.status, reason: event.reason } : { status: event.status },
       };
 
     case 'handed-off':
-      return { ...state, handoff: { from: event.from, to: event.to, count: (state.handoff?.count ?? 0) + 1 } };
+      return { ...state, handoffs: [...state.handoffs, { from: event.from, to: event.to, ...(event.by ? { by: event.by } : {}) }] };
 
     case 'assigned':
       return state;

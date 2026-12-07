@@ -5,6 +5,7 @@ import type { OfficeState } from '../replay/state.ts';
 import { SLAB } from '../theme.ts';
 import { Cast } from './cast.ts';
 import { Cat } from './cat.ts';
+import { Courier } from './courier.ts';
 import { bench, nameSign } from './decor.ts';
 import { Effects } from './effects.ts';
 import type { Floor } from './layout.ts';
@@ -43,7 +44,8 @@ export interface OfficeOptions {
  * or at the engine.
  *
  * This file sets the stage, frames the camera and runs the frame loop. Rooms are built in
- * room.ts, people live in cast.ts, and things in the air are in effects.ts.
+ * room.ts, team members live in cast.ts, the coordinator who walks between rooms is in
+ * courier.ts, and things in the air are in effects.ts.
  */
 export class OfficeScene {
   private readonly renderer: THREE.WebGLRenderer;
@@ -52,6 +54,7 @@ export class OfficeScene {
   private readonly controls: OrbitControls;
   private readonly rooms = new Map<string, RoomParts>();
   private readonly cast: Cast;
+  private courier: Courier | undefined;
   private readonly effects: Effects;
   private readonly cat: Cat;
   private readonly floor: Floor;
@@ -64,7 +67,6 @@ export class OfficeScene {
   private readonly clockHands: { hour: THREE.Object3D; minute: THREE.Object3D }[] = [];
 
   private state: OfficeState | null = null;
-  private seenHandoffs = 0;
   private focused: string | null = null;
   /** Where the camera is gliding to, if it is. A drag cancels it. */
   private glide: { position: THREE.Vector3; target: THREE.Vector3 } | null = null;
@@ -99,7 +101,18 @@ export class OfficeScene {
     for (const room of floor.rooms) {
       const parts = buildRoom(this.scene, room, room.row === 0 || floor.rows === 1 ? TALL_WALL : LOW_WALL);
       this.rooms.set(room.team.id, parts);
-      this.cast.addRoom(this.scene, room, parts.colour, parts.deskLights);
+      if (room.team.kind === 'front-desk' && !this.courier) {
+        this.courier = new Courier(this.scene, {
+          floor,
+          room,
+          colour: parts.colour,
+          light: parts.deskLights.get(room.desks[0]?.member ?? ''),
+          still: options.still,
+          onDeliver: (to, at) => this.deliver(to.team.id, at),
+        });
+      } else {
+        this.cast.addRoom(this.scene, room, parts.colour, parts.deskLights);
+      }
     }
 
     const front = floor.depth / 2;
@@ -147,14 +160,15 @@ export class OfficeScene {
       }
     }
 
-    // A new hand-off: a page flies from one room to the next.
-    const handoffs = state.handoff?.count ?? 0;
-    if (state.handoff && handoffs > this.seenHandoffs && !this.options.still) {
-      const from = this.rooms.get(state.handoff.from)?.room;
-      const to = this.rooms.get(state.handoff.to)?.room;
-      if (from && to) this.effects.page(new THREE.Vector3(from.x, 1.3, from.z), new THREE.Vector3(to.x, 1.3, to.z));
-    }
-    this.seenHandoffs = handoffs;
+  }
+
+  /** A hand-off has arrived: the page hops from the coordinator's hands to the lead's desk, and the room brightens. */
+  private deliver(team: string, from: THREE.Vector3): void {
+    const parts = this.rooms.get(team);
+    const lead = parts?.room.desks[0];
+    if (!parts || !lead) return;
+    this.effects.page(new THREE.Vector3(from.x, 0.7, from.z), new THREE.Vector3(lead.x, 0.55, lead.z + 0.62), 0.9);
+    parts.tile.material.emissiveIntensity = 0.5;
   }
 
   /** Frames one team's room, or the whole office, clear of the panels that float over the view. */
@@ -326,6 +340,9 @@ export class OfficeScene {
 
     for (const [team, parts] of this.rooms) {
       const busy = this.state?.busyTeam === team;
+      const waiting = this.state?.upNext.includes(team) ?? false;
+      parts.upNext.visible = waiting;
+      if (waiting && !still) parts.upNext.position.y = parts.upNext.userData['restY'] + Math.sin(time * 2.4) * 0.06;
       const pulse = still ? 0 : Math.sin(time * 2.2) * 0.08;
       const ease = Math.min(1, dt * 6);
       const material = parts.tile.material;
@@ -343,6 +360,7 @@ export class OfficeScene {
     this.setClocks();
 
     this.cast.update(this.state, dt, time);
+    this.courier?.update(this.state, dt, time);
     this.cat.update(dt, time, still);
     this.effects.update(dt);
 
@@ -350,10 +368,13 @@ export class OfficeScene {
     this.renderer.render(this.scene, this.camera);
   };
 
-  /** Sets every wall clock to the visitor's own time of day. */
+  /**
+   * Sets every wall clock to the visitor's own time of day. With reduced motion the minute
+   * hand steps once a minute, not continuously, so nothing on screen creeps.
+   */
   private setClocks(): void {
     const now = new Date();
-    const minutes = now.getMinutes() + now.getSeconds() / 60;
+    const minutes = now.getMinutes() + (this.options.still ? 0 : now.getSeconds() / 60);
     const hours = (now.getHours() % 12) + minutes / 60;
     for (const { hour, minute } of this.clockHands) {
       minute.rotation.z = -(minutes / 60) * Math.PI * 2;

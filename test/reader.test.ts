@@ -11,6 +11,24 @@ const html = (markdown: string) => renderToStaticMarkup(createElement(Fragment, 
 const inline = (text: string) => renderToStaticMarkup(createElement(Fragment, null, renderInline(text)));
 
 describe('the reader', () => {
+  it('shows a picture only when it is one of the run\'s own files', () => {
+    const own = (file: string) => (file === 'post office 1.png' ? 'runs/demo/post office 1.png' : undefined);
+    const picture = (markdown: string) => renderToStaticMarkup(createElement(Fragment, null, renderMarkdown(markdown, own)));
+
+    expect(picture('- [image 4:3] A post office\n\n  ![A post office](<./post office 1.png>)')).toBe(
+      '<ul><li>[image 4:3] A post office</li></ul><figure><img src="runs/demo/post office 1.png" alt="A post office" loading="lazy"/></figure>',
+    );
+    // Not a file from this run: nothing is loaded.
+    expect(picture('![Other](<./other.png>)')).toBe('<p class="no-image">Picture not shown: Other</p>');
+  });
+
+  it('never loads a picture from another site', () => {
+    const anything = () => 'runs/demo/x.png';
+    const rendered = renderToStaticMarkup(createElement(Fragment, null, renderMarkdown('![Tracker](https://example.com/pixel.png)\n\n![Up](../secret.png)', anything)));
+    expect(rendered).not.toContain('<img');
+    expect(rendered).toContain('Picture not shown: Tracker');
+  });
+
   it('separates the header the engine writes from the text', () => {
     const { meta, body } = splitHeader('---\ntitle: "Concept: The Sorting Room"\nteam: design\nstatus: done\n---\n\n# Concept\n');
     expect(meta).toEqual({ title: 'Concept: The Sorting Room', team: 'design', status: 'done' });

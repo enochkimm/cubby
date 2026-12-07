@@ -11,6 +11,8 @@ interface Flight {
   card: THREE.Mesh;
   from: THREE.Vector3;
   to: THREE.Vector3;
+  /** How high the page rises at the middle of its flight. */
+  rise: number;
   age: number;
 }
 
@@ -19,7 +21,7 @@ const PAGE = new THREE.BoxGeometry(0.42, 0.015, 0.56);
 
 /**
  * Short-lived things in the air: confetti when a team saves its work, and the page that
- * flies from one room to the next on a hand-off. Each removes itself when it is done.
+ * hops onto a desk when a hand-off is delivered. Each removes itself when it is done.
  */
 export class Effects {
   private readonly scene: THREE.Scene;
@@ -47,11 +49,12 @@ export class Effects {
     }
   }
 
-  page(from: THREE.Vector3, to: THREE.Vector3): void {
+  page(from: THREE.Vector3, to: THREE.Vector3, rise: number): void {
     const card = new THREE.Mesh(PAGE, new THREE.MeshStandardMaterial({ color: '#fdfbf6', roughness: 0.9 }));
     card.castShadow = true;
     this.scene.add(card);
-    this.flights.push({ card, from, to, age: 0 });
+    card.position.copy(from);
+    this.flights.push({ card, from, to, rise, age: 0 });
   }
 
   update(dt: number): void {
@@ -72,11 +75,11 @@ export class Effects {
     }
 
     for (const flight of [...this.flights]) {
-      flight.age += dt / 1.4;
+      flight.age += dt / 0.8;
       const t = Math.min(flight.age, 1);
       const eased = t * t * (3 - 2 * t);
       flight.card.position.lerpVectors(flight.from, flight.to, eased);
-      flight.card.position.y += Math.sin(Math.PI * eased) * 2;
+      flight.card.position.y += Math.sin(Math.PI * eased) * flight.rise;
       flight.card.rotation.set(Math.sin(t * 6) * 0.3, t * Math.PI * 2, 0);
       if (t >= 1) {
         this.scene.remove(flight.card);

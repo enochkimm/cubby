@@ -1,13 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { JobStatus } from '../../src/events.ts';
 import type { Recording, RecordedWork, RunSummary } from '../../src/recording.ts';
 import { OwnKeyDialog } from './live/OwnKeyDialog.tsx';
 import { useLiveRun } from './live/useLiveRun.ts';
 import { Office } from './office/Office.tsx';
+import { drawPortraits } from './office/portraits.ts';
+import { RunPanel } from './panel/RunPanel.tsx';
+import { TeamPage } from './panel/TeamPage.tsx';
+import { directoryFor } from './panel/parts.tsx';
 import { Reader } from './reader/Reader.tsx';
 import type { OfficeState } from './replay/state.ts';
 import { useReplay } from './replay/useReplay.ts';
-import { teamColour } from './theme.ts';
 
 const RUNS = `${import.meta.env.BASE_URL}runs/`;
 
@@ -64,7 +67,10 @@ function explain(reason: string): string {
 
 function headlineFor(state: OfficeState, nameOf: (id: string) => string): string {
   if (state.status === 'waiting') return 'The office is quiet.';
-  if (state.busyTeam) return `${nameOf(state.busyTeam)} is working.`;
+  if (state.busyTeam) {
+    const next = state.upNext.map(nameOf).join(' and ');
+    return next ? `${nameOf(state.busyTeam)} is working. ${next} is up next.` : `${nameOf(state.busyTeam)} is working.`;
+  }
   return state.result ? ENDINGS[state.result.status] : 'The job is done.';
 }
 
@@ -92,10 +98,19 @@ function Site({ runs, recording, pick }: SiteProps) {
   const state = isLive ? live.state : replay.state;
   const texts = isLive ? live.work : recording.work;
 
-  const colourOf = (id: string) => teamColour(company.teams.findIndex((t) => t.id === id));
-  const nameOf = (id: string) => company.teams.find((t) => t.id === id)?.name ?? id;
+  // Everyone's picture, drawn once per company after the page is up.
+  const [portraits, setPortraits] = useState<Record<string, string>>({});
+  useEffect(() => setPortraits(drawPortraits(company)), [company]);
+  const directory = useMemo(() => directoryFor(company, portraits), [company, portraits]);
+  const { colourOf, nameOf } = directory;
+
   const selected = company.teams.find((t) => t.id === team);
   const open = (file: string) => setReading(texts.find((work) => work.file === file) ?? null);
+  // Pictures are served from the recording's own folder. A live run in the browser makes none.
+  const imageFor = (file: string) => {
+    const asset = isLive ? undefined : recording.assets.find((a) => a.name === file);
+    return asset && `${RUNS}${asset.file}`;
+  };
 
   const capUsd = company.budget.perJobUsd;
   const simulated = !isLive && summary.source.kind === 'scripted' ? ', simulated' : '';
@@ -112,22 +127,6 @@ function Site({ runs, recording, pick }: SiteProps) {
     if (id && id !== summary.id) pick(id);
     else replay.play();
   };
-
-  const workCards = (list: OfficeState['work'], showTeam: boolean) => (
-    <ul className="cards">
-      {list.map((work) => (
-        <li key={work.file}>
-          <button type="button" style={{ borderColor: colourOf(work.team) }} onClick={() => open(work.file)}>
-            {showTeam && <span>{nameOf(work.team)}</span>}
-            {work.title}
-            {work.status === 'blocked' && <span>Blocked by a house rule</span>}
-          </button>
-        </li>
-      ))}
-    </ul>
-  );
-
-  const spending = Object.entries(state.spending);
 
   return (
     <div className="app">
@@ -172,89 +171,9 @@ function Site({ runs, recording, pick }: SiteProps) {
 
         <aside className="panel">
           {selected ? (
-            <>
-              <h2 className="team-name" style={{ borderColor: colourOf(selected.id) }}>
-                {selected.name}
-              </h2>
-              <p className="quiet">{selected.does}</p>
-              <ul className="people">
-                {selected.members.map((member) => (
-                  <li key={member.name}>
-                    <b>{member.name}</b> <span className="role">{member.role}</span>
-                    <br />
-                    {member.focus}
-                  </li>
-                ))}
-              </ul>
-              <h3>Work</h3>
-              {workCards(
-                state.work.filter((work) => work.team === selected.id),
-                false,
-              )}
-              {state.work.every((work) => work.team !== selected.id) && <p className="quiet">Nothing yet in this run.</p>}
-            </>
+            <TeamPage team={selected} state={state} directory={directory} onOpen={open} />
           ) : (
-            <>
-              <h3>The request</h3>
-              <p className="request">{request ? `“${request}”` : 'Waiting for a request.'}</p>
-              <p className="source">{source}.</p>
-
-              <h3>Activity</h3>
-              {state.feed.length === 0 && <p className="quiet">Nothing has happened yet.</p>}
-              <ol className="feed" aria-live="polite">
-                {state.feed.slice(-4).map((line, i) => (
-                  <li key={`${state.feed.length}-${i}`} className={line.tone} style={{ borderColor: colourOf(line.team) }}>
-                    <b>{line.who}</b> {line.text}
-                    {line.excerpt && <q>{line.excerpt}</q>}
-                  </li>
-                ))}
-              </ol>
-
-              {state.work.length > 0 && (
-                <>
-                  <h3>Work</h3>
-                  {workCards(state.work, true)}
-                </>
-              )}
-
-              {state.approvals.length > 0 && (
-                <>
-                  <h3>Waiting for a person</h3>
-                  <ul className="approvals">
-                    {state.approvals.map((approval) => (
-                      <li key={approval.id} style={{ borderColor: colourOf(approval.team ?? '') }}>
-                        <b>
-                          {approval.kind === 'spend' ? 'Spend' : 'Send'}
-                          {approval.usd !== undefined && ` $${approval.usd}`}
-                        </b>{' '}
-                        {approval.what}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="fine">Teams cannot buy or send anything. They ask, and nothing happens until a person approves.</p>
-                </>
-              )}
-
-              {spending.length > 0 && (
-                <>
-                  <h3>Costs</h3>
-                  <table className="costs">
-                    <tbody>
-                      {spending.map(([id, spent]) => (
-                        <tr key={id}>
-                          <th scope="row">
-                            <i style={{ background: colourOf(id) }} />
-                            {nameOf(id)}
-                          </th>
-                          <td>{spent.calls} calls</td>
-                          <td>${spent.usd.toFixed(4)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </>
-              )}
-            </>
+            <RunPanel state={state} directory={directory} request={request} source={source} simulated={simulated !== ''} onOpen={open} />
           )}
         </aside>
 
@@ -264,14 +183,15 @@ function Site({ runs, recording, pick }: SiteProps) {
           </button>
           {company.teams.map((t) => (
             <button key={t.id} type="button" aria-pressed={team === t.id} onClick={() => setTeam(t.id)}>
-              <i style={{ background: colourOf(t.id) }} />
+              <i className={state.busyTeam === t.id ? 'busy' : undefined} style={{ background: colourOf(t.id) }} />
               {t.name}
+              {state.upNext.includes(t.id) && <small>up next</small>}
             </button>
           ))}
         </nav>
       </main>
 
-      {reading && <Reader work={reading} teamName={nameOf(reading.team)} colour={colourOf(reading.team)} onClose={() => setReading(null)} />}
+      {reading && <Reader work={reading} teamName={nameOf(reading.team)} colour={colourOf(reading.team)} imageFor={imageFor} onClose={() => setReading(null)} />}
       {askingForKey && (
         <OwnKeyDialog
           company={company}

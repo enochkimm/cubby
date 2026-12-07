@@ -7,6 +7,9 @@ import type { ReactNode } from 'react';
  * not inject markup or script into the page. It covers what the teams are asked to write:
  * headings, paragraphs, lists, quotes, code, bold, italic and links. Anything else is shown
  * as plain text. Only http and https links become links.
+ *
+ * A picture is shown only when the caller can supply it from the run's own files. A picture
+ * anywhere else on the web is never loaded: it is shown as its description instead.
  */
 
 export interface Document {
@@ -67,12 +70,18 @@ export function renderInline(text: string): ReactNode[] {
   return nodes;
 }
 
+/** A picture on a line of its own: `![description](<./file name>)`, with or without the angle brackets. */
+const IMAGE = /^\s*!\[([^\]]*)\]\(<?([^)>]+)>?\)\s*$/;
+
+/** Given the file a picture links to, returns the address to load it from, or undefined to not load it. */
+export type ImageSource = (file: string) => string | undefined;
+
 const BULLET = /^\s*[-*]\s+/;
 const NUMBER = /^\s*\d+[.)]\s+/;
 const HEADING = /^(#{1,4})\s+(.*)$/;
 
 /** Renders the text of a piece of work. */
-export function renderMarkdown(body: string): ReactNode[] {
+export function renderMarkdown(body: string, imageFor: ImageSource = () => undefined): ReactNode[] {
   const lines = body.replace(/\r\n/g, '\n').split('\n');
   const blocks: ReactNode[] = [];
   let i = 0;
@@ -101,6 +110,22 @@ export function renderMarkdown(body: string): ReactNode[] {
       const Tag = (['h2', 'h3', 'h4', 'h5'] as const)[hashes.length - 1] ?? 'h5';
       blocks.push(<Tag key={key}>{renderInline(text)}</Tag>);
       i++;
+    } else if (IMAGE.test(line)) {
+      const [, description = '', file = ''] = IMAGE.exec(line) ?? [];
+      // Only a file beside the work counts; "./" is how the engine links what it saved.
+      const source = /^\.\//.test(file) ? imageFor(file.slice(2)) : undefined;
+      blocks.push(
+        source ? (
+          <figure key={key}>
+            <img src={source} alt={description} loading="lazy" />
+          </figure>
+        ) : (
+          <p key={key} className="no-image">
+            Picture not shown: {description || file}
+          </p>
+        ),
+      );
+      i++;
     } else if (/^\s*(?:---|\*\*\*)\s*$/.test(line)) {
       blocks.push(<hr key={key} />);
       i++;
@@ -120,7 +145,7 @@ export function renderMarkdown(body: string): ReactNode[] {
         </List>,
       );
     } else {
-      const paragraph = take((l) => l.trim() !== '' && !HEADING.test(l) && !BULLET.test(l) && !NUMBER.test(l) && !l.startsWith('>') && !l.startsWith('```'));
+      const paragraph = take((l) => l.trim() !== '' && !HEADING.test(l) && !BULLET.test(l) && !NUMBER.test(l) && !IMAGE.test(l) && !l.startsWith('>') && !l.startsWith('```'));
       blocks.push(<p key={key}>{renderInline(paragraph.join(' '))}</p>);
     }
   }

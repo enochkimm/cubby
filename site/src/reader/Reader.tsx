@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useRef } from 'react';
 import type { RecordedWork } from '../../../src/recording.ts';
 import { renderMarkdown, splitHeader } from './markdown.tsx';
+import type { ImageSource } from './markdown.tsx';
 
 interface Props {
   work: RecordedWork;
   teamName: string;
   colour: string;
+  /** Where to load a picture the work links to. Pictures it cannot place are not shown. */
+  imageFor: ImageSource;
   onClose: () => void;
 }
 
@@ -13,7 +16,7 @@ interface Props {
  * Shows one piece of saved work for reading. It is a native dialog, which keeps keyboard
  * focus inside it while open and closes on Escape without any code here.
  */
-export function Reader({ work, teamName, colour, onClose }: Props) {
+export function Reader({ work, teamName, colour, imageFor, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const { meta, body } = useMemo(() => splitHeader(work.markdown), [work.markdown]);
 
@@ -42,7 +45,7 @@ export function Reader({ work, teamName, colour, onClose }: Props) {
             </button>
           </form>
         </header>
-        {renderMarkdown(text)}
+        {renderMarkdown(text, imageFor)}
       </article>
     </dialog>
   );

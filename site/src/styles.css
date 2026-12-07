@@ -235,6 +235,59 @@ button:focus-visible {
   gap: 0.6rem;
 }
 
+.people li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.people p {
+  margin: 0.1rem 0 0;
+  color: var(--quiet);
+}
+
+/* A member's face, in a ring of their team's colour. */
+.face {
+  flex: none;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: #fdfbf6;
+}
+
+.face.small {
+  float: left;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin: 0.1rem 0.45rem 0 0;
+}
+
+.face.large {
+  width: 3.1rem;
+  height: 3.1rem;
+}
+
+.chip {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: var(--quiet);
+  font-size: 0.72rem;
+  vertical-align: 0.08em;
+}
+
+.rules {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--quiet);
+  font-size: 0.82rem;
+}
+
+.rules li + li {
+  margin-top: 0.3rem;
+}
+
 .feed li {
   padding: 0.15rem 0.6rem;
   border-left: 3px solid var(--line);
@@ -378,6 +431,23 @@ button:focus-visible {
   margin: 0 0 0.9rem;
 }
 
+.reader figure {
+  margin: 1rem 0;
+}
+
+.reader img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.reader .no-image {
+  color: var(--quiet);
+  font-style: italic;
+}
+
 .reader blockquote {
   margin: 0 0 1rem;
   padding: 0.5rem 0.9rem;
@@ -450,6 +520,21 @@ button:focus-visible {
   width: 0.6rem;
   height: 0.6rem;
   border-radius: 50%;
+}
+
+.rooms i.busy {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+.rooms small {
+  color: var(--quiet);
+  font-size: 0.72rem;
+  font-style: italic;
+}
+
+.rooms button[aria-pressed='true'] small {
+  color: #d9d6cf;
 }
 
 /*
@@ -575,6 +660,13 @@ button:disabled {
   border-collapse: collapse;
 }
 
+.costs tfoot th,
+.costs tfoot td {
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+
 .costs th {
   font-weight: 400;
   text-align: left;
@@ -633,6 +725,11 @@ button:disabled {
   margin: 0;
   padding-left: 1.3rem;
   color: var(--quiet);
+}
+
+.own-key p.reading {
+  display: block;
+  padding-left: 0;
 }
 
 .own-key .actions {

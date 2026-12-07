@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Company } from '../../../src/company/types.ts';
 import { readRequest } from '../../../src/request/read.ts';
+import type { Step } from '../../../src/request/read.ts';
 
 interface Props {
   company: Company;
@@ -55,7 +56,13 @@ export function OwnKeyDialog({ company, suggestion, onRun, onClose }: Props) {
         <label htmlFor="own-request">Request</label>
         <textarea id="own-request" rows={4} value={request} onChange={(event) => setRequest(event.target.value)} />
 
-        {reading.ok ? (
+        {!reading.ok ? (
+          <p className="problem">{reading.problem}</p>
+        ) : reading.route === 'default' ? (
+          <p className="reading">
+            No team is named, so every team takes it in turn: <b>{stagesOf(reading.steps).map((stage) => stage.map(nameOf).join(' and ')).join(', then ')}</b>.
+          </p>
+        ) : (
           <ol className="reading">
             {reading.steps.map((step, i) => (
               <li key={i}>
@@ -63,8 +70,6 @@ export function OwnKeyDialog({ company, suggestion, onRun, onClose }: Props) {
               </li>
             ))}
           </ol>
-        ) : (
-          <p className="problem">{reading.problem}</p>
         )}
 
         <div className="actions">
@@ -81,4 +86,11 @@ export function OwnKeyDialog({ company, suggestion, onRun, onClose }: Props) {
       </form>
     </dialog>
   );
+}
+
+/** Team ids grouped by stage, in order. */
+function stagesOf(steps: Step[]): string[][] {
+  const stages: string[][] = [];
+  for (const step of steps) (stages[step.stage] ??= []).push(step.team);
+  return stages;
 }

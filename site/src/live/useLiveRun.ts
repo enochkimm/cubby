@@ -66,6 +66,7 @@ export function useLiveRun(company: Company): LiveRun {
           company,
           request,
           steps: reading.steps,
+          route: reading.route,
           model,
           store,
           id,
