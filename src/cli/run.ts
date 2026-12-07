@@ -1,0 +1,81 @@
+import fs from 'node:fs';
+import readline from 'node:readline/promises';
+import { ApprovalGate } from '../approvals/gate.ts';
+import { loadCompany } from '../company/load.ts';
+import { CostLog } from '../cost/log.ts';
+import { isKnownModel } from '../cost/prices.ts';
+import { newJobId, runJob } from '../job/run.ts';
+import { anthropicModel } from '../model/anthropic.ts';
+import { readRequest } from '../request/read.ts';
+import { workspaceFor } from '../workspace/paths.ts';
+import { readOptions } from './options.ts';
+import { printReading, terminalRenderer } from './render.ts';
+import { bold, dim, dollars, usd, yellow } from './style.ts';
+
+/**
+ * `npm run cubby -- run "<request>"`: a real run. It spends money, so it shows how the
+ * request was read and what it could cost, and starts only after a person says yes.
+ */
+export async function runCommand(args: string[]): Promise<number> {
+  const options = readOptions(args);
+  const request = options.words.join(' ').trim();
+  if (!request) throw new Error('Give the request in quotes: npm run cubby -- run "research looks into …, then design …"');
+
+  const company = await loadCompany(options.company);
+  const reading = readRequest(request, company);
+  if (!reading.ok) throw new Error(reading.problem);
+
+  if (fs.existsSync('.env')) process.loadEnvFile('.env');
+  if (!process.env['ANTHROPIC_API_KEY']) {
+    throw new Error('A real run needs an Anthropic API key. Copy .env.example to .env and put the key after ANTHROPIC_API_KEY=. To try cubby without a key: npm run demo');
+  }
+
+  const workspace = workspaceFor(company, 'real');
+  const now = new Date();
+  const id = newJobId(request, now);
+  const monthSpent = new CostLog(workspace.costs).spentInMonth(now);
+  const { perJobUsd, perMonthUsd } = company.budget;
+
+  printReading(company, request, reading.steps);
+  console.log();
+  console.log(`  This job can spend up to ${bold(dollars(perJobUsd))}, the per-job cap, on ${company.model}.`);
+  console.log(`  This month so far: ${usd(monthSpent)} of ${dollars(perMonthUsd)}.`);
+  if (!isKnownModel(company.model)) {
+    console.log(`  ${yellow(`No price is listed for ${company.model}, so it is costed as the most expensive model in src/cost/prices.ts.`)}`);
+  }
+
+  const gate = new ApprovalGate(workspace.approvals);
+  const approval = gate.ask({ kind: 'run', job: id, what: request, usd: perJobUsd });
+
+  if (options.yes) {
+    gate.decide(approval.id, 'approved', 'command line (--yes)');
+  } else if (process.stdin.isTTY) {
+    const prompt = readline.createInterface({ input: process.stdin, output: process.stdout });
+    const answer = await prompt.question('  Run it? [y/N] ');
+    prompt.close();
+    gate.decide(approval.id, /^y(es)?$/i.test(answer.trim()) ? 'approved' : 'rejected', 'command line');
+  } else {
+    // Nobody is at the keyboard to ask, and silence is not approval.
+    gate.decide(approval.id, 'rejected', 'command line (nobody to ask)');
+    throw new Error('Not started: there is nobody to ask for approval here. Add --yes to approve the spend up front.');
+  }
+
+  if (!gate.isApproved(approval.id)) {
+    console.log('  Not started. Nothing was spent.\n');
+    return 0;
+  }
+
+  const record = await runJob({
+    company,
+    request,
+    steps: reading.steps,
+    model: anthropicModel(),
+    workspace,
+    id,
+    runApproval: approval.id,
+    onEvent: terminalRenderer(company, { workspace: workspace.root, showReading: false }),
+  });
+  console.log(`  ${dim('Files'.padEnd(10))}${workspace.root}`);
+  console.log();
+  return record.status === 'done' ? 0 : 1;
+}
