@@ -15,11 +15,28 @@ export interface RecordedWork {
 }
 
 /**
+ * Where a recording's words came from. The website shows this beside every run, so a visitor
+ * always knows whether they are reading a model's work or lines written for a demo.
+ */
+export type RunSource = { kind: 'scripted' } | { kind: 'model'; model: string; recordedOn: string };
+
+/** The few facts about a recording that the website needs to list it. */
+export interface RunSummary {
+  /** File name without the extension, such as game-studio--demo. */
+  id: string;
+  company: string;
+  label: string;
+  request: string;
+  source: RunSource;
+}
+
+/**
  * A finished job with everything needed to show it again: the company, every event in order,
- * the work, the costs and the approvals. The website replays demo runs from files in this
- * shape, so the hosted site needs no server and no key.
+ * the work, the costs and the approvals. The website replays runs from files in this shape,
+ * so the hosted site needs no server and no key.
  */
 export interface Recording {
+  summary: RunSummary;
   company: Company;
   job: JobRecord;
   events: Stamped[];

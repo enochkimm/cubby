@@ -1,0 +1,11 @@
+[
+ {
+  "id": "game-studio--demo",
+  "company": "game-studio",
+  "label": "Scripted demo",
+  "request": "Research looks into what players enjoy about short cosy puzzle games, then design turns the findings into a one-page concept for our next game, then community drafts the announcement post for the devlog.",
+  "source": {
+   "kind": "scripted"
+  }
+ }
+]

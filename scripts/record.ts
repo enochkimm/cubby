@@ -4,28 +4,44 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ApprovalGate } from '../src/approvals/gate.ts';
 import { loadCompany } from '../src/company/load.ts';
+import type { Company } from '../src/company/types.ts';
 import { CostLog } from '../src/cost/log.ts';
 import type { Stamped } from '../src/events.ts';
-import { runJob } from '../src/job/run.ts';
+import { newJobId, runJob } from '../src/job/run.ts';
+import { anthropicModel } from '../src/model/anthropic.ts';
 import { scriptedModel } from '../src/model/scripted.ts';
 import type { Script } from '../src/model/scripted.ts';
-import type { Recording } from '../src/recording.ts';
+import type { Model } from '../src/model/types.ts';
+import type { Recording, RunSummary } from '../src/recording.ts';
 import { readRequest } from '../src/request/read.ts';
 import { workspaceFor } from '../src/workspace/paths.ts';
+import type { Workspace } from '../src/workspace/paths.ts';
 
 /**
- * Runs each example's demo through the engine and saves the result as one JSON file per
- * company in site/public/demo/. The website replays these files.
+ * Saves runs as files the website can replay, one JSON file per run in site/public/runs/.
  *
- * The recordings are committed, so they must come out the same on every machine: the clock
- * is fixed and steps forward two seconds each time it is read, the job id is fixed, and file
- * paths are stored relative to the workspace.
+ *   npm run record                 the scripted demo of each example. Free, and the same on
+ *                                  every machine: the clock and the job id are fixed.
+ *   npm run record -- --real --yes each example's preset requests (examples/<name>/requests.ts),
+ *                                  run once with a real model. This spends money, within the
+ *                                  company's cost caps, and --yes is the approval for it.
  *
- *   npm run record
+ * Scripted recordings are rebuilt on every build. Real recordings are made by hand and
+ * committed; nothing on the website can start one.
  */
 
 const EXAMPLES = 'examples';
-const OUT = 'site/public/demo';
+const OUT = 'site/public/runs';
+
+interface Preset {
+  id: string;
+  label: string;
+  request: string;
+}
+
+async function importFrom<T>(file: string): Promise<T> {
+  return (await import(pathToFileURL(path.resolve(file)).href)) as T;
+}
 
 function fixedClock(): () => Date {
   // Midday UTC falls on the same calendar day in almost every time zone.
@@ -33,51 +49,119 @@ function fixedClock(): () => Date {
   return () => new Date((time += 2000));
 }
 
-async function record(name: string): Promise<Recording> {
-  const dir = path.join(EXAMPLES, name);
-  const company = await loadCompany(path.join(dir, 'company.ts'));
-  const demo = (await import(pathToFileURL(path.resolve(dir, 'demo.ts')).href)) as { request: string; script: Script };
+interface RunOptions {
+  company: Company;
+  summary: RunSummary;
+  model: Model;
+  workspace: Workspace;
+  jobId: string;
+  now?: () => Date;
+  runApproval?: string;
+}
 
-  const reading = readRequest(demo.request, company);
-  if (!reading.ok) throw new Error(`${name}: ${reading.problem}`);
-
-  const workspace = workspaceFor(company, 'simulated', fs.mkdtempSync(path.join(os.tmpdir(), 'cubby-record-')));
+async function record({ company, summary, model, workspace, jobId, now, runApproval }: RunOptions): Promise<Recording> {
+  const reading = readRequest(summary.request, company);
+  if (!reading.ok) throw new Error(`${summary.id}: ${reading.problem}`);
   const inWorkspace = (file: string) => path.relative(workspace.root, file).split(path.sep).join('/');
 
   const events: Stamped[] = [];
   const job = await runJob({
     company,
-    request: demo.request,
+    request: summary.request,
     steps: reading.steps,
-    model: scriptedModel(demo.script),
+    model,
     workspace,
-    id: `demo-${name}`,
-    now: fixedClock(),
+    id: jobId,
+    ...(now ? { now } : {}),
+    ...(runApproval ? { runApproval } : {}),
     onEvent: (event) => events.push(event.type === 'work-saved' ? { ...event, file: inWorkspace(event.file) } : event),
   });
-  if (job.status !== 'done') throw new Error(`${name}: the demo ended as "${job.status}". ${job.reason ?? ''}`);
+  if (job.status !== 'done') console.warn(`  ${summary.id} ended as "${job.status}". ${job.reason ?? ''} It is recorded as it happened.`);
 
   return {
+    summary,
     company,
     job: { ...job, outcomes: job.outcomes.map((o) => ({ ...o, file: inWorkspace(o.file) })) },
     events,
-    work: job.outcomes.map((o) => ({
-      file: inWorkspace(o.file),
-      team: o.team,
-      title: o.title,
-      status: o.status,
-      markdown: fs.readFileSync(o.file, 'utf8'),
-    })),
-    costs: new CostLog(workspace.costs).entries(),
-    approvals: new ApprovalGate(workspace.approvals).list(),
+    work: job.outcomes.map((o) => ({ file: inWorkspace(o.file), team: o.team, title: o.title, status: o.status, markdown: fs.readFileSync(o.file, 'utf8') })),
+    costs: new CostLog(workspace.costs).entries().filter((entry) => entry.job === jobId),
+    approvals: new ApprovalGate(workspace.approvals).list().filter((approval) => approval.job === jobId),
   };
 }
 
-const names = fs.readdirSync(EXAMPLES).filter((d) => fs.existsSync(path.join(EXAMPLES, d, 'demo.ts')));
-fs.mkdirSync(OUT, { recursive: true });
-for (const name of names) {
-  const recording = await record(name);
-  fs.writeFileSync(path.join(OUT, `${name}.json`), `${JSON.stringify(recording, null, 1)}\n`);
-  console.log(`  recorded ${name}: ${recording.events.length} events, ${recording.work.length} pieces of work`);
+function save(recording: Recording): void {
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.writeFileSync(path.join(OUT, `${recording.summary.id}.json`), `${JSON.stringify(recording, null, 1)}\n`);
+  console.log(`  recorded ${recording.summary.id}: ${recording.events.length} events, ${recording.work.length} pieces of work, $${recording.job.usd.toFixed(4)}`);
 }
-fs.writeFileSync(path.join(OUT, 'index.json'), `${JSON.stringify(names)}\n`);
+
+async function recordScripted(name: string): Promise<void> {
+  const company = await loadCompany(path.join(EXAMPLES, name, 'company.ts'));
+  const demo = await importFrom<{ request: string; script: Script }>(path.join(EXAMPLES, name, 'demo.ts'));
+  const workspace = workspaceFor(company, 'simulated', fs.mkdtempSync(path.join(os.tmpdir(), 'cubby-record-')));
+  save(
+    await record({
+      company,
+      summary: { id: `${name}--demo`, company: name, label: 'Scripted demo', request: demo.request, source: { kind: 'scripted' } },
+      model: scriptedModel(demo.script),
+      workspace,
+      jobId: `demo-${name}`,
+      now: fixedClock(),
+    }),
+  );
+}
+
+async function recordReal(name: string): Promise<void> {
+  const presetFile = path.join(EXAMPLES, name, 'requests.ts');
+  if (!fs.existsSync(presetFile)) return;
+  const company = await loadCompany(path.join(EXAMPLES, name, 'company.ts'));
+  const { requests } = await importFrom<{ requests: Preset[] }>(presetFile);
+
+  // Real runs use the company's real workspace, so they count against its monthly cap.
+  const workspace = workspaceFor(company, 'real');
+  const gate = new ApprovalGate(workspace.approvals);
+  for (const preset of requests) {
+    const jobId = newJobId(preset.request, new Date());
+    const approval = gate.ask({ kind: 'run', job: jobId, what: preset.request, usd: company.budget.perJobUsd });
+    gate.decide(approval.id, 'approved', 'command line (record --real --yes)');
+    save(
+      await record({
+        company,
+        summary: {
+          id: `${name}--${preset.id}`,
+          company: name,
+          label: preset.label,
+          request: preset.request,
+          source: { kind: 'model', model: company.model, recordedOn: new Date().toISOString().slice(0, 10) },
+        },
+        model: anthropicModel(),
+        workspace,
+        jobId,
+        runApproval: approval.id,
+      }),
+    );
+  }
+}
+
+const real = process.argv.includes('--real');
+const names = fs.readdirSync(EXAMPLES).filter((d) => fs.existsSync(path.join(EXAMPLES, d, 'demo.ts')));
+
+if (real) {
+  if (fs.existsSync('.env')) process.loadEnvFile('.env');
+  if (!process.env['ANTHROPIC_API_KEY']) throw new Error('Recording real runs needs ANTHROPIC_API_KEY. Copy .env.example to .env and put the key there.');
+  if (!process.argv.includes('--yes')) {
+    throw new Error('Recording real runs spends money, up to each company\'s per-job cap for every preset request. Add --yes to approve that.');
+  }
+  for (const name of names) await recordReal(name);
+} else {
+  for (const name of names) await recordScripted(name);
+}
+
+// The list the website reads. It is rebuilt from every recording on disk, so real recordings
+// made earlier stay listed when only the scripted ones are refreshed. Model-written runs come first.
+const summaries = fs
+  .readdirSync(OUT)
+  .filter((file) => file.endsWith('.json') && file !== 'index.json')
+  .map((file) => (JSON.parse(fs.readFileSync(path.join(OUT, file), 'utf8')) as Recording).summary)
+  .sort((a, b) => Number(a.source.kind === 'scripted') - Number(b.source.kind === 'scripted') || a.id.localeCompare(b.id));
+fs.writeFileSync(path.join(OUT, 'index.json'), `${JSON.stringify(summaries, null, 1)}\n`);
