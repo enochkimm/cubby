@@ -1,0 +1,47 @@
+import { useEffect, useMemo, useRef } from 'react';
+import type { Company } from '../../../src/company/types.ts';
+import type { OfficeState } from '../replay/state.ts';
+import { layoutOffice } from './layout.ts';
+import { OfficeScene } from './scene.ts';
+
+interface Props {
+  company: Company;
+  state: OfficeState;
+  selectedTeam: string | null;
+  onSelectTeam: (team: string | null) => void;
+}
+
+/** The 3D office as a React component: it owns the canvas and keeps the scene up to date. */
+export function Office({ company, state, selectedTeam, onSelectTeam }: Props) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const scene = useRef<OfficeScene | null>(null);
+  const floor = useMemo(() => layoutOffice(company), [company]);
+
+  // The latest callback, kept in a ref so the scene is not rebuilt when the parent re-renders.
+  const select = useRef(onSelectTeam);
+  select.current = onSelectTeam;
+
+  useEffect(() => {
+    if (!canvas.current) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const office = new OfficeScene(canvas.current, floor, { still, onSelectTeam: (team) => select.current(team) });
+    scene.current = office;
+
+    const onResize = () => office.resize();
+    window.addEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      office.dispose();
+      scene.current = null;
+    };
+  }, [floor]);
+
+  useEffect(() => scene.current?.setState(state), [state]);
+  useEffect(() => scene.current?.focus(selectedTeam), [selectedTeam]);
+
+  return (
+    <div className="office">
+      <canvas ref={canvas} aria-label={`The ${company.name} office: ${company.teams.length} rooms, one per team. Drag to rotate, click a room to look closer.`} />
+    </div>
+  );
+}
