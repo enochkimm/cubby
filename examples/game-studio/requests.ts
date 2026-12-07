@@ -3,29 +3,31 @@
  * `npm run record -- --real`, and the recording is what the site replays. Visitors never
  * trigger a model call.
  *
- * The first names no team, so it follows the default route through all of them. The others
- * name their teams, and run in the order they name.
+ * Each asks for one decision or one thing to be made, so a visitor can tell from the
+ * question what a good answer would look like. The first names no team, so it follows the
+ * default route through all of them. The others name their teams, and run in the order they
+ * name.
  */
 export const requests = [
   {
-    id: 'cosy-puzzle',
-    label: 'Is this game worth making?',
+    id: 'mail-sorting-game',
+    label: 'Should our next game be a mail-sorting puzzle?',
     request:
-      'We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. ' +
-      'Is it worth making, and what would it take to announce it?',
+      'Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? ' +
+      'If it is, what would it take to announce it?',
+  },
+  {
+    id: 'price-or-free',
+    label: 'Charge up front, or free with a paid upgrade?',
+    request:
+      'Research looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version, ' +
+      'then strategy makes the call for our mail-sorting game.',
   },
   {
     id: 'store-page',
-    label: 'Write the store page',
+    label: 'What should the store page say?',
     request:
-      'Design describes the look of a mail-sorting puzzle game set in a village post office, with one key image, ' +
+      'Design describes the look of the store page for our mail-sorting puzzle game, with one key image, ' +
       'then writing turns it into store page copy and a one-line pitch.',
-  },
-  {
-    id: 'launch-week',
-    label: 'Plan the launch week',
-    request:
-      'Research looks into what small studios usually have to get right in the week before a launch, ' +
-      'then operations turns it into a launch-week checklist with owners and dates left blank.',
   },
 ];

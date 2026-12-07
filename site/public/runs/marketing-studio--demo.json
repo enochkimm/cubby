@@ -3,7 +3,7 @@
   "id": "marketing-studio--demo",
   "company": "marketing-studio",
   "companyName": "Slow Tuesday Studio",
-  "label": "Draft a first newsletter",
+  "label": "What should a bakery's first newsletter say?",
   "request": "Insight looks into what brings people back to a neighbourhood bakery, then copy drafts three subject lines and an opening paragraph for the bakery's first newsletter.",
   "source": {
    "kind": "scripted"

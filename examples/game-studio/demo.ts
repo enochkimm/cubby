@@ -18,11 +18,11 @@ import type { Script } from '#cubby';
  * The research text makes only general claims and links to real pages, but it was written for
  * this demo. It is not research.
  */
-export const label = 'Is this game worth making?';
+export const label = 'Should our next game be a mail-sorting puzzle?';
 
 export const request =
-  'We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. ' +
-  'Is it worth making, and what would it take to announce it?';
+  'Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? ' +
+  'If it is, what would it take to announce it?';
 
 export const script: Script = {
   // Player Research

@@ -14,7 +14,7 @@ import type { Script } from '#cubby';
  * The findings make only general claims and link to real pages, but they were written for
  * this demo. They are not research.
  */
-export const label = 'Draft a first newsletter';
+export const label = 'What should a bakery\'s first newsletter say?';
 
 export const request =
   'Insight looks into what brings people back to a neighbourhood bakery, ' +

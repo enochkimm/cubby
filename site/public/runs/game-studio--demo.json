@@ -3,8 +3,8 @@
   "id": "game-studio--demo",
   "company": "game-studio",
   "companyName": "Quiet Kettle Games",
-  "label": "Is this game worth making?",
-  "request": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+  "label": "Should our next game be a mail-sorting puzzle?",
+  "request": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
   "source": {
    "kind": "scripted"
   }
@@ -221,32 +221,32 @@
  "job": {
   "id": "demo-game-studio",
   "company": "quiet-kettle-games",
-  "request": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+  "request": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
   "billing": "simulated",
   "steps": [
    {
     "team": "research",
-    "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "stage": 0
    },
    {
     "team": "strategy",
-    "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "stage": 1
    },
    {
     "team": "design",
-    "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "stage": 2
    },
    {
     "team": "writing",
-    "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "stage": 2
    },
    {
     "team": "operations",
-    "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "stage": 3
    }
   ],
@@ -254,7 +254,7 @@
   "outcomes": [
    {
     "team": "research",
-    "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "status": "done",
     "title": "What players want from a short cosy puzzle game",
     "file": "work/research/2026-01-05-what-players-want-from-a-short-cosy-puzzle-game.md",
@@ -264,7 +264,7 @@
    },
    {
     "team": "strategy",
-    "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "status": "done",
     "title": "Should we make the mail-sorting game?",
     "file": "work/strategy/2026-01-05-should-we-make-the-mail-sorting-game.md",
@@ -274,7 +274,7 @@
    },
    {
     "team": "design",
-    "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "status": "done",
     "title": "The look of The Sorting Room",
     "file": "work/design/2026-01-05-the-look-of-the-sorting-room.md",
@@ -284,7 +284,7 @@
    },
    {
     "team": "writing",
-    "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "status": "done",
     "title": "Announcing The Sorting Room",
     "file": "work/writing/2026-01-05-announcing-the-sorting-room.md",
@@ -294,7 +294,7 @@
    },
    {
     "team": "operations",
-    "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "status": "done",
     "title": "The two-week test, step by step",
     "file": "work/operations/2026-01-05-the-two-week-test-step-by-step.md",
@@ -311,7 +311,7 @@
    "title": "Summary: is the mail-sorting game worth making?",
    "file": "work/front-desk/2026-01-05-summary-is-the-mail-sorting-game-worth-making.md"
   },
-  "usd": 0.0036045999999999995,
+  "usd": 0.0035926,
   "startedAt": "2026-01-05T12:00:02.000Z",
   "finishedAt": "2026-01-05T12:06:18.000Z"
  },
@@ -320,32 +320,32 @@
    "type": "job-started",
    "job": "demo-game-studio",
    "company": "Quiet Kettle Games",
-   "request": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+   "request": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
    "billing": "simulated",
    "steps": [
     {
      "team": "research",
-     "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+     "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
      "stage": 0
     },
     {
      "team": "strategy",
-     "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+     "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
      "stage": 1
     },
     {
      "team": "design",
-     "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+     "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
      "stage": 2
     },
     {
      "team": "writing",
-     "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+     "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
      "stage": 2
     },
     {
      "team": "operations",
-     "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+     "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
      "stage": 3
     }
    ],
@@ -361,7 +361,7 @@
    "type": "step-started",
    "step": 1,
    "team": "research",
-   "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+   "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
    "upNext": [],
    "at": "2026-01-05T12:00:08.000Z"
   },
@@ -377,8 +377,8 @@
    "type": "cost",
    "team": "research",
    "member": "Mara",
-   "usd": 0.00006220000000000001,
-   "totalUsd": 0.00006220000000000001,
+   "usd": 0.0000618,
+   "totalUsd": 0.0000618,
    "at": "2026-01-05T12:00:16.000Z"
   },
   {
@@ -414,8 +414,8 @@
    "type": "cost",
    "team": "research",
    "member": "Kofi",
-   "usd": 0.00012090000000000001,
-   "totalUsd": 0.0001831,
+   "usd": 0.0001204,
+   "totalUsd": 0.00018219999999999998,
    "at": "2026-01-05T12:00:28.000Z"
   },
   {
@@ -439,8 +439,8 @@
    "type": "cost",
    "team": "research",
    "member": "Mara",
-   "usd": 0.000138,
-   "totalUsd": 0.0003211,
+   "usd": 0.0001376,
+   "totalUsd": 0.00031979999999999997,
    "at": "2026-01-05T12:00:38.000Z"
   },
   {
@@ -477,8 +477,8 @@
    "type": "cost",
    "team": "research",
    "member": "Quill",
-   "usd": 0.0000886,
-   "totalUsd": 0.0004097,
+   "usd": 0.0000882,
+   "totalUsd": 0.00040799999999999994,
    "at": "2026-01-05T12:00:50.000Z"
   },
   {
@@ -511,8 +511,8 @@
    "type": "cost",
    "team": "research",
    "member": "Mara",
-   "usd": 0.0001978,
-   "totalUsd": 0.0006075,
+   "usd": 0.0001974,
+   "totalUsd": 0.0006054,
    "at": "2026-01-05T12:01:02.000Z"
   },
   {
@@ -536,8 +536,8 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.00008960000000000001,
-   "totalUsd": 0.0006971,
+   "usd": 0.0000892,
+   "totalUsd": 0.0006946,
    "at": "2026-01-05T12:01:12.000Z"
   },
   {
@@ -579,7 +579,7 @@
    "type": "step-started",
    "step": 2,
    "team": "strategy",
-   "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+   "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
    "upNext": [],
    "at": "2026-01-05T12:01:24.000Z"
   },
@@ -595,8 +595,8 @@
    "type": "cost",
    "team": "strategy",
    "member": "Bram",
-   "usd": 0.00009570000000000001,
-   "totalUsd": 0.0007928,
+   "usd": 0.0000952,
+   "totalUsd": 0.0007898,
    "at": "2026-01-05T12:01:32.000Z"
   },
   {
@@ -632,8 +632,8 @@
    "type": "cost",
    "team": "strategy",
    "member": "Anouk",
-   "usd": 0.0001321,
-   "totalUsd": 0.0009249,
+   "usd": 0.00013160000000000003,
+   "totalUsd": 0.0009214000000000001,
    "at": "2026-01-05T12:01:44.000Z"
   },
   {
@@ -657,8 +657,8 @@
    "type": "cost",
    "team": "strategy",
    "member": "Bram",
-   "usd": 0.00019360000000000002,
-   "totalUsd": 0.0011185,
+   "usd": 0.00019319999999999998,
+   "totalUsd": 0.0011146,
    "at": "2026-01-05T12:01:54.000Z"
   },
   {
@@ -682,8 +682,8 @@
    "type": "cost",
    "team": "strategy",
    "member": "Elke",
-   "usd": 0.0001304,
-   "totalUsd": 0.0012488999999999998,
+   "usd": 0.00013,
+   "totalUsd": 0.0012446,
    "at": "2026-01-05T12:02:04.000Z"
   },
   {
@@ -716,8 +716,8 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.0001122,
-   "totalUsd": 0.0013610999999999999,
+   "usd": 0.00011180000000000001,
+   "totalUsd": 0.0013564,
    "at": "2026-01-05T12:02:16.000Z"
   },
   {
@@ -767,7 +767,7 @@
    "type": "step-started",
    "step": 3,
    "team": "design",
-   "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+   "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
    "upNext": [
     "writing"
    ],
@@ -785,8 +785,8 @@
    "type": "cost",
    "team": "design",
    "member": "Sunniva",
-   "usd": 0.00007740000000000001,
-   "totalUsd": 0.0014385,
+   "usd": 0.0000769,
+   "totalUsd": 0.0014333,
    "at": "2026-01-05T12:02:38.000Z"
   },
   {
@@ -822,8 +822,8 @@
    "type": "cost",
    "team": "design",
    "member": "Ito",
-   "usd": 0.0000914,
-   "totalUsd": 0.0015298999999999998,
+   "usd": 0.000091,
+   "totalUsd": 0.0015243,
    "at": "2026-01-05T12:02:50.000Z"
   },
   {
@@ -847,8 +847,8 @@
    "type": "cost",
    "team": "design",
    "member": "Sunniva",
-   "usd": 0.0001894,
-   "totalUsd": 0.0017192999999999998,
+   "usd": 0.000189,
+   "totalUsd": 0.0017132999999999998,
    "at": "2026-01-05T12:03:00.000Z"
   },
   {
@@ -872,8 +872,8 @@
    "type": "cost",
    "team": "design",
    "member": "Odile",
-   "usd": 0.00010860000000000001,
-   "totalUsd": 0.0018278999999999997,
+   "usd": 0.00010810000000000001,
+   "totalUsd": 0.0018214,
    "at": "2026-01-05T12:03:10.000Z"
   },
   {
@@ -906,8 +906,8 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.0001059,
-   "totalUsd": 0.0019337999999999996,
+   "usd": 0.0001055,
+   "totalUsd": 0.0019268999999999998,
    "at": "2026-01-05T12:03:22.000Z"
   },
   {
@@ -949,7 +949,7 @@
    "type": "step-started",
    "step": 4,
    "team": "writing",
-   "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+   "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
    "upNext": [],
    "at": "2026-01-05T12:03:34.000Z"
   },
@@ -965,8 +965,8 @@
    "type": "cost",
    "team": "writing",
    "member": "Pell",
-   "usd": 0.000116,
-   "totalUsd": 0.0020497999999999996,
+   "usd": 0.0001156,
+   "totalUsd": 0.0020425,
    "at": "2026-01-05T12:03:42.000Z"
   },
   {
@@ -1003,8 +1003,8 @@
    "type": "cost",
    "team": "writing",
    "member": "Ines",
-   "usd": 0.0000967,
-   "totalUsd": 0.0021464999999999995,
+   "usd": 0.0000963,
+   "totalUsd": 0.0021388,
    "at": "2026-01-05T12:03:54.000Z"
   },
   {
@@ -1037,8 +1037,8 @@
    "type": "cost",
    "team": "writing",
    "member": "Pell",
-   "usd": 0.00012860000000000004,
-   "totalUsd": 0.0022750999999999995,
+   "usd": 0.00012810000000000002,
+   "totalUsd": 0.0022669,
    "at": "2026-01-05T12:04:06.000Z"
   },
   {
@@ -1062,8 +1062,8 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.00010360000000000001,
-   "totalUsd": 0.0023786999999999997,
+   "usd": 0.0001032,
+   "totalUsd": 0.0023701,
    "at": "2026-01-05T12:04:16.000Z"
   },
   {
@@ -1096,8 +1096,8 @@
    "type": "cost",
    "team": "writing",
    "member": "Pell",
-   "usd": 0.0001364,
-   "totalUsd": 0.0025150999999999997,
+   "usd": 0.0001359,
+   "totalUsd": 0.002506,
    "at": "2026-01-05T12:04:28.000Z"
   },
   {
@@ -1138,7 +1138,7 @@
    "type": "step-started",
    "step": 5,
    "team": "operations",
-   "task": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+   "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
    "upNext": [],
    "at": "2026-01-05T12:04:40.000Z"
   },
@@ -1154,8 +1154,8 @@
    "type": "cost",
    "team": "operations",
    "member": "Tomas",
-   "usd": 0.0000921,
-   "totalUsd": 0.0026071999999999996,
+   "usd": 0.0000916,
+   "totalUsd": 0.0025976,
    "at": "2026-01-05T12:04:48.000Z"
   },
   {
@@ -1191,8 +1191,8 @@
    "type": "cost",
    "team": "operations",
    "member": "Yuki",
-   "usd": 0.00011360000000000001,
-   "totalUsd": 0.0027207999999999998,
+   "usd": 0.00011310000000000001,
+   "totalUsd": 0.0027107,
    "at": "2026-01-05T12:05:00.000Z"
   },
   {
@@ -1216,8 +1216,8 @@
    "type": "cost",
    "team": "operations",
    "member": "Tomas",
-   "usd": 0.0001684,
-   "totalUsd": 0.0028891999999999998,
+   "usd": 0.000168,
+   "totalUsd": 0.0028787,
    "at": "2026-01-05T12:05:10.000Z"
   },
   {
@@ -1241,8 +1241,8 @@
    "type": "cost",
    "team": "operations",
    "member": "Halima",
-   "usd": 0.0001271,
-   "totalUsd": 0.0030162999999999995,
+   "usd": 0.0001267,
+   "totalUsd": 0.0030054,
    "at": "2026-01-05T12:05:20.000Z"
   },
   {
@@ -1275,8 +1275,8 @@
    "type": "cost",
    "team": "operations",
    "member": "Tomas",
-   "usd": 0.0002118,
-   "totalUsd": 0.0032280999999999994,
+   "usd": 0.00021140000000000002,
+   "totalUsd": 0.0032168,
    "at": "2026-01-05T12:05:32.000Z"
   },
   {
@@ -1300,8 +1300,8 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.0001275,
-   "totalUsd": 0.0033555999999999994,
+   "usd": 0.000127,
+   "totalUsd": 0.0033438,
    "at": "2026-01-05T12:05:42.000Z"
   },
   {
@@ -1389,8 +1389,8 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.000249,
-   "totalUsd": 0.0036045999999999995,
+   "usd": 0.00024880000000000003,
+   "totalUsd": 0.0035926,
    "at": "2026-01-05T12:06:10.000Z"
   },
   {
@@ -1415,7 +1415,7 @@
    "type": "job-finished",
    "job": "demo-game-studio",
    "status": "done",
-   "usd": 0.0036045999999999995,
+   "usd": 0.0035926,
    "at": "2026-01-05T12:06:20.000Z"
   }
  ],
@@ -1472,9 +1472,9 @@
    "member": "Mara",
    "phase": "plan",
    "model": "claude-haiku-5-5",
-   "inputTokens": 467,
+   "inputTokens": 463,
    "outputTokens": 31,
-   "usd": 0.00006220000000000001,
+   "usd": 0.0000618,
    "billing": "simulated"
   },
   {
@@ -1484,9 +1484,9 @@
    "member": "Kofi",
    "phase": "part",
    "model": "claude-haiku-5-5",
-   "inputTokens": 484,
+   "inputTokens": 479,
    "outputTokens": 145,
-   "usd": 0.00012090000000000001,
+   "usd": 0.0001204,
    "billing": "simulated"
   },
   {
@@ -1496,9 +1496,9 @@
    "member": "Mara",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 680,
+   "inputTokens": 676,
    "outputTokens": 140,
-   "usd": 0.000138,
+   "usd": 0.0001376,
    "billing": "simulated"
   },
   {
@@ -1508,9 +1508,9 @@
    "member": "Quill",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 616,
+   "inputTokens": 612,
    "outputTokens": 54,
-   "usd": 0.0000886,
+   "usd": 0.0000882,
    "billing": "simulated"
   },
   {
@@ -1520,9 +1520,9 @@
    "member": "Mara",
    "phase": "revise",
    "model": "claude-haiku-5-5",
-   "inputTokens": 708,
+   "inputTokens": 704,
    "outputTokens": 254,
-   "usd": 0.0001978,
+   "usd": 0.0001974,
    "billing": "simulated"
   },
   {
@@ -1533,9 +1533,9 @@
    "phase": "grade",
    "about": "research",
    "model": "claude-haiku-5-5",
-   "inputTokens": 746,
+   "inputTokens": 742,
    "outputTokens": 30,
-   "usd": 0.00008960000000000001,
+   "usd": 0.0000892,
    "billing": "simulated"
   },
   {
@@ -1545,9 +1545,9 @@
    "member": "Bram",
    "phase": "plan",
    "model": "claude-haiku-5-5",
-   "inputTokens": 792,
+   "inputTokens": 787,
    "outputTokens": 33,
-   "usd": 0.00009570000000000001,
+   "usd": 0.0000952,
    "billing": "simulated"
   },
   {
@@ -1557,9 +1557,9 @@
    "member": "Anouk",
    "phase": "part",
    "model": "claude-haiku-5-5",
-   "inputTokens": 811,
+   "inputTokens": 806,
    "outputTokens": 102,
-   "usd": 0.0001321,
+   "usd": 0.00013160000000000003,
    "billing": "simulated"
   },
   {
@@ -1569,9 +1569,9 @@
    "member": "Bram",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 961,
+   "inputTokens": 957,
    "outputTokens": 195,
-   "usd": 0.00019360000000000002,
+   "usd": 0.00019319999999999998,
    "billing": "simulated"
   },
   {
@@ -1581,9 +1581,9 @@
    "member": "Elke",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1009,
+   "inputTokens": 1005,
    "outputTokens": 59,
-   "usd": 0.0001304,
+   "usd": 0.00013,
    "billing": "simulated"
   },
   {
@@ -1594,9 +1594,9 @@
    "phase": "grade",
    "about": "strategy",
    "model": "claude-haiku-5-5",
-   "inputTokens": 967,
+   "inputTokens": 963,
    "outputTokens": 31,
-   "usd": 0.0001122,
+   "usd": 0.00011180000000000001,
    "billing": "simulated"
   },
   {
@@ -1606,9 +1606,9 @@
    "member": "Sunniva",
    "phase": "plan",
    "model": "claude-haiku-5-5",
-   "inputTokens": 654,
+   "inputTokens": 649,
    "outputTokens": 24,
-   "usd": 0.00007740000000000001,
+   "usd": 0.0000769,
    "billing": "simulated"
   },
   {
@@ -1618,9 +1618,9 @@
    "member": "Ito",
    "phase": "part",
    "model": "claude-haiku-5-5",
-   "inputTokens": 664,
+   "inputTokens": 660,
    "outputTokens": 50,
-   "usd": 0.0000914,
+   "usd": 0.000091,
    "billing": "simulated"
   },
   {
@@ -1630,9 +1630,9 @@
    "member": "Sunniva",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 839,
+   "inputTokens": 835,
    "outputTokens": 211,
-   "usd": 0.0001894,
+   "usd": 0.000189,
    "billing": "simulated"
   },
   {
@@ -1642,9 +1642,9 @@
    "member": "Odile",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 881,
+   "inputTokens": 876,
    "outputTokens": 41,
-   "usd": 0.00010860000000000001,
+   "usd": 0.00010810000000000001,
    "billing": "simulated"
   },
   {
@@ -1655,9 +1655,9 @@
    "phase": "grade",
    "about": "design",
    "model": "claude-haiku-5-5",
-   "inputTokens": 919,
+   "inputTokens": 915,
    "outputTokens": 28,
-   "usd": 0.0001059,
+   "usd": 0.0001055,
    "billing": "simulated"
   },
   {
@@ -1667,9 +1667,9 @@
    "member": "Pell",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 685,
+   "inputTokens": 681,
    "outputTokens": 95,
-   "usd": 0.000116,
+   "usd": 0.0001156,
    "billing": "simulated"
   },
   {
@@ -1679,9 +1679,9 @@
    "member": "Ines",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 747,
+   "inputTokens": 743,
    "outputTokens": 44,
-   "usd": 0.0000967,
+   "usd": 0.0000963,
    "billing": "simulated"
   },
   {
@@ -1691,9 +1691,9 @@
    "member": "Pell",
    "phase": "revise",
    "model": "claude-haiku-5-5",
-   "inputTokens": 821,
+   "inputTokens": 816,
    "outputTokens": 93,
-   "usd": 0.00012860000000000004,
+   "usd": 0.00012810000000000002,
    "billing": "simulated"
   },
   {
@@ -1704,9 +1704,9 @@
    "phase": "grade",
    "about": "writing",
    "model": "claude-haiku-5-5",
-   "inputTokens": 801,
+   "inputTokens": 797,
    "outputTokens": 47,
-   "usd": 0.00010360000000000001,
+   "usd": 0.0001032,
    "billing": "simulated"
   },
   {
@@ -1716,9 +1716,9 @@
    "member": "Pell",
    "phase": "redo",
    "model": "claude-haiku-5-5",
-   "inputTokens": 774,
+   "inputTokens": 769,
    "outputTokens": 118,
-   "usd": 0.0001364,
+   "usd": 0.0001359,
    "billing": "simulated"
   },
   {
@@ -1728,9 +1728,9 @@
    "member": "Tomas",
    "phase": "plan",
    "model": "claude-haiku-5-5",
-   "inputTokens": 791,
+   "inputTokens": 786,
    "outputTokens": 26,
-   "usd": 0.0000921,
+   "usd": 0.0000916,
    "billing": "simulated"
   },
   {
@@ -1740,9 +1740,9 @@
    "member": "Yuki",
    "phase": "part",
    "model": "claude-haiku-5-5",
-   "inputTokens": 801,
+   "inputTokens": 796,
    "outputTokens": 67,
-   "usd": 0.00011360000000000001,
+   "usd": 0.00011310000000000001,
    "billing": "simulated"
   },
   {
@@ -1752,9 +1752,9 @@
    "member": "Tomas",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 924,
+   "inputTokens": 920,
    "outputTokens": 152,
-   "usd": 0.0001684,
+   "usd": 0.000168,
    "billing": "simulated"
   },
   {
@@ -1764,9 +1764,9 @@
    "member": "Halima",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 956,
+   "inputTokens": 952,
    "outputTokens": 63,
-   "usd": 0.0001271,
+   "usd": 0.0001267,
    "billing": "simulated"
   },
   {
@@ -1776,9 +1776,9 @@
    "member": "Tomas",
    "phase": "revise",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1003,
+   "inputTokens": 999,
    "outputTokens": 223,
-   "usd": 0.0002118,
+   "usd": 0.00021140000000000002,
    "billing": "simulated"
   },
   {
@@ -1789,9 +1789,9 @@
    "phase": "grade",
    "about": "operations",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1085,
+   "inputTokens": 1080,
    "outputTokens": 38,
-   "usd": 0.0001275,
+   "usd": 0.000127,
    "billing": "simulated"
   },
   {
@@ -1801,9 +1801,9 @@
    "member": "Noor",
    "phase": "summary",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1585,
+   "inputTokens": 1583,
    "outputTokens": 181,
-   "usd": 0.000249,
+   "usd": 0.00024880000000000003,
    "billing": "simulated"
   }
  ],
