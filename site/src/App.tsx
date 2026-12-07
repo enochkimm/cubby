@@ -91,8 +91,6 @@ export function App() {
 
         <section className="intro">
           <h1 aria-live="polite">{headline}</h1>
-          <p className="request">“{summary.request}”</p>
-          <p className="source">{sourceLine(summary)}.</p>
           <div className="meter" role="img" aria-label={`$${state.costUsd.toFixed(4)} of a $${capUsd.toFixed(2)} cap for this job${simulated}`}>
             <span style={{ width: `${Math.min(100, (state.costUsd / capUsd) * 100)}%` }} />
           </div>
@@ -140,10 +138,13 @@ export function App() {
             </>
           ) : (
             <>
+              <h3>The request</h3>
+              <p className="request">“{summary.request}”</p>
+              <p className="source">{sourceLine(summary)}.</p>
               <h3>Activity</h3>
               {state.feed.length === 0 && <p className="quiet">Nothing has happened yet.</p>}
               <ol className="feed" aria-live="polite">
-                {state.feed.slice(-5).map((line, i) => (
+                {state.feed.slice(-4).map((line, i) => (
                   <li key={`${state.feed.length}-${i}`} className={line.tone} style={{ borderColor: colourOf(line.team) }}>
                     <b>{line.who}</b> {line.text}
                     {line.excerpt && <q>{line.excerpt}</q>}

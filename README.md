@@ -2,7 +2,7 @@
 
 **[See it running: enochkimm.github.io/cubby](https://enochkimm.github.io/cubby/)**
 
-![The cubby office during a run: three rooms, one per team, with small white figures in team-coloured caps working at their desks](docs/office.gif)
+![The cubby office during a run: six rooms, one per team, with small white figures in team-coloured caps gathering on a rug and working at their desks](docs/office.gif)
 
 A small company of AI teams. You describe a company in one file (its teams, who is on them, its house rules) and cubby runs it: teams take a request written in plain words, split the work, check each other's work, and hand the result to the next team.
 

@@ -42,6 +42,9 @@ button:focus-visible {
 
 .app {
   display: grid;
+  /* minmax(0, …) lets the column be narrower than its widest child, so a long row of room
+     buttons scrolls inside its bar and never makes the page wider than the screen. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   height: 100dvh;
 }
@@ -88,16 +91,22 @@ button:focus-visible {
   cursor: grabbing;
 }
 
+/* Like the panel, the intro is a card, so its text stays readable when the office is behind it. */
 .intro {
   position: absolute;
-  top: 1.6rem;
-  left: 1.6rem;
-  width: min(27rem, 40%);
+  top: 1.2rem;
+  left: 1.2rem;
+  width: min(19rem, 30%);
+  padding: 1rem 1.2rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  backdrop-filter: blur(6px);
 }
 
 .intro h1 {
-  margin: 0 0 0.3rem;
-  font: 500 2rem/1.15 var(--serif);
+  margin: 0 0 0.7rem;
+  font: 500 1.7rem/1.15 var(--serif);
   letter-spacing: -0.01em;
 }
 
@@ -105,10 +114,11 @@ button:focus-visible {
 .quiet {
   margin: 0 0 0.8rem;
   color: var(--quiet);
+  font-size: 0.92rem;
 }
 
 .source {
-  margin: -0.4rem 0 0.9rem;
+  margin: -0.4rem 0 0;
   color: var(--quiet);
   font-size: 0.82rem;
   font-style: italic;
@@ -181,6 +191,7 @@ button:focus-visible {
   right: 1.6rem;
   width: 19rem;
   max-height: calc(100% - 11.5rem);
+  font-size: 0.92rem;
   padding: 1rem 1.1rem;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -227,6 +238,31 @@ button:focus-visible {
 .feed li {
   padding: 0.15rem 0.6rem;
   border-left: 3px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+/* A new line in the feed eases in, so the eye is drawn to it without a jump. */
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+}
+
+.feed li:last-child,
+.cards li:last-child {
+  animation: arrive 0.35s ease-out;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem) scale(0.98);
+  }
+}
+
+.reader[open] {
+  animation: open 0.22s ease-out;
 }
 
 .feed li.rule {
@@ -440,6 +476,8 @@ button:focus-visible {
   .rooms {
     order: 2;
     position: static;
+    align-self: stretch;
+    max-width: none;
     margin: 0 0.8rem;
     transform: none;
   }
@@ -451,6 +489,13 @@ button:focus-visible {
     width: auto;
     max-height: none;
     margin: 1rem 0.8rem 0;
+  }
+
+  .intro {
+    padding: 0;
+    border: 0;
+    background: none;
+    backdrop-filter: none;
   }
 
   .panel {
@@ -474,5 +519,11 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .meter span {
     transition: none;
+  }
+
+  .feed li:last-child,
+  .cards li:last-child,
+  .reader[open] {
+    animation: none;
   }
 }
