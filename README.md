@@ -1,7 +1,5 @@
 # cubby
 
-**[See it running: enochkimm.github.io/cubby](https://enochkimm.github.io/cubby/)**
-
 ![The cubby office during a run: six rooms, one per team. The coordinator carries a finished piece of work down the corridor from Strategy to Design, and a sign over Writing says it is up next](docs/office.gif)
 
 A small company of AI teams. You describe a company in one file and cubby runs it: a front desk takes a request written in plain words and sends it round the teams, each team splits the work and checks its own, the front desk grades what comes back, and the result is handed to the next team.
@@ -161,7 +159,7 @@ npm run record -- --real --yes --images 4    # the same, and make at most 4 imag
 
 Real recordings are made by hand, within the company's cost caps, and committed; that is what visitors see. A key in `.env` is not enough to make images: the number allowed has to be given each time. Pictures are copied into `site/public/runs/<recording>/`, so the site serves its own files. Nothing on the site can start a model call on anyone's money but the visitor's own.
 
-It deploys to GitHub Pages from `.github/workflows/site.yml`, and only when files the site is built from change. Work the teams save goes to `workspace/`, which git ignores, so saving work never causes a deployment.
+It is set up to deploy on Vercel ([`vercel.json`](vercel.json)), from the main branch only, and only when files the site is built from have changed since the last deployment ([`scripts/should-deploy.sh`](scripts/should-deploy.sh)). Work the teams save goes to `workspace/`, which git ignores, so saving work never causes a deployment. Any static host works: `npm run build` writes the whole site to `dist/site`.
 
 ## Development
 
