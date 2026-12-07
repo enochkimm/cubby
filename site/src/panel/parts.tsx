@@ -16,7 +16,7 @@ export function directoryFor(company: Company, portraits: Record<string, string>
   const index = (team: string) => company.teams.findIndex((t) => t.id === team);
   return {
     company,
-    colourOf: (team) => (index(team) < 0 ? 'var(--line)' : teamColour(index(team))),
+    colourOf: (team) => (index(team) < 0 ? 'var(--line)' : teamColour(index(team), company.teams[index(team)]?.kind)),
     nameOf: (team) => company.teams.find((t) => t.id === team)?.name ?? team,
     faceOf: (team, name) => {
       const own = portraits[memberKey(team, name)];

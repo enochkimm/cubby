@@ -40,7 +40,7 @@ export function drawPortraits(company: Company): Record<string, string> {
   camera.lookAt(0, 0.56, 0);
 
   company.teams.forEach((team, index) => {
-    const colour = teamColour(index);
+    const colour = teamColour(index, team.kind);
     const looks = teamLooks(team.members.map((m) => m.name));
     team.members.forEach((member, i) => {
       const figure = buildCharacter(member.name, colour, looks[i]);
