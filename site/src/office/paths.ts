@@ -14,8 +14,8 @@ export interface Trip {
   stop: Stop;
 }
 
-/** How far outside the outermost rooms the side paths run. */
-const SIDE = 0.8;
+/** How far outside the outermost rooms the side paths run. Near enough to pass between the rooms and the reception. */
+const SIDE = 0.55;
 
 /**
  * Works out how someone walks from the way in they are standing at to another room, along

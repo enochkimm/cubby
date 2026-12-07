@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import company from '../examples/game-studio/company.ts';
+import studio from '../examples/marketing-studio/company.ts';
 import { request, script } from '../examples/game-studio/demo.ts';
 import { captionFor } from '../site/src/office/caption.ts';
 import { faceOf, lookFor, teamLooks } from '../site/src/office/character.ts';
@@ -12,17 +13,53 @@ import { runJob } from '../src/job/run.ts';
 import { scriptedModel } from '../src/model/scripted.ts';
 import { readRequest } from '../src/request/read.ts';
 import { memoryStore } from '../src/store/memory.ts';
+import { workingTeams } from '../src/company/roles.ts';
 import { standardTeams } from '../src/company/template.ts';
 import { teamColour } from '../site/src/theme.ts';
 import { tinyCompany } from './helpers.ts';
 
 describe('the office floor plan', () => {
-  it('gives every team a room and every member a desk', () => {
+  it('gives every working team a room and every member a desk', () => {
     const floor = layoutOffice(company);
-    expect(floor.rooms.map((r) => r.team.id)).toEqual(company.teams.map((t) => t.id));
+    expect(floor.rooms.map((r) => r.team.id)).toEqual(workingTeams(company).map((t) => t.id));
     for (const room of floor.rooms) {
       expect(room.desks.map((d) => d.member).sort()).toEqual(room.team.members.map((m) => m.name).sort());
     }
+  });
+
+  it('puts six teams in two rows of three', () => {
+    for (const example of [company, studio]) {
+      const { rooms } = layoutOffice(example);
+      expect(rooms.map((r) => r.row)).toEqual([0, 0, 0, 1, 1, 1]);
+    }
+  });
+
+  it('gives the front desk a reception off the end of the corridor, not a room', () => {
+    const floor = layoutOffice(company);
+    const reception = floor.reception;
+    if (!reception) throw new Error('no reception');
+    expect(reception.team.kind).toBe('front-desk');
+    expect(reception.desks.map((d) => d.member)).toEqual(['Noor']);
+    expect(floor.rooms).not.toContain(reception);
+
+    // Clear of every room, level with the corridor, and reached from it.
+    expect(reception.x + reception.width / 2).toBeLessThan(-floor.width / 2);
+    expect(reception.z).toBe(floor.lanes[0]);
+    expect(reception.stops).toHaveLength(1);
+    expect(reception.stops[0]?.outside.z).toBe(floor.lanes[0]);
+  });
+
+  it('builds no reception for a company with no front desk', () => {
+    const teams = workingTeams(company);
+    expect(layoutOffice({ ...company, teams }).reception).toBeUndefined();
+    expect(layoutOffice({ ...company, teams }).rooms).toHaveLength(teams.length);
+  });
+
+  it('keeps a team the colour of its place in the company, wherever its room is', () => {
+    const floor = layoutOffice(company);
+    for (const room of [...floor.rooms, ...(floor.reception ? [floor.reception] : [])]) expect(room.colour).toBe(company.teams.indexOf(room.team));
+    const colours = floor.rooms.map((r) => teamColour(r.colour, r.team.kind));
+    expect(new Set(colours).size).toBe(colours.length);
   });
 
   it('keeps every desk inside its own room, and rooms apart from each other', () => {
@@ -48,12 +85,12 @@ describe('the office floor plan', () => {
     expect(layoutOffice(tinyCompany()).width).toBeLessThan(layoutOffice(company).width);
   });
 
-  it('wraps a larger company into rows', () => {
-    const [team] = company.teams;
+  it('wraps a larger company into rows of four', () => {
+    const [team] = workingTeams(company);
     if (!team) throw new Error('unreachable');
-    const seven = { ...company, teams: Array.from({ length: 7 }, (_, i) => ({ ...team, id: `team-${i}`, name: `Team ${i}` })) };
-    const rows = new Set(layoutOffice(seven).rooms.map((r) => r.z));
-    expect(rows.size).toBe(3);
+    const many = (count: number) => ({ ...company, teams: Array.from({ length: count }, (_, i) => ({ ...team, id: `team-${i}`, name: `Team ${i}` })) });
+    expect(new Set(layoutOffice(many(7)).rooms.map((r) => r.z)).size).toBe(2);
+    expect(new Set(layoutOffice(many(9)).rooms.map((r) => r.z)).size).toBe(3);
   });
 });
 
@@ -87,12 +124,26 @@ describe('ways into a room', () => {
   it('walks between rooms on opposite sides of the corridor along the corridor', () => {
     const from = room('strategy').stops[0];
     if (!from) throw new Error('unreachable');
-    const trip = tripTo(floor, from, room('design'));
+    const trip = tripTo(floor, from, room('development'));
     const corridor = floor.lanes[0];
     // Out to the corridor, along it, and in through the doorway at the back.
     expect(trip.points.map((p) => p.z).slice(0, -1)).toEqual([corridor, corridor]);
-    expect(trip.stop).toBe(room('design').stops[0]);
-    expect(trip.points.at(-1)).toEqual(room('design').stops[0]?.inside);
+    expect(trip.stop).toBe(room('development').stops[0]);
+    expect(trip.points.at(-1)).toEqual(room('development').stops[0]?.inside);
+  });
+
+  it('reaches every room from the reception along the one corridor, and gets back', () => {
+    const reception = floor.reception;
+    const way = reception?.stops[0];
+    if (!reception || !way) throw new Error('no reception');
+    const corridor = floor.lanes[0];
+    for (const r of floor.rooms) {
+      const out = tripTo(floor, way, r);
+      expect(out.points.slice(0, -1).every((p) => p.z === corridor)).toBe(true);
+      const home = tripTo(floor, out.stop, reception);
+      expect(home.points.slice(0, -1).every((p) => p.z === corridor)).toBe(true);
+      expect(home.points.at(-1)).toEqual(way.inside);
+    }
   });
 
   it('takes the shorter way when a room has two ways in', () => {
@@ -104,7 +155,7 @@ describe('ways into a room', () => {
   });
 
   it('goes round the end of the office when two rooms share no walkway', () => {
-    const [team] = company.teams;
+    const [team] = workingTeams(company);
     if (!team) throw new Error('unreachable');
     const nine = layoutOffice({ ...company, teams: Array.from({ length: 9 }, (_, i) => ({ ...team, id: `team-${i}`, name: `Team ${i}` })) });
     const from = nine.rooms[0]?.stops[0];
@@ -191,7 +242,7 @@ describe('the office state during a job', () => {
     expect(state.busyTeam).toBeNull();
     expect(state.activity).toEqual({});
     expect(state.upNext).toEqual([]);
-    expect(state.work.map((w) => w.team)).toEqual(['research', 'strategy', 'design', 'writing', 'operations', 'front-desk']);
+    expect(state.work.map((w) => w.team)).toEqual(['research', 'strategy', 'design', 'writing', 'development', 'operations', 'front-desk']);
     expect(state.approvals.map((a) => a.kind)).toEqual(['send', 'spend', 'send']);
     expect(state.costUsd).toBeGreaterThan(0);
     // Two broken house rules, and one image brief left as text.
@@ -209,15 +260,16 @@ describe('the office state during a job', () => {
     expect(seen).toEqual([
       ['research', []],
       ['strategy', []],
-      ['design', ['writing']],
-      ['writing', []],
+      ['design', ['writing', 'development']],
+      ['writing', ['development']],
+      ['development', []],
       ['operations', []],
     ]);
   });
 
   it('keeps every hand-off in order, with who carries it', async () => {
     const state = (await demoEvents()).reduce(applyEvent, initialState);
-    expect(state.handoffs.map((h) => `${h.from}>${h.to}`)).toEqual(['research>strategy', 'strategy>design', 'strategy>writing', 'design>operations', 'writing>operations']);
+    expect(state.handoffs.map((h) => `${h.from}>${h.to}`)).toEqual(['research>strategy', 'strategy>design', 'strategy>writing', 'strategy>development', 'design>operations', 'writing>operations', 'development>operations']);
     expect(state.handoffs.every((h) => h.by === 'Noor')).toBe(true);
   });
 
@@ -230,15 +282,16 @@ describe('the office state during a job', () => {
       'graded the work: pass',
       'graded the work and sent it back once',
       'graded the work: pass',
+      'graded the work: pass',
     ]);
   });
 
   it('adds up what each team has spent, to the same total as the job', async () => {
     const state = (await demoEvents()).reduce(applyEvent, initialState);
-    expect(Object.keys(state.spending).sort()).toEqual(['design', 'front-desk', 'operations', 'research', 'strategy', 'writing']);
+    expect(Object.keys(state.spending).sort()).toEqual(['design', 'development', 'front-desk', 'operations', 'research', 'strategy', 'writing']);
     const calls = Object.values(state.spending).reduce((sum, team) => sum + team.calls, 0);
     const usd = Object.values(state.spending).reduce((sum, team) => sum + team.usd, 0);
-    expect(calls).toBe(28);
+    expect(calls).toBe(34);
     expect(usd).toBeCloseTo(state.costUsd);
   });
 

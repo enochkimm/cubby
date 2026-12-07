@@ -15,6 +15,7 @@ export const PURPOSE: Record<Exclude<TeamKind, 'front-desk'>, string> = {
   strategy: 'They turn findings into a plan that ends in go, maybe or no.',
   design: 'They decide how it looks, and brief any picture.',
   writing: 'They draft the words. They never send anything.',
+  development: 'They plan the build and write the code. None of it has been run.',
   operations: 'They turn the plan into steps. Spending waits for a person.',
 };
 

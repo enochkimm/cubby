@@ -4,7 +4,7 @@ import { bunting, picture, wallClock, wallWindow } from './decor.ts';
 import { furnish } from './furnish.ts';
 import type { Room } from './layout.ts';
 import { desk, pendantLamp, pinboard, plant, reviewTable } from './props.ts';
-import { deskTopper, receptionCounter } from './team-decor.ts';
+import { deskTopper } from './team-decor.ts';
 
 /** The parts of a built room that change while the office runs. */
 export interface RoomParts {
@@ -18,8 +18,8 @@ export interface RoomParts {
   shades: THREE.MeshStandardMaterial[];
   /** The light on each member's desk, by member name. */
   deskLights: Map<string, THREE.MeshStandardMaterial>;
-  /** A sign over the room, shown while the team waits its turn in a stage it shares. */
-  upNext: THREE.Sprite;
+  /** A sign over the room, shown while the team waits its turn in a stage it shares. The reception has none. */
+  upNext?: THREE.Sprite;
   setCards: (count: number) => void;
   setCaption: (caption: string) => void;
   workCount: number;
@@ -128,7 +128,7 @@ export function buildRoom(scene: THREE.Scene, room: Room, wallHeight: number): R
   upNext.visible = false;
   scene.add(upNext);
 
-  const label = floorLabel(room.team.name);
+  const label = floorLabel(room.team.name, 4.6);
   label.mesh.position.set(room.x, 0.012, front + 0.72);
   scene.add(label.mesh);
 
@@ -139,11 +139,12 @@ export function buildRoom(scene: THREE.Scene, room: Room, wallHeight: number): R
       table.position.set(place.x - 0.75, 0.05, place.z + 0.25);
       scene.add(table);
     } else {
-      const { group, light } = room.team.kind === 'front-desk' ? receptionCounter(colour) : desk();
+      const { group, light } = desk();
       group.position.set(place.x, 0.05, place.z + 0.62);
       // Something on each desk says what its owner does.
       const topper = deskTopper(room.team.kind, colour);
-      topper.position.set(0.1, 0.45, -0.14);
+      // Most things sit at the near edge of the desk. A screen stands at the far edge, facing its owner.
+      topper.position.set(0.1, 0.45, room.team.kind === 'development' ? 0.17 : -0.14);
       group.add(topper);
       scene.add(group);
       deskLights.set(place.member, light);
@@ -176,10 +177,11 @@ function upNextSign(colour: string): THREE.Sprite {
 }
 
 /**
- * A team's name painted on the floor in front of its room, with a line under it that says
- * how much work the team has saved. Returns the mesh and a function that changes that line.
+ * A team's name painted on the floor in front of its room, `width` metres across, with a
+ * line under it that says how much work the team has saved. Returns the mesh and a function
+ * that changes that line.
  */
-function floorLabel(name: string): { mesh: THREE.Mesh; setCaption: (caption: string) => void } {
+export function floorLabel(name: string, width: number): { mesh: THREE.Mesh; setCaption: (caption: string) => void } {
   const canvas = document.createElement('canvas');
   canvas.width = 1024;
   canvas.height = 256;
@@ -203,7 +205,7 @@ function floorLabel(name: string): { mesh: THREE.Mesh; setCaption: (caption: str
   };
   draw('No work yet');
 
-  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.15), new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false }));
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, width / 4), new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false }));
   mesh.rotation.x = -Math.PI / 2;
   return { mesh, setCaption: draw };
 }

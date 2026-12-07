@@ -7,7 +7,7 @@ import { box, cylinder, dark, paper, wood } from './props.ts';
 /**
  * Furniture that belongs to one kind of team, so a room shows what its team does: the front
  * desk sorts things into pigeonholes, research has a globe and books, strategy charts its
- * plans, design paints, writing reads, operations tracks.
+ * plans, design paints, writing reads, development has screens and a rack, operations tracks.
  *
  * Every builder returns a group standing on y = 0 at the origin, facing +z.
  */
@@ -335,6 +335,22 @@ export function deskTopper(kind: TeamKind | undefined, colour: string): THREE.Gr
       pen.position.set(0.02, 0.058, 0);
       pen.rotation.set(Math.PI / 2, 0, 0.6);
       group.add(pages, pen);
+      break;
+    }
+    case 'development': {
+      // A second, larger screen. Its face is towards whoever is sitting at the desk.
+      const foot = box(0.16, 0.012, 0.1, dark);
+      foot.position.y = 0.006;
+      const neck = box(0.03, 0.14, 0.02, dark);
+      neck.position.y = 0.08;
+      const screen = box(0.44, 0.27, 0.022, dark);
+      screen.position.y = 0.26;
+      group.add(foot, neck, screen);
+      [colour, '#9fe0b0', '#fdfbf6', '#9fe0b0', colour].forEach((tint, i) => {
+        const line = new THREE.Mesh(new THREE.BoxGeometry(0.12 + ((i * 7) % 4) * 0.05, 0.016, 0.004), flat(tint));
+        line.position.set(-0.19 + line.geometry.parameters.width / 2 + (i % 2) * 0.04, 0.35 - i * 0.042, -0.013);
+        group.add(line);
+      });
       break;
     }
     case 'operations': {

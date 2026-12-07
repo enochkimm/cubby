@@ -55,7 +55,7 @@ flowchart TD
 
 **The order of work is code, not conversation.** `team/run.ts` and `job/run.ts` call members in a fixed order. Members never call each other and have no tools, so a job cannot loop, cannot reach outside the system, and has a known maximum number of model calls before it starts.
 
-**Calls are made one at a time.** `cost/meter.ts` counts a call's input tokens, adds its full output allowance, prices that at the model's list price, and refuses the call if the total could pass the per-job or monthly cap. That is only a hard cap because no two calls are in flight together. Running teams in parallel would make it a soft one. Teams that share a stage (Design and Writing, by default) start from the same hand-off but still take turns.
+**Calls are made one at a time.** `cost/meter.ts` counts a call's input tokens, adds its full output allowance, prices that at the model's list price, and refuses the call if the total could pass the per-job or monthly cap. That is only a hard cap because no two calls are in flight together. Running teams in parallel would make it a soft one. Teams that share a stage (Design, Writing and Development, by default) start from the same hand-off but still take turns.
 
 **A rule that code can check is checked in code.** The prompt tells a team the house rules; `rules/check.ts` decides whether the work passes. Work that still breaks a rule after one revision is saved as blocked and not handed on, whatever the checker or the coordinator said about it.
 
@@ -65,7 +65,7 @@ flowchart TD
 
 **Everything the site shows comes from events.** `site/src/replay/state.ts` is a pure function from the previous state and one event to the next state. A recording being replayed and a live run on a visitor's own key both feed it, so the office behaves the same for both, and its behaviour is tested without a browser.
 
-**The office is built from the company file.** `site/src/office/layout.ts` turns teams and members into rooms, desks and ways in. A room's furniture comes from its team's `kind`; a member's face comes from their name. Nothing about the office is stored.
+**The office is built from the company file.** `site/src/office/layout.ts` turns teams and members into rooms, desks and ways in, and gives the front desk a reception at the end of the corridor in place of a room. A room's furniture comes from its team's `kind`; a member's face comes from their name. Nothing about the office is stored.
 
 ## Where money can be spent
 

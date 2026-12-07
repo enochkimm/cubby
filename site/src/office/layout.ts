@@ -1,4 +1,4 @@
-import { positionOf, rolesOf } from '../../../src/company/roles.ts';
+import { coordinatorOf, positionOf, rolesOf, workingTeams } from '../../../src/company/roles.ts';
 import type { Company, Team } from '../../../src/company/types.ts';
 
 /** Where one member sits. Distances are in metres, on the floor plane. */
@@ -31,7 +31,7 @@ export interface Room {
   width: number;
   depth: number;
   desks: Desk[];
-  /** Index into the team colours, so a team keeps its colour everywhere on the site. */
+  /** The team's place in the company file, which decides its colour everywhere on the site. */
   colour: number;
   /** 0 is the row furthest from the default view. */
   row: number;
@@ -45,7 +45,14 @@ export interface Room {
 }
 
 export interface Floor {
+  /** One room for each team that does the work, in the order the company lists them. */
   rooms: Room[];
+  /**
+   * The front desk, when the company has one. It is not a room: it is an open counter off
+   * the end of a corridor, where the coordinator can reach every team. It is described like
+   * a room so that it can be framed, walked to and clicked in the same way.
+   */
+  reception?: Room;
   rows: number;
   width: number;
   depth: number;
@@ -63,20 +70,30 @@ const MIN_ROOM_WIDTH = 5;
 /** How far in front of the front row its walkway runs. */
 const FRONT_LANE = 1.0;
 const DOOR_WIDTH = 0.9;
+const RECEPTION_WIDTH = 2.6;
+const RECEPTION_DEPTH = 3;
+/** How far the reception stands off the end of the rooms, which leaves the path round the end of the office clear. */
+const RECEPTION_GAP = 0.6;
 
 /**
- * Lays out the office from the company file: one room per team, one desk per member.
- * Up to three teams share a row. A room is as wide as its team needs, and narrower rows are
- * stretched to line up with the widest, so a different company gives a different office.
+ * Lays out the office from the company file: one room per working team, one desk per member,
+ * and a reception for the front desk. Up to three teams share a row. A room is as wide as
+ * its team needs, and narrower rows are stretched to line up with the widest, so a different
+ * company gives a different office.
  *
  * The lead works at the back in the middle with teammates either side. The checker stands
  * apart, at the front on the right, turned towards the others. Who is lead and who is
  * checker comes from the order of the team's members, as it does in the engine.
  */
 export function layoutOffice(company: Company): Floor {
-  const perRow = 3;
+  const teams = workingTeams(company);
+  // Up to six rooms sit three to a row. A seventh makes rows of four, which keeps the office
+  // to two rows and one corridor for as long as possible.
+  const perRow = teams.length <= 6 ? 3 : 4;
   const rows: Team[][] = [];
-  for (let start = 0; start < company.teams.length; start += perRow) rows.push(company.teams.slice(start, start + perRow));
+  for (let start = 0; start < teams.length; start += perRow) rows.push(teams.slice(start, start + perRow));
+  // A team's colour goes by its place in the company file, as it does on the rest of the site.
+  const colourOf = (team: Team) => company.teams.indexOf(team);
 
   const widthFor = (team: Team) => Math.max(MIN_ROOM_WIDTH, (team.members.length - 2) * DESK_SPACING + 3);
   const rowWidth = (row: Team[]) => row.reduce((sum, team) => sum + widthFor(team), 0) + GAP * (row.length - 1);
@@ -106,7 +123,7 @@ export function layoutOffice(company: Company): Floor {
         width,
         depth: ROOM_DEPTH,
         desks: desksFor(team, cx, z, width),
-        colour: rooms.length % 6,
+        colour: colourOf(team),
         row: rowIndex,
         stops: rowIndex > 0 ? [back, front] : [front],
         ...(rowIndex > 0 ? { backDoor: { x: doorX, width: DOOR_WIDTH } } : {}),
@@ -114,7 +131,26 @@ export function layoutOffice(company: Company): Floor {
       x += width + GAP;
     }
   });
-  return { rooms, rows: rows.length, width: floorWidth, depth, lanes };
+
+  const front = coordinatorOf(company)?.team;
+  if (!front) return { rooms, rows: rows.length, width: floorWidth, depth, lanes };
+  // Off the left-hand end of the middle corridor. An office of one row has no corridor, so
+  // the reception stands beside the row and opens onto the walkway in front of it.
+  const lane = Math.floor((rows.length - 1) / 2);
+  const walkway = lanes[lane] ?? 0;
+  const reception = receptionFor(front, colourOf(front), lane, -floorWidth / 2 - RECEPTION_GAP - RECEPTION_WIDTH / 2, rows.length > 1 ? walkway : frontOf(0) - RECEPTION_DEPTH / 2, walkway);
+  return { rooms, reception, rows: rows.length, width: floorWidth, depth, lanes };
+}
+
+/**
+ * The coordinator sits behind a counter, facing the front like everyone else. The way out is
+ * a step to the right, clear of the counter's end, and then onto the walkway.
+ */
+function receptionFor(team: Team, colour: number, lane: number, x: number, z: number, walkway: number): Room {
+  const seat = { x, z: z - 0.4 };
+  const stop: Stop = { lane, outside: { x: x + 1.3, z: walkway }, inside: { x: x + 1.2, z: seat.z }, facing: 0 };
+  const desks: Desk[] = team.members.slice(0, 1).map((member) => ({ member: member.name, role: 'lead', ...seat, facing: 0 }));
+  return { team, x, z, width: RECEPTION_WIDTH, depth: RECEPTION_DEPTH, desks, colour, row: lane, stops: [stop] };
 }
 
 function desksFor(team: Team, cx: number, cz: number, width: number): Desk[] {

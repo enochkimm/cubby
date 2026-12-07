@@ -63,25 +63,6 @@ function explain(reason: string): string {
   return /^401\b/.test(reason) ? `Anthropic did not accept that key. Check it and try again. (${reason})` : reason;
 }
 
-const TOUR_SEEN = 'cubby.tour-seen';
-
-/** Whether this browser has been offered the tour before. Storage can be unavailable, in which case it is offered again. */
-function tourWasSeen(): boolean {
-  try {
-    return window.localStorage.getItem(TOUR_SEEN) !== null;
-  } catch {
-    return false;
-  }
-}
-
-function rememberTour(): void {
-  try {
-    window.localStorage.setItem(TOUR_SEEN, '1');
-  } catch {
-    // Nothing is lost but the memory of it: the tour will be offered again next time.
-  }
-}
-
 interface SiteProps {
   runs: RunSummary[];
   recording: Recording;
@@ -103,23 +84,15 @@ function Site({ runs, recording, pick }: SiteProps) {
   const [askingForKey, setAskingForKey] = useState(false);
   const [explaining, setExplaining] = useState(false);
 
-  // The guided tour: which stop it is at, or null when it is not running. A first-time
-  // visitor is offered it before anything else.
+  // The guided tour: which stop it is at, or null when it is not running.
   const stops = useMemo(() => tourFor(company), [company]);
   const [tour, setTour] = useState<number | null>(null);
-  const [offered, setOffered] = useState(tourWasSeen);
   const stop = tour === null ? undefined : stops[tour];
   const startTour = () => {
-    rememberTour();
-    setOffered(true);
     setTeam(null);
     setTour(0);
   };
-  const endTour = () => {
-    rememberTour();
-    setOffered(true);
-    setTour(null);
-  };
+  const endTour = () => setTour(null);
   // Escape leaves the tour, unless a dialog is open, which Escape closes first.
   useEffect(() => {
     if (tour === null) return;
@@ -226,30 +199,22 @@ function Site({ runs, recording, pick }: SiteProps) {
               playRecording();
             }}
           />
-        ) : welcome && !offered ? (
+        ) : welcome ? (
           <section className="intro" aria-label="Welcome">
-            <h1>An agency run by AI agents</h1>
-            <p className="lede">Every figure in this office is an AI agent with one job. Take a short tour, or go straight to watching them work.</p>
+            <h1>Welcome to cubby</h1>
+            <p className="lede">An agency run by AI agents. Every figure in this office is one.</p>
             <div className="actions">
               <button type="button" className="primary" onClick={startTour}>
                 Take the tour
               </button>
-              <button type="button" onClick={endTour}>
-                Skip
+              <button type="button" onClick={playRecording} disabled={live.running}>
+                Watch a test run
               </button>
             </div>
-          </section>
-        ) : welcome ? (
-          <section className="intro" aria-label="Welcome">
-            <h1>An agency run by AI agents</h1>
-            <p className="lede">Every figure in this office is an AI agent with one job. Pick a request and watch them work on it.</p>
             {picker}
-            <div className="actions">
-              <button type="button" className="primary" onClick={playRecording} disabled={live.running}>
-                Play this run
-              </button>
-              {ownKey}
-            </div>
+            <button type="button" className="quiet-link" onClick={() => setAskingForKey(true)} disabled={live.running}>
+              {live.running ? 'Running…' : 'Or run a request on your own key'}
+            </button>
           </section>
         ) : (
           <RunCard company={company} state={state} paused={!isLive && replay.paused} problems={problems} colourOf={colourOf} onLook={choose}>

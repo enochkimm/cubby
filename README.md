@@ -2,7 +2,7 @@
 
 **[See it running: hellocubby.vercel.app](https://hellocubby.vercel.app)**
 
-![The cubby office during a run. The view is close on the Strategy team, each agent under a name tag, then pulls back as the coordinator carries their finished work down the corridor to Design](docs/office.gif)
+![The cubby office during a run. The view is close on the Strategy team, each agent under a name tag, while its checker reads the draft and the coordinator comes in to grade it. Then it pulls back over the six rooms and the front desk as she carries the finished work down the corridor to Design](docs/office.gif)
 
 A small company of AI teams. You describe a company in one file and cubby runs it: a front desk takes a request written in plain words and sends it round the teams, each team splits the work and checks its own, the front desk grades what comes back, and the result is handed to the next team.
 
@@ -66,10 +66,10 @@ A company is one TypeScript file. Copy one of the examples, change it, and point
 
 | Example | What it shows | Its demo |
 | --- | --- | --- |
-| [`examples/game-studio`](examples/game-studio/company.ts) | The standard teams with one renamed. Its demo request names no team, so all five work. | `npm run demo` |
-| [`examples/marketing-studio`](examples/marketing-studio/company.ts) | Every team restaffed and four renamed, for a studio that works for local shops. Its demo request names two teams. | `npm run demo -- marketing-studio` |
+| [`examples/game-studio`](examples/game-studio/company.ts) | The standard teams with one renamed. Its demo request names no team, so all six working teams take it in turn. | `npm run demo` |
+| [`examples/marketing-studio`](examples/marketing-studio/company.ts) | Every team restaffed and five renamed, for a studio that works for local shops. Its demo request names two teams. | `npm run demo -- marketing-studio` |
 
-A name and a line about the company are enough. That gives it the six standard teams, their rules, and the default route:
+A name and a line about the company are enough. That gives it the seven standard teams, their rules, and the default route:
 
 ```ts
 import { defineCompany } from '#cubby';
@@ -88,6 +88,7 @@ export default defineCompany({
 | Strategy | Bram, Anouk, Elke | Turns findings into a plan that ends in a call: go, maybe or no. |
 | Design | Sunniva, Ito, Odile | Describes what things look like, and writes the brief for any image. |
 | Writing | Pell, Ines | Drafts the words. Never sends or publishes. |
+| Development | Idris, Petra, Soren | Plans the build and writes the code, as a draft. It cannot run or ship anything, and its work has to say so. |
 | Operations | Tomas, Yuki, Halima | Turns plans into steps. Anything that spends or contacts someone waits for approval. |
 
 On every team the first member listed is the lead and the last is the checker. Rename, reword, restaff or drop any team, or write your own from scratch:
@@ -117,13 +118,13 @@ A team can be any size from one person up. A mistake in the file is reported in 
 
 ## How it behaves
 
-**Requests.** A request that names teams follows the order it names: "Research looks into X, then design makes a concept." Team names are often everyday words, so a name counts as naming the team only at the start of a sentence, after a word like "then", after a hand-off phrase like "hand it to", or when followed by "team". A request that names no team follows the company's default route: Research, then Strategy, then Design and Writing from the same hand-off, then Operations. Reading a request uses no model call, and the reading is shown before anything runs.
+**Requests.** A request that names teams follows the order it names: "Research looks into X, then design makes a concept." Team names are often everyday words, so a name counts as naming the team only at the start of a sentence, after a word like "then", after a hand-off phrase like "hand it to", or when followed by "team". A request that names no team follows the company's default route: Research, then Strategy, then Design, Writing and Development from the same hand-off, then Operations. Reading a request uses no model call, and the reading is shown before anything runs.
 
 **Teams.** The lead splits the work, each teammate does a piece, the lead writes the draft, the checker reviews it, and the lead revises. A team of two skips the split, and a team of one works alone. The order is fixed in code, so a team cannot loop.
 
 **The front desk.** After a team's checker is done, the coordinator grades the work against the same four questions every time: does it answer the request, is it specific, are its claims sourced, does it follow the house rules. Weak work goes back to the lead once, with the fixes wanted. When the job ends the coordinator writes a short summary for the owner. Routing itself is done in code, not by a model.
 
-**House rules.** Banned words, required sources and required phrases are checked in code, not just mentioned in a prompt. A draft that breaks one goes back to the lead whatever the checker said. If the revision still breaks it, the work is saved, marked blocked, and not handed to the next team. Out of the box, Research must give at least two links and Strategy must end with a line that starts `Call:`. Required sources proves that links were given, not that they are true. A `guideline` is told to the team and the checker but cannot be verified by code.
+**House rules.** Banned words, required sources and required phrases are checked in code, not just mentioned in a prompt. A draft that breaks one goes back to the lead whatever the checker said. If the revision still breaks it, the work is saved, marked blocked, and not handed to the next team. Out of the box, Research must give at least two links, Strategy must end with a line that starts `Call:`, and Development must mark its work `Status: not run`. Required sources proves that links were given, not that they are true. A `guideline` is told to the team and the checker but cannot be verified by code.
 
 **Cost caps.** Before each model call, its worst-case cost is checked against the per-job and monthly caps. A call that could pass either is not made, and the job stops with the finished work kept. Images are checked the same way. Every call and every image is logged to `costs.jsonl`.
 
@@ -135,7 +136,7 @@ A team can be any size from one person up. A mistake in the file is reported in 
 
 | To see | Open |
 | --- | --- |
-| the six standard teams | [`src/company/template.ts`](src/company/template.ts) |
+| the seven standard teams | [`src/company/template.ts`](src/company/template.ts) |
 | how a request is read into steps | [`src/request/read.ts`](src/request/read.ts) |
 | how a team runs | [`src/team/run.ts`](src/team/run.ts) |
 | how the front desk grades and summarises | [`src/job/coordinator.ts`](src/job/coordinator.ts) |
@@ -159,7 +160,8 @@ npm run record   # re-record the scripted demo the site replays
 
 The site replays files in `site/public/runs/`.
 
-- **It says what it is first.** The welcome and the first stop of the tour say that every figure is an AI agent.
+- **It says what it is first.** The landing is one line, "An agency run by AI agents", and two buttons: take the tour, or watch a test run.
+- **The office is the company file.** Each working team has a room, and the front desk is a reception at the head of the corridor, since the coordinator belongs to no one team and visits them all.
 - **A guided tour** takes the camera to each room in the order work reaches it, while the coordinator walks the route with a page in hand. Each stop is two or three short sentences written from the company file. It moves only on Next and can be skipped at any stop.
 - **A run is told as a story.** One sentence says what is happening this second ("Quill is checking the draft."). Under it is every step of the job, from the request to the summary, with the team that is working opened up to show the steps inside it. The view follows the action from room to room, and pulls back to the whole office when work is carried between them.
 - **Names.** Everyone in the room being looked at wears a name tag, and so does whoever is working.

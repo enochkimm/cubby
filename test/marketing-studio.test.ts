@@ -24,6 +24,7 @@ describe('the marketing studio example', () => {
       ['strategy', 'Strategy'],
       ['design', 'Creative'],
       ['writing', 'Copy'],
+      ['development', 'Digital'],
       ['operations', 'Production'],
     ]);
     expect(company.teams.every((t) => t.kind === t.id)).toBe(true);
@@ -43,7 +44,8 @@ describe('the marketing studio example', () => {
   it('still holds its renamed teams to the standard rules, and keeps the default route', () => {
     expect(company.rules).toContainEqual(expect.objectContaining({ kind: 'required-sources', teams: ['research'] }));
     expect(company.rules).toContainEqual(expect.objectContaining({ kind: 'required-phrase', teams: ['strategy'] }));
-    expect(company.route).toEqual(['research', 'strategy', ['design', 'writing'], 'operations']);
+    expect(company.rules).toContainEqual(expect.objectContaining({ kind: 'required-phrase', teams: ['development'] }));
+    expect(company.route).toEqual(['research', 'strategy', ['design', 'writing', 'development'], 'operations']);
   });
 
   it('reads its teams by their new names', () => {

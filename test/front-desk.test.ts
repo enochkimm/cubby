@@ -120,19 +120,20 @@ describe('the default route', () => {
   const text = 'Is a kettle shop worth opening?';
   const reply = (call: ModelCall) => {
     const { team, phase } = call.who;
-    if (phase === 'plan') return 'Kofi: dig\nAnouk: count\nIto: sketch\nYuki: schedule';
-    if (phase === 'draft') return `# ${team} work\n\nThe ${team} result. Call: go. ${SOURCES}`;
+    if (phase === 'plan') return 'Kofi: dig\nAnouk: count\nIto: sketch\nPetra: build\nYuki: schedule';
+    if (phase === 'draft') return `# ${team} work\n\nThe ${team} result. Call: go. Status: not run. ${SOURCES}`;
     return undefined;
   };
 
-  it('runs every working team in order, with Design and Writing sharing a stage', async () => {
+  it('runs every working team in order, with Design, Writing and Development sharing a stage', async () => {
     const { record, events } = await run(reply, text, company);
-    expect(record.outcomes.map((o) => o.team)).toEqual(['research', 'strategy', 'design', 'writing', 'operations']);
+    expect(record.outcomes.map((o) => o.team)).toEqual(['research', 'strategy', 'design', 'writing', 'development', 'operations']);
     expect(events.filter((e) => e.type === 'step-started').map((e) => [e.team, e.upNext])).toEqual([
       ['research', []],
       ['strategy', []],
-      ['design', ['writing']],
-      ['writing', []],
+      ['design', ['writing', 'development']],
+      ['writing', ['development']],
+      ['development', []],
       ['operations', []],
     ]);
   });
@@ -146,14 +147,19 @@ describe('the default route', () => {
     expect(first('writing')).not.toContain('The design result.');
     expect(first('operations')).toContain('The design result.');
     expect(first('operations')).toContain('The writing result.');
+    expect(first('operations')).toContain('The development result.');
+    expect(first('development')).toContain('The strategy result.');
+    expect(first('development')).not.toContain('The design result.');
     expect(first('operations')).not.toContain('The strategy result.');
 
     expect(events.filter((e) => e.type === 'handed-off').map((e) => `${e.from}>${e.to}`)).toEqual([
       'research>strategy',
       'strategy>design',
       'strategy>writing',
+      'strategy>development',
       'design>operations',
       'writing>operations',
+      'development>operations',
     ]);
     expect(events.filter((e) => e.type === 'handed-off').every((e) => e.by === 'Noor')).toBe(true);
   });

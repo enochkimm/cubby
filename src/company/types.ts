@@ -17,7 +17,7 @@ export interface Member {
  * What a team is for, in the engine's and the office's eyes. A team keeps its kind when a
  * company renames or rewords it, which is how its room keeps the right furniture.
  */
-export type TeamKind = 'front-desk' | 'research' | 'strategy' | 'design' | 'writing' | 'operations';
+export type TeamKind = 'front-desk' | 'research' | 'strategy' | 'design' | 'writing' | 'development' | 'operations';
 
 /**
  * A team. Its members are listed in order, and the order gives the roles:
@@ -94,7 +94,7 @@ export interface CompanyInput {
   name: string;
   /** Two or three sentences on what the company does and how it sounds. Every member's prompt starts from it. */
   about: string;
-  /** Defaults to the six standard teams (see company/template.ts). */
+  /** Defaults to the seven standard teams (see company/template.ts). */
   teams?: Team[];
   /** Added to the rules the standard teams come with. */
   rules?: Rule[];

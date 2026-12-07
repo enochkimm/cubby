@@ -129,13 +129,14 @@ export function teamSteps(state: OfficeState, team: Team, graded: boolean): { st
 }
 
 /**
- * The room to look at to see what is happening: the team at work, the front desk while the
- * summary is written, and the whole office (null) while work is carried between rooms or
- * nothing is going on.
+ * The room to look at to see what is happening: the team at work, and the whole office (null)
+ * while work is carried between rooms or nothing is going on. The summary is also watched
+ * from the whole office, because the coordinator starts it in whichever room they graded
+ * last and crosses the office to write it at the front desk.
  */
 export function roomToWatch(state: OfficeState): string | null {
   if (state.status !== 'running' || state.moment === 'handoff') return null;
-  if (state.speaker?.phase === 'summary') return state.speaker.team;
+  if (state.speaker?.phase === 'summary') return null;
   return state.busyTeam;
 }
 

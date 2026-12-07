@@ -29,8 +29,8 @@ The 3D office is a picture of things the page also says in words. Nothing is sho
 
 All of this was done on the built site in headless Chrome.
 
-- **Automated rules** (axe-core, WCAG 2 A and AA, 2.1, 2.2 and best practices) on seven states: the welcome, a finished run, a team page, the reader, "how it works", the own-key form, and a phone-sized window. No violations remain.
-- **Keyboard.** Every control is reached with Tab, in this order: the header links, the tour or the run menu and play, the view controls, the side panel, the room buttons. Each shows a focus ring. Dialogs take focus when they open, keep it while open, close on Escape, and hand focus back to the button that opened them.
+- **Automated rules** (axe-core, WCAG 2 A and AA, 2.1, 2.2 and best practices) on seven states: the landing, a finished run, a team page, the reader, "how it works", the own-key form, and a phone-sized window. No violations remain.
+- **Keyboard.** Every control is reached with Tab, in this order: the header links, the tour and test-run buttons, the request menu, the view controls, the side panel, the room buttons. Each shows a focus ring. Dialogs take focus when they open, keep it while open, close on Escape, and hand focus back to the button that opened them.
 - **Contrast.** Every piece of text was measured against what is behind it. The lowest is 4.6 to 1, for the grey secondary text on the page background; the minimum for text this size is 4.5.
 - **Target size.** No button, link or field is smaller than 24 by 24 CSS pixels.
 - **Narrow screens.** At 320 pixels wide nothing scrolls sideways.

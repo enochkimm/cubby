@@ -46,7 +46,9 @@ export function RunCard({ company, state, paused, problems, colourOf, onLook, ch
                 ? `Team ${position} of ${teams.length}`
                 : teams.every((step) => step.progress === 'done')
                   ? 'Wrapping up'
-                  : 'Starting'}
+                  : teams.some((step) => step.progress === 'done')
+                    ? 'Work saved'
+                    : 'Starting'}
       </p>
       <h1>{now}</h1>
       {/* Read out when it changes, for visitors who cannot see the office. */}
