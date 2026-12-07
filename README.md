@@ -2,13 +2,13 @@
 
 **[See it running: enochkimm.github.io/cubby](https://enochkimm.github.io/cubby/)**
 
-![The cubby office during a run: six rooms, one per team, with small white figures in team-coloured caps gathering on a rug and working at their desks](docs/office.gif)
+![The cubby office during a run: six rooms, one per team. The coordinator carries a finished piece of work down the corridor from Strategy to Design, and a sign over Writing says it is up next](docs/office.gif)
 
-A small company of AI teams. You describe a company in one file (its teams, who is on them, its house rules) and cubby runs it: teams take a request written in plain words, split the work, check each other's work, and hand the result to the next team.
+A small company of AI teams. You describe a company in one file and cubby runs it: a front desk takes a request written in plain words and sends it round the teams, each team splits the work and checks its own, the front desk grades what comes back, and the result is handed to the next team.
 
 The website replays recorded runs in a 3D office built from the company file. It is a static site: visitors never trigger a model call, and it needs no server and no key.
 
-> **Status.** The engine, a terminal demo and the office are here. The run on the site is a scripted demo and says so; recordings of real model runs are the next step. Real runs are covered by tests that use a stand-in for the model; they have not yet been run against the live API.
+> **Status.** The engine, a terminal demo and the office are here. The run on the site is a scripted demo and says so; recordings of real model runs, with generated images, are the next step. Real runs and the images add-on are covered by tests that use stand-ins for the model and the network. Neither has been run against the live APIs yet.
 
 ## Try it
 
@@ -21,26 +21,26 @@ npm install && npm run demo
 This needs Node 22.18 or newer, and nothing else: no account, no key. The demo's replies are scripted, and it says so on screen and in every file it saves. Everything except the words is the real engine: it reads the request, runs each team in order, checks the house rules and the cost caps, asks for approval, and saves the work.
 
 ```text
-  1  Player Research
-     Mara        lead     split the work
-     Ito         member   finished a piece, 68 words
-     Pell        member   finished a piece, 75 words
-     Mara        lead     wrote the draft, 94 words
+  4  Writing
+     Pell        lead     wrote the draft, 68 words
      house rule  broken by the draft, so it goes back to the lead
-                 Has 1 source link and needs at least 2.
-     Quill       checker  asked for 2 changes
-     Mara        lead     revised the draft, 150 words
-     saved       work/research/2026-12-06-what-players-enjoy-about-short-cosy-puzzle-games.md
-     handed to   Design
+                 Uses "addictive", which is not allowed.
+     Ines        checker  asked for 2 changes
+     Pell        lead     revised the draft, 68 words
+     Noor        desk     graded it: redo, sent back once
+     Pell        lead     reworked it, 74 words
+     saved       work/writing/2026-12-06-announcing-the-sorting-room.md
+     handed to   Operations  by Noor
 ```
 
 ## Run it for real
 
 1. Copy `.env.example` to `.env` and put your Anthropic API key after `ANTHROPIC_API_KEY=`. The file is ignored by git.
-2. Give a request that names teams in order:
+2. Give it a request. Name teams to choose who works on it and in what order, or name none and it goes round every team:
 
 ```sh
 npm run cubby -- run "Research looks into what players enjoy about short puzzle games, then design makes a one-page concept"
+npm run cubby -- run "Is a short puzzle game about a lighthouse worth making?"
 ```
 
 cubby shows how it read the request and the most the job can spend, and starts only when you say yes. The defaults are deliberately low: the cheapest current model, at most $0.25 per job and $5 per month.
@@ -50,66 +50,99 @@ npm run cubby -- costs        # this month's spending against the caps
 npm run cubby -- approvals    # what teams have asked a person to approve
 ```
 
+### Images (optional)
+
+The Design team's visual designer writes a brief for any picture the work needs. With no more set up than above, the brief stays in the work as text. To have briefs turned into pictures, put a [Higgsfield](https://higgsfield.ai) API key in `.env` as `HF_CREDENTIALS=key-id:key-secret`. Then, in a real run:
+
+- each picture is checked against the per-job and monthly caps before it is made, and skipped if it would not fit;
+- at most two pictures are made for one piece of work;
+- the picture is downloaded and saved beside the work. Nothing saved links back to where it was generated.
+
+The API does not report what a picture cost, so cubby counts each at an expected price: $0.10 unless you set `CUBBY_IMAGE_USD`. Check that figure against Higgsfield's pricing for the quality and size in use (medium, 1k) before relying on the caps for images.
+
 ## Define your own company
 
 A company is one TypeScript file. Copy [`examples/game-studio/company.ts`](examples/game-studio/company.ts), change it, and point cubby at it with `--company path/to/company.ts`.
+
+A name and a line about the company are enough. That gives it the six standard teams, their rules, and the default route:
 
 ```ts
 import { defineCompany } from '#cubby';
 
 export default defineCompany({
   name: 'Quiet Kettle Games',
+  about: 'A small studio that makes short, calm puzzle games. It writes plainly and never oversells.',
+  bannedWords: ['addictive', 'guaranteed'],
+});
+```
+
+| Team | Members | What it does |
+| --- | --- | --- |
+| Front Desk | Noor | Routes every request, grades each finished piece, writes the owner's summary. Does none of the teams' work. |
+| Research | Mara, Kofi, Quill | Finds out what is true. Every claim gets a link and a word on how strong the evidence is. |
+| Strategy | Bram, Anouk, Elke | Turns findings into a plan that ends in a call: go, maybe or no. |
+| Design | Sunniva, Ito, Odile | Describes what things look like, and writes the brief for any image. |
+| Writing | Pell, Ines | Drafts the words. Never sends or publishes. |
+| Operations | Tomas, Yuki, Halima | Turns plans into steps. Anything that spends or contacts someone waits for approval. |
+
+On every team the first member listed is the lead and the last is the checker. Rename, reword, restaff or drop any team, or write your own from scratch:
+
+```ts
+import { defineCompany, standardTeams } from '#cubby';
+
+export default defineCompany({
+  name: 'Quiet Kettle Games',
   about: 'A small studio that makes short, calm puzzle games.',
-  teams: [
-    {
-      id: 'research',
-      name: 'Player Research',
-      does: 'Finds out what players enjoy, and says how sure it is.',
+  teams: standardTeams({
+    research: { name: 'Player Research', does: 'Finds out what players enjoy, and says how sure it is.' },
+    writing: {
       members: [
-        { name: 'Mara', role: 'lead', focus: 'Short, honest summaries.' },
-        { name: 'Ito', role: 'member', focus: 'Genres and comparable games.' },
-        { name: 'Quill', role: 'checker', focus: 'Whether every claim has a source.' },
+        { name: 'Pell', title: 'Writer', personality: 'Conversational. Short sentences, no jargon.' },
+        { name: 'Ines', title: 'Editor', personality: 'Blunt but kind. Cuts anything that cannot be backed up.' },
       ],
     },
-    // more teams
-  ],
-  rules: [
-    { kind: 'banned-words', words: ['addictive'], why: 'We never sell our games as compulsive.' },
-    { kind: 'required-sources', atLeast: 2, teams: ['research'], why: 'A reader has to be able to check it.' },
-    { kind: 'guideline', text: 'Never promise a release date.' },
-  ],
+    operations: false,
+  }),
+  rules: [{ kind: 'guideline', text: 'Never promise a release date.' }],
   budget: { perJobUsd: 0.25, perMonthUsd: 5 },
 });
 ```
 
-Each team needs one lead, one checker, and at least one other member. A mistake in the file is reported in plain words, all problems at once.
+A team can be any size from one person up. A mistake in the file is reported in plain words, all problems at once.
 
 ## How it behaves
 
-**Requests.** A request names teams in the order they should work: "Research looks into X, then design makes a concept." Team names are often everyday words, so a name counts as naming the team only at the start of a sentence, after a word like "then", after a hand-off phrase like "hand it to", or when followed by "team". Reading a request uses no model call, and the reading is shown before anything runs.
+**Requests.** A request that names teams follows the order it names: "Research looks into X, then design makes a concept." Team names are often everyday words, so a name counts as naming the team only at the start of a sentence, after a word like "then", after a hand-off phrase like "hand it to", or when followed by "team". A request that names no team follows the company's default route: Research, then Strategy, then Design and Writing from the same hand-off, then Operations. Reading a request uses no model call, and the reading is shown before anything runs.
 
-**Teams.** The lead splits the work, each teammate does a piece, the lead writes the draft, the checker reviews it, and the lead revises. The order is fixed in code, so a team cannot loop.
+**Teams.** The lead splits the work, each teammate does a piece, the lead writes the draft, the checker reviews it, and the lead revises. A team of two skips the split, and a team of one works alone. The order is fixed in code, so a team cannot loop.
 
-**House rules.** `banned-words` and `required-sources` are checked in code, not just mentioned in a prompt. A draft that breaks one goes back to the lead whatever the checker said. If the revision still breaks it, the work is saved, marked blocked, and not handed to the next team. `required-sources` proves that links were given, not that they are true. A `guideline` is told to the team and the checker but cannot be verified by code.
+**The front desk.** After a team's checker is done, the coordinator grades the work against the same four questions every time: does it answer the request, is it specific, are its claims sourced, does it follow the house rules. Weak work goes back to the lead once, with the fixes wanted. When the job ends the coordinator writes a short summary for the owner. Routing itself is done in code, not by a model.
 
-**Cost caps.** Before each model call, its worst-case cost is checked against the per-job and monthly caps. A call that could pass either is not made, and the job stops with the finished work kept. Every call is logged to `costs.jsonl`.
+**House rules.** Banned words, required sources and required phrases are checked in code, not just mentioned in a prompt. A draft that breaks one goes back to the lead whatever the checker said. If the revision still breaks it, the work is saved, marked blocked, and not handed to the next team. Out of the box, Research must give at least two links and Strategy must end with a line that starts `Call:`. Required sources proves that links were given, not that they are true. A `guideline` is told to the team and the checker but cannot be verified by code.
+
+**Cost caps.** Before each model call, its worst-case cost is checked against the per-job and monthly caps. A call that could pass either is not made, and the job stops with the finished work kept. Images are checked the same way. Every call and every image is logged to `costs.jsonl`.
 
 **Approvals.** A real job does not start until a person approves the spend. Teams have no tools that reach outside the system; when their work calls for buying or sending something, they ask, and the request waits for a person. cubby records the decision and leaves carrying it out to you.
 
-**Files.** Everything a team produces is a plain file under `workspace/`, which git ignores: the work as Markdown, a record of each job, the cost log, and the approvals.
+**Files.** Everything a team produces is a plain file under `workspace/`, which git ignores: the work as Markdown with any pictures beside it, a record of each job, the cost log, and the approvals.
 
 ## Where things are
 
 | To see | Open |
 | --- | --- |
+| the six standard teams | [`src/company/template.ts`](src/company/template.ts) |
 | how a request is read into steps | [`src/request/read.ts`](src/request/read.ts) |
 | how a team runs | [`src/team/run.ts`](src/team/run.ts) |
+| how the front desk grades and summarises | [`src/job/coordinator.ts`](src/job/coordinator.ts) |
 | what a team is told | [`src/team/prompts.ts`](src/team/prompts.ts) |
 | where a house rule is enforced | [`src/rules/check.ts`](src/rules/check.ts) |
 | how work is handed from team to team | [`src/job/run.ts`](src/job/run.ts) |
 | where the cost caps are checked | [`src/cost/meter.ts`](src/cost/meter.ts) |
 | the approval gate | [`src/approvals/gate.ts`](src/approvals/gate.ts) |
 | the only place a real model is called | [`src/model/anthropic.ts`](src/model/anthropic.ts) |
+| the only place an image is requested | [`src/images/higgsfield.ts`](src/images/higgsfield.ts) |
+
+[`docs/architecture.md`](docs/architecture.md) has one diagram of how these fit together.
 
 ## The website
 
@@ -119,7 +152,14 @@ npm run build    # the static site, in dist/site
 npm run record   # re-record the scripted demo the site replays
 ```
 
-The site replays files in `site/public/runs/`. `npm run record -- --real --yes` records each example's preset requests (`examples/<name>/requests.ts`) with a real model, once, within the company's cost caps; the recordings are committed and that is what visitors see. Nothing on the site can start a model call.
+The site replays files in `site/public/runs/`. Each room is furnished for the kind of team in it, each member has a face of their own, and the coordinator carries every hand-off down the corridor. A visitor can also run a request on their own Anthropic key: that happens in their browser, the key goes only to Anthropic's API, and it is never stored.
+
+```sh
+npm run record -- --real --yes               # record each preset request with a real model
+npm run record -- --real --yes --images 4    # the same, and make at most 4 images
+```
+
+Real recordings are made by hand, within the company's cost caps, and committed; that is what visitors see. A key in `.env` is not enough to make images: the number allowed has to be given each time. Pictures are copied into `site/public/runs/<recording>/`, so the site serves its own files. Nothing on the site can start a model call on anyone's money but the visitor's own.
 
 It deploys to GitHub Pages from `.github/workflows/site.yml`, and only when files the site is built from change. Work the teams save goes to `workspace/`, which git ignores, so saving work never causes a deployment.
 
@@ -130,7 +170,7 @@ npm run check    # lint, typecheck and tests
 npm run build    # the static site
 ```
 
-The code is strict TypeScript. Node runs the engine directly, so only the site has a build step. Tests use stand-ins for the model and never touch the network.
+The code is strict TypeScript. Node runs the engine directly, so only the site has a build step. Tests use stand-ins for the model and for the image service, and never touch the network.
 
 ## License
 
