@@ -27,7 +27,12 @@ export function Office({ company, state, selectedTeam, onSelectTeam }: Props) {
   useEffect(() => {
     if (!canvas.current) return;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const office = new OfficeScene(canvas.current, floor, { still, onSelectTeam: (team) => select.current(team) });
+    // In a wide window the heading, the side panel and the room bar float over the office,
+    // and the view is framed in the space between them. In a narrow one they sit below it.
+    // The width here matches the breakpoint in styles.css.
+    const freeArea = () =>
+      window.matchMedia('(max-width: 1100px)').matches ? { left: -0.94, right: 0.94, bottom: -0.92, top: 0.74 } : { left: -0.97, right: 0.52, bottom: -0.78, top: 0.6 };
+    const office = new OfficeScene(canvas.current, floor, { name: company.name, still, freeArea, onSelectTeam: (team) => select.current(team) });
     scene.current = office;
 
     const onResize = () => office.resize();
@@ -37,7 +42,7 @@ export function Office({ company, state, selectedTeam, onSelectTeam }: Props) {
       office.dispose();
       scene.current = null;
     };
-  }, [floor]);
+  }, [floor, company.name]);
 
   useEffect(() => scene.current?.setState(state), [state]);
   useEffect(() => scene.current?.focus(selectedTeam), [selectedTeam]);

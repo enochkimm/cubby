@@ -55,7 +55,8 @@ const DARK = new THREE.MeshBasicMaterial({ color: '#2a2422' });
 
 /**
  * Builds one figure, about a metre tall, facing +z and standing on y = 0.
- * The parts that move are named so the scene can animate them: "arm-left" and "arm-right".
+ * The parts that move are named so the scene can animate them: "arm-left", "arm-right" and
+ * "eyes" (which is squashed flat for a moment to blink).
  */
 export function buildCharacter(name: string, teamColour: string): THREE.Group {
   const look = lookFor(name);
@@ -100,16 +101,23 @@ function face(look: Look): THREE.Group {
   const eyeHeight = 0.46;
   const surface = bodyRadiusAt(eyeHeight - 0.06);
 
+  // The eyes sit in a group of their own at eye height, so scaling it in y closes them.
+  const eyes = new THREE.Group();
+  eyes.name = 'eyes';
+  eyes.position.y = eyeHeight;
+  group.add(eyes);
+
   for (const side of [-1, 1]) {
     const eye = new THREE.Mesh(new THREE.SphereGeometry(0.034, 12, 10), DARK);
-    eye.position.set(side * 0.105, eyeHeight, surface - 0.012);
+    eye.position.set(side * 0.105, 0, surface - 0.012);
     const glint = new THREE.Mesh(new THREE.SphereGeometry(0.011, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffffff' }));
-    glint.position.set(side * 0.105 + 0.012, eyeHeight + 0.013, surface + 0.018);
+    glint.position.set(side * 0.105 + 0.012, 0.013, surface + 0.018);
+    eyes.add(eye, glint);
 
     const cheek = new THREE.Mesh(new THREE.CircleGeometry(0.042, 16), new THREE.MeshBasicMaterial({ color: look.cheeks, transparent: true, opacity: 0.5 }));
     cheek.position.set(side * 0.2, eyeHeight - 0.075, surface - 0.03);
     cheek.rotation.y = side * 0.55;
-    group.add(eye, glint, cheek);
+    group.add(cheek);
 
     if (look.extra === 'glasses') {
       const rim = new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.009, 8, 22), DARK);

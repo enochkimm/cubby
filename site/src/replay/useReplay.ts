@@ -7,16 +7,19 @@ import type { OfficeState } from './state.ts';
 function pause(event: Stamped): number {
   switch (event.type) {
     case 'speaking':
-      return 1300;
+      // Planning and reviewing involve a walk across the room, so they are given longer.
+      return event.phase === 'plan' ? 3200 : event.phase === 'review' ? 2600 : 1500;
     case 'spoke':
     case 'reviewed':
       return 500;
+    case 'work-saved':
+      return 1900;
     case 'rule-broken':
     case 'approval-asked':
-    case 'work-saved':
-      return 1100;
-    case 'step-started':
+      return 1200;
     case 'handed-off':
+      return 1600;
+    case 'step-started':
       return 900;
     default:
       return 80;

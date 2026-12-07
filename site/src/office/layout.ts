@@ -20,56 +20,56 @@ export interface Room {
   desks: Desk[];
   /** Index into the team colours, so a team keeps its colour everywhere on the site. */
   colour: number;
+  /** 0 is the row furthest from the default view. */
+  row: number;
 }
 
 export interface Floor {
   rooms: Room[];
+  rows: number;
   width: number;
   depth: number;
 }
 
 const ROOM_DEPTH = 4.6;
-/** Rooms nearly touch, like compartments in a shelf. */
+/** Rooms in a row nearly touch, like compartments in a shelf. */
 const GAP = 0.4;
+/** Rows are a corridor apart, which is also where each room's name is painted. */
+export const CORRIDOR = 2.3;
 const DESK_SPACING = 1.55;
-const MIN_ROOM_WIDTH = 4.4;
+const MIN_ROOM_WIDTH = 4.6;
 
 /**
  * Lays out the office from the company file: one room per team, one desk per member.
- * Up to three teams share a row, and a room is as wide as its team needs, so a different
- * company gives a different office.
+ * Up to three teams share a row. A room is as wide as its team needs, and narrower rows are
+ * stretched to line up with the widest, so a different company gives a different office.
  *
  * The lead works at the back in the middle with teammates either side. The checker stands
  * apart, at the front on the right, turned towards the others.
  */
 export function layoutOffice(company: Company): Floor {
   const perRow = 3;
+  const rows: Team[][] = [];
+  for (let start = 0; start < company.teams.length; start += perRow) rows.push(company.teams.slice(start, start + perRow));
+
+  const widthFor = (team: Team) => Math.max(MIN_ROOM_WIDTH, (team.members.length - 2) * DESK_SPACING + 3);
+  const rowWidth = (row: Team[]) => row.reduce((sum, team) => sum + widthFor(team), 0) + GAP * (row.length - 1);
+  const floorWidth = Math.max(...rows.map(rowWidth));
+  const depth = rows.length * ROOM_DEPTH + (rows.length - 1) * CORRIDOR;
+
   const rooms: Room[] = [];
-  let z = 0;
-  let floorWidth = 0;
-
-  for (let start = 0; start < company.teams.length; start += perRow) {
-    const row = company.teams.slice(start, start + perRow);
-    const widths = row.map((team) => Math.max(MIN_ROOM_WIDTH, (team.members.length - 2) * DESK_SPACING + 2.7));
-    const rowWidth = widths.reduce((sum, w) => sum + w, 0) + GAP * (row.length - 1);
-    floorWidth = Math.max(floorWidth, rowWidth);
-
-    let x = -rowWidth / 2;
-    row.forEach((team, i) => {
-      const width = widths[i] ?? MIN_ROOM_WIDTH;
-      rooms.push({ team, x: x + width / 2, z, width, depth: ROOM_DEPTH, desks: desksFor(team, x + width / 2, z, width), colour: (start + i) % 6 });
+  rows.forEach((row, rowIndex) => {
+    const stretch = (floorWidth - rowWidth(row)) / row.length;
+    // Rows are centred on the origin so the camera can orbit the middle of the office.
+    const z = -depth / 2 + ROOM_DEPTH / 2 + rowIndex * (ROOM_DEPTH + CORRIDOR);
+    let x = -floorWidth / 2;
+    for (const team of row) {
+      const width = widthFor(team) + stretch;
+      rooms.push({ team, x: x + width / 2, z, width, depth: ROOM_DEPTH, desks: desksFor(team, x + width / 2, z, width), colour: rooms.length % 6, row: rowIndex });
       x += width + GAP;
-    });
-    z += ROOM_DEPTH + GAP;
-  }
-
-  // Centre the rows on the origin so the camera can orbit the middle of the office.
-  const depth = z - GAP;
-  for (const room of rooms) {
-    room.z -= depth / 2 - ROOM_DEPTH / 2;
-    for (const desk of room.desks) desk.z -= depth / 2 - ROOM_DEPTH / 2;
-  }
-  return { rooms, width: floorWidth, depth };
+    }
+  });
+  return { rooms, rows: rows.length, width: floorWidth, depth };
 }
 
 function desksFor(team: Team, cx: number, cz: number, width: number): Desk[] {
