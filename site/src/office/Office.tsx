@@ -11,7 +11,10 @@ interface Props {
   onSelectTeam: (team: string | null) => void;
 }
 
-/** The 3D office as a React component: it owns the canvas and keeps the scene up to date. */
+/**
+ * The 3D office as a React component: it owns the canvas, keeps the scene up to date, and
+ * offers buttons for everything a drag can do, so the view also works from a keyboard.
+ */
 export function Office({ company, state, selectedTeam, onSelectTeam }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<OfficeScene | null>(null);
@@ -41,7 +44,21 @@ export function Office({ company, state, selectedTeam, onSelectTeam }: Props) {
 
   return (
     <div className="office">
-      <canvas ref={canvas} aria-label={`The ${company.name} office: ${company.teams.length} rooms, one per team. Drag to rotate, click a room to look closer.`} />
+      <canvas ref={canvas} aria-label={`The ${company.name} office: ${company.teams.length} rooms, one per team. Drag to look around, click a room to look closer.`} />
+      <div className="view">
+        <div className="view-buttons">
+          <button type="button" aria-label="Turn the view left" onClick={() => scene.current?.turn(-1)}>
+            ‹
+          </button>
+          <button type="button" onClick={() => scene.current?.focus(selectedTeam)}>
+            Reset view
+          </button>
+          <button type="button" aria-label="Turn the view right" onClick={() => scene.current?.turn(1)}>
+            ›
+          </button>
+        </div>
+        <p>Drag to look around</p>
+      </div>
     </div>
   );
 }
