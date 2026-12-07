@@ -109,8 +109,11 @@ export function buildRoom(scene: THREE.Scene, room: Room, wallHeight: number): R
   const greenery = plant();
   greenery.position.set(left + 0.38, 0.05, front - 0.4);
   const { side, corner, edge, shades } = furnish(room.team.kind, room.colour, colour);
+  // The piece against the left wall is the one that says what the team does, so it is made
+  // large enough to pick out from across the office.
   side.rotation.y = Math.PI / 2;
-  side.position.set(left + 0.4, 0.05, room.z + 0.7);
+  side.scale.setScalar(1.22);
+  side.position.set(left + 0.46, 0.05, room.z + 0.75);
   corner.position.set(right - 0.52, 0.05, back + 0.45);
   scene.add(lamp, greenery, side, corner);
   if (edge) {
@@ -192,8 +195,8 @@ function floorLabel(name: string): { mesh: THREE.Mesh; setCaption: (caption: str
     // Hair spaces between letters give wide tracking in every browser.
     context.font = '600 74px Georgia, "Iowan Old Style", serif';
     context.fillText([...name.toUpperCase()].join('  '), 512, 110);
-    context.font = 'italic 50px Georgia, "Iowan Old Style", serif';
-    context.globalAlpha = 0.62;
+    context.font = 'italic 46px Georgia, "Iowan Old Style", serif';
+    context.globalAlpha = 0.7;
     context.fillText(caption, 512, 190);
     context.globalAlpha = 1;
     texture.needsUpdate = true;

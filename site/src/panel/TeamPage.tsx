@@ -2,6 +2,7 @@ import { positionOf } from '../../../src/company/roles.ts';
 import type { Team } from '../../../src/company/types.ts';
 import { describeRules } from '../../../src/rules/check.ts';
 import type { OfficeState } from '../replay/state.ts';
+import { PURPOSE } from '../tour/stops.ts';
 import { Face, WorkCards } from './parts.tsx';
 import type { Directory } from './parts.tsx';
 
@@ -15,8 +16,9 @@ interface Props {
 const POSITION = { lead: 'Lead', checker: 'Checker', member: '' } as const;
 
 /**
- * One team's page: what it is for, who is on it, the house rules it works under, and what it
- * has made and spent in the run on screen.
+ * One team's page. What shows at once is short: what the team is for, who is on it, and what
+ * it has made in the run on screen. The longer description, how each member writes, and the
+ * house rules are folded away under "More about this team".
  */
 export function TeamPage({ team, state, directory, onOpen }: Props) {
   const { company } = directory;
@@ -26,12 +28,17 @@ export function TeamPage({ team, state, directory, onOpen }: Props) {
   const rules = describeRules(team.id, company.rules);
   const coordinates = team.kind === 'front-desk';
 
+  const purpose = team.kind && team.kind !== 'front-desk' ? PURPOSE[team.kind] : team.kind === 'front-desk' ? 'Routes every request, grades every piece, writes the summary.' : team.does;
+
   return (
     <>
       <h2 className="team-name" style={{ borderColor: colour }}>
         {team.name}
       </h2>
-      <p className="quiet">{team.does}</p>
+      <p className="kind">
+        {team.members.length} AI {team.members.length === 1 ? 'agent' : 'agents'}
+      </p>
+      <p>{purpose}</p>
 
       <ul className="people">
         {team.members.map((member) => {
@@ -40,37 +47,15 @@ export function TeamPage({ team, state, directory, onOpen }: Props) {
             <li key={member.name}>
               <Face src={directory.faceOf(team.id, member.name)} colour={colour} size="large" />
               <div>
-                <b>{member.name}</b> <span className="role">{member.title}</span>
+                <b>{member.name}</b>
                 {position && <span className="chip">{position}</span>}
                 {member.makesImages && <span className="chip">Images</span>}
-                <p>{member.personality}</p>
+                <p>{member.title}</p>
               </div>
             </li>
           );
         })}
       </ul>
-
-      <h3>How it works</h3>
-      <p className="fine">
-        {coordinates
-          ? 'Reads every request, sends it round the teams, grades each finished piece against the same four questions, sends weak work back once, and writes the summary. It does none of the teams’ work.'
-          : team.members.length > 2
-            ? 'The lead splits the work, each teammate does a piece, the lead writes it up, the checker reviews it, and the lead revises.'
-            : team.members.length === 2
-              ? 'The lead writes, the checker reviews, and the lead revises.'
-              : 'One person does the work, and revises it if it breaks a house rule.'}
-      </p>
-
-      {rules.length > 0 && (
-        <>
-          <h3>House rules</h3>
-          <ul className="rules">
-            {rules.map((rule) => (
-              <li key={rule}>{rule}</li>
-            ))}
-          </ul>
-        </>
-      )}
 
       <h3>Work in this run</h3>
       {work.length > 0 ? <WorkCards work={work} directory={directory} showTeam={false} onOpen={onOpen} /> : <p className="quiet">Nothing yet.</p>}
@@ -79,6 +64,40 @@ export function TeamPage({ team, state, directory, onOpen }: Props) {
           {spent.calls} {spent.calls === 1 ? 'call' : 'calls'} so far, ${spent.usd.toFixed(4)}.
         </p>
       )}
+
+      {/* The detail is here for anyone who wants it, and out of the way of everyone who does not. */}
+      <details className="more">
+        <summary>More about this team</summary>
+        <p>{team.does}</p>
+        <h3>How each one writes</h3>
+        <ul className="rules">
+          {team.members.map((member) => (
+            <li key={member.name}>
+              <b>{member.name}.</b> {member.personality}
+            </li>
+          ))}
+        </ul>
+        <h3>How it works</h3>
+        <p>
+          {coordinates
+            ? 'Reads every request, sends it round the teams, grades each finished piece against the same four questions, sends weak work back once, and writes the summary. It does none of the teams\u2019 work.'
+            : team.members.length > 2
+              ? 'The lead splits the work, each teammate does a piece, the lead writes it up, the checker reviews it, and the lead revises.'
+              : team.members.length === 2
+                ? 'The lead writes, the checker reviews, and the lead revises.'
+                : 'One agent does the work, and revises it if it breaks a house rule.'}
+        </p>
+        {rules.length > 0 && (
+          <>
+            <h3>House rules</h3>
+            <ul className="rules">
+              {rules.map((rule) => (
+                <li key={rule}>{rule}</li>
+              ))}
+            </ul>
+          </>
+        )}
+      </details>
     </>
   );
 }

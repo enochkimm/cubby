@@ -4,6 +4,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import type { OfficeState } from '../replay/state.ts';
 import { SLAB } from '../theme.ts';
 import { Cast } from './cast.ts';
+import { captionFor } from './caption.ts';
 import { Cat } from './cat.ts';
 import { Courier } from './courier.ts';
 import { bench, nameSign } from './decor.ts';
@@ -118,6 +119,7 @@ export class OfficeScene {
       }
     }
 
+    this.addCorridors();
     const front = floor.depth / 2;
     this.cat = new Cat(new THREE.Vector3(-floor.width / 2 + 1, 0.01, front + APRON - 0.45), new THREE.Vector3(floor.width / 2 - 1.2, 0.01, front + APRON - 0.45));
     this.scene.add(this.cat.group);
@@ -168,12 +170,13 @@ export class OfficeScene {
     this.state = state;
 
     for (const parts of this.rooms.values()) {
-      const count = state.work.filter((work) => work.team === parts.room.team.id).length;
+      const titles = state.work.filter((work) => work.team === parts.room.team.id).map((work) => work.title);
+      const count = titles.length;
       if (count === parts.workCount) continue;
       const saved = count > parts.workCount;
       parts.workCount = count;
       parts.setCards(count);
-      parts.setCaption(count === 0 ? 'No work yet' : count === 1 ? '1 piece of work' : `${count} pieces of work`);
+      parts.setCaption(captionFor(titles));
       if (saved && !this.still) {
         this.cast.celebrate(parts.room.team.id);
         this.effects.confetti(new THREE.Vector3(parts.room.x - 0.2, 1.6, parts.room.z + 0.6), parts.colour);
@@ -193,6 +196,8 @@ export class OfficeScene {
 
   /** Frames one team's room, or the whole office, clear of the panels that float over the view. */
   focus(team: string | null): void {
+    this.cast.watch(team);
+    this.courier?.watch(team);
     this.focused = team;
     const room = team ? this.rooms.get(team)?.room : undefined;
     const half = new THREE.Vector3(this.floor.width / 2 + 0.6, 0, this.floor.depth / 2);
@@ -327,6 +332,31 @@ export class OfficeScene {
     const greenery = plant(true);
     greenery.position.set(-this.floor.width / 2 - 0.55, 0, front + 1.6);
     this.scene.add(sign, seat, greenery);
+  }
+
+  /**
+   * Makes each corridor a place of its own: a runner down its middle, where the coordinator
+   * walks, and a plant at the end that no doorway opens onto.
+   */
+  private addCorridors(): void {
+    const runner = new THREE.MeshStandardMaterial({ color: '#e4dccb', roughness: 1 });
+    const edge = new THREE.MeshStandardMaterial({ color: '#cfc4ae', roughness: 1 });
+    // The last walkway is the open floor at the front, which has its own furniture.
+    for (const z of this.floor.lanes.slice(0, -1)) {
+      const length = this.floor.width - 0.9;
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(length, 0.012, 0.95), runner);
+      strip.position.set(0, 0.056, z);
+      strip.receiveShadow = true;
+      this.scene.add(strip);
+      for (const side of [-1, 1]) {
+        const line = new THREE.Mesh(new THREE.BoxGeometry(length, 0.014, 0.05), edge);
+        line.position.set(0, 0.057, z + side * 0.38);
+        this.scene.add(line);
+      }
+      const greenery = plant(true);
+      greenery.position.set(this.floor.width / 2 - 0.3, 0.05, z - 0.72);
+      this.scene.add(greenery);
+    }
   }
 
   private readonly onPointerDown = (event: PointerEvent): void => {

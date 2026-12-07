@@ -1,0 +1,96 @@
+import type { ReactNode } from 'react';
+import type { Company } from '../../src/company/types.ts';
+import { flowOf, nowLine, teamSteps } from './replay/narrate.ts';
+import type { FlowStep, Progress } from './replay/narrate.ts';
+import type { OfficeState } from './replay/state.ts';
+
+interface Props {
+  company: Company;
+  state: OfficeState;
+  /** True when a replay is being held part-way. */
+  paused: boolean;
+  /** Anything that went wrong, in words a visitor can act on. */
+  problems: string[];
+  colourOf: (team: string) => string;
+  /** Looks at the room a step happens in. */
+  onLook: (team: string) => void;
+  /** The cost line and the buttons, which differ between a replay and a live run. */
+  children: ReactNode;
+}
+
+const STATE_WORD: Record<Progress, string> = { done: 'done', blocked: 'blocked', now: 'now', next: 'up next', later: '' };
+
+/**
+ * The card for a run in progress. It tells the run as a story a visitor can follow without
+ * knowing anything about the project: one sentence for what is happening this second, and
+ * under it every step of the job from the request to the summary, with the one it is on
+ * opened up to show the steps inside the team.
+ */
+export function RunCard({ company, state, paused, problems, colourOf, onLook, children }: Props) {
+  const flow = flowOf(state, company);
+  const teams = flow.filter((step) => step.id === step.team);
+  const position = teams.findIndex((step) => step.progress === 'now') + 1;
+  const now = nowLine(state, company);
+  const graded = company.teams.some((team) => team.kind === 'front-desk');
+
+  return (
+    <section className="intro run" aria-label="This run">
+      <p className="count">
+        {state.status === 'finished'
+          ? 'Finished'
+          : paused
+            ? 'Paused'
+            : state.moment === 'handoff'
+              ? 'Hand-off'
+              : position > 0
+                ? `Team ${position} of ${teams.length}`
+                : teams.every((step) => step.progress === 'done')
+                  ? 'Wrapping up'
+                  : 'Starting'}
+      </p>
+      <h1>{now}</h1>
+      {/* Read out when it changes, for visitors who cannot see the office. */}
+      <p className="sr-only" role="status">
+        {paused ? `Paused. ${now}` : now}
+      </p>
+      {problems.map((problem) => (
+        <p key={problem} className="problem">
+          {problem}
+        </p>
+      ))}
+
+      <ol className="flow" aria-label="The steps of this job">
+        {flow.map((step) => {
+          const team = step.progress === 'now' ? company.teams.find((t) => t.id === step.id) : undefined;
+          const inside = team ? teamSteps(state, team, graded) : undefined;
+          return (
+            <li key={step.id} className={step.progress} aria-current={step.progress === 'now' ? 'step' : undefined}>
+              <Marker step={step} colour={step.id === step.team ? colourOf(step.id) : 'var(--ink)'} />
+              <button type="button" onClick={() => step.team && onLook(step.team)}>
+                {step.label}
+              </button>
+              {STATE_WORD[step.progress] && <small>{STATE_WORD[step.progress]}</small>}
+              {inside && inside.steps.length > 1 && (
+                <ol className="inside" aria-label={`Steps inside ${step.label}`}>
+                  {inside.steps.map((name) => (
+                    <li key={name} aria-current={name === inside.current ? 'step' : undefined}>
+                      {name}
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+
+      {children}
+    </section>
+  );
+}
+
+/** The dot at the start of a step: filled when done, ringed while it is happening, empty before. */
+function Marker({ step, colour }: { step: FlowStep; colour: string }) {
+  const filled = step.progress === 'done' || step.progress === 'now';
+  return <i aria-hidden="true" style={{ borderColor: colour, background: filled ? colour : 'transparent' }} />;
+}

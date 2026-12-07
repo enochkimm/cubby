@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import company from '../examples/game-studio/company.ts';
 import { request, script } from '../examples/game-studio/demo.ts';
+import { captionFor } from '../site/src/office/caption.ts';
 import { faceOf, lookFor, teamLooks } from '../site/src/office/character.ts';
 import { lengthOf, tripTo } from '../site/src/office/paths.ts';
 import { layoutOffice } from '../site/src/office/layout.ts';
@@ -112,6 +113,23 @@ describe('ways into a room', () => {
     const trip = tripTo(nine, from, to);
     expect(Math.max(...trip.points.map((p) => Math.abs(p.x)))).toBeGreaterThan(nine.width / 2);
     expect(lengthOf(trip.points)).toBeGreaterThan(nine.depth / 2);
+  });
+});
+
+describe('the line under a room\'s name', () => {
+  it('says so when the team has saved nothing', () => {
+    expect(captionFor([])).toBe('No work yet');
+  });
+
+  it('shows the latest title, and counts the earlier ones', () => {
+    expect(captionFor(['Launch plan'])).toBe('“Launch plan”');
+    expect(captionFor(['First draft', 'Launch plan', 'Budget'])).toBe('“Budget”  +2');
+  });
+
+  it('shortens a title that would not fit', () => {
+    const caption = captionFor(['What players want from a short cosy puzzle game about sorting mail']);
+    expect(caption.length).toBeLessThanOrEqual(42);
+    expect(caption).toMatch(/^“What players want from a short cosy.*…”$/);
   });
 });
 

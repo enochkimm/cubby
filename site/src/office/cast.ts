@@ -36,6 +36,8 @@ export class Cast {
   private readonly members: Member[] = [];
   private readonly rooms = new Map<string, Room>();
   private still: boolean;
+  /** The team whose room is being looked at closely, if one is. */
+  private watched: string | null = null;
 
   constructor(still: boolean) {
     this.still = still;
@@ -76,6 +78,11 @@ export class Cast {
     this.still = still;
   }
 
+  /** Says which team's room is being looked at closely, so its members wear their names. */
+  watch(team: string | null): void {
+    this.watched = team;
+  }
+
   /** Everyone on a team jumps for a moment. */
   celebrate(team: string): void {
     for (const member of this.members) if (member.team === team) member.joy = 1.5;
@@ -92,6 +99,8 @@ export class Cast {
     for (const member of this.members) {
       const working = state?.activity[member.key]?.kind === 'working';
       const busy = state?.busyTeam === member.team;
+      // Names show for the room being looked at, and for whoever is working wherever they are.
+      member.tag.visible = working || this.watched === member.team;
 
       if (this.still) {
         member.bubble.visible = working;

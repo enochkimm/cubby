@@ -22,7 +22,7 @@ function pause(event: Stamped): number {
       return 1200;
     case 'handed-off':
       // Long enough for the coordinator to carry it most of the way.
-      return 2400;
+      return 3000;
     case 'routed':
       return 1100;
     case 'step-started':

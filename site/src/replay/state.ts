@@ -37,6 +37,18 @@ export interface Handoff {
 export interface OfficeState {
   status: 'waiting' | 'running' | 'finished';
   request: string;
+  /** The teams this job goes through, in order. Teams with the same stage start from the same hand-off. */
+  steps: { team: string; stage: number }[];
+  /**
+   * Whoever is working, or was the last to. It is kept through the short gaps between one
+   * member finishing and the next starting, so the page always has someone to name.
+   */
+  speaker: { team: string; member: string; phase: Phase } | null;
+  /**
+   * Where the job is between its beginning and its end: a team is at work, or finished work
+   * is on its way to the next team. Null before the first team starts and after the last.
+   */
+  moment: 'working' | 'handoff' | null;
   /** The team whose turn it is, if any. Its room is the busy one. */
   busyTeam: string | null;
   /** Teams that go after the busy one in the same stage, working from the same hand-off. */
@@ -60,6 +72,9 @@ export interface OfficeState {
 export const initialState: OfficeState = {
   status: 'waiting',
   request: '',
+  steps: [],
+  speaker: null,
+  moment: null,
   busyTeam: null,
   upNext: [],
   activity: {},
@@ -104,7 +119,7 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
 
   switch (event.type) {
     case 'job-started':
-      return { ...initialState, status: 'running', request: event.request };
+      return { ...initialState, status: 'running', request: event.request, steps: event.steps.map((step) => ({ team: step.team, stage: step.stage })) };
 
     case 'routed':
       return {
@@ -118,10 +133,14 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
       };
 
     case 'step-started':
-      return { ...state, busyTeam: event.team, upNext: event.upNext, activity: {} };
+      return { ...state, busyTeam: event.team, upNext: event.upNext, activity: {}, speaker: null, moment: 'working' };
 
     case 'speaking':
-      return { ...state, activity: { ...state.activity, [memberKey(event.team, event.member)]: { kind: 'working', phase: event.phase } } };
+      return {
+        ...state,
+        speaker: { team: event.team, member: event.member, phase: event.phase },
+        activity: { ...state.activity, [memberKey(event.team, event.member)]: { kind: 'working', phase: event.phase } },
+      };
 
     case 'spoke':
       return {
@@ -205,11 +224,13 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
         busyTeam: null,
         upNext: [],
         activity: {},
+        speaker: null,
+        moment: null,
         result: event.reason ? { status: event.status, reason: event.reason } : { status: event.status },
       };
 
     case 'handed-off':
-      return { ...state, handoffs: [...state.handoffs, { from: event.from, to: event.to, ...(event.by ? { by: event.by } : {}) }] };
+      return { ...state, moment: 'handoff', handoffs: [...state.handoffs, { from: event.from, to: event.to, ...(event.by ? { by: event.by } : {}) }] };
 
     case 'assigned':
       return state;

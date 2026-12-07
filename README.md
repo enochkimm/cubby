@@ -1,6 +1,8 @@
 # cubby
 
-![The cubby office during a run: six rooms, one per team. The coordinator carries a finished piece of work down the corridor from Strategy to Design, and a sign over Writing says it is up next](docs/office.gif)
+**[See it running: hellocubby.vercel.app](https://hellocubby.vercel.app)**
+
+![The cubby office during a run. The view is close on the Strategy team, each agent under a name tag, then pulls back as the coordinator carries their finished work down the corridor to Design](docs/office.gif)
 
 A small company of AI teams. You describe a company in one file and cubby runs it: a front desk takes a request written in plain words and sends it round the teams, each team splits the work and checks its own, the front desk grades what comes back, and the result is handed to the next team.
 
@@ -155,7 +157,13 @@ npm run build    # the static site, in dist/site
 npm run record   # re-record the scripted demo the site replays
 ```
 
-The site replays files in `site/public/runs/`. A first-time visitor is offered a guided tour: the camera goes to each room in the order work reaches it, the coordinator walks the route with a page in hand, and a caption written from the company file says who does what. It moves only when the visitor presses Next, and can be skipped at any stop. After it, a visitor picks a recorded run, plays it, and can pause it. Each room is furnished for the kind of team in it, each member has a face of their own, and the coordinator carries every hand-off down the corridor. "How it works" explains the engine in six steps. A visitor can also run a request on their own Anthropic key: that happens in their browser, the key goes only to Anthropic's API, and it is never stored.
+The site replays files in `site/public/runs/`.
+
+- **It says what it is first.** The welcome and the first stop of the tour say that every figure is an AI agent.
+- **A guided tour** takes the camera to each room in the order work reaches it, while the coordinator walks the route with a page in hand. Each stop is two or three short sentences written from the company file. It moves only on Next and can be skipped at any stop.
+- **A run is told as a story.** One sentence says what is happening this second ("Quill is checking the draft."). Under it is every step of the job, from the request to the summary, with the team that is working opened up to show the steps inside it. The view follows the action from room to room, and pulls back to the whole office when work is carried between them.
+- **Names.** Everyone in the room being looked at wears a name tag, and so does whoever is working.
+- **The rest.** A run can be paused. Each room is furnished for the kind of team in it and each member has a face of their own. "How it works" explains the engine in six steps. A visitor can also run a request on their own Anthropic key: that happens in their browser, the key goes only to Anthropic's API, and it is never stored.
 
 The office can be stopped with a button, and starts still for anyone whose system asks for reduced motion. [`docs/accessibility.md`](docs/accessibility.md) says what was checked and what was not.
 

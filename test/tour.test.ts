@@ -10,28 +10,38 @@ describe('the guided tour', () => {
   it('opens and closes on the whole office, and visits the front desk and then every team in the order work reaches them', () => {
     const tour = tourFor(standard);
     expect(tour.map((stop) => stop.team)).toEqual([null, 'front-desk', 'research', 'strategy', 'design', 'writing', 'operations', null]);
-    expect(tour[0]?.title).toBe('This is Standard Co');
+    expect(tour[0]?.text).toContain('Standard Co has no human staff');
   });
 
-  it('tells the flow in order: where it starts, who receives it first, and who carries it on', () => {
-    const text = (team: string) => tourFor(standard).find((stop) => stop.team === team)?.text ?? '';
-    expect(text('front-desk')).toContain('It starts at the front desk. Noor reads every request');
-    expect(text('research')).toContain('Research receives it first.');
-    expect(text('strategy')).toContain('Noor grades the work from Research, then carries it down the corridor to Strategy.');
-    expect(text('writing')).toContain('Writing starts from the same hand-off as Design, and waits its turn while Design works.');
-    expect(text('operations')).toContain('the work from Design and Writing');
+  it('says in its first words that everyone in the office is an AI agent', () => {
+    const [first] = tourFor(standard);
+    expect(first?.title).toBe('Everyone here is an AI agent');
+    expect(first?.text).toContain('no human staff');
   });
 
-  it('names who does what on a team, by its size', () => {
-    const text = (team: string) => tourFor(standard).find((stop) => stop.team === team)?.text ?? '';
-    expect(text('research')).toContain('Mara splits the work, Kofi does a part, and Quill checks it before it leaves the room.');
-    expect(text('writing')).toContain('Pell writes it and Ines checks it.');
+  it('tells the flow in order: where it starts, who goes first, and who carries it on', () => {
+    const stop = (team: string) => tourFor(standard).find((s) => s.team === team);
+    expect(stop('front-desk')).toMatchObject({ title: 'It starts at the front desk', text: expect.stringContaining('Noor reads your request') });
+    expect(stop('research')).toMatchObject({ title: 'Research goes first', text: 'They find out what is true. Every claim needs a link. Quill checks it before it leaves.' });
+    expect(stop('strategy')).toMatchObject({ title: 'Then Strategy', text: expect.stringContaining('Noor grades the work from Research and carries it here.') });
+    expect(stop('writing')).toMatchObject({ title: 'Writing waits its turn', text: expect.stringContaining('It starts from the same work as Design.') });
+    expect(stop('operations')?.text).toContain('the work from Design and Writing');
+  });
+
+  it('keeps every stop short enough to read at a glance', () => {
+    for (const company of [standard, marketing]) {
+      for (const stop of tourFor(company)) {
+        expect(stop.text.split(/\s+/).length).toBeLessThanOrEqual(34);
+        expect(stop.title.split(/\s+/).length).toBeLessThanOrEqual(7);
+      }
+    }
   });
 
   it('uses a company\'s own team names and people', () => {
     const tour = tourFor(marketing);
-    expect(tour.map((stop) => stop.title).slice(1, -1)).toEqual(['Front Desk', 'Insight', 'Strategy', 'Creative', 'Copy', 'Production']);
-    expect(tour.find((stop) => stop.team === 'writing')?.text).toContain('Imani splits the work, Rafa does a part, and Colette checks it');
+    expect(tour.map((s) => s.team)).toEqual([null, 'front-desk', 'research', 'strategy', 'design', 'writing', 'operations', null]);
+    expect(tour.find((s) => s.team === 'research')?.title).toBe('Insight goes first');
+    expect(tour.find((s) => s.team === 'writing')?.text).toContain('the same work as Creative. They draft the words. They never send anything. Colette checks it before it leaves.');
     expect(tour.at(-1)?.text).toContain('and by Greta');
   });
 
@@ -42,8 +52,8 @@ describe('the guided tour', () => {
     const tour = tourFor(tinyCompany({ teams: [research, design, extra] }));
 
     expect(tour.map((stop) => stop.team)).toEqual([null, 'research', 'design', 'legal', null]);
-    expect(tour.find((stop) => stop.team === 'design')?.text).toContain('Design is next, and starts from what Research finished.');
-    expect(tour.find((stop) => stop.team === 'legal')?.text).toContain('Lou works alone. Reads the small print.');
-    expect(tour.at(-1)?.text).not.toContain('checked twice');
+    expect(tour.find((stop) => stop.team === 'design')?.text).toContain('It starts from what Research finished.');
+    expect(tour.find((stop) => stop.team === 'legal')?.text).toBe('It starts from what Design finished. Reads the small print.');
+    expect(tour.at(-1)?.text).toBe('Every piece is checked by its own team, and every job has a spending cap. Now watch them take a request.');
   });
 });

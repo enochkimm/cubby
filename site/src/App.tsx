@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { JobStatus } from '../../src/events.ts';
 import type { Recording, RecordedWork, RunSummary } from '../../src/recording.ts';
 import { HowItWorks, REPOSITORY } from './HowItWorks.tsx';
 import { RunPicker } from './RunPicker.tsx';
@@ -11,7 +10,8 @@ import { RunPanel } from './panel/RunPanel.tsx';
 import { TeamPage } from './panel/TeamPage.tsx';
 import { directoryFor } from './panel/parts.tsx';
 import { Reader } from './reader/Reader.tsx';
-import type { OfficeState } from './replay/state.ts';
+import { RunCard } from './RunCard.tsx';
+import { roomToWatch } from './replay/narrate.ts';
 import { useReplay } from './replay/useReplay.ts';
 import { TourCard } from './tour/TourCard.tsx';
 import { tourFor } from './tour/stops.ts';
@@ -58,27 +58,9 @@ export function App() {
   return <Site key={recording.summary.id} runs={runs} recording={recording} pick={pick} />;
 }
 
-const ENDINGS: Record<JobStatus, string> = {
-  done: 'The job is done.',
-  blocked: 'Blocked by a house rule.',
-  stopped: 'Stopped at the cost cap.',
-  failed: 'The job could not finish.',
-};
-
 /** A reason for stopping, in words a visitor can act on where the raw one would not help. */
 function explain(reason: string): string {
   return /^401\b/.test(reason) ? `Anthropic did not accept that key. Check it and try again. (${reason})` : reason;
-}
-
-function headlineFor(state: OfficeState, nameOf: (id: string) => string): string {
-  if (state.status === 'waiting') return 'The office is quiet.';
-  if (state.busyTeam) {
-    const next = state.upNext.map(nameOf).join(' and ');
-    return next ? `${nameOf(state.busyTeam)} is working. ${next} is up next.` : `${nameOf(state.busyTeam)} is working.`;
-  }
-  // Between the request arriving and the first team starting, nobody is busy yet.
-  if (state.status === 'running') return 'The request has arrived.';
-  return state.result ? ENDINGS[state.result.status] : 'The job is done.';
 }
 
 const TOUR_SEEN = 'cubby.tour-seen';
@@ -147,16 +129,20 @@ function Site({ runs, recording, pick }: SiteProps) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [tour]);
-  // While the tour runs it chooses the room on show. Choosing a room by hand leaves the tour.
-  const shown = stop ? stop.team : team;
-  const choose = (id: string | null) => {
-    setTour(null);
-    setTeam(id);
-  };
-
   const isLive = mode === 'live';
   const state = isLive ? live.state : replay.state;
   const texts = isLive ? live.work : recording.work;
+
+  // Which room is on show. The tour chooses while it runs. During a run the view follows the
+  // action, room to room, until the visitor chooses a room for themselves.
+  const [follow, setFollow] = useState(true);
+  const following = follow && state.status === 'running';
+  const shown = stop ? stop.team : following ? roomToWatch(state) : team;
+  const choose = (id: string | null) => {
+    setTour(null);
+    setFollow(false);
+    setTeam(id);
+  };
 
   // Everyone's picture, drawn once per company after the page is up.
   const [portraits, setPortraits] = useState<Record<string, string>>({});
@@ -164,7 +150,8 @@ function Site({ runs, recording, pick }: SiteProps) {
   const directory = useMemo(() => directoryFor(company, portraits), [company, portraits]);
   const { colourOf, nameOf } = directory;
 
-  const selected = company.teams.find((t) => t.id === shown);
+  // The side panel turns to a team's page only when the visitor has chosen that team.
+  const selected = stop || following ? undefined : company.teams.find((t) => t.id === team);
   const open = (file: string) => setReading(texts.find((work) => work.file === file) ?? null);
   // Pictures are served from the recording's own folder. A live run in the browser makes none.
   const imageFor = (file: string) => {
@@ -184,11 +171,30 @@ function Site({ runs, recording, pick }: SiteProps) {
 
   const playRecording = () => {
     setMode('replay');
+    setFollow(true);
+    setTeam(null);
     replay.play();
   };
   // Until something has been played, the card introduces the project to a first-time visitor.
   const welcome = !isLive && replay.state.status === 'waiting';
-  const headline = !isLive && replay.paused ? `Paused. ${headlineFor(state, nameOf)}` : headlineFor(state, nameOf);
+  const picker = (
+    <RunPicker
+      runs={runs}
+      current={isLive ? null : summary.id}
+      disabled={live.running}
+      onPick={(id) => {
+        // Choosing a recording leaves a live run, even when it is the recording already loaded.
+        setMode('replay');
+        pick(id);
+      }}
+    />
+  );
+  const ownKey = (
+    <button type="button" onClick={() => setAskingForKey(true)} disabled={live.running}>
+      {live.running ? 'Running…' : 'Use your own key'}
+    </button>
+  );
+  const problems = [state.result?.reason ? explain(state.result.reason) : '', isLive ? (live.problem ?? '') : ''].filter(Boolean);
 
   return (
     <div className="app">
@@ -222,8 +228,8 @@ function Site({ runs, recording, pick }: SiteProps) {
           />
         ) : welcome && !offered ? (
           <section className="intro" aria-label="Welcome">
-            <h1>A small company of AI teams</h1>
-            <p className="lede">Each room is a team. Take a short tour of who does what, or go straight to watching them work.</p>
+            <h1>An agency run by AI agents</h1>
+            <p className="lede">Every figure in this office is an AI agent with one job. Take a short tour, or go straight to watching them work.</p>
             <div className="actions">
               <button type="button" className="primary" onClick={startTour}>
                 Take the tour
@@ -233,44 +239,25 @@ function Site({ runs, recording, pick }: SiteProps) {
               </button>
             </div>
           </section>
+        ) : welcome ? (
+          <section className="intro" aria-label="Welcome">
+            <h1>An agency run by AI agents</h1>
+            <p className="lede">Every figure in this office is an AI agent with one job. Pick a request and watch them work on it.</p>
+            {picker}
+            <div className="actions">
+              <button type="button" className="primary" onClick={playRecording} disabled={live.running}>
+                Play this run
+              </button>
+              {ownKey}
+            </div>
+          </section>
         ) : (
-          <section className="intro" aria-label={welcome ? 'Welcome' : 'This run'}>
-            {welcome ? (
-              <>
-                <h1>A small company of AI teams</h1>
-                <p className="lede">
-                  Each room is a team. Pick a request and watch it go from the front desk, through the teams, to finished work.
-                </p>
-              </>
-            ) : (
-              <>
-                <h1>{headline}</h1>
-                {state.result?.reason && <p className="problem">{explain(state.result.reason)}</p>}
-                {isLive && live.problem && <p className="problem">{live.problem}</p>}
-                <div className="meter" role="img" aria-label={`$${state.costUsd.toFixed(4)} of a $${capUsd.toFixed(2)} cap for this job${simulated}`}>
-                  <span style={{ width: `${Math.min(100, (state.costUsd / capUsd) * 100)}%` }} />
-                </div>
-                <p className="cost">
-                  <b>${state.costUsd.toFixed(4)}</b> of ${capUsd.toFixed(2)} for this job{simulated}
-                </p>
-              </>
-            )}
-            {/* Read out when it changes, for visitors who cannot see the office. */}
-            <p className="sr-only" role="status">
-              {welcome ? '' : headline}
+          <RunCard company={company} state={state} paused={!isLive && replay.paused} problems={problems} colourOf={colourOf} onLook={choose}>
+            <p className="cost">
+              <b>${state.costUsd.toFixed(4)}</b> of ${capUsd.toFixed(2)} for this job{simulated}
             </p>
-
-            <RunPicker
-              runs={runs}
-              current={isLive ? null : summary.id}
-              disabled={live.running}
-              onPick={(id) => {
-                // Choosing a recording leaves a live run, even when it is the recording already loaded.
-                setMode('replay');
-                pick(id);
-              }}
-            />
-
+            {/* Choosing another run would cut this one short, so the menu waits until it is held or over. */}
+            {(state.status === 'finished' || replay.paused) && picker}
             <div className="actions">
               {!isLive && replay.playing ? (
                 <>
@@ -283,27 +270,32 @@ function Site({ runs, recording, pick }: SiteProps) {
                 </>
               ) : (
                 <button type="button" className="primary" onClick={playRecording} disabled={live.running}>
-                  {isLive || replay.state.status === 'waiting' ? 'Play this run' : 'Play again'}
+                  Play again
                 </button>
               )}
-              <button type="button" onClick={() => setAskingForKey(true)} disabled={live.running}>
-                {live.running ? 'Running…' : 'Use your own key'}
-              </button>
+              {state.status === 'running' && (
+                <button type="button" aria-pressed={follow} onClick={() => setFollow(!follow)}>
+                  Follow the action
+                </button>
+              )}
+              {state.status === 'finished' && ownKey}
             </div>
-          </section>
+          </RunCard>
         )}
 
         {/* After the introduction in the page, so a keyboard or a screen reader reaches "play" before the view controls. */}
         <Office company={company} state={state} selectedTeam={shown} escort={stop?.team ?? null} onSelectTeam={choose} />
 
-        {/* It can scroll, so it takes keyboard focus even when it holds nothing to press. */}
-        <aside className="panel" tabIndex={0} aria-label={selected ? `${selected.name} team` : 'This run'}>
-          {selected ? (
-            <TeamPage team={selected} state={state} directory={directory} onOpen={open} />
-          ) : (
-            <RunPanel state={state} directory={directory} request={request} source={source} simulated={simulated !== ''} onOpen={open} />
-          )}
-        </aside>
+        {/* The tour has its own words, so the panel steps aside for it. It can scroll, so it takes keyboard focus even when it holds nothing to press. */}
+        {!stop && (
+          <aside className="panel" tabIndex={0} aria-label={selected ? `${selected.name} team` : 'This run'}>
+            {selected ? (
+              <TeamPage team={selected} state={state} directory={directory} onOpen={open} />
+            ) : (
+              <RunPanel state={state} directory={directory} request={request} source={source} simulated={simulated !== ''} onOpen={open} />
+            )}
+          </aside>
+        )}
 
         <nav className="rooms" aria-label="Rooms">
           <button type="button" aria-pressed={shown === null} onClick={() => choose(null)}>

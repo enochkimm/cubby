@@ -68,6 +68,8 @@ export class Courier {
   private idle = 0;
   /** The room the guided tour has asked them to walk to, if it is running. */
   private escorting: Room | null = null;
+  /** Whether any room is being looked at closely. */
+  private watching = false;
   private still: boolean;
 
   constructor(scene: THREE.Scene, options: CourierOptions) {
@@ -99,6 +101,11 @@ export class Courier {
     this.still = still;
   }
 
+  /** Says whether a room is being looked at closely, in which case the coordinator wears their name. */
+  watch(team: string | null): void {
+    this.watching = team !== null;
+  }
+
   /** Sends the coordinator to a team's room, page in hand, for the guided tour. Null lets them go. */
   escort(team: string | null): void {
     this.escorting = (team && this.rooms.get(team)) || null;
@@ -108,6 +115,9 @@ export class Courier {
     const { actor } = this;
     const activity = state?.activity[actor.key];
     const working = activity?.kind === 'working';
+    // Named whenever they are working or away from their desk, since they are the one figure
+    // who turns up in other teams' rooms.
+    actor.tag.visible = working || this.watching || this.place !== null || !actor.arrived;
 
     if (this.still) {
       // Nobody walks: the coordinator stays at their desk, and the hand-offs are in the activity list.
