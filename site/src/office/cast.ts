@@ -5,7 +5,8 @@ import { memberKey } from '../replay/state.ts';
 import { FLOOR, blink, makeActor, rest, send, setLamp, walk } from './actor.ts';
 import type { Actor, Station } from './actor.ts';
 import { teamLooks } from './character.ts';
-import type { Room } from './layout.ts';
+import { huddleSpots, rugOf, strollArea, visitSpot, wayToSeat } from './layout.ts';
+import type { Point, Room } from './layout.ts';
 
 const STROLL = 1.15;
 const HURRY = 2.6;
@@ -45,8 +46,9 @@ export class Cast {
 
   addRoom(scene: THREE.Scene, room: Room, colour: string, deskLights: Map<string, THREE.MeshStandardMaterial>): void {
     this.rooms.set(room.team.id, room);
-    const rug = new THREE.Vector3(room.x - 0.2, FLOOR, room.z + 0.85);
-    const lead = room.desks.find((d) => d.role === 'lead');
+    const rug = rugOf(room);
+    const ring = huddleSpots(room);
+    const beside = visitSpot(room);
     const names = room.team.members.map((m) => m.name);
     const looks = teamLooks(names);
 
@@ -55,18 +57,17 @@ export class Cast {
       const home: Station = {
         id: 'home',
         point: new THREE.Vector3(place.x, FLOOR, place.z),
-        approach: behindDesk ? [new THREE.Vector3(place.x + 0.78, FLOOR, place.z + 1.3), new THREE.Vector3(place.x + 0.78, FLOOR, place.z)] : [],
+        approach: behindDesk ? wayToSeat(place).map(onFloor) : [],
         facing: place.facing,
       };
 
       // The team stands in a ring on the rug, each facing the middle.
-      const angle = (index / room.desks.length) * Math.PI * 2 + Math.PI / 2;
-      const spot = new THREE.Vector3(rug.x + Math.cos(angle) * 0.85, FLOOR, rug.z + Math.sin(angle) * 0.7);
+      const spot = onFloor(ring[index] ?? rug);
       const huddle: Station = { id: 'huddle', point: spot, approach: [], facing: Math.atan2(rug.x - spot.x, rug.z - spot.z) };
 
       const visit: Station | undefined =
-        place.role === 'checker' && lead
-          ? { id: 'visit', point: new THREE.Vector3(lead.x + 0.8, FLOOR, lead.z + 0.15), approach: [new THREE.Vector3(lead.x + 0.8, FLOOR, lead.z + 1.3)], facing: -Math.PI / 2 }
+        place.role === 'checker' && beside
+          ? { id: 'visit', point: onFloor(beside), approach: [onFloor({ x: beside.x, z: beside.z + 1.3 })], facing: -Math.PI / 2 }
           : undefined;
 
       const actor = makeActor(scene, { key: memberKey(room.team.id, place.member), team: room.team.id, name: place.member, colour, ...optional(looks[names.indexOf(place.member)]), home, light: deskLights.get(place.member) });
@@ -140,11 +141,13 @@ export class Cast {
     member.restless = 8 + Math.random() * 16;
     const room = this.rooms.get(member.team);
     if (!room || Math.random() > 0.45) return;
-    // Somewhere in the open middle of the room: short of the checker's table on the right, of
-    // the front edge where the coordinator stands, and of anywhere a teammate is or is going.
+    // Somewhere in the open middle of the room: clear of the furniture, of the checker's place
+    // on the right, of the front edge where the coordinator stands, and of anywhere a teammate
+    // is or is going.
+    const area = strollArea(room);
     const others = this.members.filter((other) => other !== member && other.team === member.team).map((other) => other.station.point);
     for (let attempt = 0; attempt < 6; attempt++) {
-      const point = new THREE.Vector3(room.x - 0.5 + (Math.random() - 0.5) * (room.width - 3.2), FLOOR, room.z + 0.2 + Math.random() * 1.1);
+      const point = onFloor({ x: area.x0 + Math.random() * (area.x1 - area.x0), z: area.z0 + Math.random() * (area.z1 - area.z0) });
       if (others.some((taken) => taken.distanceTo(point) < ELBOW_ROOM)) continue;
       send(member, { id: `stroll-${Math.random()}`, point, approach: [], facing: (Math.random() - 0.5) * 1.2 });
       break;
@@ -153,6 +156,10 @@ export class Cast {
     member.restless = 3 + Math.random() * 4;
     member.wave = Math.random() < 0.5 ? 1.6 : 0;
   }
+}
+
+function onFloor(point: Point): THREE.Vector3 {
+  return new THREE.Vector3(point.x, FLOOR, point.z);
 }
 
 function optional<T>(look: T | undefined): { look: T } | Record<string, never> {

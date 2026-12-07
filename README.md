@@ -161,10 +161,11 @@ npm run record   # re-record the scripted demo the site replays
 The site replays files in `site/public/runs/`.
 
 - **It says what it is first.** The landing is one line, "An agency run by AI agents", and two buttons: take the tour, or watch a test run.
-- **The office is the company file.** Each working team has a room, and the front desk is a reception at the head of the corridor, since the coordinator belongs to no one team and visits them all.
+- **The office is the company file.** Each working team has a room, in the order work reaches them. The front desk is a counter in the lobby, facing the rooms, since the coordinator belongs to no one team and visits them all.
+- **Finished work has somewhere to go.** The lobby's back wall is a set of cubbies, one for each team. When a team saves a piece, a page flies to its cubby, and the front desk's page lists everything filed.
 - **A guided tour** takes the camera to each room in the order work reaches it, while the coordinator walks the route with a page in hand. Each stop is two or three short sentences written from the company file. It moves only on Next and can be skipped at any stop.
 - **A run is told as a story.** One sentence says what is happening this second ("Quill is checking the draft."). Under it is every step of the job, from the request to the summary, with the team that is working opened up to show the steps inside it. The view follows the action from room to room, and pulls back to the whole office when work is carried between them.
-- **Names.** Everyone in the room being looked at wears a name tag, and so does whoever is working.
+- **Names.** Everyone in the room being looked at wears a name tag, and so does whoever is working. Tags are the same size on screen however far away their owner is.
 - **The rest.** A run can be paused. Each room is furnished for the kind of team in it and each member has a face of their own. "How it works" explains the engine in six steps. A visitor can also run a request on their own Anthropic key: that happens in their browser, the key goes only to Anthropic's API, and it is never stored.
 
 The office can be stopped with a button, and starts still for anyone whose system asks for reduced motion. [`docs/accessibility.md`](docs/accessibility.md) says what was checked and what was not.

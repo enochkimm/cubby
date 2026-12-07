@@ -4,7 +4,9 @@ import { buildCharacter } from './character.ts';
 import type { Look } from './character.ts';
 
 /** Figures are built a metre tall and drawn a little larger, so faces read from across the office. */
-const FIGURE_SCALE = 1.22;
+const FIGURE_SCALE = 1.2;
+/** How tall a name tag is drawn, in the units of a sprite that ignores distance: about 29 pixels in a view 900 high. */
+const TAG_HEIGHT = 0.0175;
 /** The height of the floor everyone stands on. */
 export const FLOOR = 0.05;
 
@@ -55,7 +57,9 @@ export function makeActor(scene: THREE.Scene, options: { key: string; team: stri
   bubble.visible = false;
 
   const tag = nameTag(options.name);
-  tag.position.set(0, 1.34, 0);
+  tag.position.set(0, 1.1, 0);
+  // Figures differ in height and girth, and a tag would be stretched along with its owner.
+  tag.scale.set(tag.scale.x / figure.scale.x, tag.scale.y / figure.scale.y, 1);
   tag.visible = false;
   figure.add(bubble, tag);
   scene.add(figure);
@@ -191,9 +195,12 @@ function nameTag(name: string): THREE.Sprite {
     context.textBaseline = 'middle';
     context.fillText(name, canvas.width / 2, height / 2 + 3);
   }
-  const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true, depthTest: false }));
-  const tall = 0.3;
-  tag.scale.set((canvas.width / height) * tall, tall, 1);
+  // Tags are drawn the same size on screen however far away their owner is, so every name is
+  // as easy to read as every other. The height is a share of the view's height.
+  const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true, depthTest: false, sizeAttenuation: false }));
+  tag.scale.set((canvas.width / height) * TAG_HEIGHT, TAG_HEIGHT, 1);
+  // Held by its bottom edge, so a tag sits on its owner's head and never over their face.
+  tag.center.set(0.5, 0);
   tag.renderOrder = 10;
   return tag;
 }

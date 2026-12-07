@@ -9,6 +9,8 @@ import { Cat } from './cat.ts';
 import { Courier } from './courier.ts';
 import { bench, nameSign } from './decor.ts';
 import { Effects } from './effects.ts';
+import type { Cubbies } from './cubbies.ts';
+import { WALL } from './layout.ts';
 import type { Floor } from './layout.ts';
 import { plant } from './props.ts';
 import { buildReception } from './reception.ts';
@@ -21,8 +23,6 @@ const LOW_WALL = 1.15;
 /** Floor in front of the front row, where its rooms' names are painted and the cat walks. */
 const APRON = 2.1;
 const MARGIN = 1.5;
-/** How far the floor runs past the reception: a little at its sides, more in front for its name. */
-const PORCH = { side: 0.45, back: 0.4, front: 1.5 };
 
 /** How much of the view, measured from its centre (-1 to 1), is free of floating panels. */
 export interface FreeArea {
@@ -60,6 +60,7 @@ export class OfficeScene {
   private readonly rooms = new Map<string, RoomParts>();
   private readonly cast: Cast;
   private courier: Courier | undefined;
+  private cubbies: Cubbies | undefined;
   private readonly effects: Effects;
   private readonly cat: Cat;
   private readonly floor: Floor;
@@ -110,8 +111,11 @@ export class OfficeScene {
       this.rooms.set(room.team.id, parts);
       this.cast.addRoom(this.scene, room, parts.colour, parts.deskLights);
     }
-    if (floor.reception) {
-      const parts = buildReception(this.scene, floor.reception);
+    if (floor.reception && floor.lobby) {
+      const teams = floor.rooms.map((room) => ({ id: room.team.id, colour: this.rooms.get(room.team.id)?.colour ?? '' }));
+      const perRow = floor.rooms.filter((room) => room.row === 0).length;
+      const parts = buildReception(this.scene, floor.reception, floor.lobby, TALL_WALL, teams, perRow);
+      this.cubbies = parts.cubbies;
       this.rooms.set(floor.reception.team.id, parts);
       this.courier = new Courier(this.scene, {
         floor,
@@ -181,9 +185,13 @@ export class OfficeScene {
       parts.workCount = count;
       parts.setCards(count);
       parts.setCaption(captionFor(titles));
+      this.cubbies?.setFiled(parts.room.team.id, count);
       if (saved && !this.still) {
         this.cast.celebrate(parts.room.team.id);
         this.effects.confetti(new THREE.Vector3(parts.room.x - 0.2, 1.6, parts.room.z + 0.6), parts.colour);
+        // A copy of what was saved flies to the team's cubby at the front desk.
+        const cubby = this.cubbies?.mouthOf(parts.room.team.id);
+        if (cubby) this.effects.page(new THREE.Vector3(parts.room.x - 0.2, 1.2, parts.room.z), cubby, 2.4, 1.5);
       }
     }
 
@@ -205,10 +213,12 @@ export class OfficeScene {
     this.focused = team;
     const room = team ? this.rooms.get(team)?.room : undefined;
     const half = new THREE.Vector3(this.floor.width / 2 + 0.6, 0, this.floor.depth / 2);
-    const reception = this.floor.reception;
-    const leftmost = reception ? Math.min(-half.x, reception.x - reception.width / 2 - 0.2) : -half.x;
+    const leftmost = this.floor.lobby ? this.floor.lobby.x0 - WALL - 0.3 : -half.x;
+    // A room is framed with its name, which is painted on the floor in front of it. The front
+    // desk's name is at the far end of the lobby, so it is framed without.
+    const label = room === this.floor.reception ? 0 : 1.5;
     const bounds = room
-      ? new THREE.Box3(new THREE.Vector3(room.x - room.width / 2 - 0.3, 0, room.z - room.depth / 2 - 0.2), new THREE.Vector3(room.x + room.width / 2 + 0.3, TALL_WALL + 0.5, room.z + room.depth / 2 + 1.5))
+      ? new THREE.Box3(new THREE.Vector3(room.x - room.width / 2 - 0.3, 0, room.z - room.depth / 2 - 0.2), new THREE.Vector3(room.x + room.width / 2 + 0.3, TALL_WALL + 0.5, room.z + room.depth / 2 + label))
       : new THREE.Box3(new THREE.Vector3(leftmost, -0.4, -half.z - 0.2), new THREE.Vector3(half.x, TALL_WALL + 1.2, half.z + APRON));
 
     const framed = this.frameBox(bounds);
@@ -317,41 +327,31 @@ export class OfficeScene {
 
   /**
    * The base the whole office stands on: a thick slab with rounded edges, like a model on a
-   * table. The reception stands on a smaller slab of its own that juts out of the side, so
-   * the office keeps its shape and the front desk reads as the way in.
+   * table. It runs under the lobby as well as the rooms.
    */
   private addSlab(): void {
-    const material = new THREE.MeshStandardMaterial({ color: SLAB, roughness: 0.95 });
-    const slab = new THREE.Mesh(new RoundedBoxGeometry(this.floor.width + MARGIN * 2, 0.7, this.floor.depth + APRON + MARGIN, 6, 0.3), material);
-    slab.position.set(0, -0.35, (APRON - MARGIN) / 2);
+    const left = this.floor.lobby ? this.floor.lobby.x0 - WALL - 0.9 : -this.floor.width / 2 - MARGIN;
+    const right = this.floor.width / 2 + MARGIN;
+    const slab = new THREE.Mesh(new RoundedBoxGeometry(right - left, 0.7, this.floor.depth + APRON + MARGIN, 6, 0.3), new THREE.MeshStandardMaterial({ color: SLAB, roughness: 0.95 }));
+    slab.position.set((left + right) / 2, -0.35, (APRON - MARGIN) / 2);
     slab.receiveShadow = true;
     this.scene.add(slab);
-
-    const reception = this.floor.reception;
-    if (!reception) return;
-    const left = reception.x - reception.width / 2 - PORCH.side;
-    // It runs under the main slab's edge, so the two meet without a seam.
-    const right = -this.floor.width / 2 - MARGIN + 0.6;
-    const back = reception.z - reception.depth / 2 - PORCH.back;
-    const front = reception.z + reception.depth / 2 + PORCH.front;
-    const porch = new THREE.Mesh(new RoundedBoxGeometry(right - left, 0.7, front - back, 6, 0.3), material);
-    porch.position.set((left + right) / 2, -0.35, (back + front) / 2);
-    porch.receiveShadow = true;
-    this.scene.add(porch);
   }
 
-  /** The strip in front of the front row: the company's sign, a bench and a plant. */
+  /** The strip in front of the front row: the company's sign, and somewhere to sit if there is no lobby for that. */
   private addFrontOfHouse(front: number): void {
     const sign = nameSign(this.options.name);
     sign.position.set(this.floor.width / 2 + 0.5, 0, front + APRON - 0.8);
     sign.rotation.y = 0.3;
+    this.scene.add(sign);
+    if (this.floor.lobby) return;
 
     const seat = bench();
     seat.position.set(-this.floor.width / 2 - 0.55, 0, front + 0.6);
     seat.rotation.y = Math.PI / 2;
     const greenery = plant(true);
     greenery.position.set(-this.floor.width / 2 - 0.55, 0, front + 1.6);
-    this.scene.add(sign, seat, greenery);
+    this.scene.add(seat, greenery);
   }
 
   /**

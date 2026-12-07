@@ -65,7 +65,7 @@ flowchart TD
 
 **Everything the site shows comes from events.** `site/src/replay/state.ts` is a pure function from the previous state and one event to the next state. A recording being replayed and a live run on a visitor's own key both feed it, so the office behaves the same for both, and its behaviour is tested without a browser.
 
-**The office is built from the company file.** `site/src/office/layout.ts` turns teams and members into rooms, desks and ways in, and gives the front desk a reception at the end of the corridor in place of a room. A room's furniture comes from its team's `kind`; a member's face comes from their name. Nothing about the office is stored.
+**The office is built from the company file.** `site/src/office/layout.ts` turns teams and members into rooms, desks and ways in, and gives the front desk a counter in a lobby in place of a room. The plan also sets aside the patches of floor that furniture stands on and names every spot a figure can stand, and tests check that no spot is on a patch and no two spots overlap. A room's furniture comes from its team's `kind`; a member's face comes from their name. Nothing about the office is stored.
 
 ## Where money can be spent
 

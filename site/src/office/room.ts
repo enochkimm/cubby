@@ -1,9 +1,11 @@
 import * as THREE from 'three';
-import { INK, WALL, teamColour } from '../theme.ts';
-import { bunting, picture, wallClock, wallWindow } from './decor.ts';
+import { INK, WALL as WALL_COLOUR, teamColour } from '../theme.ts';
+import { wallClock } from './decor.ts';
 import { furnish } from './furnish.ts';
+import { DESK_AHEAD, WALL, rugOf } from './layout.ts';
 import type { Room } from './layout.ts';
-import { desk, pendantLamp, pinboard, plant, reviewTable } from './props.ts';
+import { standIn } from './place.ts';
+import { desk, pendantLamp, pinboard } from './props.ts';
 import { deskTopper } from './team-decor.ts';
 
 /** The parts of a built room that change while the office runs. */
@@ -26,8 +28,10 @@ export interface RoomParts {
 }
 
 /**
- * Builds one team's room and adds it to the scene: floor, rug, two walls, a desk for every
- * member, the pinboard, a lamp, and furniture that suits the kind of team it is.
+ * Builds one team's room and adds it to the scene: a floor with a rim in the team's colour,
+ * a rug, two thick walls, a desk for every member but the checker, the pinboard, a lamp, and
+ * three pieces of furniture that suit the kind of team it is. Rooms are kept plain so that
+ * the few things in them can be large.
  *
  * `wallHeight` is lower for rooms that have another row behind them, so they do not hide it.
  */
@@ -48,78 +52,68 @@ export function buildRoom(scene: THREE.Scene, room: Room, wallHeight: number): R
   tile.receiveShadow = true;
   tile.userData = { team: room.team.id };
 
-  const rug = new THREE.Mesh(new THREE.CircleGeometry(1.35, 48), new THREE.MeshStandardMaterial({ color: '#fbfaf7', roughness: 1 }));
+  // A rim in a stronger tint shows round the floor, which sets each room apart from the next.
+  const rim = new THREE.Mesh(new THREE.BoxGeometry(room.width + 0.18, 0.04, room.depth + 0.18), new THREE.MeshStandardMaterial({ color: new THREE.Color(colour).lerp(new THREE.Color('#ffffff'), 0.35), roughness: 0.95 }));
+  rim.position.set(room.x + 0.02, 0.018, room.z + 0.02);
+  rim.receiveShadow = true;
+
+  const centre = rugOf(room);
+  const rug = new THREE.Mesh(new THREE.CircleGeometry(1.25, 48), new THREE.MeshStandardMaterial({ color: '#fbfaf7', roughness: 1 }));
   rug.rotation.x = -Math.PI / 2;
-  rug.position.set(room.x - 0.2, 0.056, room.z + 0.85);
+  rug.position.set(centre.x, 0.056, centre.z);
   rug.receiveShadow = true;
 
   // Walls at the back and on the left only, so every room is open to the default view.
-  const wallMaterial = new THREE.MeshStandardMaterial({ color: WALL, roughness: 1 });
+  const wallMaterial = new THREE.MeshStandardMaterial({ color: WALL_COLOUR, roughness: 1 });
   const trimMaterial = new THREE.MeshStandardMaterial({ color: colour, roughness: 0.9 });
-  const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.14, wallHeight, room.depth), wallMaterial);
-  leftWall.position.set(left - 0.07, wallHeight / 2, room.z);
+  const leftWall = new THREE.Mesh(new THREE.BoxGeometry(WALL, wallHeight, room.depth), wallMaterial);
+  leftWall.position.set(left - WALL / 2, wallHeight / 2, room.z);
   leftWall.castShadow = leftWall.receiveShadow = true;
-  scene.add(tile, rug, leftWall);
+  scene.add(rim, tile, rug, leftWall);
 
   // The back wall is one piece, or two with a doorway between them where a corridor runs behind.
   const door = room.backDoor;
-  const spans: [number, number][] = door ? [[left - 0.14, door.x - door.width / 2], [door.x + door.width / 2, right]] : [[left - 0.14, right]];
+  const spans: [number, number][] = door ? [[left - WALL, door.x - door.width / 2], [door.x + door.width / 2, right]] : [[left - WALL, right]];
   for (const [from, to] of spans) {
     if (to - from < 0.05) continue;
-    const wall = new THREE.Mesh(new THREE.BoxGeometry(to - from, wallHeight, 0.14), wallMaterial);
-    wall.position.set((from + to) / 2, wallHeight / 2, back - 0.07);
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(to - from, wallHeight, WALL), wallMaterial);
+    wall.position.set((from + to) / 2, wallHeight / 2, back - WALL / 2);
     wall.castShadow = wall.receiveShadow = true;
-    const trim = new THREE.Mesh(new THREE.BoxGeometry(to - from, 0.07, 0.16), trimMaterial);
-    trim.position.set((from + to) / 2, wallHeight + 0.035, back - 0.07);
+    const trim = new THREE.Mesh(new THREE.BoxGeometry(to - from, 0.07, WALL + 0.02), trimMaterial);
+    trim.position.set((from + to) / 2, wallHeight + 0.035, back - WALL / 2);
     scene.add(wall, trim);
   }
   if (door) {
     // A mat in the team colour marks the doorway from the corridor side.
     const mat = new THREE.Mesh(new THREE.BoxGeometry(door.width - 0.1, 0.02, 0.5), trimMaterial);
-    mat.position.set(door.x, 0.035, back - 0.07);
+    mat.position.set(door.x, 0.035, back - WALL / 2);
     mat.receiveShadow = true;
     scene.add(mat);
   }
 
-  // On the walls: the pinboard, then a window and picture where the wall is tall enough, or
-  // a string of flags where it is not.
+  // On the walls: one board, where the team's saved work is pinned, and a clock.
   const { board, setCards } = pinboard(colour);
-  board.position.set(right - 1.15, tall ? 1.05 : 0.62, back + 0.03);
+  board.scale.setScalar(1.25);
+  board.position.set(room.x - 0.45, tall ? 1.05 : 0.66, back + 0.03);
   const clock = wallClock(colour);
   clock.rotation.y = Math.PI / 2;
   clock.position.set(left + 0.03, tall ? 1.3 : 0.85, back + 0.75);
   scene.add(board, clock);
-  if (tall) {
-    const view = wallWindow();
-    view.position.set(left + 1.25, 1.12, back + 0.03);
-    scene.add(view);
-    if (room.width > 5.5) {
-      const art = picture(colour);
-      art.position.set(left + 2.5, 1.15, back + 0.025);
-      scene.add(art);
-    }
-  } else {
-    const flags = bunting(room.width * 0.5, colour);
-    flags.position.set(left + room.width * 0.3, wallHeight + 0.02, back + 0.05);
-    scene.add(flags);
-  }
 
   const { lamp, shade } = pendantLamp();
-  lamp.position.set(room.x - 0.2, 4.3, room.z + 0.6);
-  const greenery = plant();
-  greenery.position.set(left + 0.38, 0.05, front - 0.4);
+  lamp.position.set(centre.x, 4.3, room.z + 0.6);
+  scene.add(lamp);
   const { side, corner, edge, shades } = furnish(room.team.kind, room.colour, colour);
-  // The piece against the left wall is the one that says what the team does, so it is made
-  // large enough to pick out from across the office.
-  side.rotation.y = Math.PI / 2;
-  side.scale.setScalar(1.22);
-  side.position.set(left + 0.46, 0.05, room.z + 0.75);
-  corner.position.set(right - 0.52, 0.05, back + 0.45);
-  scene.add(lamp, greenery, side, corner);
-  if (edge) {
-    edge.rotation.y = -Math.PI / 2;
-    edge.position.set(right - 0.36, 0.05, room.z - 0.5);
-    scene.add(edge);
+  if (room.slots) {
+    // The piece against the left wall is the one that says what the team does, so it is made
+    // large enough to pick out from across the office.
+    standIn(side, room.slots.side, { against: 'left', turn: Math.PI / 2, scale: 1.35 });
+    standIn(corner, room.slots.corner, { against: 'back-right', scale: 1.1 });
+    scene.add(side, corner);
+    if (edge) {
+      standIn(edge, room.slots.edge, { against: 'right', turn: -Math.PI / 2, scale: 1.1 });
+      scene.add(edge);
+    }
   }
 
   const upNext = upNextSign(colour);
@@ -133,22 +127,18 @@ export function buildRoom(scene: THREE.Scene, room: Room, wallHeight: number): R
   scene.add(label.mesh);
 
   const deskLights = new Map<string, THREE.MeshStandardMaterial>();
+  // The checker has no desk: they read standing, and walk over to the lead to go through the draft.
   for (const place of room.desks) {
-    if (place.role === 'checker') {
-      const table = reviewTable();
-      table.position.set(place.x - 0.75, 0.05, place.z + 0.25);
-      scene.add(table);
-    } else {
-      const { group, light } = desk();
-      group.position.set(place.x, 0.05, place.z + 0.62);
-      // Something on each desk says what its owner does.
-      const topper = deskTopper(room.team.kind, colour);
-      // Most things sit at the near edge of the desk. A screen stands at the far edge, facing its owner.
-      topper.position.set(0.1, 0.45, room.team.kind === 'development' ? 0.17 : -0.14);
-      group.add(topper);
-      scene.add(group);
-      deskLights.set(place.member, light);
-    }
+    if (place.role === 'checker') continue;
+    const { group, light } = desk();
+    group.position.set(place.x, 0.05, place.z + DESK_AHEAD);
+    // Something on each desk says what its owner does.
+    const topper = deskTopper(room.team.kind, colour);
+    // Most things sit at the near edge of the desk. A screen stands at the far edge, facing its owner.
+    topper.position.set(0.1, 0.45, room.team.kind === 'development' ? 0.17 : -0.14);
+    group.add(topper);
+    scene.add(group);
+    deskLights.set(place.member, light);
   }
 
   return { room, colour, tile, lamp, shades: [shade, ...shades], deskLights, upNext, setCards, setCaption: label.setCaption, workCount: 0 };

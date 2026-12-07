@@ -6,7 +6,7 @@ import { box, cylinder, dark, paper, wood } from './props.ts';
 
 /**
  * Furniture that belongs to one kind of team, so a room shows what its team does: the front
- * desk sorts things into pigeonholes, research has a globe and books, strategy charts its
+ * desk has a counter and a bell, research has a globe and books, strategy charts its
  * plans, design paints, writing reads, development has screens and a rack, operations tracks.
  *
  * Every builder returns a group standing on y = 0 at the origin, facing +z.
@@ -14,45 +14,6 @@ import { box, cylinder, dark, paper, wood } from './props.ts';
 
 const PAINTS = ['#c97b5a', '#d2a64a', '#4f6d8f', '#6f9a8d', '#8a6f9a'];
 const flat = (colour: string) => new THREE.MeshBasicMaterial({ color: colour });
-
-/** A rack of open compartments with letters in some of them. */
-export function pigeonholes(colour: string): THREE.Group {
-  const group = new THREE.Group();
-  const columns = 4;
-  const rows = 4;
-  const cell = 0.25;
-  const width = columns * cell;
-  const base = 0.24;
-
-  const plinth = box(width, base, 0.3, cream);
-  plinth.position.y = base / 2;
-  const back = box(width, rows * cell, 0.03, cream);
-  back.position.set(0, base + (rows * cell) / 2, -0.135);
-  group.add(plinth, back);
-
-  for (let i = 0; i <= rows; i++) {
-    const shelf = box(width + 0.03, 0.025, 0.3, wood);
-    shelf.position.y = base + i * cell;
-    group.add(shelf);
-  }
-  for (let i = 0; i <= columns; i++) {
-    const divider = box(0.025, rows * cell, 0.3, wood);
-    divider.position.set(-width / 2 + i * cell, base + (rows * cell) / 2, 0);
-    group.add(divider);
-  }
-  for (let row = 0; row < rows; row++) {
-    for (let column = 0; column < columns; column++) {
-      // Most compartments hold something; a few are empty.
-      const fill = (row * 5 + column * 3) % 4;
-      if (fill === 0) continue;
-      const letters = box(0.17, 0.02 * fill, 0.22, fill === 2 ? tinted(colour, 0.15) : paper);
-      letters.position.set(-width / 2 + (column + 0.5) * cell, base + row * cell + 0.015 + 0.01 * fill, 0.02);
-      letters.rotation.y = ((row + column) % 3) * 0.08 - 0.08;
-      group.add(letters);
-    }
-  }
-  return group;
-}
 
 /**
  * The front desk itself: a counter with a bell and a tray of papers. Like a desk, it has a

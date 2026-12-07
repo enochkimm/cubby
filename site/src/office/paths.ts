@@ -1,9 +1,6 @@
-import type { Floor, Room, Stop } from './layout.ts';
+import type { Floor, Point, Room, Stop } from './layout.ts';
 
-export interface Point {
-  x: number;
-  z: number;
-}
+export type { Point };
 
 export interface Trip {
   /** The points to walk through, ending just inside the room. */

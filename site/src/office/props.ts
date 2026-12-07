@@ -126,7 +126,7 @@ export function pinboard(colour: string): { board: THREE.Group; setCards: (count
 export function pendantLamp(drop = 1.5): { lamp: THREE.Group; shade: THREE.MeshStandardMaterial } {
   const lamp = new THREE.Group();
   const shade = new THREE.MeshStandardMaterial({ color: '#fffdf8', roughness: 0.7, side: THREE.DoubleSide, emissive: '#ffe9b8', emissiveIntensity: 0.3 });
-  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.26, 20, 1, true), shade);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.3, 24, 1, true), shade);
   cone.position.y = -drop;
   const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, drop, 6), new THREE.MeshBasicMaterial({ color: INK }));
   cord.position.y = -drop / 2;
