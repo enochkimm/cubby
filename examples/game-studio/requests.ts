@@ -13,11 +13,12 @@ export const requests = [
       'then community drafts the announcement post for the devlog.',
   },
   {
-    id: 'demo-feedback',
-    label: 'Decide what to fix after a demo',
+    id: 'launch-week',
+    label: 'Plan the launch week',
     request:
-      'Research looks into what players usually say after trying a short puzzle game demo, ' +
-      'then design proposes the three changes most worth making before launch.',
+      'Production lays out a plan for the last week before launch of a small puzzle game, ' +
+      'then engineering lists what has to be fixed first and how long each fix should take, ' +
+      'then release turns both into a launch checklist.',
   },
   {
     id: 'store-page',

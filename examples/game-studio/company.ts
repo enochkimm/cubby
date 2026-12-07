@@ -1,8 +1,9 @@
 import { defineCompany } from '#cubby';
 
 /**
- * An example company: a small independent game studio. Everything cubby knows about the
- * studio is in this file.
+ * An example company: a small independent game studio with six teams. Everything cubby knows
+ * about the studio is in this file. The order of the teams here is the order of the rooms in
+ * the office: the first three along the back, the rest along the front.
  */
 export default defineCompany({
   name: 'Quiet Kettle Games',
@@ -11,6 +12,17 @@ export default defineCompany({
     'We ship small things and we finish them.',
 
   teams: [
+    {
+      id: 'production',
+      name: 'Production',
+      aliases: ['producers'],
+      does: 'Keeps the plan: what we are making, in what order, and what has to wait.',
+      members: [
+        { name: 'Noor', role: 'lead', focus: 'Plans that four people can actually keep.' },
+        { name: 'Ravi', role: 'member', focus: 'Schedules, dependencies, and what is blocking what.' },
+        { name: 'Elke', role: 'checker', focus: 'Whether a plan fits the time and the people we have.' },
+      ],
+    },
     {
       id: 'research',
       name: 'Player Research',
@@ -33,6 +45,27 @@ export default defineCompany({
         { name: 'Sunniva', role: 'member', focus: 'Core loops and puzzle rules.' },
         { name: 'Odile', role: 'member', focus: 'Setting, mood, and how a player knows how far along they are.' },
         { name: 'Teo', role: 'checker', focus: 'Whether a concept follows the research and stays in scope.' },
+      ],
+    },
+    {
+      id: 'engineering',
+      name: 'Engineering',
+      aliases: ['engineers'],
+      does: 'Builds the game, and says plainly what is hard and how long it will take.',
+      members: [
+        { name: 'Tomas', role: 'lead', focus: 'Technical plans and honest estimates.' },
+        { name: 'Yuki', role: 'member', focus: 'Prototypes, tools and performance.' },
+        { name: 'Ines', role: 'checker', focus: 'Whether an estimate is realistic, and what could break.' },
+      ],
+    },
+    {
+      id: 'release',
+      name: 'Release',
+      does: 'Gets a finished game onto the stores: checklists, age ratings and store rules.',
+      members: [
+        { name: 'Halima', role: 'lead', focus: 'Launch checklists that leave nothing to memory.' },
+        { name: 'Otto', role: 'member', focus: 'What each store requires before it will list a game.' },
+        { name: 'Bea', role: 'checker', focus: 'Whether every item on a checklist can honestly be ticked.' },
       ],
     },
     {
