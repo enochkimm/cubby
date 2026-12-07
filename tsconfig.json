@@ -20,5 +20,6 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["src", "test", "examples", "scripts", "*.ts"]
+  "include": ["src", "test", "examples", "scripts", "*.ts"],
+  "exclude": ["test/reader.test.ts", "test/office.test.ts"]
 }

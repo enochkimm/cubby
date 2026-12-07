@@ -1,0 +1,75 @@
+import { createElement, Fragment } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import company from '../examples/game-studio/company.ts';
+import { requests } from '../examples/game-studio/requests.ts';
+import { renderInline, renderMarkdown, splitHeader } from '../site/src/reader/markdown.tsx';
+import { excerptOf } from '../site/src/replay/state.ts';
+import { readRequest } from '../src/request/read.ts';
+
+const html = (markdown: string) => renderToStaticMarkup(createElement(Fragment, null, renderMarkdown(markdown)));
+const inline = (text: string) => renderToStaticMarkup(createElement(Fragment, null, renderInline(text)));
+
+describe('the reader', () => {
+  it('separates the header the engine writes from the text', () => {
+    const { meta, body } = splitHeader('---\ntitle: "Concept: The Sorting Room"\nteam: design\nstatus: done\n---\n\n# Concept\n');
+    expect(meta).toEqual({ title: 'Concept: The Sorting Room', team: 'design', status: 'done' });
+    expect(body.trim()).toBe('# Concept');
+  });
+
+  it('leaves text with no header alone', () => {
+    expect(splitHeader('# Just text')).toEqual({ meta: {}, body: '# Just text' });
+  });
+
+  it('renders headings, paragraphs, lists and quotes', () => {
+    expect(html('## Findings\n\nTwo lines\nof one paragraph.\n\n- one\n- two\n\n1. first\n2. second\n\n> A note.')).toBe(
+      '<h3>Findings</h3><p>Two lines of one paragraph.</p><ul><li>one</li><li>two</li></ul><ol><li>first</li><li>second</li></ol><blockquote>A note.</blockquote>',
+    );
+  });
+
+  it('renders bold, italic, code and links', () => {
+    expect(inline('**Loop.** An *evening* of `sorting`, see [the page](https://example.org/a).')).toBe(
+      '<strong>Loop.</strong> An <em>evening</em> of <code>sorting</code>, see <a href="https://example.org/a" target="_blank" rel="noreferrer noopener">the page</a>.',
+    );
+  });
+
+  it('links a bare address without swallowing the full stop after it', () => {
+    expect(inline('Source: https://example.org/a.')).toBe('Source: <a href="https://example.org/a" target="_blank" rel="noreferrer noopener">https://example.org/a</a>.');
+  });
+
+  it('shows markup in the text as text, and never links anything but http and https', () => {
+    const out = html('<img src=x onerror=alert(1)> and <script>alert(1)</script>\n\n[click](javascript:alert(1))');
+    expect(out).not.toContain('<img');
+    expect(out).not.toContain('<script');
+    expect(out).not.toContain('href');
+    expect(out).toContain('&lt;script&gt;');
+  });
+
+  it('keeps a code block as written', () => {
+    expect(html('```\n- not a list\n**not bold**\n```')).toBe('<pre>- not a list\n**not bold**</pre>');
+  });
+});
+
+describe('feed excerpts', () => {
+  it('takes the first line of content, without Markdown marks', () => {
+    expect(excerptOf('# What players enjoy\n\n**Summary.** Players come for the tone.')).toBe('What players enjoy');
+    expect(excerptOf('VERDICT: revise\n1. The second finding has no source.')).toBe('1. The second finding has no source.');
+  });
+
+  it('shortens a long line', () => {
+    const excerpt = excerptOf('word '.repeat(80), 40);
+    expect(excerpt.length).toBeLessThanOrEqual(40);
+    expect(excerpt.endsWith('…')).toBe(true);
+  });
+});
+
+describe('the preset requests', () => {
+  it('each read as a chain of this company\'s teams', () => {
+    for (const preset of requests) {
+      const reading = readRequest(preset.request, company);
+      expect(reading.ok, preset.id).toBe(true);
+      if (reading.ok) expect(reading.steps.length, preset.id).toBeGreaterThanOrEqual(2);
+    }
+    expect(new Set(requests.map((p) => p.id)).size).toBe(requests.length);
+  });
+});

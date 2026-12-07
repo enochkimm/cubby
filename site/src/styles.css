@@ -1,11 +1,12 @@
-/* Colours are repeated in theme.ts for the 3D scene. Keep the two in step. */
+/* Team colours and the colours of the 3D scene live in theme.ts. */
 :root {
   --paper: #f3efe6;
-  --card: #fbf9f4;
+  --card: rgb(253 251 246 / 88%);
   --ink: #232733;
-  --quiet: #6b6f7b;
+  --quiet: #676b77;
   --line: #ddd5c5;
-  --rule: #b7791f;
+  --rule: #a2620f;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   color-scheme: light;
 }
 
@@ -25,44 +26,11 @@ body {
   color: var(--quiet);
 }
 
-.app {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  height: 100dvh;
-}
-
-.bar {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.7rem 1.2rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.brand {
-  font: 600 1.25rem/1 Georgia, 'Iowan Old Style', serif;
-  letter-spacing: -0.01em;
-}
-
-.company {
-  color: var(--quiet);
-}
-
-.demo-tag {
-  margin-left: auto;
-  padding: 0.2rem 0.6rem;
+button {
   border: 1px solid var(--line);
   border-radius: 999px;
-  color: var(--quiet);
-  font-size: 0.8rem;
-}
-
-button {
-  padding: 0.45rem 0.9rem;
-  border: 1px solid var(--ink);
-  border-radius: 8px;
-  background: var(--ink);
-  color: var(--paper);
+  background: #fff;
+  color: var(--ink);
   font: inherit;
   cursor: pointer;
 }
@@ -72,131 +40,439 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-.stage {
+.app {
   display: grid;
-  grid-template-columns: 1fr 22rem;
-  min-height: 0;
+  grid-template-rows: auto 1fr;
+  height: 100dvh;
 }
 
-.office {
+.bar {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.8rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font: 600 1.35rem/1 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.company {
+  color: var(--quiet);
+}
+
+
+/* The office fills the stage. Everything else floats over it. */
+.stage {
   position: relative;
   min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 38%, #fbf8f1 0%, var(--paper) 62%);
 }
 
+.office,
 .office canvas {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.office canvas {
   cursor: grab;
+  touch-action: none;
+}
+
+.office canvas:active {
+  cursor: grabbing;
+}
+
+.intro {
+  position: absolute;
+  top: 1.6rem;
+  left: 1.6rem;
+  width: min(27rem, 40%);
+}
+
+.intro h1 {
+  margin: 0 0 0.3rem;
+  font: 500 2rem/1.15 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.request,
+.quiet {
+  margin: 0 0 0.8rem;
+  color: var(--quiet);
+}
+
+.source {
+  margin: -0.4rem 0 0.9rem;
+  color: var(--quiet);
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.meter {
+  width: 15rem;
+  height: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  min-width: 0.3rem;
+  border-radius: inherit;
+  background: var(--ink);
+  transition: width 0.4s;
+}
+
+.cost {
+  margin: 0.4rem 0 0.9rem;
+  color: var(--quiet);
+  font-size: 0.9rem;
+}
+
+.cost b {
+  color: var(--ink);
+}
+
+.primary {
+  padding: 0.5rem 1.1rem;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.view {
+  position: absolute;
+  top: 1.6rem;
+  right: 1.6rem;
+  text-align: right;
+}
+
+.view-buttons {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.view-buttons button {
+  padding: 0.45rem 0.9rem;
+  border: 0;
+  background: none;
+}
+
+.view p {
+  margin: 0.35rem 0.4rem 0;
+  color: var(--quiet);
+  font-size: 0.85rem;
 }
 
 .panel {
-  padding: 1.1rem 1.2rem;
-  border-left: 1px solid var(--line);
+  position: absolute;
+  top: 6.2rem;
+  right: 1.6rem;
+  width: 19rem;
+  max-height: calc(100% - 11.5rem);
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
   background: var(--card);
+  backdrop-filter: blur(6px);
   overflow-y: auto;
 }
 
 .panel h2 {
   margin: 0 0 0.4rem;
-  font: 600 1.15rem/1.3 Georgia, 'Iowan Old Style', serif;
+  padding-left: 0.6rem;
+  border-left: 4px solid var(--line);
+  font: 600 1.15rem/1.3 var(--serif);
 }
 
 .panel h3 {
-  margin: 1.2rem 0 0.4rem;
+  margin: 0 0 0.45rem;
   color: var(--quiet);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 
-.request {
-  margin: 0 0 0.9rem;
-  color: var(--quiet);
-  font-size: 0.9rem;
+.panel h3:not(:first-child) {
+  margin-top: 1.1rem;
 }
 
 .feed,
-.cards {
+.cards,
+.people {
   display: grid;
   gap: 0.35rem;
   margin: 0;
   padding: 0;
   list-style: none;
+  font-size: 0.9rem;
 }
 
-.feed li,
-.cards li {
-  padding: 0.3rem 0.6rem;
+.people {
+  gap: 0.6rem;
+}
+
+.feed li {
+  padding: 0.15rem 0.6rem;
   border-left: 3px solid var(--line);
-  font-size: 0.9rem;
 }
 
 .feed li.rule {
   color: var(--rule);
 }
 
-.cards li {
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--line);
+.cards button {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
   border-left-width: 3px;
-  border-radius: 6px;
-  background: #fff;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.cards button:hover {
+  background: #f7f4ee;
+}
+
+.feed q {
+  display: block;
+  color: var(--quiet);
+  font-size: 0.84rem;
+  quotes: none;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1.4rem;
+}
+
+.presets h2 {
+  width: 100%;
+  margin: 0;
+  color: var(--quiet);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.presets button {
+  padding: 0.35rem 0.8rem;
+}
+
+.presets button[aria-pressed='true'] {
+  border-color: var(--ink);
+}
+
+/* The reader: one piece of work, set like a page. */
+.reader {
+  width: min(44rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 3rem);
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #fffdf9;
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgb(35 39 51 / 28%);
+}
+
+.reader::backdrop {
+  background: rgb(35 39 51 / 35%);
+}
+
+.reader article {
+  padding: 2rem 2.4rem 2.4rem;
+  border-top: 6px solid var(--line);
+  font: 1.02rem/1.65 var(--serif);
+}
+
+.reader header {
+  position: relative;
+  margin-bottom: 1.2rem;
+  padding-right: 4.5rem;
+}
+
+.reader header form {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.reader header button {
+  padding: 0.35rem 0.85rem;
+  font: 0.85rem system-ui, sans-serif;
+}
+
+.reader .by {
+  margin: 0 0 0.3rem;
+  color: var(--quiet);
+  font: 0.82rem system-ui, sans-serif;
+}
+
+.reader h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.reader h2,
+.reader h3,
+.reader h4 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 1.12rem;
+}
+
+.reader p,
+.reader ul,
+.reader ol {
+  margin: 0 0 0.9rem;
+}
+
+.reader blockquote {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.9rem;
+  border-left: 3px solid var(--line);
+  color: var(--quiet);
+  font: 0.88rem/1.5 system-ui, sans-serif;
+}
+
+.reader a {
+  color: #3b587a;
+  overflow-wrap: anywhere;
+}
+
+.reader pre,
+.reader code {
+  font: 0.86rem ui-monospace, Menlo, monospace;
+}
+
+.reader pre {
+  padding: 0.8rem;
+  border-radius: 8px;
+  background: #f4f1ea;
+  overflow-x: auto;
+}
+
+.cards span,
+.role {
+  color: var(--quiet);
+  font-size: 0.78rem;
 }
 
 .cards span {
   display: block;
-  color: var(--quiet);
-  font-size: 0.78rem;
-}
-
-.back {
-  margin-bottom: 0.9rem;
-  padding: 0.3rem 0.7rem;
-  background: transparent;
-  color: var(--ink);
-}
-
-.team-name {
-  padding-left: 0.6rem;
-  border-left: 4px solid var(--line);
-}
-
-.people {
-  display: grid;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.9rem;
 }
 
 .role {
   margin-left: 0.3rem;
-  color: var(--quiet);
-  font-size: 0.78rem;
 }
 
-.cost {
-  margin-top: 1.2rem;
-  color: var(--quiet);
-  font-size: 0.82rem;
+.rooms {
+  position: absolute;
+  bottom: 1.4rem;
+  left: 50%;
+  display: flex;
+  gap: 0.2rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  overflow-x: auto;
+  transform: translateX(-50%);
 }
 
-/* Phones: the office sits above the panel instead of beside it. */
-@media (max-width: 760px) {
+.rooms button {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-color: transparent;
+  white-space: nowrap;
+}
+
+.rooms button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.rooms i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+}
+
+/*
+ * Phones and narrow windows: the office takes the top of the screen and the rest reads as a
+ * page below it, instead of floating over a canvas too small to share.
+ */
+@media (max-width: 1100px) {
+  .app {
+    height: auto;
+  }
+
   .stage {
-    grid-template-columns: 1fr;
-    grid-template-rows: 46dvh auto;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .office {
+    order: 1;
+    position: relative;
+    height: min(52dvh, 34rem);
+  }
+
+  .rooms {
+    order: 2;
+    position: static;
+    margin: 0 0.8rem;
+    transform: none;
+  }
+
+  .intro,
+  .panel {
+    order: 3;
+    position: static;
+    width: auto;
+    max-height: none;
+    margin: 1rem 0.8rem 0;
   }
 
   .panel {
-    border-top: 1px solid var(--line);
-    border-left: 0;
+    margin-bottom: 1.5rem;
   }
 
-  .demo-tag {
+  .intro h1 {
+    font-size: 1.5rem;
+  }
+
+  .view {
+    top: 0.6rem;
+    right: 0.6rem;
+  }
+
+  .view p {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meter span {
+    transition: none;
   }
 }

@@ -51,7 +51,13 @@ export function useReplay(events: Stamped[] | null): { state: OfficeState; playi
     step(0);
   }, [events]);
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  // A different recording starts from a quiet office; a half-played one must not carry over.
+  useEffect(() => {
+    window.clearTimeout(timer.current);
+    setState(initialState);
+    setPlaying(false);
+    return () => window.clearTimeout(timer.current);
+  }, [events]);
 
   return { state, playing, play };
 }

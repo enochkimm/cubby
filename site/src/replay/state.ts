@@ -17,6 +17,8 @@ export interface FeedLine {
   team: string;
   who: string;
   text: string;
+  /** The opening of what the member wrote, so the feed reads as people talking. */
+  excerpt?: string;
   tone: 'plain' | 'rule' | 'saved' | 'approval';
 }
 
@@ -35,6 +37,8 @@ export interface OfficeState {
   work: SavedWork[];
   approvals: Approval[];
   costUsd: number;
+  /** The latest hand-off between teams. `count` goes up each time, so the office can tell a new one from the last. */
+  handoff: { from: string; to: string; count: number } | null;
 }
 
 export const initialState: OfficeState = {
@@ -46,6 +50,7 @@ export const initialState: OfficeState = {
   work: [],
   approvals: [],
   costUsd: 0,
+  handoff: null,
 };
 
 export function memberKey(team: string, name: string): string {
@@ -59,6 +64,16 @@ const DID: Record<Phase, string> = {
   review: 'reviewed the draft',
   revise: 'revised the draft',
 };
+
+/** The first line of real content in a reply, shortened to fit the feed. */
+export function excerptOf(text: string, limit = 150): string {
+  const line =
+    text
+      .split('\n')
+      .map((l) => l.replace(/^[#>\-*\s]+/, '').replace(/\*\*/g, '').trim())
+      .find((l) => l && !/^verdict\s*:/i.test(l)) ?? '';
+  return line.length <= limit ? line : `${line.slice(0, limit - 1).trimEnd()}…`;
+}
 
 /** Applies one event. Pure, so the office can be tested without a browser. */
 export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
@@ -78,7 +93,8 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
       return {
         ...state,
         activity: { ...state.activity, [memberKey(event.team, event.member)]: { kind: 'idle' } },
-        feed: say({ team: event.team, who: event.member, text: DID[event.phase], tone: 'plain' }),
+        // The checker's reply is shown by the "reviewed" event that follows it.
+        feed: event.phase === 'review' ? state.feed : say({ team: event.team, who: event.member, text: DID[event.phase], excerpt: excerptOf(event.text), tone: 'plain' }),
       };
 
     case 'rule-broken':
@@ -98,7 +114,13 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
     case 'reviewed':
       return {
         ...state,
-        feed: say({ team: event.team, who: event.member, text: event.verdict === 'approve' ? 'approved the draft' : 'asked for changes', tone: 'plain' }),
+        feed: say({
+          team: event.team,
+          who: event.member,
+          text: event.verdict === 'approve' ? 'approved the draft' : 'asked for changes',
+          ...(event.notes ? { excerpt: excerptOf(event.notes) } : {}),
+          tone: 'plain',
+        }),
       };
 
     case 'work-saved':
@@ -121,8 +143,10 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
     case 'job-finished':
       return { ...state, status: 'finished', busyTeam: null, activity: {} };
 
-    case 'assigned':
     case 'handed-off':
+      return { ...state, handoff: { from: event.from, to: event.to, count: (state.handoff?.count ?? 0) + 1 } };
+
+    case 'assigned':
       return state;
   }
 }
