@@ -1,8 +1,14 @@
 # cubby
 
+**[See it running: enochkimm.github.io/cubby](https://enochkimm.github.io/cubby/)**
+
+![The cubby office during a run: three rooms, one per team, with small white figures in team-coloured caps working at their desks](docs/office.gif)
+
 A small company of AI teams. You describe a company in one file (its teams, who is on them, its house rules) and cubby runs it: teams take a request written in plain words, split the work, check each other's work, and hand the result to the next team.
 
-> **Status.** The engine and a terminal demo are here. The website with the 3D office is the next stage. Real runs are covered by tests that use a stand-in for the model; they have not yet been run against the live API.
+The website replays recorded runs in a 3D office built from the company file. It is a static site: visitors never trigger a model call, and it needs no server and no key.
+
+> **Status.** The engine, a terminal demo and the office are here. The run on the site is a scripted demo and says so; recordings of real model runs are the next step. Real runs are covered by tests that use a stand-in for the model; they have not yet been run against the live API.
 
 ## Try it
 
@@ -105,13 +111,26 @@ Each team needs one lead, one checker, and at least one other member. A mistake 
 | the approval gate | [`src/approvals/gate.ts`](src/approvals/gate.ts) |
 | the only place a real model is called | [`src/model/anthropic.ts`](src/model/anthropic.ts) |
 
+## The website
+
+```sh
+npm run site     # the site on your machine, with live reload
+npm run build    # the static site, in dist/site
+npm run record   # re-record the scripted demo the site replays
+```
+
+The site replays files in `site/public/runs/`. `npm run record -- --real --yes` records each example's preset requests (`examples/<name>/requests.ts`) with a real model, once, within the company's cost caps; the recordings are committed and that is what visitors see. Nothing on the site can start a model call.
+
+It deploys to GitHub Pages from `.github/workflows/site.yml`, and only when files the site is built from change. Work the teams save goes to `workspace/`, which git ignores, so saving work never causes a deployment.
+
 ## Development
 
 ```sh
 npm run check    # lint, typecheck and tests
+npm run build    # the static site
 ```
 
-The code is strict TypeScript that Node runs directly, so there is no build step for the engine. Tests use stand-ins for the model and never touch the network.
+The code is strict TypeScript. Node runs the engine directly, so only the site has a build step. Tests use stand-ins for the model and never touch the network.
 
 ## License
 
