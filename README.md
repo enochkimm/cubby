@@ -1,5 +1,7 @@
 # cubby
 
+**[See it running: hellocubby.vercel.app](https://hellocubby.vercel.app)**
+
 ![The cubby office during a run. The view is close on the Strategy team, each agent under a name tag, then pulls back as the coordinator carries their finished work down the corridor to Design](docs/office.gif)
 
 A small company of AI teams. You describe a company in one file and cubby runs it: a front desk takes a request written in plain words and sends it round the teams, each team splits the work and checks its own, the front desk grades what comes back, and the result is handed to the next team.
