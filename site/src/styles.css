@@ -1,0 +1,175 @@
+/* Colours are repeated in theme.ts for the 3D scene. Keep the two in step. */
+:root {
+  --paper: #f3efe6;
+  --card: #fbf9f4;
+  --ink: #232733;
+  --quiet: #6b6f7b;
+  --line: #ddd5c5;
+  --rule: #b7791f;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.loading {
+  padding: 3rem;
+  color: var(--quiet);
+}
+
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100dvh;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font: 600 1.25rem/1 Georgia, 'Iowan Old Style', serif;
+  letter-spacing: -0.01em;
+}
+
+.company {
+  color: var(--quiet);
+}
+
+.demo-tag {
+  margin-left: auto;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--quiet);
+  font-size: 0.8rem;
+}
+
+button {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #4f6d8f;
+  outline-offset: 2px;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 1fr 22rem;
+  min-height: 0;
+}
+
+.office {
+  position: relative;
+  min-height: 0;
+}
+
+.office canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.panel {
+  padding: 1.1rem 1.2rem;
+  border-left: 1px solid var(--line);
+  background: var(--card);
+  overflow-y: auto;
+}
+
+.panel h2 {
+  margin: 0 0 0.4rem;
+  font: 600 1.15rem/1.3 Georgia, 'Iowan Old Style', serif;
+}
+
+.panel h3 {
+  margin: 1.2rem 0 0.4rem;
+  color: var(--quiet);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.request {
+  margin: 0 0 0.9rem;
+  color: var(--quiet);
+  font-size: 0.9rem;
+}
+
+.feed,
+.cards {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feed li,
+.cards li {
+  padding: 0.3rem 0.6rem;
+  border-left: 3px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.feed li.rule {
+  color: var(--rule);
+}
+
+.cards li {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-left-width: 3px;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.cards span {
+  display: block;
+  color: var(--quiet);
+  font-size: 0.78rem;
+}
+
+.cost {
+  margin-top: 1.2rem;
+  color: var(--quiet);
+  font-size: 0.82rem;
+}
+
+/* Phones: the office sits above the panel instead of beside it. */
+@media (max-width: 760px) {
+  .stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: 46dvh auto;
+  }
+
+  .panel {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .demo-tag {
+    display: none;
+  }
+}
