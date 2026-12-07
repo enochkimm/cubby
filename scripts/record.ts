@@ -132,13 +132,13 @@ function save(recording: Recording): void {
 
 async function recordScripted(name: string): Promise<void> {
   const company = await loadCompany(path.join(EXAMPLES, name, 'company.ts'));
-  const demo = await importFrom<{ request: string; script: Script }>(path.join(EXAMPLES, name, 'demo.ts'));
+  const demo = await importFrom<{ request: string; script: Script; label?: string }>(path.join(EXAMPLES, name, 'demo.ts'));
   // The scripted demo needs no files: it runs in memory and only the recording is written.
   const store = memoryStore();
   save(
     await record({
       company,
-      summary: { id: `${name}--demo`, company: name, label: 'Scripted demo', request: demo.request, source: { kind: 'scripted' } },
+      summary: { id: `${name}--demo`, company: name, companyName: company.name, label: demo.label ?? 'Scripted demo', request: demo.request, source: { kind: 'scripted' } },
       model: scriptedModel(demo.script),
       store,
       work: { read: (file) => store.work.get(file) ?? '', path: (file) => file, bytes: (file) => store.assets.get(file) ?? new Uint8Array() },
@@ -168,6 +168,7 @@ async function recordReal(name: string, images: LimitedImages | undefined): Prom
         summary: {
           id: `${name}--${preset.id}`,
           company: name,
+          companyName: company.name,
           label: preset.label,
           request: preset.request,
           source: { kind: 'model', model: company.model, recordedOn: new Date().toISOString().slice(0, 10) },

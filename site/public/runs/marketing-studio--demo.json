@@ -1,0 +1,938 @@
+{
+ "summary": {
+  "id": "marketing-studio--demo",
+  "company": "marketing-studio",
+  "companyName": "Slow Tuesday Studio",
+  "label": "Draft a first newsletter",
+  "request": "Insight looks into what brings people back to a neighbourhood bakery, then copy drafts three subject lines and an opening paragraph for the bakery's first newsletter.",
+  "source": {
+   "kind": "scripted"
+  }
+ },
+ "company": {
+  "name": "Slow Tuesday Studio",
+  "slug": "slow-tuesday-studio",
+  "about": "Slow Tuesday Studio is a small marketing studio for independent local shops: bakeries, bookshops, florists. Our clients have little time and less budget, so we make a few small things that can be kept up. We sound like a friendly neighbour, never like an advert.",
+  "teams": [
+   {
+    "id": "front-desk",
+    "kind": "front-desk",
+    "name": "Front Desk",
+    "does": "Takes every request, works out which teams do what and in what order, and hands each result to the next team. Grades every finished piece against a clear rubric and sends weak work back once with concrete fixes. Writes the short summary the owner reads. Does not do the teams' work itself.",
+    "members": [
+     {
+      "name": "Greta",
+      "title": "Account lead",
+      "personality": "Unhurried and clear. Says what happens next and who has it."
+     }
+    ]
+   },
+   {
+    "id": "research",
+    "kind": "research",
+    "name": "Insight",
+    "aliases": [
+     "researchers"
+    ],
+    "does": "Finds out what is true about a client's customers, street and competitors. Every factual claim gets a link, with a word on how strong the evidence is. Says plainly when something cannot be found or is not known, and never presents a guess as a fact.",
+    "members": [
+     {
+      "name": "Amara",
+      "title": "Insight lead",
+      "personality": "Measured. Separates what was found from what was guessed."
+     },
+     {
+      "name": "Felix",
+      "title": "Customers and competitors",
+      "personality": "Nosy in a good way. Reports what people do, not what they say they do."
+     },
+     {
+      "name": "Priya",
+      "title": "Fact-checker",
+      "personality": "Exact. Follows every link before she believes it."
+     }
+    ]
+   },
+   {
+    "id": "strategy",
+    "kind": "strategy",
+    "name": "Strategy",
+    "aliases": [
+     "strategists"
+    ],
+    "does": "Turns findings into ideas and plans: concepts, positioning, pricing, priorities, what to try first. Ends with a clear call of go, maybe or no, and the reasons. Flags when a lawyer, an accountant or another professional is needed, and says that it is not giving that kind of advice.",
+    "members": [
+     {
+      "name": "Cormac",
+      "title": "Strategy lead",
+      "personality": "Direct. One recommendation, then why."
+     },
+     {
+      "name": "Leila",
+      "title": "Budgets and pricing",
+      "personality": "Frugal. Costs everything in hours as well as money."
+     },
+     {
+      "name": "Otis",
+      "title": "Risks and feasibility",
+      "personality": "Gently doubtful. Asks who will keep this going in month three."
+     }
+    ]
+   },
+   {
+    "id": "design",
+    "kind": "design",
+    "name": "Creative",
+    "aliases": [
+     "designers"
+    ],
+    "does": "Makes things you look at: mockups, brand looks, slide decks, product and packaging images. Writes a short brief before any image is generated. Original work only: no copying real brands, logos, characters or artworks.",
+    "members": [
+     {
+      "name": "Saskia",
+      "title": "Creative lead",
+      "personality": "Playful. Starts from what a passer-by would notice."
+     },
+     {
+      "name": "Deniz",
+      "title": "Visual designer",
+      "personality": "Spare. One idea per image, described in a sentence.",
+      "makesImages": true
+     },
+     {
+      "name": "Marguerite",
+      "title": "Creative reviewer",
+      "personality": "Sharp-eyed. Spots anything borrowed from a bigger brand."
+     }
+    ]
+   },
+   {
+    "id": "writing",
+    "kind": "writing",
+    "name": "Copy",
+    "aliases": [
+     "copywriters"
+    ],
+    "does": "Drafts the words: website copy, emails, posts, docs and scripts, in the company's own voice. Drafts only: it never sends, posts or publishes anything. The editor checks for claims that cannot be backed up, the house rules, and plain clear language.",
+    "members": [
+     {
+      "name": "Imani",
+      "title": "Copywriter",
+      "personality": "Warm and brief. Writes the way the shopkeeper talks."
+     },
+     {
+      "name": "Rafa",
+      "title": "Social and email",
+      "personality": "Quick. Offers three options and marks a favourite."
+     },
+     {
+      "name": "Colette",
+      "title": "Editor",
+      "personality": "Firm. Removes any promise the client could not keep."
+     }
+    ]
+   },
+   {
+    "id": "operations",
+    "kind": "operations",
+    "name": "Production",
+    "aliases": [
+     "producers"
+    ],
+    "does": "Turns plans into steps: checklists, timelines, vendor lists, launch plans and budgets. Anything that would contact an outside person, sign up for a service or spend money is a draft that waits for a person to approve it.",
+    "members": [
+     {
+      "name": "Viktor",
+      "title": "Producer",
+      "personality": "Steady. Turns every idea into who does what by when."
+     },
+     {
+      "name": "Nell",
+      "title": "Schedules and budgets",
+      "personality": "Orderly. Tables, totals, and a line for what was left out."
+     },
+     {
+      "name": "Aiko",
+      "title": "Launch reviewer",
+      "personality": "Practical. Checks a plan against a shop's actual week."
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "kind": "required-sources",
+    "atLeast": 2,
+    "teams": [
+     "research"
+    ],
+    "why": "Research is only useful if a reader can check it."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Call: go",
+     "Call: maybe",
+     "Call: no"
+    ],
+    "teams": [
+     "strategy"
+    ],
+    "why": "A plan has to end with a clear call, written on its own line as \"Call: go\", \"Call: maybe\" or \"Call: no\"."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "strategy"
+    ],
+    "text": "When a question needs a lawyer, an accountant or another professional, say so, and say that this is not that kind of advice."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "design"
+    ],
+    "text": "Original work only. Do not copy or imitate real brands, logos, characters or artworks."
+   },
+   {
+    "kind": "banned-words",
+    "words": [
+     "viral",
+     "guaranteed",
+     "world-class",
+     "game-changing"
+    ],
+    "why": "Slow Tuesday Studio does not use these words."
+   },
+   {
+    "kind": "guideline",
+    "text": "Never promise a result such as sales, followers or search rankings. Say what will be made, not what it will achieve."
+   },
+   {
+    "kind": "guideline",
+    "text": "Nothing reaches a client's customers until the client has approved it."
+   }
+  ],
+  "route": [
+   "research",
+   "strategy",
+   [
+    "design",
+    "writing"
+   ],
+   "operations"
+  ],
+  "budget": {
+   "perJobUsd": 0.25,
+   "perMonthUsd": 5
+  },
+  "model": "claude-haiku-5-5"
+ },
+ "job": {
+  "id": "demo-marketing-studio",
+  "company": "slow-tuesday-studio",
+  "request": "Insight looks into what brings people back to a neighbourhood bakery, then copy drafts three subject lines and an opening paragraph for the bakery's first newsletter.",
+  "billing": "simulated",
+  "steps": [
+   {
+    "team": "research",
+    "task": "looks into what brings people back to a neighbourhood bakery",
+    "stage": 0
+   },
+   {
+    "team": "writing",
+    "task": "drafts three subject lines and an opening paragraph for the bakery's first newsletter",
+    "stage": 1
+   }
+  ],
+  "status": "done",
+  "outcomes": [
+   {
+    "team": "research",
+    "task": "looks into what brings people back to a neighbourhood bakery",
+    "status": "done",
+    "title": "What brings people back to a neighbourhood bakery",
+    "file": "work/research/2026-01-05-what-brings-people-back-to-a-neighbourhood-bakery.md",
+    "violations": [],
+    "approvals": [],
+    "images": []
+   },
+   {
+    "team": "writing",
+    "task": "drafts three subject lines and an opening paragraph for the bakery's first newsletter",
+    "status": "done",
+    "title": "First newsletter: subject lines and opening",
+    "file": "work/writing/2026-01-05-first-newsletter-subject-lines-and-opening.md",
+    "violations": [],
+    "approvals": [
+     "A1"
+    ],
+    "images": []
+   }
+  ],
+  "summary": {
+   "title": "Summary: the bakery's first newsletter",
+   "file": "work/front-desk/2026-01-05-summary-the-bakery-s-first-newsletter.md"
+  },
+  "usd": 0.0014024,
+  "startedAt": "2026-01-05T12:00:02.000Z",
+  "finishedAt": "2026-01-05T12:02:44.000Z"
+ },
+ "events": [
+  {
+   "type": "job-started",
+   "job": "demo-marketing-studio",
+   "company": "Slow Tuesday Studio",
+   "request": "Insight looks into what brings people back to a neighbourhood bakery, then copy drafts three subject lines and an opening paragraph for the bakery's first newsletter.",
+   "billing": "simulated",
+   "steps": [
+    {
+     "team": "research",
+     "task": "looks into what brings people back to a neighbourhood bakery",
+     "stage": 0
+    },
+    {
+     "team": "writing",
+     "task": "drafts three subject lines and an opening paragraph for the bakery's first newsletter",
+     "stage": 1
+    }
+   ],
+   "at": "2026-01-05T12:00:04.000Z"
+  },
+  {
+   "type": "routed",
+   "by": "Greta",
+   "route": "named",
+   "at": "2026-01-05T12:00:06.000Z"
+  },
+  {
+   "type": "step-started",
+   "step": 1,
+   "team": "research",
+   "task": "looks into what brings people back to a neighbourhood bakery",
+   "upNext": [],
+   "at": "2026-01-05T12:00:08.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Amara",
+   "phase": "plan",
+   "step": 1,
+   "team": "research",
+   "at": "2026-01-05T12:00:10.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Amara",
+   "usd": 0.0000605,
+   "totalUsd": 0.0000605,
+   "at": "2026-01-05T12:00:16.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Amara",
+   "phase": "plan",
+   "text": "Felix: Find what is generally said about why customers return to a small shop, and what a newsletter is for.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-01-05T12:00:18.000Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Felix",
+     "task": "Find what is generally said about why customers return to a small shop, and what a newsletter is for."
+    }
+   ],
+   "step": 1,
+   "team": "research",
+   "at": "2026-01-05T12:00:20.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Felix",
+   "phase": "part",
+   "step": 1,
+   "team": "research",
+   "at": "2026-01-05T12:00:22.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Felix",
+   "usd": 0.00011609999999999999,
+   "totalUsd": 0.00017659999999999998,
+   "at": "2026-01-05T12:00:28.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Felix",
+   "phase": "part",
+   "text": "Three things, all general:\n\nKeeping the customers a business already has is treated as its own job, separate from finding new ones (https://en.wikipedia.org/wiki/Customer_retention).\n\nShops often reward repeat visits directly, with a card or a scheme (https://en.wikipedia.org/wiki/Loyalty_program).\n\nA newsletter is a regular, expected message to people who asked for it, which is different from an advert (https://en.wikipedia.org/wiki/Newsletter).\n\nI found nothing specific to bakeries, and nothing about this bakery's own regulars.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-01-05T12:00:30.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Amara",
+   "phase": "draft",
+   "step": 1,
+   "team": "research",
+   "at": "2026-01-05T12:00:32.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Amara",
+   "usd": 0.000191,
+   "totalUsd": 0.0003676,
+   "at": "2026-01-05T12:00:38.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Amara",
+   "phase": "draft",
+   "text": "# What brings people back to a neighbourhood bakery\n\n**How sure we are.** Sure about the general points, which come from reference definitions. Nothing here is specific to this bakery. What its own regulars value is not known.\n\n## Found\n\n- Keeping existing customers is its own discipline, separate from winning new ones. Evidence: a reference definition. https://en.wikipedia.org/wiki/Customer_retention\n- Rewarding repeat visits is a common, direct way to do it. Evidence: a reference definition. https://en.wikipedia.org/wiki/Loyalty_program\n- A newsletter is a regular message people have asked to receive. Evidence: a reference definition. https://en.wikipedia.org/wiki/Newsletter\n\n## Our guesses, not findings\n\n1. For a bakery, \"regular\" means something small and weekly: what is baking, and when it comes out.\n2. The newsletter should sound like the person behind the counter.\n\n## Not known\n\nWhat this bakery's regulars come for. Ask ten of them at the till before the second issue.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-01-05T12:00:40.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Priya",
+   "phase": "review",
+   "step": 1,
+   "team": "research",
+   "at": "2026-01-05T12:00:42.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Priya",
+   "usd": 0.0000858,
+   "totalUsd": 0.00045339999999999996,
+   "at": "2026-01-05T12:00:48.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Priya",
+   "phase": "review",
+   "text": "VERDICT: approve\nEach finding has a link and says how strong it is. The guesses are marked as guesses.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-01-05T12:00:50.000Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Priya",
+   "verdict": "approve",
+   "notes": "Each finding has a link and says how strong it is. The guesses are marked as guesses.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-01-05T12:00:52.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "grade",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-01-05T12:00:54.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.00008790000000000001,
+   "totalUsd": 0.0005413,
+   "at": "2026-01-05T12:01:00.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "grade",
+   "text": "GRADE: pass\nAnswers the request, says what is not known, and every claim is linked. Copy is next.",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-01-05T12:01:02.000Z"
+  },
+  {
+   "type": "graded",
+   "step": 1,
+   "team": "research",
+   "by": "Greta",
+   "verdict": "pass",
+   "notes": "Answers the request, says what is not known, and every claim is linked. Copy is next.",
+   "at": "2026-01-05T12:01:04.000Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 1,
+   "team": "research",
+   "title": "What brings people back to a neighbourhood bakery",
+   "file": "work/research/2026-01-05-what-brings-people-back-to-a-neighbourhood-bakery.md",
+   "status": "done",
+   "at": "2026-01-05T12:01:08.000Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 1,
+   "from": "research",
+   "to": "writing",
+   "by": "Greta",
+   "at": "2026-01-05T12:01:10.000Z"
+  },
+  {
+   "type": "step-started",
+   "step": 2,
+   "team": "writing",
+   "task": "drafts three subject lines and an opening paragraph for the bakery's first newsletter",
+   "upNext": [],
+   "at": "2026-01-05T12:01:12.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Imani",
+   "phase": "plan",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-01-05T12:01:14.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Imani",
+   "usd": 0.0000858,
+   "totalUsd": 0.0006271,
+   "at": "2026-01-05T12:01:20.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Imani",
+   "phase": "plan",
+   "text": "Rafa: Write three subject lines for the first issue, short enough to read on a phone, and mark your favourite.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-01-05T12:01:22.000Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Rafa",
+     "task": "Write three subject lines for the first issue, short enough to read on a phone, and mark your favourite."
+    }
+   ],
+   "step": 2,
+   "team": "writing",
+   "at": "2026-01-05T12:01:24.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Rafa",
+   "phase": "part",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-01-05T12:01:26.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Rafa",
+   "usd": 0.0000921,
+   "totalUsd": 0.0007192,
+   "at": "2026-01-05T12:01:32.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Rafa",
+   "phase": "part",
+   "text": "1. Fresh from the oven, guaranteed\n2. What's baking this week\n3. Tuesday's loaf, and when it comes out\n\nFavourite: 3. It says what you get and when.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-01-05T12:01:34.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Imani",
+   "phase": "draft",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-01-05T12:01:36.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Imani",
+   "usd": 0.0001494,
+   "totalUsd": 0.0008686,
+   "at": "2026-01-05T12:01:42.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Imani",
+   "phase": "draft",
+   "text": "# First newsletter: subject lines and opening\n\n## Subject lines\n\n1. Fresh from the oven, guaranteed\n2. What's baking this week\n3. Tuesday's loaf, and when it comes out (our pick)\n\n## Opening paragraph\n\nHello from behind the counter. Once a week we'll tell you what's baking, when it comes out of the oven, and anything new we're trying. That's all. If you'd rather not hear from us, the link at the bottom stops it.\n\n## Needs approval\n\n- [send] Send the first issue to the bakery's mailing list, once the owner has approved the wording",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-01-05T12:01:44.000Z"
+  },
+  {
+   "type": "rule-broken",
+   "stage": "draft",
+   "violations": [
+    {
+     "rule": "banned-words",
+     "message": "Uses \"guaranteed\", which is not allowed. Slow Tuesday Studio does not use these words."
+    }
+   ],
+   "step": 2,
+   "team": "writing",
+   "at": "2026-01-05T12:01:46.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Colette",
+   "phase": "review",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-01-05T12:01:48.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Colette",
+   "usd": 0.0001111,
+   "totalUsd": 0.0009797,
+   "at": "2026-01-05T12:01:54.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Colette",
+   "phase": "review",
+   "text": "VERDICT: revise\n1. Line 1 makes a promise the bakery cannot keep on a busy Saturday. Replace it.\n2. Say in the opening who is writing. \"Behind the counter\" is good; add a name slot for the owner.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-01-05T12:01:56.000Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Colette",
+   "verdict": "revise",
+   "notes": "1. Line 1 makes a promise the bakery cannot keep on a busy Saturday. Replace it.\n2. Say in the opening who is writing. \"Behind the counter\" is good; add a name slot for the owner.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-01-05T12:01:58.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Imani",
+   "phase": "revise",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-01-05T12:02:00.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Imani",
+   "usd": 0.0001629,
+   "totalUsd": 0.0011426000000000001,
+   "at": "2026-01-05T12:02:06.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Imani",
+   "phase": "revise",
+   "text": "# First newsletter: subject lines and opening\n\n## Subject lines\n\n1. Still warm at eight\n2. What's baking this week\n3. Tuesday's loaf, and when it comes out (our pick)\n\n## Opening paragraph\n\nHello from behind the counter. It's [owner's name]. Once a week we'll tell you what's baking, when it comes out of the oven, and anything new we're trying. That's all. If you'd rather not hear from us, the link at the bottom stops it.\n\n## Needs approval\n\n- [send] Send the first issue to the bakery's mailing list, once the owner has approved the wording",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-01-05T12:02:08.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "grade",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-01-05T12:02:10.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.00010630000000000001,
+   "totalUsd": 0.0012489,
+   "at": "2026-01-05T12:02:16.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "grade",
+   "text": "GRADE: pass\nThree lines and an opening, as asked, in the bakery's voice. Nothing promised that cannot be kept.",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-01-05T12:02:18.000Z"
+  },
+  {
+   "type": "graded",
+   "step": 2,
+   "team": "writing",
+   "by": "Greta",
+   "verdict": "pass",
+   "notes": "Three lines and an opening, as asked, in the bakery's voice. Nothing promised that cannot be kept.",
+   "at": "2026-01-05T12:02:20.000Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 2,
+   "team": "writing",
+   "title": "First newsletter: subject lines and opening",
+   "file": "work/writing/2026-01-05-first-newsletter-subject-lines-and-opening.md",
+   "status": "done",
+   "at": "2026-01-05T12:02:24.000Z"
+  },
+  {
+   "type": "approval-asked",
+   "step": 2,
+   "team": "writing",
+   "approval": {
+    "id": "A1",
+    "kind": "send",
+    "what": "Send the first issue to the bakery's mailing list, once the owner has approved the wording",
+    "job": "demo-marketing-studio",
+    "team": "writing",
+    "status": "pending",
+    "askedAt": "2026-01-05T12:02:26.000Z"
+   },
+   "at": "2026-01-05T12:02:28.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "summary",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-01-05T12:02:30.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.0001535,
+   "totalUsd": 0.0014024,
+   "at": "2026-01-05T12:02:36.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "summary",
+   "text": "# Summary: the bakery's first newsletter\n\n1. **Insight** found general reasons people return to a shop, each with a link, and said plainly that nothing is known yet about this bakery's own regulars.\n2. **Copy** drafted three subject lines and an opening paragraph. A first draft broke a house rule and was corrected before it was saved.\n\n**Waiting for you:** one request to send the first issue. Nothing has been sent.\n\n**Next:** ask ten regulars at the till what they come for, before the second issue.",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-01-05T12:02:38.000Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 0,
+   "team": "front-desk",
+   "title": "Summary: the bakery's first newsletter",
+   "file": "work/front-desk/2026-01-05-summary-the-bakery-s-first-newsletter.md",
+   "status": "done",
+   "at": "2026-01-05T12:02:42.000Z"
+  },
+  {
+   "type": "job-finished",
+   "job": "demo-marketing-studio",
+   "status": "done",
+   "usd": 0.0014024,
+   "at": "2026-01-05T12:02:46.000Z"
+  }
+ ],
+ "work": [
+  {
+   "file": "work/research/2026-01-05-what-brings-people-back-to-a-neighbourhood-bakery.md",
+   "team": "research",
+   "title": "What brings people back to a neighbourhood bakery",
+   "status": "done",
+   "markdown": "---\ntitle: \"What brings people back to a neighbourhood bakery\"\nteam: research\njob: demo-marketing-studio\ndate: 2026-01-05\nlead: \"Amara\"\nchecked_by: \"Priya\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# What brings people back to a neighbourhood bakery\n\n**How sure we are.** Sure about the general points, which come from reference definitions. Nothing here is specific to this bakery. What its own regulars value is not known.\n\n## Found\n\n- Keeping existing customers is its own discipline, separate from winning new ones. Evidence: a reference definition. https://en.wikipedia.org/wiki/Customer_retention\n- Rewarding repeat visits is a common, direct way to do it. Evidence: a reference definition. https://en.wikipedia.org/wiki/Loyalty_program\n- A newsletter is a regular message people have asked to receive. Evidence: a reference definition. https://en.wikipedia.org/wiki/Newsletter\n\n## Our guesses, not findings\n\n1. For a bakery, \"regular\" means something small and weekly: what is baking, and when it comes out.\n2. The newsletter should sound like the person behind the counter.\n\n## Not known\n\nWhat this bakery's regulars come for. Ask ten of them at the till before the second issue.\n"
+  },
+  {
+   "file": "work/writing/2026-01-05-first-newsletter-subject-lines-and-opening.md",
+   "team": "writing",
+   "title": "First newsletter: subject lines and opening",
+   "status": "done",
+   "markdown": "---\ntitle: \"First newsletter: subject lines and opening\"\nteam: writing\njob: demo-marketing-studio\ndate: 2026-01-05\nlead: \"Imani\"\nchecked_by: \"Colette\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# First newsletter: subject lines and opening\n\n## Subject lines\n\n1. Still warm at eight\n2. What's baking this week\n3. Tuesday's loaf, and when it comes out (our pick)\n\n## Opening paragraph\n\nHello from behind the counter. It's [owner's name]. Once a week we'll tell you what's baking, when it comes out of the oven, and anything new we're trying. That's all. If you'd rather not hear from us, the link at the bottom stops it.\n\n## Needs approval\n\n- [send] Send the first issue to the bakery's mailing list, once the owner has approved the wording\n"
+  },
+  {
+   "file": "work/front-desk/2026-01-05-summary-the-bakery-s-first-newsletter.md",
+   "team": "front-desk",
+   "title": "Summary: the bakery's first newsletter",
+   "status": "done",
+   "markdown": "---\ntitle: \"Summary: the bakery's first newsletter\"\nteam: front-desk\njob: demo-marketing-studio\ndate: 2026-01-05\nlead: \"Greta\"\nchecked_by: \"Greta\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# Summary: the bakery's first newsletter\n\n1. **Insight** found general reasons people return to a shop, each with a link, and said plainly that nothing is known yet about this bakery's own regulars.\n2. **Copy** drafted three subject lines and an opening paragraph. A first draft broke a house rule and was corrected before it was saved.\n\n**Waiting for you:** one request to send the first issue. Nothing has been sent.\n\n**Next:** ask ten regulars at the till what they come for, before the second issue.\n"
+  }
+ ],
+ "assets": [],
+ "costs": [
+  {
+   "at": "2026-01-05T12:00:14.000Z",
+   "job": "demo-marketing-studio",
+   "team": "research",
+   "member": "Amara",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 470,
+   "outputTokens": 27,
+   "usd": 0.0000605,
+   "billing": "simulated"
+  },
+  {
+   "at": "2026-01-05T12:00:26.000Z",
+   "job": "demo-marketing-studio",
+   "team": "research",
+   "member": "Felix",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 491,
+   "outputTokens": 134,
+   "usd": 0.00011609999999999999,
+   "billing": "simulated"
+  },
+  {
+   "at": "2026-01-05T12:00:36.000Z",
+   "job": "demo-marketing-studio",
+   "team": "research",
+   "member": "Amara",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 670,
+   "outputTokens": 248,
+   "usd": 0.000191,
+   "billing": "simulated"
+  },
+  {
+   "at": "2026-01-05T12:00:46.000Z",
+   "job": "demo-marketing-studio",
+   "team": "research",
+   "member": "Priya",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 728,
+   "outputTokens": 26,
+   "usd": 0.0000858,
+   "billing": "simulated"
+  },
+  {
+   "at": "2026-01-05T12:00:58.000Z",
+   "job": "demo-marketing-studio",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "grade",
+   "about": "research",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 754,
+   "outputTokens": 25,
+   "usd": 0.00008790000000000001,
+   "billing": "simulated"
+  },
+  {
+   "at": "2026-01-05T12:01:18.000Z",
+   "job": "demo-marketing-studio",
+   "team": "writing",
+   "member": "Imani",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 718,
+   "outputTokens": 28,
+   "usd": 0.0000858,
+   "billing": "simulated"
+  },
+  {
+   "at": "2026-01-05T12:01:30.000Z",
+   "job": "demo-marketing-studio",
+   "team": "writing",
+   "member": "Rafa",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 736,
+   "outputTokens": 37,
+   "usd": 0.0000921,
+   "billing": "simulated"
+  },
+  {
+   "at": "2026-01-05T12:01:40.000Z",
+   "job": "demo-marketing-studio",
+   "team": "writing",
+   "member": "Imani",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 824,
+   "outputTokens": 134,
+   "usd": 0.0001494,
+   "billing": "simulated"
+  },
+  {
+   "at": "2026-01-05T12:01:52.000Z",
+   "job": "demo-marketing-studio",
+   "team": "writing",
+   "member": "Colette",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 866,
+   "outputTokens": 49,
+   "usd": 0.0001111,
+   "billing": "simulated"
+  },
+  {
+   "at": "2026-01-05T12:02:04.000Z",
+   "job": "demo-marketing-studio",
+   "team": "writing",
+   "member": "Imani",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 949,
+   "outputTokens": 136,
+   "usd": 0.0001629,
+   "billing": "simulated"
+  },
+  {
+   "at": "2026-01-05T12:02:14.000Z",
+   "job": "demo-marketing-studio",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "grade",
+   "about": "writing",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 923,
+   "outputTokens": 28,
+   "usd": 0.00010630000000000001,
+   "billing": "simulated"
+  },
+  {
+   "at": "2026-01-05T12:02:34.000Z",
+   "job": "demo-marketing-studio",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "summary",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 905,
+   "outputTokens": 126,
+   "usd": 0.0001535,
+   "billing": "simulated"
+  }
+ ],
+ "approvals": [
+  {
+   "id": "A1",
+   "kind": "send",
+   "what": "Send the first issue to the bakery's mailing list, once the owner has approved the wording",
+   "job": "demo-marketing-studio",
+   "team": "writing",
+   "status": "pending",
+   "askedAt": "2026-01-05T12:02:26.000Z"
+  }
+ ]
+}

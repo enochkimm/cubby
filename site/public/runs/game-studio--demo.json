@@ -2,7 +2,8 @@
  "summary": {
   "id": "game-studio--demo",
   "company": "game-studio",
-  "label": "Scripted demo",
+  "companyName": "Quiet Kettle Games",
+  "label": "Is this game worth making?",
   "request": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
   "source": {
    "kind": "scripted"

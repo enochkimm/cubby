@@ -33,7 +33,10 @@ export type RunSource = { kind: 'scripted' } | { kind: 'model'; model: string; r
 export interface RunSummary {
   /** File name without the extension, such as game-studio--demo. */
   id: string;
+  /** The example's folder name, such as game-studio. */
   company: string;
+  /** The company's name as its file gives it, for showing to a visitor. */
+  companyName: string;
   label: string;
   request: string;
   source: RunSource;
