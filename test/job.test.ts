@@ -5,7 +5,7 @@ import { NotApproved, runJob } from '../src/job/run.ts';
 import type { ModelCall } from '../src/model/types.ts';
 import { readRequest } from '../src/request/read.ts';
 import { memoryStore } from '../src/store/memory.ts';
-import { fakeModel, spoken, tinyCompany } from './helpers.ts';
+import { SOURCES, fakeModel, spoken, tinyCompany } from './helpers.ts';
 
 const request = 'Research looks into kettles, then design makes a poster.';
 
@@ -23,7 +23,7 @@ function setup(options: { reply?: (call: ModelCall) => string | undefined; compa
 describe('hand-offs', () => {
   it("gives each team the previous team's finished work", async () => {
     const { job, model } = setup({
-      reply: (call) => (call.who.team === 'research' && call.who.phase === 'draft' ? '# Kettle findings\n\nCopper boils fastest.' : undefined),
+      reply: (call) => (call.who.team === 'research' && call.who.phase === 'draft' ? `# Kettle findings\n\nCopper boils fastest. ${SOURCES}` : undefined),
     });
     const record = await runJob(job);
 
@@ -44,9 +44,9 @@ describe('hand-offs', () => {
     const { job, model } = setup({
       reply: (call) => {
         if (call.who.team !== 'research') return undefined;
-        if (call.who.phase === 'draft') return '# Findings\n\nFirst attempt.';
+        if (call.who.phase === 'draft') return `# Findings\n\nFirst attempt. ${SOURCES}`;
         if (call.who.phase === 'review') return 'VERDICT: revise\n1. Try again.';
-        if (call.who.phase === 'revise') return '# Findings\n\nSecond attempt.';
+        if (call.who.phase === 'revise') return `# Findings\n\nSecond attempt. ${SOURCES}`;
         return undefined;
       },
     });

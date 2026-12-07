@@ -1,4 +1,5 @@
-import type { Budget, Company, CompanyInput } from './types.ts';
+import { standardRoute, standardRules, standardTeams } from './template.ts';
+import type { Budget, Company, CompanyInput, Rule } from './types.ts';
 import { findProblems } from './validate.ts';
 
 /**
@@ -25,15 +26,24 @@ export class CompanyError extends Error {
  * return value of this function, which is what gives the file autocomplete and type errors.
  */
 export function defineCompany(input: CompanyInput): Company {
-  const problems = findProblems(input);
+  const teams = input.teams ?? standardTeams();
+  const banned: Rule[] = input.bannedWords?.length
+    ? [{ kind: 'banned-words', words: input.bannedWords, why: `${input.name?.trim() || 'The company'} does not use these words.` }]
+    : [];
+  // The standard rules come first, then the company's own.
+  const rules = [...standardRules(teams), ...banned, ...(input.rules ?? [])];
+  const route = input.route ?? standardRoute(teams);
+
+  const problems = findProblems(input, teams, rules, route);
   if (problems.length > 0) throw new CompanyError(problems);
 
   return {
     name: input.name.trim(),
     slug: slugify(input.name),
     about: input.about.trim(),
-    teams: input.teams,
-    rules: input.rules ?? [],
+    teams,
+    rules,
+    route,
     budget: { ...DEFAULT_BUDGET, ...input.budget },
     model: input.model ?? DEFAULT_MODEL,
   };

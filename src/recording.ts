@@ -14,6 +14,15 @@ export interface RecordedWork {
   markdown: string;
 }
 
+/** A picture made during the run and saved beside the recording. */
+export interface RecordedAsset {
+  team: string;
+  /** The file name the work links to, as in `![…](<./name>)`. */
+  name: string;
+  /** Where the copy is kept, relative to the folder of recordings. */
+  file: string;
+}
+
 /**
  * Where a recording's words came from. The website shows this beside every run, so a visitor
  * always knows whether they are reading a model's work or lines written for a demo.
@@ -41,6 +50,8 @@ export interface Recording {
   job: JobRecord;
   events: Stamped[];
   work: RecordedWork[];
+  /** Pictures the work links to. They are files in the repository, never links to where they were generated. */
+  assets: RecordedAsset[];
   costs: CostEntry[];
   approvals: Approval[];
 }

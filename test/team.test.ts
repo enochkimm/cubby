@@ -3,7 +3,7 @@ import type { TeamEvent } from '../src/events.ts';
 import type { ModelCall } from '../src/model/types.ts';
 import { parseAssignments, parseReview, titleOf } from '../src/team/parse.ts';
 import { runTeam } from '../src/team/run.ts';
-import { fakeModel, spoken, tinyCompany } from './helpers.ts';
+import { SOURCES, fakeModel, spoken, tinyCompany } from './helpers.ts';
 
 const brief = { request: 'Research looks into kettles.', task: 'looks into kettles' };
 
@@ -55,7 +55,7 @@ describe('a team run', () => {
 
   it('reports the rules a revision still breaks, and revises only once', async () => {
     const company = tinyCompany({ rules: [{ kind: 'banned-words', words: ['addictive'], why: 'We do not oversell.' }] });
-    const stubborn = (call: ModelCall) => (call.who.phase === 'draft' || call.who.phase === 'revise' ? '# Kettles\n\nStill addictive.' : undefined);
+    const stubborn = (call: ModelCall) => (call.who.phase === 'draft' || call.who.phase === 'revise' ? `# Kettles\n\nStill addictive. ${SOURCES}` : undefined);
     const { result, model, events } = await run(stubborn, company);
 
     expect(spoken(model).filter((s) => s === 'Ada:revise')).toHaveLength(1);
@@ -68,10 +68,51 @@ describe('a team run', () => {
   });
 });
 
+describe('teams of other sizes', () => {
+  const sized = (count: number) => {
+    const base = tinyCompany();
+    const [research, design] = base.teams;
+    if (!research || !design) throw new Error('unreachable');
+    return tinyCompany({ teams: [{ ...research, members: research.members.slice(0, count) }, design] });
+  };
+
+  it('has a team of two draft and review, with no split', async () => {
+    const { result, model } = await run(undefined, sized(2));
+    expect(spoken(model)).toEqual(['Ada:draft', 'Ben:review']);
+    expect(result).toMatchObject({ lead: 'Ada', checker: 'Ben' });
+  });
+
+  it('has a team of one draft alone, and revise only when a house rule is broken', async () => {
+    const alone = await run(undefined, sized(1));
+    expect(spoken(alone.model)).toEqual(['Ada:draft']);
+    expect(alone.result).toMatchObject({ lead: 'Ada', checker: 'Ada' });
+
+    const broken = await run((call) => (call.who.phase === 'draft' ? '# Kettles\n\nNo links.' : undefined), sized(1));
+    expect(spoken(broken.model)).toEqual(['Ada:draft', 'Ada:revise']);
+    expect(broken.result.violations).toEqual([]);
+  });
+
+  it('gives every teammate on a larger team a piece, and the last member the review', async () => {
+    const base = tinyCompany();
+    const [research, design] = base.teams;
+    if (!research || !design) throw new Error('unreachable');
+    const four = { ...research, members: [...research.members.slice(0, 2), { name: 'Bo', title: 'Counter', personality: 'Numerate.' }, ...research.members.slice(2)] };
+    const { model } = await run((call) => (call.who.phase === 'plan' ? 'Ben: dig\nBo: count' : undefined), tinyCompany({ teams: [four, design] }));
+    expect(spoken(model)).toEqual(['Ada:plan', 'Ben:part', 'Bo:part', 'Ada:draft', 'Cy:review']);
+  });
+
+  it('tells each member their title, their personality and their place on the team', async () => {
+    const { model } = await run();
+    expect(model.calls[0]?.system).toContain('You are Ada, Lead on the Research team at Tiny Co. You lead the team.');
+    expect(model.calls[1]?.system).toContain('How you write: Thorough.');
+    expect(model.calls[3]?.system).toContain("You are the team's checker.");
+  });
+});
+
 describe('reading what a model wrote', () => {
   const teammates = [
-    { name: 'Ben', role: 'member' as const, focus: 'Digging.' },
-    { name: 'Jean-Luc', role: 'member' as const, focus: 'Charts.' },
+    { name: 'Ben', title: 'Digger', personality: 'Thorough.' },
+    { name: 'Jean-Luc', title: 'Charts', personality: 'Neat.' },
   ];
 
   it('reads "Name: task" lines, with or without list markers and bold', () => {

@@ -1,4 +1,4 @@
-import type { CompanyInput, Team } from './types.ts';
+import type { CompanyInput, Rule, RouteStop, Team } from './types.ts';
 
 const TEAM_ID = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 
@@ -6,21 +6,23 @@ const TEAM_ID = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
  * Returns every problem in a company file, in plain words. All problems are collected rather
  * than stopping at the first, so one run of the validator is enough to fix the file.
  */
-export function findProblems(input: CompanyInput): string[] {
+export function findProblems(input: CompanyInput, teams: Team[], rules: Rule[], route: RouteStop[]): string[] {
   const problems: string[] = [];
 
   if (!input.name?.trim()) problems.push('The company needs a name.');
   if (!input.about?.trim()) problems.push('The company needs an "about" sentence or two.');
-  if (!Array.isArray(input.teams) || input.teams.length === 0) {
+  if (!Array.isArray(teams) || teams.length === 0) {
     problems.push('The company needs at least one team.');
     return problems;
   }
+  if (teams.every((team) => team.kind === 'front-desk')) problems.push('The company needs at least one team besides the front desk, to do the work.');
+  if (teams.filter((team) => team.kind === 'front-desk').length > 1) problems.push('Only one team can be the front desk.');
 
   const teamIds = new Set<string>();
   // Every way a request can name a team, mapped to the team that owns it.
   const spokenNames = new Map<string, string>();
 
-  for (const team of input.teams) {
+  for (const team of teams) {
     const label = team.name?.trim() || team.id || '(unnamed team)';
     if (!TEAM_ID.test(team.id ?? '')) {
       problems.push(`Team "${label}": the id must be lowercase letters, digits and hyphens (for example "player-research").`);
@@ -44,7 +46,15 @@ export function findProblems(input: CompanyInput): string[] {
     problems.push(...memberProblems(team, label));
   }
 
-  for (const rule of input.rules ?? []) {
+  for (const stop of route) {
+    for (const id of typeof stop === 'string' ? [stop] : stop) {
+      const team = teams.find((t) => t.id === id);
+      if (!team) problems.push(`The route names the team "${id}", which does not exist.`);
+      else if (team.kind === 'front-desk') problems.push('The front desk coordinates the route and cannot be a stop on it.');
+    }
+  }
+
+  for (const rule of rules) {
     for (const id of rule.teams ?? []) {
       if (!teamIds.has(id)) problems.push(`A ${rule.kind} rule names the team "${id}", which does not exist.`);
     }
@@ -53,6 +63,9 @@ export function findProblems(input: CompanyInput): string[] {
     }
     if (rule.kind === 'required-sources' && !(Number.isInteger(rule.atLeast) && rule.atLeast >= 1)) {
       problems.push('A required-sources rule needs "atLeast" to be a whole number of 1 or more.');
+    }
+    if (rule.kind === 'required-phrase' && rule.anyOf.filter((p) => p.trim()).length === 0) {
+      problems.push('A required-phrase rule has no phrases in it.');
     }
     if (rule.kind === 'guideline' && !rule.text.trim()) {
       problems.push('A guideline rule has no text.');
@@ -78,11 +91,7 @@ export function namesFor(team: Team): string[] {
 function memberProblems(team: Team, label: string): string[] {
   const problems: string[] = [];
   const members = team.members ?? [];
-  const count = (role: string) => members.filter((m) => m.role === role).length;
-
-  if (count('lead') !== 1) problems.push(`Team "${label}" needs exactly one lead (it has ${count('lead')}).`);
-  if (count('checker') !== 1) problems.push(`Team "${label}" needs exactly one checker (it has ${count('checker')}).`);
-  if (count('member') < 1) problems.push(`Team "${label}" needs at least one member besides the lead and the checker.`);
+  if (members.length === 0) problems.push(`Team "${label}" needs at least one member.`);
 
   const seen = new Set<string>();
   for (const member of members) {
@@ -93,10 +102,8 @@ function memberProblems(team: Team, label: string): string[] {
     }
     if (seen.has(name.toLowerCase())) problems.push(`Team "${label}" has two members called "${name}".`);
     seen.add(name.toLowerCase());
-    if (!['lead', 'member', 'checker'].includes(member.role)) {
-      problems.push(`${name} on team "${label}" has the role "${String(member.role)}". Use "lead", "member" or "checker".`);
-    }
-    if (!member.focus?.trim()) problems.push(`${name} on team "${label}" needs a "focus".`);
+    if (!member.title?.trim()) problems.push(`${name} on team "${label}" needs a "title".`);
+    if (!member.personality?.trim()) problems.push(`${name} on team "${label}" needs a "personality".`);
   }
   return problems;
 }

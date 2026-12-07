@@ -8,7 +8,8 @@ export interface CostEntry {
   job: string;
   team: string;
   member: string;
-  phase: Phase;
+  /** What the call was for. "image" is a generated picture rather than a model reply. */
+  phase: Phase | 'image';
   model: string;
   inputTokens: number;
   outputTokens: number;

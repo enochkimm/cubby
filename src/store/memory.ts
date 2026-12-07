@@ -9,6 +9,8 @@ import type { Store } from './types.ts';
 export interface MemoryStore extends Store {
   /** Saved work, by path. */
   work: Map<string, string>;
+  /** Saved images and other files, by path. */
+  assets: Map<string, Uint8Array>;
   events: Stamped[];
   jobs: JobRecord[];
 }
@@ -21,11 +23,13 @@ export function memoryStore(): MemoryStore {
   const costs: CostEntry[] = [];
   let approvals: Approval[] = [];
   const work = new Map<string, string>();
+  const assets = new Map<string, Uint8Array>();
   const events: Stamped[] = [];
   const jobs: JobRecord[] = [];
 
   return {
     work,
+    assets,
     events,
     jobs,
     appendCost: (entry) => void costs.push(entry),
@@ -38,6 +42,11 @@ export function memoryStore(): MemoryStore {
       let file = `work/${item.team}/${name}.md`;
       for (let n = 2; work.has(file); n++) file = `work/${item.team}/${name}-${n}.md`;
       work.set(file, text);
+      return file;
+    },
+    saveAsset(team, name, bytes) {
+      const file = `work/${team}/${name}`;
+      assets.set(file, bytes);
       return file;
     },
     appendEvent: (_job, event) => void events.push(event),

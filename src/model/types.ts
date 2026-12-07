@@ -4,8 +4,12 @@
  * interchangeable.
  */
 
-/** The five moments in a team's run when someone speaks. */
-export type Phase = 'plan' | 'part' | 'draft' | 'review' | 'revise';
+/**
+ * The moments in a job when someone speaks. The first five happen inside a team; the last
+ * three involve the coordinator, who grades a team's work ("grade"), may send it back once
+ * ("redo", written by the team's lead), and sums up the job at the end ("summary").
+ */
+export type Phase = 'plan' | 'part' | 'draft' | 'review' | 'revise' | 'grade' | 'redo' | 'summary';
 
 export interface ModelCall {
   model: string;
@@ -13,8 +17,11 @@ export interface ModelCall {
   prompt: string;
   /** Upper bound on the reply. The budget check prices the call as if all of it were used. */
   maxOutputTokens: number;
-  /** Who is speaking and when. Used to attribute cost; the scripted model also picks its reply by it. */
-  who: { team: string; member: string; phase: Phase };
+  /**
+   * Who is speaking and when. Used to attribute cost; the scripted model also picks its reply
+   * by it. `about` names the team whose work a grade is for, since the coordinator grades many.
+   */
+  who: { team: string; member: string; phase: Phase; about?: string };
 }
 
 export interface ModelReply {

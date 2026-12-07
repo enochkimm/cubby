@@ -1,3 +1,4 @@
+import { rolesOf } from '../company/roles.ts';
 import type { Company, Member, Team } from '../company/types.ts';
 import type { MeteredCall } from '../cost/meter.ts';
 import type { TeamEvent } from '../events.ts';
@@ -13,12 +14,15 @@ import type { Brief } from './prompts.ts';
  * thinking counts against the same allowance, so each figure is roughly twice what the
  * requested word count needs. The budget check prices every call at its full allowance.
  */
-const OUTPUT_ALLOWANCE: Record<Phase, number> = {
+export const OUTPUT_ALLOWANCE: Record<Phase, number> = {
   plan: 1000,
   part: 1500,
   draft: 2500,
   review: 1200,
   revise: 2500,
+  grade: 1200,
+  redo: 2500,
+  summary: 1200,
 };
 
 export interface TeamRunOptions {
@@ -36,7 +40,30 @@ export interface TeamResult {
   /** House rules the finished work still breaks. Empty means the work can be handed on. */
   violations: Violation[];
   lead: string;
+  /** The lead's own name on a team of one, where nobody else checks the work. */
   checker: string;
+}
+
+/** Has one member say one thing, and tells whoever is watching before and after. */
+export async function say(
+  { company, team, call, notify }: Pick<TeamRunOptions, 'company' | 'team' | 'call' | 'notify'>,
+  member: Member,
+  phase: Phase,
+  prompt: string,
+  about?: string,
+): Promise<string> {
+  notify({ type: 'speaking', member: member.name, phase });
+  const reply = await call({
+    model: company.model,
+    system: systemFor(company, team, member),
+    prompt,
+    maxOutputTokens: OUTPUT_ALLOWANCE[phase],
+    who: { team: team.id, member: member.name, phase, ...(about ? { about } : {}) },
+  });
+  const text = reply.text.trim();
+  if (!text) throw new Error(`${member.name} on the ${team.name} team returned an empty reply.`);
+  notify({ type: 'spoke', member: member.name, phase, text });
+  return text;
 }
 
 /**
@@ -45,64 +72,61 @@ export interface TeamResult {
  *   the lead splits it  ->  each teammate does a piece  ->  the lead writes the draft
  *   ->  the checker reviews it  ->  the lead revises
  *
+ * A team of two skips the split: the lead drafts and the checker reviews. A team of one
+ * drafts, and revises only if the draft breaks a house rule.
+ *
  * The order is fixed here in code. Members never call each other, so a team cannot loop, and
  * the most a run can cost is known before it starts. Calls are made one at a time because the
  * cost caps depend on it (see cost/meter.ts).
  *
  * The house rules are checked twice. Problems in the draft go back to the lead with the
- * checker's notes, giving one chance to fix them. Problems in the revision are final: they
- * are returned as violations and the caller decides what happens to the work.
+ * checker's notes, giving one chance to fix them. Problems in the revision are returned as
+ * violations and the caller decides what happens to the work.
  */
-export async function runTeam({ company, team, brief, call, notify }: TeamRunOptions): Promise<TeamResult> {
-  const lead = memberWith(team, 'lead');
-  const checker = memberWith(team, 'checker');
-  const teammates = team.members.filter((m) => m.role === 'member');
-
-  const say = async (member: Member, phase: Phase, prompt: string): Promise<string> => {
-    notify({ type: 'speaking', member: member.name, phase });
-    const reply = await call({
-      model: company.model,
-      system: systemFor(company, team, member),
-      prompt,
-      maxOutputTokens: OUTPUT_ALLOWANCE[phase],
-      who: { team: team.id, member: member.name, phase },
-    });
-    const text = reply.text.trim();
-    if (!text) throw new Error(`${member.name} on the ${team.name} team returned an empty reply.`);
-    notify({ type: 'spoke', member: member.name, phase, text });
-    return text;
-  };
-
-  const assignments = parseAssignments(await say(lead, 'plan', planPrompt(brief, teammates)), teammates);
-  notify({ type: 'assigned', assignments });
+export async function runTeam(options: TeamRunOptions): Promise<TeamResult> {
+  const { company, team, brief, notify } = options;
+  const { lead, checker, teammates } = rolesOf(team);
 
   const pieces: { member: string; text: string }[] = [];
-  for (const assignment of assignments) {
-    const member = teammates.find((m) => m.name === assignment.member);
-    if (!member) continue;
-    pieces.push({ member: member.name, text: await say(member, 'part', partPrompt(brief, lead, assignment)) });
+  if (teammates.length > 0) {
+    const assignments = parseAssignments(await say(options, lead, 'plan', planPrompt(brief, teammates)), teammates);
+    notify({ type: 'assigned', assignments });
+    for (const assignment of assignments) {
+      const member = teammates.find((m) => m.name === assignment.member);
+      if (!member) continue;
+      pieces.push({ member: member.name, text: await say(options, member, 'part', partPrompt(brief, lead, assignment)) });
+    }
   }
 
-  const draft = await say(lead, 'draft', draftPrompt(brief, pieces));
+  const draft = await say(options, lead, 'draft', draftPrompt(team, brief, pieces));
   const draftViolations = checkRules(draft, team.id, company.rules);
   if (draftViolations.length > 0) notify({ type: 'rule-broken', stage: 'draft', violations: draftViolations });
 
-  const review = parseReview(await say(checker, 'review', reviewPrompt(brief, lead, draft)));
-  notify({ type: 'reviewed', member: checker.name, ...review });
+  let notes = '';
+  let verdict: 'approve' | 'revise' = 'approve';
+  if (checker) {
+    ({ verdict, notes } = parseReview(await say(options, checker, 'review', reviewPrompt(brief, lead, draft))));
+    notify({ type: 'reviewed', member: checker.name, verdict, notes });
+  }
 
   // An approval from the checker does not excuse a broken rule: either one sends the draft back.
-  const needsRevision = review.verdict === 'revise' || draftViolations.length > 0;
-  const text = needsRevision ? await say(lead, 'revise', revisePrompt(brief, checker, draft, review.notes, draftViolations)) : draft;
+  const needsRevision = verdict === 'revise' || draftViolations.length > 0;
+  const text = needsRevision ? await say(options, lead, 'revise', revisePrompt(brief, checker?.name, draft, notes, draftViolations)) : draft;
 
   const violations = checkRules(text, team.id, company.rules);
   if (violations.length > 0) notify({ type: 'rule-broken', stage: 'final', violations });
 
-  return { title: titleOf(text, brief.task), text, violations, lead: lead.name, checker: checker.name };
+  return { title: titleOf(text, brief.task), text, violations, lead: lead.name, checker: (checker ?? lead).name };
 }
 
-function memberWith(team: Team, role: 'lead' | 'checker'): Member {
-  const member = team.members.find((m) => m.role === role);
-  // defineCompany guarantees one of each; this guards a Company built by hand.
-  if (!member) throw new Error(`The ${team.name} team has no ${role}.`);
-  return member;
+/**
+ * The lead rewrites finished work once more, because the coordinator sent it back. The
+ * result is checked against the house rules like any other.
+ */
+export async function redoWork(options: TeamRunOptions, from: string, work: string, fixes: string): Promise<Pick<TeamResult, 'title' | 'text' | 'violations'>> {
+  const { company, team, brief, notify } = options;
+  const text = await say(options, rolesOf(team).lead, 'redo', revisePrompt(brief, from, work, fixes, []));
+  const violations = checkRules(text, team.id, company.rules);
+  if (violations.length > 0) notify({ type: 'rule-broken', stage: 'final', violations });
+  return { title: titleOf(text, brief.task), text, violations };
 }

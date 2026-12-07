@@ -53,6 +53,7 @@ export async function demoCommand(args: string[]): Promise<number> {
     company,
     request: demo.request,
     steps: reading.steps,
+    route: reading.route,
     model: scriptedModel(demo.script, { delayMs: options.fast ? 0 : 450 }),
     store,
     onEvent: terminalRenderer(company, { workspace: workspace.root }),

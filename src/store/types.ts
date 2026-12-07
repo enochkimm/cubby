@@ -18,6 +18,8 @@ export interface Store {
 
   /** Saves a piece of work and returns where it went, as a path. */
   saveWork(work: Work): string;
+  /** Saves a file that belongs with a team's work, such as a generated image, and returns its path. */
+  saveAsset(team: string, name: string, bytes: Uint8Array): string;
   appendEvent(job: string, event: Stamped): void;
   saveJob(record: JobRecord): void;
 }

@@ -5,8 +5,8 @@ import type { Violation } from './rules/check.ts';
 
 /**
  * Everything that happens during a job, as a stream of small facts. The engine emits them
- * and knows nothing about who is listening: the terminal prints them, and a saved stream can
- * be replayed later exactly as it happened.
+ * and knows nothing about who is listening: the terminal prints them, the office animates
+ * from them, and a saved stream can be replayed later exactly as it happened.
  */
 
 export interface Assignment {
@@ -24,7 +24,7 @@ export type Verdict = 'approve' | 'revise';
  */
 export type JobStatus = 'done' | 'blocked' | 'stopped' | 'failed';
 
-/** What happens inside one team's run. */
+/** What one person says or does. `team` on the wrapped event is the speaker's own team. */
 export type TeamEvent =
   | { type: 'speaking'; member: string; phase: Phase }
   | { type: 'spoke'; member: string; phase: Phase; text: string }
@@ -32,13 +32,24 @@ export type TeamEvent =
   | { type: 'rule-broken'; stage: 'draft' | 'final'; violations: Violation[] }
   | { type: 'reviewed'; member: string; verdict: Verdict; notes: string };
 
+/**
+ * `step` counts from 1. Events from the coordinator that belong to no team's step (routing
+ * the request, the closing summary) carry step 0.
+ */
 export type JobEvent =
   | { type: 'job-started'; job: string; company: string; request: string; billing: 'real' | 'simulated'; steps: Step[] }
-  | { type: 'step-started'; step: number; team: string; task: string }
+  /** How the order of teams was decided: named in the request, or the company's default route. */
+  | { type: 'routed'; by?: string; route: 'named' | 'default' }
+  /** `upNext` lists teams in the same stage that will start from the same hand-off once this one is done. */
+  | { type: 'step-started'; step: number; team: string; task: string; upNext: string[] }
   | (TeamEvent & { step: number; team: string })
+  /** The coordinator's grade for a team's finished work. `team` is the team that was graded. */
+  | { type: 'graded'; step: number; team: string; by: string; verdict: 'pass' | 'redo'; notes: string }
+  | { type: 'image-made'; step: number; team: string; file: string; brief: string; usd: number }
+  | { type: 'image-skipped'; step: number; team: string; brief: string; reason: string }
   | { type: 'work-saved'; step: number; team: string; title: string; file: string; status: 'done' | 'blocked' }
   | { type: 'approval-asked'; step: number; team: string; approval: Approval }
-  | { type: 'handed-off'; step: number; from: string; to: string }
+  | { type: 'handed-off'; step: number; from: string; to: string; by?: string }
   | { type: 'cost'; team: string; member: string; usd: number; totalUsd: number }
   | { type: 'job-finished'; job: string; status: JobStatus; reason?: string; usd: number };
 

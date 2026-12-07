@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { MAX_STEPS, readRequest } from '../src/request/read.ts';
 import type { Step } from '../src/request/read.ts';
-import { tinyCompany } from './helpers.ts';
+import { defineCompany } from '../src/company/define.ts';
+import { desk, tinyCompany } from './helpers.ts';
 
 const company = tinyCompany();
 
-function steps(text: string): Step[] {
-  const reading = readRequest(text, company);
+function steps(text: string, from = company): Step[] {
+  const reading = readRequest(text, from);
   if (!reading.ok) throw new Error(reading.problem);
   return reading.steps;
 }
@@ -14,8 +15,8 @@ function steps(text: string): Step[] {
 describe('reading a request', () => {
   it('reads teams in the order they are named, each with its own part', () => {
     expect(steps('Research looks into tea kettles, then design makes a concept.')).toEqual([
-      { team: 'research', task: 'looks into tea kettles' },
-      { team: 'design', task: 'makes a concept' },
+      { team: 'research', task: 'looks into tea kettles', stage: 0 },
+      { team: 'design', task: 'makes a concept', stage: 1 },
     ]);
   });
 
@@ -25,30 +26,30 @@ describe('reading a request', () => {
 
   it('does not treat an everyday use of a team name as naming the team', () => {
     expect(steps('Research looks into level design and art and design trends, then design makes a concept.')).toEqual([
-      { team: 'research', task: 'looks into level design and art and design trends' },
-      { team: 'design', task: 'makes a concept' },
+      { team: 'research', task: 'looks into level design and art and design trends', stage: 0 },
+      { team: 'design', task: 'makes a concept', stage: 1 },
     ]);
   });
 
   it('accepts "the … team" anywhere in a sentence', () => {
     expect(steps('We need a name. I want the research team to find five options and the design team to pick one.')).toEqual([
-      { team: 'research', task: 'find five options' },
-      { team: 'design', task: 'pick one' },
+      { team: 'research', task: 'find five options', stage: 0 },
+      { team: 'design', task: 'pick one', stage: 1 },
     ]);
   });
 
   it('understands hand-off phrases', () => {
     expect(steps('Research compares three kettles and hands it to design to draw the best one.')).toEqual([
-      { team: 'research', task: 'compares three kettles' },
-      { team: 'design', task: 'draw the best one' },
+      { team: 'research', task: 'compares three kettles', stage: 0 },
+      { team: 'design', task: 'draw the best one', stage: 1 },
     ]);
     expect(steps('Research compares kettles. Send that over to design for a poster.').map((s) => s.team)).toEqual(['research', 'design']);
   });
 
   it('accepts aliases, any capitalisation, and list items', () => {
     expect(steps('1. RESEARCHERS: find sources\n2. Design: lay them out')).toEqual([
-      { team: 'research', task: 'find sources' },
-      { team: 'design', task: 'lay them out' },
+      { team: 'research', task: 'find sources', stage: 0 },
+      { team: 'design', task: 'lay them out', stage: 1 },
     ]);
   });
 
@@ -65,16 +66,48 @@ describe('reading a request', () => {
   });
 
   it('finds the task when it comes before the team name', () => {
-    expect(steps('Find three sources on kettles, research team.')).toEqual([{ team: 'research', task: 'Find three sources on kettles' }]);
+    expect(steps('Find three sources on kettles, research team.')).toEqual([{ team: 'research', task: 'Find three sources on kettles', stage: 0 }]);
   });
 
-  it('explains what to do when no team is named', () => {
+  it('follows the company\'s default route when no team is named, and gives every team the whole request', () => {
     const reading = readRequest('Please write something nice about kettles.', company);
+    expect(reading).toEqual({
+      ok: true,
+      route: 'default',
+      steps: [
+        { team: 'research', task: 'Please write something nice about kettles.', stage: 0 },
+        { team: 'design', task: 'Please write something nice about kettles.', stage: 1 },
+      ],
+    });
+  });
+
+  it('puts teams that share a stop on the default route in the same stage', () => {
+    const reading = readRequest('Is a kettle shop worth opening?', defineCompany({ name: 'Standard Co', about: 'Uses the standard teams.' }));
+    if (!reading.ok) throw new Error(reading.problem);
+    expect(reading.steps.map((s) => `${s.stage}:${s.team}`)).toEqual(['0:research', '1:strategy', '2:design', '2:writing', '3:operations']);
+  });
+
+  it('marks a request that names teams as following the order it names', () => {
+    const reading = readRequest('Design sketches a kettle, then research checks it.', company);
+    expect(reading).toMatchObject({ ok: true, route: 'named' });
+  });
+
+  it('never makes the front desk a step, even when the request names it', () => {
+    const withDesk = tinyCompany({ teams: [desk, ...company.teams] });
+    expect(steps('Front desk, please ask research to compare kettles.', withDesk).map((s) => s.team)).toEqual(['research']);
+  });
+
+  it('explains what to do when no team is named and the company has no default route', () => {
+    const reading = readRequest('Please write something nice about kettles.', tinyCompany({ route: [] }));
     expect(reading.ok).toBe(false);
     if (!reading.ok) {
       expect(reading.problem).toContain('No team is named');
       expect(reading.problem).toContain('Research, Design');
     }
+  });
+
+  it('refuses an empty request', () => {
+    expect(readRequest('  \n', company)).toEqual({ ok: false, problem: 'The request is empty.' });
   });
 
   it('refuses a chain longer than the limit', () => {

@@ -50,6 +50,14 @@ export function fileStore(workspace: Workspace): Store {
       return file;
     },
 
+    saveAsset(team, name, bytes) {
+      const dir = path.join(workspace.work, team);
+      fs.mkdirSync(dir, { recursive: true });
+      const file = path.join(dir, name);
+      fs.writeFileSync(file, bytes);
+      return file;
+    },
+
     appendEvent: (job, event) => append(path.join(workspace.jobs, `${job}.events.jsonl`), event),
 
     saveJob(record) {

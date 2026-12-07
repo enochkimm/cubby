@@ -1,29 +1,42 @@
 import { ApprovalGate } from '../approvals/gate.ts';
 import { findProposals } from '../approvals/proposals.ts';
 import { slugify } from '../company/define.ts';
-import type { Company } from '../company/types.ts';
+import { coordinatorOf } from '../company/roles.ts';
+import type { Company, Team } from '../company/types.ts';
 import { CostLog } from '../cost/log.ts';
 import { BudgetStop, meter } from '../cost/meter.ts';
 import type { JobEvent, JobStatus, Stamped } from '../events.ts';
+import { findImageBriefs, placeImage } from '../images/briefs.ts';
+import type { ImageMaker } from '../images/types.ts';
 import type { Model } from '../model/types.ts';
 import type { Step } from '../request/read.ts';
 import type { Violation } from '../rules/check.ts';
-import { runTeam } from '../team/run.ts';
-import { localStamp } from '../time.ts';
-import type { Brief } from '../team/prompts.ts';
 import type { Store } from '../store/types.ts';
+import type { Brief } from '../team/prompts.ts';
+import { redoWork, runTeam } from '../team/run.ts';
+import { titleOf } from '../team/parse.ts';
+import { localStamp } from '../time.ts';
+import { gradeWork, summarise } from './coordinator.ts';
+import type { Coordinator } from './coordinator.ts';
+
+/** At most this many pictures are made for one team's piece of work, however many briefs it holds. */
+const MAX_IMAGES_PER_STEP = 2;
 
 export interface JobOptions {
   company: Company;
   request: string;
   /** The request as read by request/read.ts. */
   steps: Step[];
+  /** Whether the request named its teams or follows the company's default route. Only reported, never acted on. */
+  route?: 'named' | 'default';
   model: Model;
   /** Where costs, approvals, events and the work itself are kept. */
   store: Store;
+  /** The images add-on, when it is on. Without it, image briefs stay in the work as text. */
+  images?: ImageMaker;
   /** Defaults to an id made from the start time and the request. */
   id?: string;
-  /** Required when the model bills real money: the id of an approved "run" approval for this job. */
+  /** Required when anything bills real money: the id of an approved "run" approval for this job. */
   runApproval?: string;
   onEvent?: (event: Stamped) => void;
   now?: () => Date;
@@ -39,6 +52,8 @@ export interface StepOutcome {
   violations: Violation[];
   /** Ids of the approvals this team asked for. */
   approvals: string[];
+  /** Paths of the pictures made for this work. */
+  images: string[];
 }
 
 /** The saved summary of a job. */
@@ -51,6 +66,8 @@ export interface JobRecord {
   status: JobStatus;
   reason?: string;
   outcomes: StepOutcome[];
+  /** The coordinator's summary for the owner, when the company has a coordinator. */
+  summary?: { title: string; file: string };
   usd: number;
   startedAt: string;
   finishedAt: string;
@@ -69,8 +86,13 @@ export function newJobId(request: string, now: Date): string {
 }
 
 /**
- * Runs a request from first step to last. Each team works on its part; what it produces is
- * saved, then handed to the next team as the material to build on.
+ * Runs a request from first step to last.
+ *
+ * Steps are grouped into stages. Each team works on its part; what it produces is graded by
+ * the coordinator (and sent back once if it is weak), saved, and then handed to every team in
+ * the next stage as the material to build on. Teams that share a stage start from the same
+ * hand-off. They still run one after the other, because the cost caps are only hard caps
+ * when calls are made one at a time.
  *
  * A job ends early in three cases, and later teams do not run:
  *   - a team's work still breaks a house rule after revision. The work is saved, marked
@@ -79,13 +101,16 @@ export function newJobId(request: string, now: Date): string {
  *   - a model call fails.
  */
 export async function runJob(options: JobOptions): Promise<JobRecord> {
-  const { company, request, steps, model, store } = options;
+  const { company, request, steps, model, store, images } = options;
   const now = options.now ?? (() => new Date());
   const startedAt = now();
   const id = options.id ?? newJobId(request, startedAt);
+  const simulated = model.billing === 'simulated';
+
+  if (simulated && images?.billing === 'real') throw new Error('A simulated run cannot make real images, which cost money. Turn the images add-on off, or run for real.');
 
   const gate = new ApprovalGate(store, now);
-  if (model.billing === 'real') {
+  if (!simulated) {
     const approval = gate.list().find((a) => a.id === options.runApproval);
     if (approval?.kind !== 'run' || approval.job !== id || approval.status !== 'approved') throw new NotApproved();
   }
@@ -106,39 +131,53 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
     onCost: (who, usd, totalUsd) => emit({ type: 'cost', team: who.team, member: who.member, usd, totalUsd }),
   });
 
+  const front = coordinatorOf(company);
+  // Everything the coordinator says is reported under its own team, against whichever step it concerns.
+  const coordinatorAt = (step: number): Coordinator | undefined =>
+    front && { company, call, team: front.team, member: front.member, notify: (event) => emit({ ...event, step, team: front.team.id }) };
+
   emit({ type: 'job-started', job: id, company: company.name, request, billing: model.billing, steps });
+  emit({ type: 'routed', ...(front ? { by: front.member.name } : {}), route: options.route ?? 'named' });
 
   const outcomes: StepOutcome[] = [];
+  const finished: { team: Team; title: string; text: string; stage: number }[] = [];
   let status: JobStatus = 'done';
   let reason: string | undefined;
-  let handoff: Brief['handoff'];
 
   try {
     for (const [index, step] of steps.entries()) {
       const team = company.teams.find((t) => t.id === step.team);
       if (!team) throw new Error(`The request names a team "${step.team}" that this company does not have.`);
       const stepNumber = index + 1;
-      emit({ type: 'step-started', step: stepNumber, team: team.id, task: step.task });
+      const upNext = steps.slice(index + 1).filter((s) => s.stage === step.stage).map((s) => s.team);
+      emit({ type: 'step-started', step: stepNumber, team: team.id, task: step.task, upNext });
 
-      const result = await runTeam({
-        company,
-        team,
-        brief: handoff ? { request, task: step.task, handoff } : { request, task: step.task },
-        call,
-        notify: (event) => emit({ ...event, step: stepNumber, team: team.id }),
-      });
+      const handoffs = finished.filter((f) => f.stage === step.stage - 1).map((f) => ({ from: f.team.name, title: f.title, text: f.text }));
+      const brief: Brief = handoffs.length > 0 ? { request, task: step.task, handoffs } : { request, task: step.task };
+      const teamRun = { company, team, brief, call, notify: (event: Parameters<Coordinator['notify']>[0]) => emit({ ...event, step: stepNumber, team: team.id }) };
+
+      let result: { title: string; text: string; violations: Violation[]; lead: string; checker: string } = await runTeam(teamRun);
+
+      // The coordinator grades work that passed the house rules, and may send it back once.
+      const coordinator = coordinatorAt(stepNumber);
+      if (coordinator && result.violations.length === 0) {
+        const grade = await gradeWork(coordinator, team, brief, result.text);
+        emit({ type: 'graded', step: stepNumber, team: team.id, by: coordinator.member.name, ...grade });
+        if (grade.verdict === 'redo') result = { ...result, ...(await redoWork(teamRun, coordinator.member.name, result.text, grade.notes)) };
+      }
 
       const blocked = result.violations.length > 0;
+      const made = blocked ? { text: result.text, files: [] } : await makeImages(result.text, team, stepNumber);
       const file = store.saveWork({
         team: team.id,
         job: id,
         title: result.title,
-        text: result.text,
+        text: made.text,
         status: blocked ? 'blocked' : 'done',
         lead: result.lead,
         checker: result.checker,
         date: now(),
-        simulated: model.billing === 'simulated',
+        simulated,
       });
       emit({ type: 'work-saved', step: stepNumber, team: team.id, title: result.title, file, status: blocked ? 'blocked' : 'done' });
 
@@ -151,23 +190,48 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
             return approval.id;
           });
 
-      outcomes.push({ team: team.id, task: step.task, status: blocked ? 'blocked' : 'done', title: result.title, file, violations: result.violations, approvals });
+      outcomes.push({ team: team.id, task: step.task, status: blocked ? 'blocked' : 'done', title: result.title, file, violations: result.violations, approvals, images: made.files });
 
       if (blocked) {
         status = 'blocked';
         reason = `The ${team.name} team's work still breaks a house rule after revision, so it was not handed on.`;
         break;
       }
+      finished.push({ team, title: result.title, text: made.text, stage: step.stage });
 
+      // When a stage is complete, each of its results goes to each team in the next stage.
       const next = steps[index + 1];
-      if (next) {
-        handoff = { from: team.name, title: result.title, text: result.text };
-        emit({ type: 'handed-off', step: stepNumber, from: team.id, to: next.team });
+      if (next && next.stage !== step.stage) {
+        const receivers = steps.filter((s) => s.stage === next.stage);
+        for (const giver of finished.filter((f) => f.stage === step.stage)) {
+          for (const receiver of receivers) emit({ type: 'handed-off', step: stepNumber, from: giver.team.id, to: receiver.team, ...(front ? { by: front.member.name } : {}) });
+        }
       }
     }
   } catch (error) {
     status = error instanceof BudgetStop ? 'stopped' : 'failed';
     reason = error instanceof Error ? error.message : String(error);
+  }
+
+  // The coordinator's summary for the owner. It is worth having however the job ended, so a
+  // problem writing it is noted and does not change the job's own outcome.
+  let summary: JobRecord['summary'];
+  const coordinator = coordinatorAt(0);
+  if (coordinator && outcomes.length > 0 && status !== 'failed') {
+    try {
+      const waiting = gate.list().filter((a) => a.job === id && a.status === 'pending' && a.kind !== 'run').map((a) => `${a.kind}${a.usd !== undefined ? ` $${a.usd}` : ''}: ${a.what}`);
+      const results = outcomes.map((o) => ({ team: company.teams.find((t) => t.id === o.team)?.name ?? o.team, title: o.title, status: o.status, text: finished.find((f) => f.team.id === o.team)?.text ?? '(blocked, not handed on)' }));
+      const text = await summarise(coordinator, request, results, waiting);
+      const title = titleOf(text, 'Summary');
+      const file = store.saveWork({ team: coordinator.team.id, job: id, title, text, status: 'done', lead: coordinator.member.name, checker: coordinator.member.name, date: now(), simulated });
+      emit({ type: 'work-saved', step: 0, team: coordinator.team.id, title, file, status: 'done' });
+      summary = { title, file };
+    } catch (error) {
+      if (status === 'done') {
+        status = error instanceof BudgetStop ? 'stopped' : 'failed';
+        reason = `The work is finished, but the summary could not be written. ${error instanceof Error ? error.message : String(error)}`;
+      }
+    }
   }
 
   const record: JobRecord = {
@@ -179,6 +243,7 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
     status,
     ...(reason ? { reason } : {}),
     outcomes,
+    ...(summary ? { summary } : {}),
     usd: log.spentOnJob(id),
     startedAt: startedAt.toISOString(),
     finishedAt: now().toISOString(),
@@ -186,4 +251,45 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
   store.saveJob(record);
   emit({ type: 'job-finished', job: id, status, ...(reason ? { reason } : {}), usd: record.usd });
   return record;
+
+  /**
+   * Turns the image briefs in a piece of work into pictures, when the images add-on is on.
+   * Each picture is checked against the cost caps before it is made, at its expected price,
+   * and one that would not fit is skipped rather than stopping the job: the brief stays in
+   * the work, so nothing is lost. A picture that fails to generate is skipped the same way.
+   */
+  async function makeImages(text: string, team: Team, step: number): Promise<{ text: string; files: string[] }> {
+    const briefs = findImageBriefs(text);
+    const files: string[] = [];
+    const skip = (brief: string, why: string) => emit({ type: 'image-skipped', step, team: team.id, brief, reason: why });
+
+    for (const [n, brief] of briefs.entries()) {
+      if (!images) {
+        skip(brief.prompt, 'The images add-on is off, so the brief is kept as text.');
+        continue;
+      }
+      if (n >= MAX_IMAGES_PER_STEP) {
+        skip(brief.prompt, `Only ${MAX_IMAGES_PER_STEP} images are made for one piece of work.`);
+        continue;
+      }
+      const jobSpent = log.spentOnJob(id);
+      if (jobSpent + images.usdEach > company.budget.perJobUsd || log.spentInMonth(now()) + images.usdEach > company.budget.perMonthUsd) {
+        skip(brief.prompt, `Making it could pass a cost cap ($${jobSpent.toFixed(4)} of $${company.budget.perJobUsd.toFixed(2)} is spent on this job, and an image costs about $${images.usdEach.toFixed(2)}).`);
+        continue;
+      }
+      try {
+        const image = await images.make({ prompt: brief.prompt, aspect: brief.aspect });
+        const name = `${localStamp(now())}-${slugify(team.id, 20)}-image-${n + 1}.${image.extension}`;
+        const file = store.saveAsset(team.id, name, image.bytes);
+        log.record({ at: now().toISOString(), job: id, team: team.id, member: team.members.find((m) => m.makesImages)?.name ?? team.members[0]?.name ?? '', phase: 'image', model: images.model, inputTokens: 0, outputTokens: 0, usd: images.usdEach, billing: images.billing });
+        emit({ type: 'cost', team: team.id, member: team.members.find((m) => m.makesImages)?.name ?? '', usd: images.usdEach, totalUsd: log.spentOnJob(id) });
+        emit({ type: 'image-made', step, team: team.id, file, brief: brief.prompt, usd: images.usdEach });
+        text = placeImage(text, brief.line, brief.prompt, name);
+        files.push(file);
+      } catch (error) {
+        skip(brief.prompt, error instanceof Error ? error.message : String(error));
+      }
+    }
+    return { text, files };
+  }
 }

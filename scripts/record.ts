@@ -6,12 +6,16 @@ import { loadCompany } from '../src/company/load.ts';
 import type { Company } from '../src/company/types.ts';
 import { CostLog } from '../src/cost/log.ts';
 import type { Stamped } from '../src/events.ts';
+import { higgsfieldFromEnv } from '../src/images/higgsfield.ts';
+import { limitImages } from '../src/images/limit.ts';
+import type { LimitedImages } from '../src/images/limit.ts';
+import type { ImageMaker } from '../src/images/types.ts';
 import { newJobId, runJob } from '../src/job/run.ts';
 import { anthropicModel } from '../src/model/anthropic.ts';
 import { scriptedModel } from '../src/model/scripted.ts';
 import type { Script } from '../src/model/scripted.ts';
 import type { Model } from '../src/model/types.ts';
-import type { Recording, RunSummary } from '../src/recording.ts';
+import type { RecordedAsset, Recording, RunSummary } from '../src/recording.ts';
 import { readRequest } from '../src/request/read.ts';
 import { fileStore } from '../src/store/files.ts';
 import { memoryStore } from '../src/store/memory.ts';
@@ -26,9 +30,13 @@ import { workspaceFor } from '../src/workspace/paths.ts';
  *   npm run record -- --real --yes each example's preset requests (examples/<name>/requests.ts),
  *                                  run once with a real model. This spends money, within the
  *                                  company's cost caps, and --yes is the approval for it.
+ *   ... --images 4                 with HF_CREDENTIALS set, also make the images the Design
+ *                                  team briefs, at most this many across the whole recording.
+ *                                  Without the flag no image is made, whatever keys are set.
  *
  * Scripted recordings are rebuilt on every build. Real recordings are made by hand and
- * committed; nothing on the website can start one.
+ * committed; nothing on the website can start one. Pictures are copied into
+ * site/public/runs/<recording>/ so the site serves its own copy.
  */
 
 const EXAMPLES = 'examples';
@@ -56,13 +64,14 @@ interface RunOptions {
   model: Model;
   store: Store;
   /** Reads a saved piece of work back, and gives its path as the website should show it. */
-  work: { read: (file: string) => string; path: (file: string) => string };
+  work: { read: (file: string) => string; path: (file: string) => string; bytes: (file: string) => Uint8Array };
+  images?: ImageMaker;
   jobId: string;
   now?: () => Date;
   runApproval?: string;
 }
 
-async function record({ company, summary, model, store, work, jobId, now, runApproval }: RunOptions): Promise<Recording> {
+async function record({ company, summary, model, store, work, images, jobId, now, runApproval }: RunOptions): Promise<Recording> {
   const reading = readRequest(summary.request, company);
   if (!reading.ok) throw new Error(`${summary.id}: ${reading.problem}`);
 
@@ -71,21 +80,45 @@ async function record({ company, summary, model, store, work, jobId, now, runApp
     company,
     request: summary.request,
     steps: reading.steps,
+    route: reading.route,
     model,
     store,
+    ...(images ? { images } : {}),
     id: jobId,
     ...(now ? { now } : {}),
     ...(runApproval ? { runApproval } : {}),
-    onEvent: (event) => events.push(event.type === 'work-saved' ? { ...event, file: work.path(event.file) } : event),
+    onEvent: (event) => events.push(event.type === 'work-saved' || event.type === 'image-made' ? { ...event, file: work.path(event.file) } : event),
   });
   if (job.status !== 'done') console.warn(`  ${summary.id} ended as "${job.status}". ${job.reason ?? ''} It is recorded as it happened.`);
+
+  // Each picture gets its own copy beside the recording. A run recorded again starts clean.
+  const folder = path.join(OUT, summary.id);
+  fs.rmSync(folder, { recursive: true, force: true });
+  const assets: RecordedAsset[] = [];
+  for (const outcome of job.outcomes) {
+    for (const file of outcome.images) {
+      const name = path.basename(file);
+      fs.mkdirSync(folder, { recursive: true });
+      fs.writeFileSync(path.join(folder, name), work.bytes(file));
+      assets.push({ team: outcome.team, name, file: `${summary.id}/${name}` });
+    }
+  }
+
+  const front = company.teams.find((t) => t.kind === 'front-desk');
+  const saved = job.outcomes.map((o) => ({ file: o.file, team: o.team, title: o.title, status: o.status }));
+  if (job.summary && front) saved.push({ file: job.summary.file, team: front.id, title: job.summary.title, status: 'done' });
 
   return {
     summary,
     company,
-    job: { ...job, outcomes: job.outcomes.map((o) => ({ ...o, file: work.path(o.file) })) },
+    job: {
+      ...job,
+      outcomes: job.outcomes.map((o) => ({ ...o, file: work.path(o.file), images: o.images.map(work.path) })),
+      ...(job.summary ? { summary: { ...job.summary, file: work.path(job.summary.file) } } : {}),
+    },
     events,
-    work: job.outcomes.map((o) => ({ file: work.path(o.file), team: o.team, title: o.title, status: o.status, markdown: work.read(o.file) })),
+    work: saved.map((w) => ({ ...w, file: work.path(w.file), markdown: work.read(w.file) })),
+    assets,
     costs: new CostLog(store).entries().filter((entry) => entry.job === jobId),
     approvals: new ApprovalGate(store).list().filter((approval) => approval.job === jobId),
   };
@@ -108,14 +141,14 @@ async function recordScripted(name: string): Promise<void> {
       summary: { id: `${name}--demo`, company: name, label: 'Scripted demo', request: demo.request, source: { kind: 'scripted' } },
       model: scriptedModel(demo.script),
       store,
-      work: { read: (file) => store.work.get(file) ?? '', path: (file) => file },
+      work: { read: (file) => store.work.get(file) ?? '', path: (file) => file, bytes: (file) => store.assets.get(file) ?? new Uint8Array() },
       jobId: `demo-${name}`,
       now: fixedClock(),
     }),
   );
 }
 
-async function recordReal(name: string): Promise<void> {
+async function recordReal(name: string, images: LimitedImages | undefined): Promise<void> {
   const presetFile = path.join(EXAMPLES, name, 'requests.ts');
   if (!fs.existsSync(presetFile)) return;
   const company = await loadCompany(path.join(EXAMPLES, name, 'company.ts'));
@@ -141,12 +174,26 @@ async function recordReal(name: string): Promise<void> {
         },
         model: anthropicModel(),
         store,
-        work: { read: (file) => fs.readFileSync(file, 'utf8'), path: (file) => path.relative(workspace.root, file).split(path.sep).join('/') },
+        work: {
+          read: (file) => fs.readFileSync(file, 'utf8'),
+          path: (file) => path.relative(workspace.root, file).split(path.sep).join('/'),
+          bytes: (file) => fs.readFileSync(file),
+        },
+        ...(images ? { images } : {}),
         jobId,
         runApproval: approval.id,
       }),
     );
   }
+}
+
+/** The number after a flag, as in `--images 4` or `--images=4`. */
+function numberAfter(flag: string): number | undefined {
+  const at = process.argv.findIndex((arg) => arg === flag || arg.startsWith(`${flag}=`));
+  if (at < 0) return undefined;
+  const value = Number(process.argv[at]?.includes('=') ? process.argv[at]?.split('=')[1] : process.argv[at + 1]);
+  if (!Number.isInteger(value) || value < 0) throw new Error(`${flag} needs a whole number, such as ${flag} 4.`);
+  return value;
 }
 
 const real = process.argv.includes('--real');
@@ -158,7 +205,22 @@ if (real) {
   if (!process.argv.includes('--yes')) {
     throw new Error('Recording real runs spends money, up to each company\'s per-job cap for every preset request. Add --yes to approve that.');
   }
-  for (const name of names) await recordReal(name);
+
+  // Images are a second, separate approval: a key alone never turns them on here.
+  const imageLimit = numberAfter('--images');
+  const maker = imageLimit ? higgsfieldFromEnv() : undefined;
+  if (imageLimit && !maker) throw new Error('--images needs HF_CREDENTIALS. Put it in .env as key-id:key-secret.');
+  const images = maker && imageLimit ? limitImages(maker, imageLimit) : undefined;
+  console.log(images ? `Images are on: at most ${imageLimit}, at about $${images.usdEach.toFixed(2)} each.` : 'Images are off. Add --images <how many> to make them.');
+
+  for (const name of names) await recordReal(name, images);
+
+  if (images) {
+    console.log(
+      `Images: ${images.made()} requested of ${imageLimit} allowed, about $${(images.made() * images.usdEach).toFixed(2)} at the expected price. ` +
+        'The API does not report what a request cost; the exact figure is on your Higgsfield usage page.',
+    );
+  }
 } else {
   for (const name of names) await recordScripted(name);
 }

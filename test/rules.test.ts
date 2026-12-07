@@ -68,3 +68,24 @@ describe('checking work against the house rules', () => {
     expect(describeRules('design', rules).join(' ')).toContain('Never promise a date.');
   });
 });
+
+describe('a required phrase', () => {
+  const rules: Rule[] = [{ kind: 'required-phrase', anyOf: ['Call: go', 'Call: maybe', 'Call: no'], why: 'A plan ends with a decision.', teams: ['strategy'] }];
+
+  it('passes work that holds any one of the phrases, whatever its capitalisation', () => {
+    expect(checkRules('We looked at it.\n\nCALL: MAYBE, because of the cost.', 'strategy', rules)).toEqual([]);
+  });
+
+  it('flags work that holds none of them, and says which were wanted and why', () => {
+    const [violation] = checkRules('We could go either way.', 'strategy', rules);
+    expect(violation?.rule).toBe('required-phrase');
+    expect(violation?.message).toContain('"Call: go" or "Call: maybe" or "Call: no"');
+    expect(violation?.message).toContain('A plan ends with a decision.');
+  });
+
+  it('applies only to the teams it names, and is described to them', () => {
+    expect(checkRules('No call here.', 'research', rules)).toEqual([]);
+    expect(describeRules('strategy', rules)[0]).toContain('"Call: go"');
+    expect(describeRules('research', rules)).toEqual([]);
+  });
+});
