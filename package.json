@@ -1,0 +1,33 @@
+{
+  "name": "cubby",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small company of AI teams that take requests, work together and check each other's work.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "imports": {
+    "#cubby": "./src/index.ts"
+  },
+  "scripts": {
+    "demo": "node bin/cubby.js demo",
+    "cubby": "node bin/cubby.js",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.7",
+    "eslint": "^10.16.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}
