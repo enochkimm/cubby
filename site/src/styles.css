@@ -1,0 +1,852 @@
+/* Team colours and the colours of the 3D scene live in theme.ts. */
+:root {
+  --paper: #f3efe6;
+  --card: rgb(253 251 246 / 88%);
+  --ink: #232733;
+  --quiet: #676b77;
+  --line: #ddd5c5;
+  --rule: #a2620f;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.loading {
+  padding: 3rem;
+  color: var(--quiet);
+}
+
+button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #4f6d8f;
+  outline-offset: 2px;
+}
+
+.app {
+  display: grid;
+  /* minmax(0, …) lets the column be narrower than its widest child, so a long row of room
+     buttons scrolls inside its bar and never makes the page wider than the screen. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  height: 100dvh;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  padding: 0.8rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font: 600 1.35rem/1 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.company {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--quiet);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* The office fills the stage. Everything else floats over it. */
+.stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 38%, #fbf8f1 0%, var(--paper) 62%);
+}
+
+.office,
+.office canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.office canvas {
+  cursor: grab;
+  touch-action: none;
+}
+
+.office canvas:active {
+  cursor: grabbing;
+}
+
+/* Like the panel, the intro is a card, so its text stays readable when the office is behind it. */
+.intro {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  width: min(21rem, 30%);
+  padding: 1rem 1.2rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  backdrop-filter: blur(6px);
+}
+
+.intro h1 {
+  margin: 0 0 0.7rem;
+  font: 500 1.7rem/1.15 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.request,
+.quiet {
+  margin: 0 0 0.8rem;
+  color: var(--quiet);
+  font-size: 0.92rem;
+}
+
+.source {
+  margin: -0.4rem 0 0;
+  color: var(--quiet);
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.meter {
+  width: 15rem;
+  height: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  min-width: 0.3rem;
+  border-radius: inherit;
+  background: var(--ink);
+  transition: width 0.4s;
+}
+
+.cost {
+  margin: 0.4rem 0 0.9rem;
+  color: var(--quiet);
+  font-size: 0.9rem;
+}
+
+.cost b {
+  color: var(--ink);
+}
+
+.primary {
+  padding: 0.5rem 1.1rem;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.view {
+  position: absolute;
+  top: 1.6rem;
+  right: 1.6rem;
+  text-align: right;
+}
+
+.view-buttons {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.view-buttons button {
+  padding: 0.45rem 0.9rem;
+  border: 0;
+  background: none;
+}
+
+.motion {
+  margin-left: 0.4rem;
+  padding: 0.45rem 0.9rem;
+}
+
+.motion[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+.view p {
+  margin: 0.35rem 0.4rem 0;
+  color: var(--quiet);
+  font-size: 0.85rem;
+}
+
+.panel {
+  position: absolute;
+  top: 6.2rem;
+  right: 1.6rem;
+  width: 19rem;
+  max-height: calc(100% - 11.5rem);
+  font-size: 0.92rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  backdrop-filter: blur(6px);
+  overflow-y: auto;
+}
+
+.panel h2 {
+  margin: 0 0 0.4rem;
+  padding-left: 0.6rem;
+  border-left: 4px solid var(--line);
+  font: 600 1.15rem/1.3 var(--serif);
+}
+
+.panel h3,
+.panel h2.label {
+  margin: 0 0 0.45rem;
+  padding: 0;
+  border: 0;
+  font-family: inherit;
+  color: var(--quiet);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.panel h3:not(:first-child),
+.panel h2.label:not(:first-child) {
+  margin-top: 1.1rem;
+}
+
+.feed,
+.cards,
+.people {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.people {
+  gap: 0.6rem;
+}
+
+.people li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.people p {
+  margin: 0.1rem 0 0;
+  color: var(--quiet);
+}
+
+/* A member's face, in a ring of their team's colour. */
+.face {
+  flex: none;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: #fdfbf6;
+}
+
+.face.small {
+  float: left;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin: 0.1rem 0.45rem 0 0;
+}
+
+.face.large {
+  width: 3.1rem;
+  height: 3.1rem;
+}
+
+.chip {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: var(--quiet);
+  font-size: 0.72rem;
+  vertical-align: 0.08em;
+}
+
+.rules {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--quiet);
+  font-size: 0.82rem;
+}
+
+.rules li + li {
+  margin-top: 0.3rem;
+}
+
+.feed li {
+  padding: 0.15rem 0.6rem;
+  border-left: 3px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+/* A new line in the feed eases in, so the eye is drawn to it without a jump. */
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
+}
+
+.feed li:last-child,
+.cards li:last-child {
+  animation: arrive 0.35s ease-out;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(0.8rem) scale(0.98);
+  }
+}
+
+.reader[open] {
+  animation: open 0.22s ease-out;
+}
+
+.feed li.rule {
+  color: var(--rule);
+}
+
+.cards button {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border-left-width: 3px;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.cards button:hover {
+  background: #f7f4ee;
+}
+
+.feed q {
+  display: block;
+  color: var(--quiet);
+  font-size: 0.84rem;
+  quotes: none;
+}
+
+.runs {
+  display: grid;
+  gap: 0.3rem;
+  margin: 1rem 0 0.9rem;
+}
+
+.runs label {
+  color: var(--quiet);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.runs select {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.runs select:focus-visible {
+  outline: 3px solid #4f6d8f;
+  outline-offset: 2px;
+}
+
+.lede {
+  margin: 0;
+  color: var(--quiet);
+}
+
+/* For text that is read out but not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.links {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+.links button,
+.links a {
+  padding: 0.3rem 0.8rem;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.2em;
+}
+
+.links button:hover,
+.links a:hover {
+  border-color: var(--line);
+  background: #fff;
+}
+
+a:focus-visible {
+  outline: 3px solid #4f6d8f;
+  outline-offset: 2px;
+}
+
+/* The "how it works" page, which shares the reader's dialog. */
+.how .steps {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.2rem 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.how .steps li {
+  position: relative;
+  padding-left: 2.6rem;
+  counter-increment: step;
+}
+
+.how .steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0.1rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--quiet);
+  font: 600 0.85rem/1 system-ui, sans-serif;
+}
+
+.how .steps h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.how .steps p {
+  margin: 0.15rem 0 0;
+}
+
+/* The reader: one piece of work, set like a page. */
+.reader {
+  width: min(44rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 3rem);
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #fffdf9;
+  color: var(--ink);
+  box-shadow: 0 24px 80px rgb(35 39 51 / 28%);
+}
+
+.reader::backdrop {
+  background: rgb(35 39 51 / 35%);
+}
+
+.reader article {
+  padding: 2rem 2.4rem 2.4rem;
+  border-top: 6px solid var(--line);
+  font: 1.02rem/1.65 var(--serif);
+}
+
+.reader header {
+  position: relative;
+  margin-bottom: 1.2rem;
+  padding-right: 4.5rem;
+}
+
+.reader header form {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.reader header button {
+  padding: 0.35rem 0.85rem;
+  font: 0.85rem system-ui, sans-serif;
+}
+
+.reader .by {
+  margin: 0 0 0.3rem;
+  color: var(--quiet);
+  font: 0.82rem system-ui, sans-serif;
+}
+
+.reader h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.reader h2,
+.reader h3,
+.reader h4 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 1.12rem;
+}
+
+.reader p,
+.reader ul,
+.reader ol {
+  margin: 0 0 0.9rem;
+}
+
+.reader figure {
+  margin: 1rem 0;
+}
+
+.reader img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.reader .no-image {
+  color: var(--quiet);
+  font-style: italic;
+}
+
+.reader blockquote {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.9rem;
+  border-left: 3px solid var(--line);
+  color: var(--quiet);
+  font: 0.88rem/1.5 system-ui, sans-serif;
+}
+
+.reader a {
+  color: #3b587a;
+  overflow-wrap: anywhere;
+}
+
+.reader pre,
+.reader code {
+  font: 0.86rem ui-monospace, Menlo, monospace;
+}
+
+.reader pre {
+  padding: 0.8rem;
+  border-radius: 8px;
+  background: #f4f1ea;
+  overflow-x: auto;
+}
+
+.cards span,
+.role {
+  color: var(--quiet);
+  font-size: 0.78rem;
+}
+
+.cards span {
+  display: block;
+}
+
+.role {
+  margin-left: 0.3rem;
+}
+
+.rooms {
+  position: absolute;
+  bottom: 1.4rem;
+  left: 50%;
+  display: flex;
+  gap: 0.2rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  overflow-x: auto;
+  transform: translateX(-50%);
+}
+
+.rooms button {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-color: transparent;
+  white-space: nowrap;
+}
+
+.rooms button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+
+.rooms i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+}
+
+.rooms i.busy {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+.rooms small {
+  color: var(--quiet);
+  font-size: 0.72rem;
+  font-style: italic;
+}
+
+.rooms button[aria-pressed='true'] small {
+  color: #d9d6cf;
+}
+
+/*
+ * Phones and narrow windows: the office takes the top of the screen and the rest reads as a
+ * page below it, instead of floating over a canvas too small to share.
+ */
+@media (max-width: 1240px) {
+  .app {
+    height: auto;
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .office {
+    order: 1;
+    position: relative;
+    height: min(52dvh, 34rem);
+  }
+
+  .rooms {
+    order: 2;
+    position: static;
+    align-self: stretch;
+    max-width: none;
+    margin: 0 0.8rem;
+    transform: none;
+  }
+
+  .intro,
+  .panel {
+    order: 3;
+    position: static;
+    width: auto;
+    max-height: none;
+    margin: 1rem 0.8rem 0;
+  }
+
+  .intro {
+    padding: 0;
+    border: 0;
+    background: none;
+    backdrop-filter: none;
+  }
+
+  .panel {
+    margin-bottom: 1.5rem;
+  }
+
+  .intro h1 {
+    font-size: 1.5rem;
+  }
+
+  .view {
+    top: 0.6rem;
+    right: 0.6rem;
+  }
+
+  .view p {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meter span {
+    transition: none;
+  }
+
+  .feed li:last-child,
+  .cards li:last-child,
+  .reader[open] {
+    animation: none;
+  }
+}
+
+/* Buttons that sit side by side. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.actions button {
+  padding: 0.5rem 1rem;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.problem {
+  margin: 0 0 0.8rem;
+  color: var(--rule);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.fine {
+  margin: 0.5rem 0 0;
+  color: var(--quiet);
+  font-size: 0.8rem;
+}
+
+.approvals {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.approvals li {
+  padding: 0.15rem 0.6rem;
+  border-left: 3px dashed var(--line);
+}
+
+.costs {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.costs tfoot th,
+.costs tfoot td {
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.costs th {
+  font-weight: 400;
+  text-align: left;
+}
+
+.costs td {
+  color: var(--quiet);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.costs i {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+}
+
+/* The form for a run on the visitor's own key. It shares the reader's dialog. */
+.own-key form {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.8rem 2rem 1.6rem;
+  font: 0.95rem/1.5 system-ui, sans-serif;
+}
+
+.own-key h1 {
+  font: 600 1.5rem/1.2 var(--serif);
+}
+
+.own-key p {
+  margin: 0;
+}
+
+.own-key label {
+  margin-top: 0.4rem;
+  font-weight: 600;
+}
+
+.own-key input,
+.own-key textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.own-key .reading {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding-left: 1.3rem;
+  color: var(--quiet);
+}
+
+.own-key p.reading {
+  display: block;
+  padding-left: 0;
+}
+
+.own-key .actions {
+  justify-content: flex-end;
+  margin-top: 0.6rem;
+}

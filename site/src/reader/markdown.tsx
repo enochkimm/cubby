@@ -1,0 +1,154 @@
+import type { ReactNode } from 'react';
+
+/**
+ * A small Markdown renderer for the work teams save.
+ *
+ * It builds React elements and never sets HTML from a string, so text written by a model can
+ * not inject markup or script into the page. It covers what the teams are asked to write:
+ * headings, paragraphs, lists, quotes, code, bold, italic and links. Anything else is shown
+ * as plain text. Only http and https links become links.
+ *
+ * A picture is shown only when the caller can supply it from the run's own files. A picture
+ * anywhere else on the web is never loaded: it is shown as its description instead.
+ */
+
+export interface Document {
+  /** The header the engine writes at the top of each file: title, team, status and so on. */
+  meta: Record<string, string>;
+  body: string;
+}
+
+/** Separates the header block from the text. */
+export function splitHeader(markdown: string): Document {
+  const match = /^---\n([\s\S]*?)\n---\n?/.exec(markdown);
+  if (!match) return { meta: {}, body: markdown };
+
+  const meta: Record<string, string> = {};
+  for (const line of (match[1] ?? '').split('\n')) {
+    const colon = line.indexOf(':');
+    if (colon < 1) continue;
+    const value = line.slice(colon + 1).trim();
+    // Values the engine wrote with JSON.stringify are quoted; the rest are bare words.
+    meta[line.slice(0, colon).trim()] = /^".*"$/.test(value) ? (JSON.parse(value) as string) : value;
+  }
+  return { meta, body: markdown.slice(match[0].length) };
+}
+
+const INLINE = /\*\*([^*\n]+)\*\*|\*([^*\n]+)\*|`([^`\n]+)`|\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>)\]]+)/g;
+
+function link(href: string, text: string, key: number): ReactNode {
+  return (
+    <a key={key} href={href} target="_blank" rel="noreferrer noopener">
+      {text}
+    </a>
+  );
+}
+
+/** Bold, italic, code and links inside one line of text. */
+export function renderInline(text: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+  let last = 0;
+  let key = 0;
+  for (const match of text.matchAll(INLINE)) {
+    if (match.index > last) nodes.push(text.slice(last, match.index));
+    const [whole, bold, italic, code, label, target, bare] = match;
+    let used = whole.length;
+
+    if (bold !== undefined) nodes.push(<strong key={key++}>{bold}</strong>);
+    else if (italic !== undefined) nodes.push(<em key={key++}>{italic}</em>);
+    else if (code !== undefined) nodes.push(<code key={key++}>{code}</code>);
+    else if (label !== undefined && target !== undefined) nodes.push(link(target, label, key++));
+    else if (bare !== undefined) {
+      // A full stop or comma after a bare link belongs to the sentence, not the address.
+      const address = bare.replace(/[.,;:!?]+$/, '');
+      nodes.push(link(address, address, key++));
+      used = address.length;
+    }
+    last = match.index + used;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return nodes;
+}
+
+/** A picture on a line of its own: `![description](<./file name>)`, with or without the angle brackets. */
+const IMAGE = /^\s*!\[([^\]]*)\]\(<?([^)>]+)>?\)\s*$/;
+
+/** Given the file a picture links to, returns the address to load it from, or undefined to not load it. */
+export type ImageSource = (file: string) => string | undefined;
+
+const BULLET = /^\s*[-*]\s+/;
+const NUMBER = /^\s*\d+[.)]\s+/;
+const HEADING = /^(#{1,4})\s+(.*)$/;
+
+/** Renders the text of a piece of work. */
+export function renderMarkdown(body: string, imageFor: ImageSource = () => undefined): ReactNode[] {
+  const lines = body.replace(/\r\n/g, '\n').split('\n');
+  const blocks: ReactNode[] = [];
+  let i = 0;
+
+  // Gathers the run of lines that all match, starting at the current line.
+  const take = (test: (line: string) => boolean): string[] => {
+    const taken: string[] = [];
+    while (i < lines.length && test(lines[i] ?? '')) taken.push(lines[i++] ?? '');
+    return taken;
+  };
+
+  while (i < lines.length) {
+    const line = lines[i] ?? '';
+    const key = blocks.length;
+
+    if (!line.trim()) {
+      i++;
+    } else if (line.startsWith('```')) {
+      i++;
+      const code = take((l) => !l.startsWith('```'));
+      i++;
+      blocks.push(<pre key={key}>{code.join('\n')}</pre>);
+    } else if (HEADING.test(line)) {
+      const [, hashes = '#', text = ''] = HEADING.exec(line) ?? [];
+      // The reader shows the work's title as h1 and drops it from the text, so "##" is the
+      // first level left and becomes h2. A stray second "#" is treated the same way.
+      const Tag = (['h2', 'h2', 'h3', 'h4'] as const)[hashes.length - 1] ?? 'h4';
+      blocks.push(<Tag key={key}>{renderInline(text)}</Tag>);
+      i++;
+    } else if (IMAGE.test(line)) {
+      const [, description = '', file = ''] = IMAGE.exec(line) ?? [];
+      // Only a file beside the work counts; "./" is how the engine links what it saved.
+      const source = /^\.\//.test(file) ? imageFor(file.slice(2)) : undefined;
+      blocks.push(
+        source ? (
+          <figure key={key}>
+            <img src={source} alt={description} loading="lazy" />
+          </figure>
+        ) : (
+          <p key={key} className="no-image">
+            Picture not shown: {description || file}
+          </p>
+        ),
+      );
+      i++;
+    } else if (/^\s*(?:---|\*\*\*)\s*$/.test(line)) {
+      blocks.push(<hr key={key} />);
+      i++;
+    } else if (line.startsWith('>')) {
+      const quote = take((l) => l.startsWith('>')).map((l) => l.replace(/^>\s?/, ''));
+      blocks.push(<blockquote key={key}>{renderInline(quote.join(' '))}</blockquote>);
+    } else if (BULLET.test(line) || NUMBER.test(line)) {
+      const ordered = NUMBER.test(line);
+      const marker = ordered ? NUMBER : BULLET;
+      const items = take((l) => marker.test(l)).map((l) => l.replace(marker, ''));
+      const List = ordered ? 'ol' : 'ul';
+      blocks.push(
+        <List key={key}>
+          {items.map((item, n) => (
+            <li key={n}>{renderInline(item)}</li>
+          ))}
+        </List>,
+      );
+    } else {
+      const paragraph = take((l) => l.trim() !== '' && !HEADING.test(l) && !BULLET.test(l) && !NUMBER.test(l) && !IMAGE.test(l) && !l.startsWith('>') && !l.startsWith('```'));
+      blocks.push(<p key={key}>{renderInline(paragraph.join(' '))}</p>);
+    }
+  }
+  return blocks;
+}

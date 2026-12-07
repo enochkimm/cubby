@@ -4,167 +4,265 @@ import type { Script } from '#cubby';
  * The demo run for this company: one request, and what each team member says along the way.
  *
  * Only the words are scripted. The engine still reads the request, runs each team in order,
- * checks the house rules and the cost caps, and saves the files. The script is written so
- * that the run shows each of those at least once:
+ * checks the house rules and the cost caps, and saves the work. The request names no team,
+ * so it follows the default route, and the script is written so the run shows each part of
+ * the engine at least once:
  *
- *   Player Research  the first draft has one source where the rules ask for two, so code
- *                    sends it back, and the checker also asks for changes
- *   Design           the checker approves the draft as it is, and the team asks to spend money
- *   Community        the draft uses a banned word, and the team asks to publish something
+ *   Player Research  the draft has one source where two are required, so code sends it back
+ *   Strategy         the checker approves, and the work ends with the required "Call:" line
+ *   Design           the work carries an image brief (images are off in the demo)
+ *   Writing          a banned word in the draft, then the front desk sends the work back once
+ *   Operations       the checker asks for changes, and the team asks to spend and to send
+ *   Front Desk       grades every team's work, and writes the summary at the end
  *
  * The research text makes only general claims and links to real pages, but it was written for
  * this demo. It is not research.
  */
+export const label = 'Is this game worth making?';
+
 export const request =
-  'Research looks into what players enjoy about short cosy puzzle games, ' +
-  'then design turns the findings into a one-page concept for our next game, ' +
-  'then community drafts the announcement post for the devlog.';
+  'We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. ' +
+  'Is it worth making, and what would it take to announce it?';
 
 export const script: Script = {
   // Player Research
 
-  'research/Mara/plan': `Ito: Look at what defines the cosy genre and which short games players point to as good examples.
-Pell: Look at how puzzle games work and what that suggests for keeping a session short and low-pressure.`,
+  'research/Mara/plan': `Kofi: Find out how players and writers describe cosy games and short puzzle games, and what they say they want from them.`,
 
-  'research/Ito/part': `Cosy games are defined more by tone than by mechanics. They emphasise non-violence and relaxation, and often have open-ended goals that leave room for self-expression (https://en.wikipedia.org/wiki/Cozy_game).
+  'research/Kofi/part': `What people say they come for is the tone. Cosy games are described as emphasising non-violence and relaxation, often with open-ended goals that leave room for self-expression (https://en.wikipedia.org/wiki/Cozy_game).
 
-The examples people name tend to be small. A Short Hike is a common one: a single park, explored at the player's own pace (https://en.wikipedia.org/wiki/A_Short_Hike).
+The examples people name are small. A Short Hike comes up often: one park, explored at your own pace (https://en.wikipedia.org/wiki/A_Short_Hike).
 
-Takeaway: low pressure and a small, complete world seem to matter more than the amount of content.`,
+Puzzle games are described as testing logic, pattern recognition and working out a sequence (https://en.wikipedia.org/wiki/Puzzle_video_game).
 
-  'research/Pell/part': `Puzzle games test problem-solving: logic, pattern recognition, working out a sequence (https://en.wikipedia.org/wiki/Puzzle_video_game).
+I did not find anything on how long people want one sitting to last.`,
 
-For a short cosy game that suggests three things to try:
-1. Puzzles that take a few minutes each, so a session can end anywhere.
-2. No timers and no fail states, to match the genre's low-pressure tone.
-3. A visible end, so finishing feels achievable.
+  'research/Mara/draft': `# What players want from a short cosy puzzle game
 
-These follow from how the genres are defined. They are hypotheses for a playtest, not measured results.`,
-
-  'research/Mara/draft': `# What players enjoy about short cosy puzzle games
-
-**Summary.** Players come to cosy games for the tone, and stay when the game is small enough to finish.
+**How sure we are.** Fairly sure about the tone, from how the genre is defined. Not sure about session length: nothing found.
 
 ## Findings
 
-- The genre is defined by non-violence and relaxation rather than challenge (https://en.wikipedia.org/wiki/Cozy_game).
-- The examples players name are small and complete: one place, explored at their own pace.
-- Puzzles suit the genre when they are short and carry no penalty for failing.
+- The genre is defined by non-violence and relaxation, not by difficulty (https://en.wikipedia.org/wiki/Cozy_game).
+- The examples people name are small and complete: one place, explored at the player's own pace.
+- Puzzles fit when they are short and carry no penalty for failing.
 
-## What we do not know
+## Not known
 
-How long our own players want a session to last. That needs a playtest.`,
+How long our own players want a sitting to last. That needs a playtest.`,
 
   'research/Quill/review': `VERDICT: revise
-1. The second and third findings have no source. Link the example game and the definition of the puzzle genre.
-2. Say plainly that the points about puzzles are hypotheses to test, not results.`,
+1. Says who? The second and third findings have no source. Link the example game and the definition of the puzzle genre.
+2. "Puzzles fit when they are short" is our inference. Mark it as a hypothesis.`,
 
-  'research/Mara/revise': `# What players enjoy about short cosy puzzle games
+  'research/Mara/revise': `# What players want from a short cosy puzzle game
 
-**Summary.** Players come to cosy games for the tone, and the examples they name are small enough to finish. The points about puzzles below are hypotheses for a playtest, not results.
+**How sure we are.** Fairly sure about the tone, which comes from how the genre is defined. The points about puzzles are our own inferences. Session length is not known.
 
 ## Findings
 
-- The genre is defined by non-violence and relaxation rather than challenge, often with open-ended goals. Source: https://en.wikipedia.org/wiki/Cozy_game
-- A commonly named example, A Short Hike, is one small park explored at the player's own pace. Source: https://en.wikipedia.org/wiki/A_Short_Hike
-- Puzzle games test logic, pattern recognition and working out a sequence. Source: https://en.wikipedia.org/wiki/Puzzle_video_game
+- The genre is defined by non-violence and relaxation, often with open-ended goals. Evidence: a reference definition. https://en.wikipedia.org/wiki/Cozy_game
+- A commonly named example, A Short Hike, is one small park explored at the player's own pace. Evidence: one example, not a survey. https://en.wikipedia.org/wiki/A_Short_Hike
+- Puzzle games test logic, pattern recognition and working out a sequence. Evidence: a reference definition. https://en.wikipedia.org/wiki/Puzzle_video_game
 
-## Hypotheses to test
+## Hypotheses, not findings
 
-1. Puzzles that take a few minutes each let a session end anywhere.
-2. No timers and no fail states keep the low-pressure tone.
+1. Puzzles of a few minutes each let a sitting end anywhere.
+2. No timers and no fail states keep the tone.
 3. A visible end makes finishing feel achievable.
+
+## Not known
+
+How long our own players want a sitting to last. Nothing was found. It needs a playtest.`,
+
+  'front-desk/Noor/grade:research': `GRADE: pass
+1. Answers the question it could answer.
+2. Sourced, and the guesses are marked as guesses.
+Next: Strategy.`,
+
+  // Strategy
+
+  'strategy/Bram/plan': `Anouk: Rough out what a game this size costs us in weeks of work, as a range, and what would have to be true for it to be worth it.`,
+
+  'strategy/Anouk/part': `No sales figures were handed to us, so this is cost only.
+
+Scope: twelve puzzles, one room, four of us.
+- Low: 12 weeks (1 week a puzzle, art reused across puzzles).
+- High: 20 weeks (new art per puzzle, 2 rounds of playtest fixes).
+
+So 12 to 20 weeks, which is 48 to 80 person-weeks.
+
+It is worth it only if we would be content with a small game. Nothing in the research says how many people would buy it.`,
+
+  'strategy/Bram/draft': `# Should we make the mail-sorting game?
+
+Call: go
+
+## Why
+
+- It fits what the research says the genre is for: low pressure, small and complete.
+- It is small enough for four people: 12 to 20 weeks.
+- The idea can be tested cheaply before most of that is spent.
+
+## The plan
+
+1. Build two puzzles and playtest them. Two weeks. This answers the open question about how long a sitting should be.
+2. If people finish both and want a third, build the rest.
+3. If they do not, stop. We will have spent two weeks.
 
 ## What we do not know
 
-How long our own players want a session to last. That needs a playtest.`,
+Demand. Research found nothing on how many people would buy this, and we have not guessed.
+
+## Not our advice to give
+
+Pricing it, and any contract with a store, needs an accountant and someone who reads store agreements. This is not that advice.`,
+
+  'strategy/Elke/review': `VERDICT: approve
+The two-week test caps the downside, the range is honest, and demand is stated as unknown rather than assumed. The one cost not listed is music and sound. Worth adding to the estimate later; it does not change the call.`,
+
+  'front-desk/Noor/grade:strategy': `GRADE: pass
+1. Clear call, with reasons.
+2. Says what is not known and who to ask.
+Next: Design and Writing, both from this.`,
 
   // Design
 
-  'design/Bram/plan': `Sunniva: Propose the core puzzle loop, built on the three hypotheses from research.
-Odile: Propose the setting, and how the player sees the end coming.`,
+  'design/Sunniva/plan': `Ito: Write the brief for one key image of the post office that sets the look of the whole game.`,
 
-  'design/Sunniva/part': `Core loop: sorting mail. Each puzzle is one wall of pigeonholes. Letters arrive with partial addresses ("the house after the baker's", "two doors from the Okafors"), and the player works out where each one belongs.
+  'design/Ito/part': `One room. Evening. A wall of wooden pigeonholes, most empty, a few holding letters. A mail sack on the counter, half full. One lamp. Rain on the window. Paper textures, warm light, no people, no text.`,
 
-One wall takes three to five minutes. There is no timer. A letter in the wrong pigeonhole is not a failure: it comes back the next morning with a note. Twelve walls make the whole game.`,
+  'design/Sunniva/draft': `# The look of The Sorting Room
 
-  'design/Odile/part': `Setting: a one-room village post office, over twelve evenings.
+**What you will see.** One small room at the end of the day: a wall of wooden pigeonholes, a counter, a mail sack, a single lamp, rain on the window. Everything you need is in one view.
 
-The player always knows how far along they are. The mail sack on the counter empties as letters are sorted, and a wall calendar counts down the evenings left.
+## Why it looks like this
 
-Mood to explore: lamplight, paper, rain on the window. I would want two concept sketches before we commit to that, which means paying an illustrator.`,
+- **One room.** Research found that the games people name are small and complete. The whole game is this room.
+- **Warm and dim.** The genre is about relaxation. Lamplight says the day's rush is over.
+- **The sack empties.** It is the progress bar. You always know how much is left.
 
-  'design/Bram/draft': `# Concept: The Sorting Room (working title)
+## Palette
 
-**In one line.** Sort a village's mail into the right pigeonholes, over twelve quiet evenings.
+Lamp yellow, wood brown, envelope cream, and one dark blue for the window.
 
-## Why this
+## Images
 
-Player Research found that the genre is about low pressure, and that the examples players name are small and complete. Their three hypotheses shape the design directly.
+- [image 4:3] A one-room village post office at dusk: a wall of wooden pigeonholes holding a few letters, a half-full mail sack on the counter, one warm lamp, rain on the window, paper textures, no people, no text`,
 
-## The game
+  'design/Odile/review': `VERDICT: approve
+On brief, uncrowded, and nothing in it is borrowed from a real brand or game. The sack as the progress bar follows directly from Strategy's plan.`,
 
-- **Loop.** Each evening is one wall of pigeonholes. Letters carry partial addresses, and the player works out where each belongs. Three to five minutes a wall.
-- **No pressure.** No timer. A misplaced letter comes back the next morning with a note; nothing is lost.
-- **A visible end.** The mail sack empties and a calendar counts down twelve evenings.
+  'front-desk/Noor/grade:design': `GRADE: pass
+1. Specific: one room, one image, four colours.
+2. Follows the research and the plan.
+Next: Writing.`,
 
-## Open question
+  // Writing
 
-Is three to five minutes right? Playtest with the first two walls before building the rest.
+  'writing/Pell/draft': `# Announcing The Sorting Room
+
+We're making a small game about sorting mail.
+
+It's evening in a village post office. There's a wall of pigeonholes and a sack of letters. You work out where each one goes. No timer. Nothing to lose. Just one addictive puzzle after another.
+
+It's early. We have the idea and the first two puzzles. More soon.
+
+*The Sorting Room is a working title.*`,
+
+  'writing/Ines/review': `VERDICT: revise
+1. "One puzzle after another" is the opposite of what Design described. Say you can stop after any of them.
+2. Cut "Just". The sentence is stronger without it.`,
+
+  'writing/Pell/revise': `# Announcing The Sorting Room
+
+We're making a small game about sorting mail.
+
+It's evening in a village post office. There's a wall of pigeonholes and a sack of letters. You work out where each one goes. No timer. Nothing to lose. You can stop after any puzzle.
+
+It's early. We have the idea and the first two puzzles. More soon.
+
+*The Sorting Room is a working title.*`,
+
+  'front-desk/Noor/grade:writing': `GRADE: redo
+1. "More soon" is not specific. Say what happens next: the first two puzzles get playtested.
+2. Say that the game may change after that. Strategy's plan allows for stopping.`,
+
+  'writing/Pell/redo': `# Announcing The Sorting Room
+
+We're making a small game about sorting mail.
+
+It's evening in a village post office. There's a wall of pigeonholes and a sack of letters. You work out where each one goes. No timer. Nothing to lose. You can stop after any puzzle.
+
+It's early. We have the idea and the first two puzzles. Next, we're going to watch people play them. What we learn may change the game, and we'll say so here if it does.
+
+*The Sorting Room is a working title.*`,
+
+  // Operations
+
+  'operations/Tomas/plan': `Yuki: Lay out the two-week test as dates-free steps with a budget line for anything that costs money.`,
+
+  'operations/Yuki/part': `| Step | Days | Cost |
+|---|---|---|
+| Build puzzle 1 | 4 | $0 |
+| Build puzzle 2 | 4 | $0 |
+| Playtest with 5 people | 1 | $0 |
+| Read notes, decide | 1 | $0 |
+| Key image from an illustrator, if we go ahead | - | $40 |
+
+Total: 10 working days, $40 if we go ahead.`,
+
+  'operations/Tomas/draft': `# The two-week test, step by step
+
+1. Build puzzle 1. Owner: the two of us who build.
+2. Build puzzle 2. Owner: the same two.
+3. Find five people to play. Owner: whoever runs the playtest.
+4. Run the playtest. Owner: the same person.
+5. Decide: build the rest, or stop. Owner: all four.
+6. If we go on, announce it. Owner: whoever posts for the studio.
+
+Ten working days. No spending until step 5.
 
 ## Needs approval
 
-- [spend $40] Two concept sketches of the post office from a freelance illustrator, to settle the art direction before production`,
+- [spend $40] One key image of the post office from a freelance illustrator, only if step 5 says go
+- [send] Publish the announcement from Writing on the studio's devlog, only after step 5`,
 
-  'design/Teo/review': `VERDICT: approve
-The concept uses all three research hypotheses, fits a team of four, and promises no date, price or platform.`,
+  'operations/Halima/review': `VERDICT: revise
+1. Step 3 cannot be followed as written. Say where the five people come from, and that inviting them means contacting people outside the studio.
+2. Step 5 has no rule for deciding. Use Strategy's: did they finish both and want a third?`,
 
-  // Community
+  'operations/Tomas/revise': `# The two-week test, step by step
 
-  'community/Wren/plan': `Kofi: Draft the announcement for the devlog: what the game is and why we are making it.
-Anouk: Write the short version for social posts, and list what we must not promise yet.`,
+1. Build puzzle 1. Owner: the two of us who build.
+2. Build puzzle 2. Owner: the same two.
+3. Invite five people from our own mailing list to play. Owner: whoever runs the playtest. This contacts people outside the studio, so the invitation is a draft until it is approved.
+4. Run the playtest. Owner: the same person.
+5. Decide, using Strategy's test: did they finish both puzzles and want a third? If yes, build the rest. If no, stop. Owner: all four.
+6. If we go on, announce it. Owner: whoever posts for the studio.
 
-  'community/Kofi/part': `Draft: We are making a small puzzle game about sorting mail. Over twelve evenings in a village post office, you work out where each letter belongs. No timers, nothing to lose.
-
-Why: we like games you can finish, and we wanted one that feels like a quiet job done well.
-
-It is early. We have a concept and two puzzles to test.`,
-
-  'community/Anouk/part': `Short version: "Our next game: twelve quiet evenings sorting a village's mail. More soon."
-
-Not to promise yet: a release date, a price, or platforms.
-
-The concept still needs its playtest, so we should not describe the length of a puzzle as settled.`,
-
-  'community/Wren/draft': `# Announcing our next game: The Sorting Room
-
-We are making a small puzzle game about sorting mail.
-
-Over twelve evenings in a village post office, you work out where each letter belongs. There are no timers and nothing to lose, just one addictive wall of pigeonholes after another.
-
-It is early. We have a concept and the first two puzzles, and we will share more once people have played them.
-
-*The Sorting Room is a working title.*
+Ten working days. No spending until step 5.
 
 ## Needs approval
 
-- [send] Publish this post on the studio's public devlog`,
+- [send] Email a playtest invitation to five people on the studio's mailing list
+- [spend $40] One key image of the post office from a freelance illustrator, only if step 5 says go
+- [send] Publish the announcement from Writing on the studio's devlog, only after step 5`,
 
-  'community/Dax/review': `VERDICT: revise
-1. "One wall after another" undersells the calm pace the concept is built on. Describe an evening instead.
-2. Say that the length of a puzzle is still being tested.`,
+  'front-desk/Noor/grade:operations': `GRADE: pass
+1. Every step has an owner and can be followed.
+2. Everything that spends or contacts anyone is waiting for approval.
+That is the last team.`,
 
-  'community/Wren/revise': `# Announcing our next game: The Sorting Room
+  'front-desk/Noor/summary': `# Summary: is the mail-sorting game worth making?
 
-We are making a small puzzle game about sorting mail.
+You asked whether a short cosy puzzle game about sorting mail is worth making, and what announcing it would take.
 
-Over twelve evenings in a village post office, you work out where each letter belongs. There are no timers and nothing to lose. An evening is one wall of pigeonholes, and you can stop after any of them.
+1. **Player Research:** the genre is about low pressure and small, complete games. How long a sitting should be is not known.
+2. **Strategy:** go, starting with a two-week test of two puzzles. Demand is unknown.
+3. **Design:** one room at dusk, with the mail sack as the progress bar. An image brief is written; no image was made.
+4. **Writing:** an announcement is drafted. Nothing is published.
+5. **Operations:** the test as six steps, ten working days.
 
-It is early. We have a concept and the first two puzzles, and we are still testing how long an evening should take. We will share more once people have played them.
-
-*The Sorting Room is a working title.*
-
-## Needs approval
-
-- [send] Publish this post on the studio's public devlog`,
+**Waiting for you:** the playtest invitation, $40 for a key image, and publishing the announcement.`,
 };

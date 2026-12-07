@@ -1,0 +1,22 @@
+[
+ {
+  "id": "game-studio--demo",
+  "company": "game-studio",
+  "companyName": "Quiet Kettle Games",
+  "label": "Is this game worth making?",
+  "request": "We want our next game to be a short, cosy puzzle game about sorting mail in a village post office. Is it worth making, and what would it take to announce it?",
+  "source": {
+   "kind": "scripted"
+  }
+ },
+ {
+  "id": "marketing-studio--demo",
+  "company": "marketing-studio",
+  "companyName": "Slow Tuesday Studio",
+  "label": "Draft a first newsletter",
+  "request": "Insight looks into what brings people back to a neighbourhood bakery, then copy drafts three subject lines and an opening paragraph for the bakery's first newsletter.",
+  "source": {
+   "kind": "scripted"
+  }
+ }
+]

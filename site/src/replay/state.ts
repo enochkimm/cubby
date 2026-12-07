@@ -1,0 +1,217 @@
+import type { Approval } from '../../../src/approvals/gate.ts';
+import type { JobStatus, Stamped } from '../../../src/events.ts';
+import type { Phase } from '../../../src/model/types.ts';
+
+/** What one team member is doing right now, as far as the office needs to know. */
+export type Activity = { kind: 'idle' } | { kind: 'working'; phase: Phase };
+
+export interface SavedWork {
+  team: string;
+  title: string;
+  file: string;
+  status: 'done' | 'blocked';
+}
+
+/** A line in the activity feed beside the office. */
+export interface FeedLine {
+  team: string;
+  who: string;
+  text: string;
+  /** The opening of what the member wrote, so the feed reads as people talking. */
+  excerpt?: string;
+  tone: 'plain' | 'rule' | 'saved' | 'approval';
+}
+
+/** One finished piece of work on its way from the team that made it to a team that builds on it. */
+export interface Handoff {
+  from: string;
+  to: string;
+  /** The coordinator who carries it, when the company has one. */
+  by?: string;
+}
+
+/**
+ * Everything the website shows about a job in progress. It is derived from the event stream
+ * alone, so a live run and a replayed recording drive the office in exactly the same way.
+ */
+export interface OfficeState {
+  status: 'waiting' | 'running' | 'finished';
+  request: string;
+  /** The team whose turn it is, if any. Its room is the busy one. */
+  busyTeam: string | null;
+  /** Teams that go after the busy one in the same stage, working from the same hand-off. */
+  upNext: string[];
+  /** Keyed by memberKey(team, name). Members not listed are idle. */
+  activity: Record<string, Activity>;
+  feed: FeedLine[];
+  work: SavedWork[];
+  approvals: Approval[];
+  costUsd: number;
+  /** Model calls and their cost so far, by team id. */
+  spending: Record<string, { calls: number; usd: number }>;
+  /** How the job ended, once it has. */
+  result: { status: JobStatus; reason?: string } | null;
+  /** Every hand-off so far, oldest first. The office acts on the ones it has not seen yet. */
+  handoffs: Handoff[];
+  /** Pictures made so far, by the team that asked for them. */
+  images: { team: string; file: string; brief: string }[];
+}
+
+export const initialState: OfficeState = {
+  status: 'waiting',
+  request: '',
+  busyTeam: null,
+  upNext: [],
+  activity: {},
+  feed: [],
+  work: [],
+  approvals: [],
+  costUsd: 0,
+  spending: {},
+  result: null,
+  handoffs: [],
+  images: [],
+};
+
+export function memberKey(team: string, name: string): string {
+  return `${team}/${name}`;
+}
+
+const DID: Record<Phase, string> = {
+  plan: 'split the work',
+  part: 'finished a piece',
+  draft: 'wrote the draft',
+  review: 'reviewed the draft',
+  revise: 'revised the draft',
+  grade: 'graded the work',
+  redo: 'reworked it',
+  summary: 'wrote the summary',
+};
+
+/** The first line of real content in a reply, shortened to fit the feed. */
+export function excerptOf(text: string, limit = 150): string {
+  const line =
+    text
+      .split('\n')
+      .map((l) => l.replace(/^[#>\-*\s]+/, '').replace(/\*\*/g, '').trim())
+      .find((l) => l && !/^(?:verdict|grade)\s*:/i.test(l)) ?? '';
+  return line.length <= limit ? line : `${line.slice(0, limit - 1).trimEnd()}…`;
+}
+
+/** Applies one event. Pure, so the office can be tested without a browser. */
+export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
+  const say = (line: FeedLine): FeedLine[] => [...state.feed, line];
+
+  switch (event.type) {
+    case 'job-started':
+      return { ...initialState, status: 'running', request: event.request };
+
+    case 'routed':
+      return {
+        ...state,
+        feed: say({
+          team: '',
+          who: event.by ?? 'Routed',
+          text: event.route === 'default' ? 'sent the request round every team, since it names none' : 'sent the request to the teams it names, in that order',
+          tone: 'plain',
+        }),
+      };
+
+    case 'step-started':
+      return { ...state, busyTeam: event.team, upNext: event.upNext, activity: {} };
+
+    case 'speaking':
+      return { ...state, activity: { ...state.activity, [memberKey(event.team, event.member)]: { kind: 'working', phase: event.phase } } };
+
+    case 'spoke':
+      return {
+        ...state,
+        activity: { ...state.activity, [memberKey(event.team, event.member)]: { kind: 'idle' } },
+        // A review or a grade is shown by the "reviewed" or "graded" event that follows it.
+        feed: event.phase === 'review' || event.phase === 'grade' ? state.feed : say({ team: event.team, who: event.member, text: DID[event.phase], excerpt: excerptOf(event.text), tone: 'plain' }),
+      };
+
+    case 'rule-broken':
+      return {
+        ...state,
+        feed: [
+          ...state.feed,
+          ...event.violations.map((v): FeedLine => ({
+            team: event.team,
+            who: 'House rule',
+            text: event.stage === 'draft' ? `${v.message} Sent back to the lead.` : `${v.message} Still broken after revision.`,
+            tone: 'rule',
+          })),
+        ],
+      };
+
+    case 'reviewed':
+      return {
+        ...state,
+        feed: say({
+          team: event.team,
+          who: event.member,
+          text: event.verdict === 'approve' ? 'approved the draft' : 'asked for changes',
+          ...(event.notes ? { excerpt: excerptOf(event.notes) } : {}),
+          tone: 'plain',
+        }),
+      };
+
+    case 'graded':
+      return {
+        ...state,
+        feed: say({
+          team: event.team,
+          who: event.by,
+          text: event.verdict === 'pass' ? 'graded the work: pass' : 'graded the work and sent it back once',
+          ...(event.notes ? { excerpt: excerptOf(event.notes) } : {}),
+          tone: 'plain',
+        }),
+      };
+
+    case 'image-made':
+      return {
+        ...state,
+        images: [...state.images, { team: event.team, file: event.file, brief: event.brief }],
+        feed: say({ team: event.team, who: 'Image made', text: `for $${event.usd.toFixed(2)}`, excerpt: excerptOf(event.brief), tone: 'saved' }),
+      };
+
+    case 'image-skipped':
+      return { ...state, feed: say({ team: event.team, who: 'Image not made', text: event.reason, tone: 'rule' }) };
+
+    case 'work-saved':
+      return {
+        ...state,
+        work: [...state.work, { team: event.team, title: event.title, file: event.file, status: event.status }],
+        feed: say({ team: event.team, who: 'Saved', text: event.title, tone: 'saved' }),
+      };
+
+    case 'approval-asked':
+      return {
+        ...state,
+        approvals: [...state.approvals, event.approval],
+        feed: say({ team: event.team, who: 'Needs approval', text: event.approval.what, tone: 'approval' }),
+      };
+
+    case 'cost': {
+      const before = state.spending[event.team] ?? { calls: 0, usd: 0 };
+      return { ...state, costUsd: event.totalUsd, spending: { ...state.spending, [event.team]: { calls: before.calls + 1, usd: before.usd + event.usd } } };
+    }
+
+    case 'job-finished':
+      return {
+        ...state,
+        status: 'finished',
+        busyTeam: null,
+        upNext: [],
+        activity: {},
+        result: event.reason ? { status: event.status, reason: event.reason } : { status: event.status },
+      };
+
+    case 'handed-off':
+      return { ...state, handoffs: [...state.handoffs, { from: event.from, to: event.to, ...(event.by ? { by: event.by } : {}) }] };
+
+    case 'assigned':
+      return state;
+  }
+}

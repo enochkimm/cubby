@@ -1,3 +1,4 @@
+import { workingTeams } from '../company/roles.ts';
 import type { Company } from '../company/types.ts';
 import { namesFor } from '../company/validate.ts';
 
@@ -7,9 +8,14 @@ export interface Step {
   team: string;
   /** The words of the request that describe this team's part. */
   task: string;
+  /**
+   * Which stage of the job this turn belongs to, counting from 0. Teams in the same stage
+   * work from the same hand-off and pass their results on together.
+   */
+  stage: number;
 }
 
-export type Reading = { ok: true; steps: Step[] } | { ok: false; problem: string };
+export type Reading = { ok: true; steps: Step[]; route: 'named' | 'default' } | { ok: false; problem: string };
 
 /** A request is a chain of hand-offs, and each link costs model calls. Six is plenty for one job. */
 export const MAX_STEPS = 6;
@@ -27,20 +33,26 @@ export const MAX_STEPS = 6;
  *   - after "first", "then", "next", "finally", "after that", "ask", "have", "let" or "get", or
  *   - after a hand-off phrase ("hand it to", "pass that to", "send it over to").
  * "Research looks into level design, then design makes a concept" is therefore two steps, not three.
+ *
+ * A request that names no team follows the company's default route, and every team on it is
+ * given the whole request. The coordinating team is never a step: it routes, it does not do
+ * the work.
  */
 export function readRequest(text: string, company: Company): Reading {
+  if (!text.trim()) return { ok: false, problem: 'The request is empty.' };
   const mentions = findMentions(text, company);
 
   if (mentions.length === 0) {
-    const [first, second] = company.teams;
-    const example = second
-      ? `"${first?.name} looks into …, then ${second.name} …"`
-      : `"${first?.name} looks into …"`;
+    const steps = company.route.flatMap((stop, stage) => (typeof stop === 'string' ? [stop] : stop).map((team): Step => ({ team, task: text.trim(), stage })));
+    if (steps.length > 0) return { ok: true, steps, route: 'default' };
+
+    const [first, second] = workingTeams(company);
+    const example = second ? `"${first?.name} looks into …, then ${second.name} …"` : `"${first?.name} looks into …"`;
     return {
       ok: false,
       problem:
-        `No team is named in that request. Name a team at the start of a sentence or after "then", for example ${example}. ` +
-        `Teams: ${company.teams.map((t) => t.name).join(', ')}.`,
+        `No team is named in that request, and this company has no default route. Name a team at the start of a sentence or after "then", for example ${example}. ` +
+        `Teams: ${workingTeams(company).map((t) => t.name).join(', ')}.`,
     };
   }
 
@@ -56,10 +68,10 @@ export function readRequest(text: string, company: Company): Reading {
     const after = tidy(text.slice(turn.end, next ? next.leadStart : text.length));
     // "Look into X, research team." puts the task before the name.
     const before = tidy(text.slice(previousEnd, turn.leadStart));
-    return { team: turn.team, task: after || before || text.trim() };
+    return { team: turn.team, task: after || before || text.trim(), stage: i };
   });
 
-  return { ok: true, steps };
+  return { ok: true, steps, route: 'named' };
 }
 
 interface Mention {
@@ -85,7 +97,7 @@ const TEAM_WORD = /^\s+team\b/iu;
 function findMentions(text: string, company: Company): Mention[] {
   const found: (Mention & { start: number })[] = [];
 
-  for (const team of company.teams) {
+  for (const team of workingTeams(company)) {
     for (const name of namesFor(team)) {
       const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRegExp(name)}(?![\\p{L}\\p{N}])`, 'giu');
       for (const match of text.matchAll(pattern)) {

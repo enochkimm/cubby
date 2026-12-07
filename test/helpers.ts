@@ -1,47 +1,53 @@
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { defineCompany } from '../src/company/define.ts';
-import type { Company, CompanyInput } from '../src/company/types.ts';
+import type { Company, CompanyInput, Team } from '../src/company/types.ts';
 import type { Model, ModelCall } from '../src/model/types.ts';
-import { workspaceFor } from '../src/workspace/paths.ts';
-import type { Workspace } from '../src/workspace/paths.ts';
 
-/** A two-team company, small enough to read at a glance in a failing test. */
+const research: Team = {
+  id: 'research',
+  kind: 'research',
+  name: 'Research',
+  aliases: ['researchers'],
+  does: 'Finds things out.',
+  members: [
+    { name: 'Ada', title: 'Lead', personality: 'Brief.' },
+    { name: 'Ben', title: 'Digger', personality: 'Thorough.' },
+    { name: 'Cy', title: 'Checker', personality: 'Exact.' },
+  ],
+};
+
+const design: Team = {
+  id: 'design',
+  kind: 'design',
+  name: 'Design',
+  does: 'Makes concepts.',
+  members: [
+    { name: 'Dee', title: 'Lead', personality: 'Visual.' },
+    { name: 'Eli', title: 'Sketcher', personality: 'Quick.', makesImages: true },
+    { name: 'Fay', title: 'Checker', personality: 'Precise.' },
+  ],
+};
+
+export const desk: Team = {
+  id: 'front-desk',
+  kind: 'front-desk',
+  name: 'Front Desk',
+  does: 'Routes and grades.',
+  members: [{ name: 'Gus', title: 'Coordinator', personality: 'Fair.' }],
+};
+
+/**
+ * A two-team company with no rules of its own, small enough to read at a glance in a
+ * failing test. It has no front desk unless a test adds one, so most tests see the teams
+ * alone.
+ */
 export function tinyCompany(overrides: Partial<CompanyInput> = {}): Company {
   return defineCompany({
     name: 'Tiny Co',
     about: 'A company that exists for tests.',
-    teams: [
-      {
-        id: 'research',
-        name: 'Research',
-        aliases: ['researchers'],
-        does: 'Finds things out.',
-        members: [
-          { name: 'Ada', role: 'lead', focus: 'Summaries.' },
-          { name: 'Ben', role: 'member', focus: 'Digging.' },
-          { name: 'Cy', role: 'checker', focus: 'Sources.' },
-        ],
-      },
-      {
-        id: 'design',
-        name: 'Design',
-        does: 'Makes concepts.',
-        members: [
-          { name: 'Dee', role: 'lead', focus: 'Concepts.' },
-          { name: 'Eli', role: 'member', focus: 'Sketches.' },
-          { name: 'Fay', role: 'checker', focus: 'Scope.' },
-        ],
-      },
-    ],
+    teams: [research, design],
+    route: ['research', 'design'],
     ...overrides,
   });
-}
-
-/** A fresh workspace in the system's temporary folder. */
-export function tempWorkspace(company: Company, billing: 'real' | 'simulated' = 'simulated'): Workspace {
-  return workspaceFor(company, billing, fs.mkdtempSync(path.join(os.tmpdir(), 'cubby-test-')));
 }
 
 export interface FakeModel extends Model {
@@ -51,7 +57,8 @@ export interface FakeModel extends Model {
 
 /**
  * A stand-in for a language model. `reply` decides what each speaker says; by default the
- * lead assigns the one teammate, everyone writes a line, and the checker approves.
+ * lead assigns the one teammate, everyone writes a line that passes the standard rules, the
+ * checker approves and the coordinator passes the work.
  */
 export function fakeModel(
   reply: (call: ModelCall) => string | undefined = () => undefined,
@@ -71,6 +78,9 @@ export function fakeModel(
   };
 }
 
+/** Two links, so research passes the standard rule that asks for sources. */
+export const SOURCES = 'https://example.org/a https://example.org/b';
+
 function defaultReply(call: ModelCall): string {
   const { member, phase } = call.who;
   switch (phase) {
@@ -79,11 +89,17 @@ function defaultReply(call: ModelCall): string {
     case 'part':
       return `${member}'s piece.`;
     case 'draft':
-      return `# Draft by ${member}\n\nThe draft.`;
+      return `# Draft by ${member}\n\nThe draft. ${SOURCES}`;
     case 'review':
       return 'VERDICT: approve';
     case 'revise':
-      return `# Revised by ${member}\n\nThe revision.`;
+      return `# Revised by ${member}\n\nThe revision. ${SOURCES}`;
+    case 'grade':
+      return 'GRADE: pass';
+    case 'redo':
+      return `# Reworked by ${member}\n\nThe rework. ${SOURCES}`;
+    case 'summary':
+      return `# Summary by ${member}\n\nAll done.`;
   }
 }
 

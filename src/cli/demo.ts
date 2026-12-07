@@ -7,6 +7,7 @@ import { runJob } from '../job/run.ts';
 import { scriptedModel } from '../model/scripted.ts';
 import type { Script } from '../model/scripted.ts';
 import { readRequest } from '../request/read.ts';
+import { fileStore } from '../store/files.ts';
 import { workspaceFor } from '../workspace/paths.ts';
 import { readOptions } from './options.ts';
 import { terminalRenderer } from './render.ts';
@@ -42,6 +43,7 @@ export async function demoCommand(args: string[]): Promise<number> {
   // Each demo starts from an empty folder, so every run produces the same files and totals.
   const workspace = workspaceFor(company, 'simulated');
   fs.rmSync(workspace.root, { recursive: true, force: true });
+  const store = fileStore(workspace);
 
   console.log();
   console.log(`  ${bold('cubby')}  demo run`);
@@ -51,12 +53,13 @@ export async function demoCommand(args: string[]): Promise<number> {
     company,
     request: demo.request,
     steps: reading.steps,
+    route: reading.route,
     model: scriptedModel(demo.script, { delayMs: options.fast ? 0 : 450 }),
-    workspace,
+    store,
     onEvent: terminalRenderer(company, { workspace: workspace.root }),
   });
 
-  const waiting = new ApprovalGate(workspace.approvals).list().filter((a) => a.status === 'pending').length;
+  const waiting = new ApprovalGate(store).list().filter((a) => a.status === 'pending').length;
   const label = (text: string) => dim(text.padEnd(10));
   console.log(`  ${label('')}${dim('Simulated: what this run would cost at list price.')}`);
   console.log(`  ${label('Files')}${workspace.root}`);

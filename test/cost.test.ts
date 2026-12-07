@@ -1,6 +1,3 @@
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CostLog } from '../src/cost/log.ts';
 import { BudgetStop, meter } from '../src/cost/meter.ts';
@@ -8,7 +5,8 @@ import { costUsd, isKnownModel, priceFor } from '../src/cost/prices.ts';
 import { runJob } from '../src/job/run.ts';
 import type { ModelCall } from '../src/model/types.ts';
 import { readRequest } from '../src/request/read.ts';
-import { fakeModel, tempWorkspace, tinyCompany } from './helpers.ts';
+import { memoryStore } from '../src/store/memory.ts';
+import { fakeModel, tinyCompany } from './helpers.ts';
 
 const MODEL = 'claude-sonnet-5-5'; // $2 in, $10 out per million tokens: easy arithmetic
 const now = () => new Date('2026-03-15T12:00:00Z');
@@ -18,7 +16,7 @@ function call(maxOutputTokens: number): ModelCall {
 }
 
 function tempLog(): CostLog {
-  return new CostLog(path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cubby-cost-')), 'costs.jsonl'));
+  return new CostLog(memoryStore());
 }
 
 describe('prices', () => {
@@ -97,12 +95,13 @@ describe('a job that reaches its cap', () => {
     if (!reading.ok) throw new Error(reading.problem);
     const model = fakeModel(undefined, { inputTokens: 1_000, outputTokens: 1_500 });
 
-    const record = await runJob({ company, request: 'r', steps: reading.steps, model, workspace: tempWorkspace(company) });
+    const store = memoryStore();
+    const record = await runJob({ company, request: 'r', steps: reading.steps, model, store });
 
     expect(record.status).toBe('stopped');
     expect(record.reason).toContain('per-job cost cap of $0.10');
     expect(record.usd).toBeLessThanOrEqual(0.1);
     expect(record.outcomes.map((o) => o.team)).toEqual(['research']);
-    expect(fs.existsSync(record.outcomes[0]?.file ?? '')).toBe(true);
+    expect(store.work.has(record.outcomes[0]?.file ?? '')).toBe(true);
   });
 });

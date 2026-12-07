@@ -5,8 +5,10 @@ import { loadCompany } from '../company/load.ts';
 import { CostLog } from '../cost/log.ts';
 import { isKnownModel } from '../cost/prices.ts';
 import { newJobId, runJob } from '../job/run.ts';
+import { higgsfieldFromEnv } from '../images/higgsfield.ts';
 import { anthropicModel } from '../model/anthropic.ts';
 import { readRequest } from '../request/read.ts';
+import { fileStore } from '../store/files.ts';
 import { workspaceFor } from '../workspace/paths.ts';
 import { readOptions } from './options.ts';
 import { printReading, terminalRenderer } from './render.ts';
@@ -31,20 +33,23 @@ export async function runCommand(args: string[]): Promise<number> {
   }
 
   const workspace = workspaceFor(company, 'real');
+  const store = fileStore(workspace);
   const now = new Date();
   const id = newJobId(request, now);
-  const monthSpent = new CostLog(workspace.costs).spentInMonth(now);
+  const monthSpent = new CostLog(store).spentInMonth(now);
   const { perJobUsd, perMonthUsd } = company.budget;
 
   printReading(company, request, reading.steps);
   console.log();
   console.log(`  This job can spend up to ${bold(dollars(perJobUsd))}, the per-job cap, on ${company.model}.`);
   console.log(`  This month so far: ${usd(monthSpent)} of ${dollars(perMonthUsd)}.`);
+  const images = higgsfieldFromEnv();
+  console.log(`  ${dim(images ? `Images are on: each costs about ${usd(images.usdEach)} and counts against the same cap.` : 'Images are off (no HF_CREDENTIALS), so image briefs stay as text.')}`);
   if (!isKnownModel(company.model)) {
     console.log(`  ${yellow(`No price is listed for ${company.model}, so it is costed as the most expensive model in src/cost/prices.ts.`)}`);
   }
 
-  const gate = new ApprovalGate(workspace.approvals);
+  const gate = new ApprovalGate(store);
   const approval = gate.ask({ kind: 'run', job: id, what: request, usd: perJobUsd });
 
   if (options.yes) {
@@ -69,8 +74,10 @@ export async function runCommand(args: string[]): Promise<number> {
     company,
     request,
     steps: reading.steps,
+    route: reading.route,
     model: anthropicModel(),
-    workspace,
+    ...(images ? { images } : {}),
+    store,
     id,
     runApproval: approval.id,
     onEvent: terminalRenderer(company, { workspace: workspace.root, showReading: false }),

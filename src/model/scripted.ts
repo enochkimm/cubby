@@ -1,11 +1,14 @@
 import { setTimeout as sleep } from 'node:timers/promises';
 import type { Model, ModelCall } from './types.ts';
 
-/** Replies by speaker and moment, keyed as "team/member/phase", for example "design/Bram/draft". */
+/**
+ * Replies by speaker and moment, keyed as "team/member/phase", for example "design/Sunniva/draft".
+ * A grade also names the team it is for: "front-desk/Noor/grade:design".
+ */
 export type Script = Record<string, string>;
 
 export function scriptKey(who: ModelCall['who']): string {
-  return `${who.team}/${who.member}/${who.phase}`;
+  return `${who.team}/${who.member}/${who.phase}${who.about ? `:${who.about}` : ''}`;
 }
 
 /**

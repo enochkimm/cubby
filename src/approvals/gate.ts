@@ -1,5 +1,4 @@
-import fs from 'node:fs';
-import path from 'node:path';
+import type { Store } from '../store/types.ts';
 
 /**
  * What a person can be asked to approve:
@@ -26,7 +25,7 @@ export interface Approval {
 export type ApprovalRequest = Pick<Approval, 'kind' | 'job' | 'what'> & Partial<Pick<Approval, 'team' | 'usd'>>;
 
 /**
- * The approval gate: a list of things waiting for a person, kept in one JSON file.
+ * The approval gate: a list of things waiting for a person.
  *
  * Teams have no tools that reach outside the system, so the only thing here that can spend
  * money by itself is a model call, and a real job checks `isApproved` before its first one.
@@ -34,11 +33,11 @@ export type ApprovalRequest = Pick<Approval, 'kind' | 'job' | 'what'> & Partial<
  * out an approved request is left to a person.
  */
 export class ApprovalGate {
-  private readonly file: string;
+  private readonly store: Pick<Store, 'loadApprovals' | 'saveApprovals'>;
   private readonly now: () => Date;
 
-  constructor(file: string, now: () => Date = () => new Date()) {
-    this.file = file;
+  constructor(store: Pick<Store, 'loadApprovals' | 'saveApprovals'>, now: () => Date = () => new Date()) {
+    this.store = store;
     this.now = now;
   }
 
@@ -50,7 +49,7 @@ export class ApprovalGate {
       status: 'pending',
       askedAt: this.now().toISOString(),
     };
-    this.save([...all, approval]);
+    this.store.saveApprovals([...all, approval]);
     return approval;
   }
 
@@ -64,7 +63,7 @@ export class ApprovalGate {
     approval.status = decision;
     approval.decidedAt = this.now().toISOString();
     approval.decidedBy = by;
-    this.save(all);
+    this.store.saveApprovals(all);
     return approval;
   }
 
@@ -73,12 +72,6 @@ export class ApprovalGate {
   }
 
   list(): Approval[] {
-    if (!fs.existsSync(this.file)) return [];
-    return JSON.parse(fs.readFileSync(this.file, 'utf8')) as Approval[];
-  }
-
-  private save(all: Approval[]): void {
-    fs.mkdirSync(path.dirname(this.file), { recursive: true });
-    fs.writeFileSync(this.file, `${JSON.stringify(all, null, 2)}\n`);
+    return this.store.loadApprovals();
   }
 }

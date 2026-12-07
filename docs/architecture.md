@@ -1,0 +1,79 @@
+# How cubby fits together
+
+cubby has two halves that share one thing. The **engine** runs a request through a company's teams and writes down everything that happens as a stream of events. The **website** draws an office from the same company file and plays an event stream back. Neither knows about the other: the engine never draws, and the site never decides what a team does.
+
+```mermaid
+flowchart TD
+  company["company.ts<br/>teams, members, rules, route, budget"]
+  request["a request, in plain words"]
+
+  subgraph engine["Engine (src/)"]
+    read["request/read.ts<br/>which teams, in what order<br/>no model call"]
+    job["job/run.ts<br/>one stage at a time"]
+    team["team/run.ts<br/>lead splits, teammates do parts,<br/>checker reviews, lead revises"]
+    desk["job/coordinator.ts<br/>front desk grades, sends back once,<br/>writes the summary"]
+    rules["rules/check.ts<br/>banned words, required sources,<br/>required phrases"]
+    meter["cost/meter.ts<br/>prices each call at its most,<br/>refuses one that would pass a cap"]
+    gate["approvals/gate.ts<br/>a real run needs a person's yes"]
+  end
+
+  subgraph seams["Seams: real, or a stand-in in tests and demos"]
+    model["Model<br/>Anthropic API, or a script"]
+    images["ImageMaker (optional)<br/>Higgsfield API"]
+    store["Store<br/>files in workspace/, or memory"]
+  end
+
+  events(["event stream<br/>speaking, reviewed, graded, work-saved,<br/>handed-off, cost, approval-asked ..."])
+
+  subgraph outputs["Who listens"]
+    terminal["terminal<br/>cli/render.ts"]
+    recording["recording<br/>site/public/runs/*.json"]
+    browser["office in the browser<br/>replay/state.ts, office/"]
+  end
+
+  company --> read
+  request --> read
+  read --> job
+  gate --> job
+  job --> team
+  job --> desk
+  team --> rules
+  team --> meter
+  desk --> meter
+  meter --> model
+  job --> images
+  job --> store
+  job --> events
+  events --> terminal
+  events --> recording
+  recording --> browser
+  events --> browser
+  company --> browser
+```
+
+## What to know before changing anything
+
+**The order of work is code, not conversation.** `team/run.ts` and `job/run.ts` call members in a fixed order. Members never call each other and have no tools, so a job cannot loop, cannot reach outside the system, and has a known maximum number of model calls before it starts.
+
+**Calls are made one at a time.** `cost/meter.ts` counts a call's input tokens, adds its full output allowance, prices that at the model's list price, and refuses the call if the total could pass the per-job or monthly cap. That is only a hard cap because no two calls are in flight together. Running teams in parallel would make it a soft one. Teams that share a stage (Design and Writing, by default) start from the same hand-off but still take turns.
+
+**A rule that code can check is checked in code.** The prompt tells a team the house rules; `rules/check.ts` decides whether the work passes. Work that still breaks a rule after one revision is saved as blocked and not handed on, whatever the checker or the coordinator said about it.
+
+**Three seams keep the engine testable.** `Model`, `ImageMaker` and `Store` are interfaces. A real run uses the Anthropic API, optionally the Higgsfield API, and files on disk. The demo uses a scripted model and no images. Tests use stand-ins for all three, so they run without a network and assert on exactly what was asked of each.
+
+**The front desk is a team in the config and a role in the engine.** A team of kind `front-desk` is never a stop on a route. Its one member grades each team's finished work (`grade`), and the lead of a team whose work is sent back rewrites it once (`redo`). Deciding the route is done by `request/read.ts` without a model.
+
+**Everything the site shows comes from events.** `site/src/replay/state.ts` is a pure function from the previous state and one event to the next state. A recording being replayed and a live run on a visitor's own key both feed it, so the office behaves the same for both, and its behaviour is tested without a browser.
+
+**The office is built from the company file.** `site/src/office/layout.ts` turns teams and members into rooms, desks and ways in. A room's furniture comes from its team's `kind`; a member's face comes from their name. Nothing about the office is stored.
+
+## Where money can be spent
+
+| What | Where | What stops it |
+| --- | --- | --- |
+| A model call | `src/model/anthropic.ts` | The run approval, then the caps in `cost/meter.ts` before every call |
+| An image | `src/images/higgsfield.ts` | Off without `HF_CREDENTIALS`; the same caps before every image; two per piece of work |
+| A recording for the site | `scripts/record.ts --real` | `--yes` for model calls, and `--images <how many>` separately for images |
+| A visitor's run | the visitor's browser | It is their key and their account; the same caps apply |
+
+Anything else a team wants to spend or send is a line of text in its work, turned into a pending approval. cubby has no code that carries one out.

@@ -4,7 +4,7 @@ import { countSources } from './required-sources.ts';
 
 /** A house rule that a piece of work breaks, in words a person or a model can act on. */
 export interface Violation {
-  rule: 'banned-words' | 'required-sources';
+  rule: 'banned-words' | 'required-sources' | 'required-phrase';
   message: string;
 }
 
@@ -38,6 +38,11 @@ export function checkRules(text: string, teamId: string, rules: Rule[]): Violati
           message: `Has ${count} source ${count === 1 ? 'link' : 'links'} and needs at least ${rule.atLeast}. ${rule.why}`,
         });
       }
+    } else if (rule.kind === 'required-phrase') {
+      const lower = text.toLowerCase();
+      if (!rule.anyOf.some((phrase) => lower.includes(phrase.trim().toLowerCase()))) {
+        violations.push({ rule: 'required-phrase', message: `Is missing ${rule.anyOf.map((p) => `"${p}"`).join(' or ')}. ${rule.why}` });
+      }
     }
   }
 
@@ -52,6 +57,8 @@ export function describeRules(teamId: string, rules: Rule[]): string[] {
         return `Never use these words or phrases: ${rule.words.join(', ')}. ${rule.why}`;
       case 'required-sources':
         return `Give at least ${rule.atLeast} sources as full web links (https://…). ${rule.why}`;
+      case 'required-phrase':
+        return `Include one of these, exactly as written: ${rule.anyOf.map((p) => `"${p}"`).join(', ')}. ${rule.why}`;
       case 'guideline':
         return rule.text;
     }

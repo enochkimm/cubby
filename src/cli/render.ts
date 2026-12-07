@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { positionOf, rolesOf } from '../company/roles.ts';
 import type { Company, Team } from '../company/types.ts';
 import type { Stamped } from '../events.ts';
 import type { Phase } from '../model/types.ts';
@@ -11,6 +12,9 @@ const DID: Record<Phase, string> = {
   draft: 'wrote the draft',
   review: 'reviewed the draft',
   revise: 'revised the draft',
+  grade: 'graded the work',
+  redo: 'reworked it',
+  summary: 'wrote the summary',
 };
 
 const DOING: Record<Phase, string> = {
@@ -19,6 +23,9 @@ const DOING: Record<Phase, string> = {
   draft: 'is writing the draft',
   review: 'is reviewing the draft',
   revise: 'is revising',
+  grade: 'is grading the work',
+  redo: 'is reworking it',
+  summary: 'is writing the summary',
 };
 
 const widthOf = (out: NodeJS.WriteStream) => Math.min(out.columns ?? 100, 110);
@@ -32,8 +39,13 @@ export function printReading(company: Company, request: string, steps: Step[], o
   out.write(`\n  ${bold(company.name)}\n`);
   for (const part of wrap(`"${request}"`, width - 4)) out.write(`  ${dim(part)}\n`);
   out.write(`\n  Read as ${steps.length} ${steps.length === 1 ? 'step' : 'steps'}\n`);
+  // On the default route every team is given the whole request, so only the order is worth showing.
+  const sameTask = steps.length > 1 && steps.every((s) => s.task === steps[0]?.task);
   steps.forEach((step, i) => {
-    out.write(`    ${i + 1}  ${nameOf(step.team).padEnd(teamWidth + 2)}${dim(clip(step.task, width - teamWidth - 10))}\n`);
+    // Teams that share a stage start from the same hand-off.
+    const together = steps[i - 1]?.stage === step.stage ? dim('(from the same hand-off)  ') : '';
+    const task = sameTask ? '' : dim(clip(step.task, width - teamWidth - 10 - (together ? 26 : 0)));
+    out.write(`    ${i + 1}  ${nameOf(step.team).padEnd(teamWidth + 2)}${together}${task}`.trimEnd() + '\n');
   });
 }
 
@@ -74,7 +86,11 @@ export function terminalRenderer(
   const detail = (text: string) => {
     for (const part of wrap(text, width - nameWidth - 8)) line(`     ${' '.repeat(nameWidth + 2)}${dim(part)}`);
   };
-  const roleOf = (teamId: string, member: string) => teamOf(teamId)?.members.find((m) => m.name === member)?.role ?? 'member';
+  const roleOf = (teamId: string, name: string) => {
+    const team = teamOf(teamId);
+    const member = team?.members.find((m) => m.name === name);
+    return team && member ? positionOf(team, member) : 'member';
+  };
   const words = (text: string) => text.split(/\s+/).filter(Boolean).length;
 
   return (event) => {
@@ -83,10 +99,17 @@ export function terminalRenderer(
         if (options.showReading !== false) printReading(company, event.request, event.steps, out);
         break;
 
-      case 'step-started':
+      case 'routed':
         line();
-        line(`  ${cyan(String(event.step))}  ${bold(teamOf(event.team)?.name ?? event.team)}`);
+        line(`  ${dim(event.route === 'default' ? `No team was named, so ${event.by ?? 'the company'} sends it down the default route.` : `${event.by ?? 'The engine'} follows the order the request names.`)}`);
         break;
+
+      case 'step-started': {
+        line();
+        const next = event.upNext.map((id) => teamOf(id)?.name ?? id).join(', ');
+        line(`  ${cyan(String(event.step))}  ${bold(teamOf(event.team)?.name ?? event.team)}${next ? dim(`  (${next} up next, from the same hand-off)`) : ''}`);
+        break;
+      }
 
       case 'speaking':
         if (live) {
@@ -98,16 +121,16 @@ export function terminalRenderer(
 
       case 'spoke': {
         calls += 1;
-        // The plan and the review are shown by the events that follow them.
-        if (event.phase === 'plan' || event.phase === 'review') break;
-        const role = roleOf(event.team, event.member);
+        // The plan, the review and the grade are shown by the events that follow them.
+        if (event.phase === 'plan' || event.phase === 'review' || event.phase === 'grade') break;
+        const role = event.phase === 'summary' ? 'desk' : roleOf(event.team, event.member);
         said(event.member, role, `${DID[event.phase]}, ${words(event.text)} words`);
         break;
       }
 
       case 'assigned': {
-        const lead = teamOf(event.team)?.members.find((m) => m.role === 'lead')?.name ?? 'lead';
-        said(lead, 'lead', DID.plan);
+        const team = teamOf(event.team);
+        said(team ? rolesOf(team).lead.name : 'lead', 'lead', DID.plan);
         for (const a of event.assignments) detail(`${a.member}: ${a.task}`);
         break;
       }
@@ -118,6 +141,23 @@ export function terminalRenderer(
         for (const note of notes.slice(0, 5)) detail(note);
         break;
       }
+
+      case 'graded': {
+        const notes = event.notes.split('\n').filter((l) => l.trim());
+        said(event.by, 'desk', event.verdict === 'pass' ? 'graded it: pass' : 'graded it: redo, sent back once');
+        if (event.verdict === 'redo') for (const note of notes.slice(0, 4)) detail(note);
+        break;
+      }
+
+      case 'image-made':
+        row('image', `${options.workspace ? path.relative(options.workspace, event.file) : event.file}  ${dim(`about ${usd(event.usd)}`)}`, green);
+        detail(event.brief);
+        break;
+
+      case 'image-skipped':
+        row('image', 'not made', yellow);
+        detail(event.reason);
+        break;
 
       case 'rule-broken':
         for (const v of event.violations) {
@@ -142,7 +182,7 @@ export function terminalRenderer(
       }
 
       case 'handed-off':
-        row('handed to', teamOf(event.to)?.name ?? event.to, cyan);
+        row('handed to', `${teamOf(event.to)?.name ?? event.to}${event.by ? dim(`  by ${event.by}`) : ''}`, cyan);
         break;
 
       case 'cost':
