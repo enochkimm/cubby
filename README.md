@@ -6,7 +6,7 @@ A small company of AI teams. You describe a company in one file and cubby runs i
 
 The website replays recorded runs in a 3D office built from the company file. It is a static site: visitors never trigger a model call, and it needs no server and no key.
 
-> **Status.** The engine, a terminal demo and the office are here. The run on the site is a scripted demo and says so; recordings of real model runs, with generated images, are the next step. Real runs and the images add-on are covered by tests that use stand-ins for the model and the network. Neither has been run against the live APIs yet.
+> **Status.** The engine, a terminal demo and the office are here. The two runs on the site are scripted demos and say so; recordings of real model runs, with generated images, are the next step. Real runs and the images add-on are covered by tests that use stand-ins for the model and the network. Neither has been run against the live APIs yet.
 
 ## Try it
 
@@ -60,7 +60,12 @@ The API does not report what a picture cost, so cubby counts each at an expected
 
 ## Define your own company
 
-A company is one TypeScript file. Copy [`examples/game-studio/company.ts`](examples/game-studio/company.ts), change it, and point cubby at it with `--company path/to/company.ts`.
+A company is one TypeScript file. Copy one of the examples, change it, and point cubby at it with `--company path/to/company.ts`.
+
+| Example | What it shows | Its demo |
+| --- | --- | --- |
+| [`examples/game-studio`](examples/game-studio/company.ts) | The standard teams with one renamed. Its demo request names no team, so all five work. | `npm run demo` |
+| [`examples/marketing-studio`](examples/marketing-studio/company.ts) | Every team restaffed and four renamed, for a studio that works for local shops. Its demo request names two teams. | `npm run demo -- marketing-studio` |
 
 A name and a line about the company are enough. That gives it the six standard teams, their rules, and the default route:
 
@@ -150,7 +155,9 @@ npm run build    # the static site, in dist/site
 npm run record   # re-record the scripted demo the site replays
 ```
 
-The site replays files in `site/public/runs/`. Each room is furnished for the kind of team in it, each member has a face of their own, and the coordinator carries every hand-off down the corridor. A visitor can also run a request on their own Anthropic key: that happens in their browser, the key goes only to Anthropic's API, and it is never stored.
+The site replays files in `site/public/runs/`. A visitor picks a recorded run, plays it, and can pause it. Each room is furnished for the kind of team in it, each member has a face of their own, and the coordinator carries every hand-off down the corridor. "How it works" explains the engine in six steps. A visitor can also run a request on their own Anthropic key: that happens in their browser, the key goes only to Anthropic's API, and it is never stored.
+
+The office can be stopped with a button, and starts still for anyone whose system asks for reduced motion. [`docs/accessibility.md`](docs/accessibility.md) says what was checked and what was not.
 
 ```sh
 npm run record -- --real --yes               # record each preset request with a real model
