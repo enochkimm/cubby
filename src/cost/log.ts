@@ -1,6 +1,5 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import type { Phase } from '../model/types.ts';
+import type { Store } from '../store/types.ts';
 
 /** One model call. */
 export interface CostEntry {
@@ -18,30 +17,20 @@ export interface CostEntry {
   billing: 'real' | 'simulated';
 }
 
-/**
- * The cost log: one JSON object per line, appended as each call finishes. An append-only text
- * file survives a crash mid-job with every finished call still recorded, and can be read with
- * any tool.
- */
+/** The cost log: every model call, appended as it finishes, and the sums the caps are checked against. */
 export class CostLog {
-  private readonly file: string;
+  private readonly store: Pick<Store, 'appendCost' | 'costs'>;
 
-  constructor(file: string) {
-    this.file = file;
+  constructor(store: Pick<Store, 'appendCost' | 'costs'>) {
+    this.store = store;
   }
 
   record(entry: CostEntry): void {
-    fs.mkdirSync(path.dirname(this.file), { recursive: true });
-    fs.appendFileSync(this.file, `${JSON.stringify(entry)}\n`);
+    this.store.appendCost(entry);
   }
 
   entries(): CostEntry[] {
-    if (!fs.existsSync(this.file)) return [];
-    return fs
-      .readFileSync(this.file, 'utf8')
-      .split('\n')
-      .filter((line) => line.trim())
-      .map((line) => JSON.parse(line) as CostEntry);
+    return this.store.costs();
   }
 
   spentOnJob(job: string): number {

@@ -1,4 +1,3 @@
-import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import company from '../examples/game-studio/company.ts';
 import { request, script } from '../examples/game-studio/demo.ts';
@@ -7,7 +6,7 @@ import type { Stamped } from '../src/events.ts';
 import { runJob } from '../src/job/run.ts';
 import { scriptedModel } from '../src/model/scripted.ts';
 import { readRequest } from '../src/request/read.ts';
-import { tempWorkspace } from './helpers.ts';
+import { memoryStore } from '../src/store/memory.ts';
 
 /**
  * The shipped demo, run through the real engine. If a change to the engine or to the example
@@ -19,9 +18,9 @@ describe('the game studio demo', () => {
     if (!reading.ok) throw new Error(reading.problem);
     expect(reading.steps.map((s) => s.team)).toEqual(['research', 'design', 'community']);
 
-    const workspace = tempWorkspace(company);
+    const store = memoryStore();
     const events: Stamped[] = [];
-    const record = await runJob({ company, request, steps: reading.steps, model: scriptedModel(script), workspace, onEvent: (e) => events.push(e) });
+    const record = await runJob({ company, request, steps: reading.steps, model: scriptedModel(script), store, onEvent: (e) => events.push(e) });
 
     expect(record.status).toBe('done');
     expect(record.billing).toBe('simulated');
@@ -39,14 +38,14 @@ describe('the game studio demo', () => {
     expect(events.filter((e) => e.type === 'reviewed').map((e) => e.verdict)).toEqual(['revise', 'approve', 'revise']);
 
     // One request to spend and one to send, both left for a person.
-    expect(new ApprovalGate(workspace.approvals).list()).toMatchObject([
+    expect(new ApprovalGate(store).list()).toMatchObject([
       { kind: 'spend', usd: 40, team: 'design', status: 'pending' },
       { kind: 'send', team: 'community', status: 'pending' },
     ]);
 
     // The saved work says it came from a demo.
     for (const outcome of record.outcomes) {
-      expect(fs.readFileSync(outcome.file, 'utf8')).toContain('Demo run.');
+      expect(store.work.get(outcome.file)).toContain('Demo run.');
     }
   });
 
@@ -59,7 +58,7 @@ describe('the game studio demo', () => {
       request,
       steps: reading.steps,
       model: scriptedModel(script),
-      workspace: tempWorkspace(company),
+      store: memoryStore(),
       onEvent: (e) => {
         if (e.type === 'spoke') used.add(`${e.team}/${e.member}/${e.phase}`);
       },

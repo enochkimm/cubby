@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { ApprovalGate } from '../approvals/gate.ts';
 import { findProposals } from '../approvals/proposals.ts';
 import { slugify } from '../company/define.ts';
@@ -13,8 +11,7 @@ import type { Violation } from '../rules/check.ts';
 import { runTeam } from '../team/run.ts';
 import { localStamp } from '../time.ts';
 import type { Brief } from '../team/prompts.ts';
-import type { Workspace } from '../workspace/paths.ts';
-import { saveWork } from './save-work.ts';
+import type { Store } from '../store/types.ts';
 
 export interface JobOptions {
   company: Company;
@@ -22,7 +19,8 @@ export interface JobOptions {
   /** The request as read by request/read.ts. */
   steps: Step[];
   model: Model;
-  workspace: Workspace;
+  /** Where costs, approvals, events and the work itself are kept. */
+  store: Store;
   /** Defaults to an id made from the start time and the request. */
   id?: string;
   /** Required when the model bills real money: the id of an approved "run" approval for this job. */
@@ -81,26 +79,24 @@ export function newJobId(request: string, now: Date): string {
  *   - a model call fails.
  */
 export async function runJob(options: JobOptions): Promise<JobRecord> {
-  const { company, request, steps, model, workspace } = options;
+  const { company, request, steps, model, store } = options;
   const now = options.now ?? (() => new Date());
   const startedAt = now();
   const id = options.id ?? newJobId(request, startedAt);
 
-  const gate = new ApprovalGate(workspace.approvals, now);
+  const gate = new ApprovalGate(store, now);
   if (model.billing === 'real') {
     const approval = gate.list().find((a) => a.id === options.runApproval);
     if (approval?.kind !== 'run' || approval.job !== id || approval.status !== 'approved') throw new NotApproved();
   }
 
-  fs.mkdirSync(workspace.jobs, { recursive: true });
-  const eventsFile = path.join(workspace.jobs, `${id}.events.jsonl`);
   const emit = (event: JobEvent): void => {
     const stamped: Stamped = { ...event, at: now().toISOString() };
-    fs.appendFileSync(eventsFile, `${JSON.stringify(stamped)}\n`);
+    store.appendEvent(id, stamped);
     options.onEvent?.(stamped);
   };
 
-  const log = new CostLog(workspace.costs);
+  const log = new CostLog(store);
   const call = meter({
     model,
     budget: company.budget,
@@ -133,7 +129,7 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
       });
 
       const blocked = result.violations.length > 0;
-      const file = saveWork(workspace, {
+      const file = store.saveWork({
         team: team.id,
         job: id,
         title: result.title,
@@ -187,7 +183,7 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
     startedAt: startedAt.toISOString(),
     finishedAt: now().toISOString(),
   };
-  fs.writeFileSync(path.join(workspace.jobs, `${id}.json`), `${JSON.stringify(record, null, 2)}\n`);
+  store.saveJob(record);
   emit({ type: 'job-finished', job: id, status, ...(reason ? { reason } : {}), usd: record.usd });
   return record;
 }

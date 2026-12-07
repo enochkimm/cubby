@@ -1,6 +1,7 @@
 import { ApprovalGate } from '../approvals/gate.ts';
 import type { Approval } from '../approvals/gate.ts';
 import { loadCompany } from '../company/load.ts';
+import { fileStore } from '../store/files.ts';
 import { workspaceFor } from '../workspace/paths.ts';
 import { readOptions } from './options.ts';
 import { bold, dim, green, red, yellow } from './style.ts';
@@ -14,7 +15,7 @@ const PAINT = { pending: yellow, approved: green, rejected: red } as const;
 export async function approvalsCommand(args: string[]): Promise<number> {
   const options = readOptions(args);
   const company = await loadCompany(options.company);
-  const gate = new ApprovalGate(workspaceFor(company, options.demo ? 'simulated' : 'real').approvals);
+  const gate = new ApprovalGate(fileStore(workspaceFor(company, options.demo ? 'simulated' : 'real')));
   const [action, id] = options.words;
 
   console.log();

@@ -7,6 +7,7 @@ import { isKnownModel } from '../cost/prices.ts';
 import { newJobId, runJob } from '../job/run.ts';
 import { anthropicModel } from '../model/anthropic.ts';
 import { readRequest } from '../request/read.ts';
+import { fileStore } from '../store/files.ts';
 import { workspaceFor } from '../workspace/paths.ts';
 import { readOptions } from './options.ts';
 import { printReading, terminalRenderer } from './render.ts';
@@ -31,9 +32,10 @@ export async function runCommand(args: string[]): Promise<number> {
   }
 
   const workspace = workspaceFor(company, 'real');
+  const store = fileStore(workspace);
   const now = new Date();
   const id = newJobId(request, now);
-  const monthSpent = new CostLog(workspace.costs).spentInMonth(now);
+  const monthSpent = new CostLog(store).spentInMonth(now);
   const { perJobUsd, perMonthUsd } = company.budget;
 
   printReading(company, request, reading.steps);
@@ -44,7 +46,7 @@ export async function runCommand(args: string[]): Promise<number> {
     console.log(`  ${yellow(`No price is listed for ${company.model}, so it is costed as the most expensive model in src/cost/prices.ts.`)}`);
   }
 
-  const gate = new ApprovalGate(workspace.approvals);
+  const gate = new ApprovalGate(store);
   const approval = gate.ask({ kind: 'run', job: id, what: request, usd: perJobUsd });
 
   if (options.yes) {
@@ -70,7 +72,7 @@ export async function runCommand(args: string[]): Promise<number> {
     request,
     steps: reading.steps,
     model: anthropicModel(),
-    workspace,
+    store,
     id,
     runApproval: approval.id,
     onEvent: terminalRenderer(company, { workspace: workspace.root, showReading: false }),

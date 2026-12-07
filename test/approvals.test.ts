@@ -1,13 +1,10 @@
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ApprovalGate } from '../src/approvals/gate.ts';
 import { findProposals } from '../src/approvals/proposals.ts';
+import { memoryStore } from '../src/store/memory.ts';
 
 function tempGate(): ApprovalGate {
-  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cubby-gate-')), 'approvals.json');
-  return new ApprovalGate(file, () => new Date('2026-03-15T12:00:00Z'));
+  return new ApprovalGate(memoryStore(), () => new Date('2026-03-15T12:00:00Z'));
 }
 
 describe('the approval gate', () => {
@@ -42,11 +39,11 @@ describe('the approval gate', () => {
     expect(() => tempGate().decide('A9', 'approved', 'Sam')).toThrow('no approval');
   });
 
-  it('keeps its list in a file, so a decision outlives the process that asked', () => {
-    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cubby-gate-')), 'approvals.json');
-    new ApprovalGate(file).ask({ kind: 'send', job: 'job-1', what: 'Email the list' });
-    new ApprovalGate(file).decide('a1', 'approved', 'Sam');
-    expect(new ApprovalGate(file).list()).toMatchObject([{ id: 'A1', status: 'approved' }]);
+  it('keeps its list in the store, so a decision is seen by whoever asks next', () => {
+    const store = memoryStore();
+    new ApprovalGate(store).ask({ kind: 'send', job: 'job-1', what: 'Email the list' });
+    new ApprovalGate(store).decide('a1', 'approved', 'Sam');
+    expect(new ApprovalGate(store).list()).toMatchObject([{ id: 'A1', status: 'approved' }]);
   });
 });
 

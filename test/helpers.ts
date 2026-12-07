@@ -1,11 +1,6 @@
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import { defineCompany } from '../src/company/define.ts';
 import type { Company, CompanyInput } from '../src/company/types.ts';
 import type { Model, ModelCall } from '../src/model/types.ts';
-import { workspaceFor } from '../src/workspace/paths.ts';
-import type { Workspace } from '../src/workspace/paths.ts';
 
 /** A two-team company, small enough to read at a glance in a failing test. */
 export function tinyCompany(overrides: Partial<CompanyInput> = {}): Company {
@@ -37,11 +32,6 @@ export function tinyCompany(overrides: Partial<CompanyInput> = {}): Company {
     ],
     ...overrides,
   });
-}
-
-/** A fresh workspace in the system's temporary folder. */
-export function tempWorkspace(company: Company, billing: 'real' | 'simulated' = 'simulated'): Workspace {
-  return workspaceFor(company, billing, fs.mkdtempSync(path.join(os.tmpdir(), 'cubby-test-')));
 }
 
 export interface FakeModel extends Model {

@@ -1,5 +1,4 @@
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ApprovalGate } from '../src/approvals/gate.ts';
@@ -14,8 +13,10 @@ import type { Script } from '../src/model/scripted.ts';
 import type { Model } from '../src/model/types.ts';
 import type { Recording, RunSummary } from '../src/recording.ts';
 import { readRequest } from '../src/request/read.ts';
+import { fileStore } from '../src/store/files.ts';
+import { memoryStore } from '../src/store/memory.ts';
+import type { Store } from '../src/store/types.ts';
 import { workspaceFor } from '../src/workspace/paths.ts';
-import type { Workspace } from '../src/workspace/paths.ts';
 
 /**
  * Saves runs as files the website can replay, one JSON file per run in site/public/runs/.
@@ -53,16 +54,17 @@ interface RunOptions {
   company: Company;
   summary: RunSummary;
   model: Model;
-  workspace: Workspace;
+  store: Store;
+  /** Reads a saved piece of work back, and gives its path as the website should show it. */
+  work: { read: (file: string) => string; path: (file: string) => string };
   jobId: string;
   now?: () => Date;
   runApproval?: string;
 }
 
-async function record({ company, summary, model, workspace, jobId, now, runApproval }: RunOptions): Promise<Recording> {
+async function record({ company, summary, model, store, work, jobId, now, runApproval }: RunOptions): Promise<Recording> {
   const reading = readRequest(summary.request, company);
   if (!reading.ok) throw new Error(`${summary.id}: ${reading.problem}`);
-  const inWorkspace = (file: string) => path.relative(workspace.root, file).split(path.sep).join('/');
 
   const events: Stamped[] = [];
   const job = await runJob({
@@ -70,22 +72,22 @@ async function record({ company, summary, model, workspace, jobId, now, runAppro
     request: summary.request,
     steps: reading.steps,
     model,
-    workspace,
+    store,
     id: jobId,
     ...(now ? { now } : {}),
     ...(runApproval ? { runApproval } : {}),
-    onEvent: (event) => events.push(event.type === 'work-saved' ? { ...event, file: inWorkspace(event.file) } : event),
+    onEvent: (event) => events.push(event.type === 'work-saved' ? { ...event, file: work.path(event.file) } : event),
   });
   if (job.status !== 'done') console.warn(`  ${summary.id} ended as "${job.status}". ${job.reason ?? ''} It is recorded as it happened.`);
 
   return {
     summary,
     company,
-    job: { ...job, outcomes: job.outcomes.map((o) => ({ ...o, file: inWorkspace(o.file) })) },
+    job: { ...job, outcomes: job.outcomes.map((o) => ({ ...o, file: work.path(o.file) })) },
     events,
-    work: job.outcomes.map((o) => ({ file: inWorkspace(o.file), team: o.team, title: o.title, status: o.status, markdown: fs.readFileSync(o.file, 'utf8') })),
-    costs: new CostLog(workspace.costs).entries().filter((entry) => entry.job === jobId),
-    approvals: new ApprovalGate(workspace.approvals).list().filter((approval) => approval.job === jobId),
+    work: job.outcomes.map((o) => ({ file: work.path(o.file), team: o.team, title: o.title, status: o.status, markdown: work.read(o.file) })),
+    costs: new CostLog(store).entries().filter((entry) => entry.job === jobId),
+    approvals: new ApprovalGate(store).list().filter((approval) => approval.job === jobId),
   };
 }
 
@@ -98,13 +100,15 @@ function save(recording: Recording): void {
 async function recordScripted(name: string): Promise<void> {
   const company = await loadCompany(path.join(EXAMPLES, name, 'company.ts'));
   const demo = await importFrom<{ request: string; script: Script }>(path.join(EXAMPLES, name, 'demo.ts'));
-  const workspace = workspaceFor(company, 'simulated', fs.mkdtempSync(path.join(os.tmpdir(), 'cubby-record-')));
+  // The scripted demo needs no files: it runs in memory and only the recording is written.
+  const store = memoryStore();
   save(
     await record({
       company,
       summary: { id: `${name}--demo`, company: name, label: 'Scripted demo', request: demo.request, source: { kind: 'scripted' } },
       model: scriptedModel(demo.script),
-      workspace,
+      store,
+      work: { read: (file) => store.work.get(file) ?? '', path: (file) => file },
       jobId: `demo-${name}`,
       now: fixedClock(),
     }),
@@ -119,7 +123,8 @@ async function recordReal(name: string): Promise<void> {
 
   // Real runs use the company's real workspace, so they count against its monthly cap.
   const workspace = workspaceFor(company, 'real');
-  const gate = new ApprovalGate(workspace.approvals);
+  const store = fileStore(workspace);
+  const gate = new ApprovalGate(store);
   for (const preset of requests) {
     const jobId = newJobId(preset.request, new Date());
     const approval = gate.ask({ kind: 'run', job: jobId, what: preset.request, usd: company.budget.perJobUsd });
@@ -135,7 +140,8 @@ async function recordReal(name: string): Promise<void> {
           source: { kind: 'model', model: company.model, recordedOn: new Date().toISOString().slice(0, 10) },
         },
         model: anthropicModel(),
-        workspace,
+        store,
+        work: { read: (file) => fs.readFileSync(file, 'utf8'), path: (file) => path.relative(workspace.root, file).split(path.sep).join('/') },
         jobId,
         runApproval: approval.id,
       }),

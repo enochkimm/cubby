@@ -1,5 +1,6 @@
 import { loadCompany } from '../company/load.ts';
 import { CostLog } from '../cost/log.ts';
+import { fileStore } from '../store/files.ts';
 import { workspaceFor } from '../workspace/paths.ts';
 import { readOptions } from './options.ts';
 import { bold, dim, dollars, usd } from './style.ts';
@@ -8,7 +9,7 @@ import { bold, dim, dollars, usd } from './style.ts';
 export async function costsCommand(args: string[]): Promise<number> {
   const options = readOptions(args);
   const company = await loadCompany(options.company);
-  const log = new CostLog(workspaceFor(company, options.demo ? 'simulated' : 'real').costs);
+  const log = new CostLog(fileStore(workspaceFor(company, options.demo ? 'simulated' : 'real')));
   const entries = log.entries();
 
   console.log();

@@ -1,12 +1,11 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ApprovalGate } from '../src/approvals/gate.ts';
 import type { Stamped } from '../src/events.ts';
 import { NotApproved, runJob } from '../src/job/run.ts';
 import type { ModelCall } from '../src/model/types.ts';
 import { readRequest } from '../src/request/read.ts';
-import { fakeModel, spoken, tempWorkspace, tinyCompany } from './helpers.ts';
+import { memoryStore } from '../src/store/memory.ts';
+import { fakeModel, spoken, tinyCompany } from './helpers.ts';
 
 const request = 'Research looks into kettles, then design makes a poster.';
 
@@ -15,10 +14,10 @@ function setup(options: { reply?: (call: ModelCall) => string | undefined; compa
   const reading = readRequest(request, company);
   if (!reading.ok) throw new Error(reading.problem);
   const model = fakeModel(options.reply, options.billing ? { billing: options.billing } : {});
-  const workspace = tempWorkspace(company, options.billing);
+  const store = memoryStore();
   const events: Stamped[] = [];
-  const job = { company, request, steps: reading.steps, model, workspace, onEvent: (e: Stamped) => events.push(e) };
-  return { company, model, workspace, events, job };
+  const job = { company, request, steps: reading.steps, model, store, onEvent: (e: Stamped) => events.push(e) };
+  return { company, model, store, events, job };
 }
 
 describe('hand-offs', () => {
@@ -57,25 +56,23 @@ describe('hand-offs', () => {
     expect(firstDesignCall?.prompt).not.toContain('First attempt.');
   });
 
-  it('saves each piece of work as a Markdown file and records the job', async () => {
-    const { job, workspace } = setup();
+  it('saves each piece of work as Markdown with a header, and records the job', async () => {
+    const { job, store } = setup();
     const record = await runJob(job);
 
     for (const outcome of record.outcomes) {
-      const saved = fs.readFileSync(outcome.file, 'utf8');
+      const saved = store.work.get(outcome.file) ?? '';
       expect(saved).toContain(`team: ${outcome.team}`);
       expect(saved).toContain('status: done');
       expect(saved).toContain('demo: true');
     }
-    const onDisk = JSON.parse(fs.readFileSync(path.join(workspace.jobs, `${record.id}.json`), 'utf8')) as { status: string };
-    expect(onDisk.status).toBe('done');
+    expect(store.jobs).toMatchObject([{ id: record.id, status: 'done' }]);
   });
 
-  it('writes every event to a file as it happens', async () => {
-    const { job, workspace, events } = setup();
-    const record = await runJob(job);
-    const lines = fs.readFileSync(path.join(workspace.jobs, `${record.id}.events.jsonl`), 'utf8').trim().split('\n');
-    expect(lines).toHaveLength(events.length);
+  it('stores every event as it happens', async () => {
+    const { job, store, events } = setup();
+    await runJob(job);
+    expect(store.events).toEqual(events);
     expect(events[0]?.type).toBe('job-started');
     expect(events.at(-1)).toMatchObject({ type: 'job-finished', status: 'done' });
     expect(events.filter((e) => e.type === 'handed-off')).toEqual([expect.objectContaining({ from: 'research', to: 'design' })]);
@@ -99,19 +96,19 @@ describe('rule enforcement in a job', () => {
   });
 
   it('still saves the blocked work, marked as blocked, and asks for nothing on its behalf', async () => {
-    const { job, workspace } = setup({ company, reply: stubborn });
+    const { job, store } = setup({ company, reply: stubborn });
     const record = await runJob(job);
 
     const outcome = record.outcomes[0];
     expect(outcome?.status).toBe('blocked');
-    expect(fs.readFileSync(outcome?.file ?? '', 'utf8')).toContain('status: blocked');
-    expect(new ApprovalGate(workspace.approvals).list()).toEqual([]);
+    expect(store.work.get(outcome?.file ?? '')).toContain('status: blocked');
+    expect(new ApprovalGate(store).list()).toEqual([]);
   });
 });
 
 describe('approval gates in a job', () => {
   it('turns what a team asks for into pending approvals and carries nothing out', async () => {
-    const { job, workspace, events } = setup({
+    const { job, store, events } = setup({
       reply: (call) =>
         call.who.team === 'design' && call.who.phase === 'draft'
           ? '# Poster\n\nA poster.\n\n## Needs approval\n\n- [spend $40] Print fifty posters\n- [send] Email the poster to the mailing list'
@@ -119,7 +116,7 @@ describe('approval gates in a job', () => {
     });
     const record = await runJob(job);
 
-    const approvals = new ApprovalGate(workspace.approvals).list();
+    const approvals = new ApprovalGate(store).list();
     expect(approvals).toMatchObject([
       { id: 'A1', kind: 'spend', usd: 40, team: 'design', status: 'pending', what: 'Print fifty posters' },
       { id: 'A2', kind: 'send', team: 'design', status: 'pending', what: 'Email the poster to the mailing list' },
@@ -129,15 +126,16 @@ describe('approval gates in a job', () => {
   });
 
   it('refuses to start a job that spends real money without an approval', async () => {
-    const { job, model, workspace } = setup({ billing: 'real' });
+    const { job, model, store } = setup({ billing: 'real' });
     await expect(runJob(job)).rejects.toBeInstanceOf(NotApproved);
     expect(model.calls).toHaveLength(0);
-    expect(fs.existsSync(workspace.jobs)).toBe(false);
+    expect(store.events).toEqual([]);
+    expect(store.jobs).toEqual([]);
   });
 
   it('refuses a pending or rejected approval, and one given for a different job', async () => {
-    const { job, model, workspace } = setup({ billing: 'real' });
-    const gate = new ApprovalGate(workspace.approvals);
+    const { job, model, store } = setup({ billing: 'real' });
+    const gate = new ApprovalGate(store);
 
     const pending = gate.ask({ kind: 'run', job: 'job-1', what: request });
     await expect(runJob({ ...job, id: 'job-1', runApproval: pending.id })).rejects.toBeInstanceOf(NotApproved);
@@ -157,8 +155,8 @@ describe('approval gates in a job', () => {
   });
 
   it('runs a real job once its own approval is given', async () => {
-    const { job, model, workspace } = setup({ billing: 'real' });
-    const gate = new ApprovalGate(workspace.approvals);
+    const { job, model, store } = setup({ billing: 'real' });
+    const gate = new ApprovalGate(store);
     const approval = gate.ask({ kind: 'run', job: 'job-1', what: request });
     gate.decide(approval.id, 'approved', 'test');
 
@@ -166,13 +164,13 @@ describe('approval gates in a job', () => {
     expect(record.status).toBe('done');
     expect(record.billing).toBe('real');
     expect(spoken(model).length).toBeGreaterThan(0);
-    expect(fs.readFileSync(record.outcomes[0]?.file ?? '', 'utf8')).not.toContain('demo: true');
+    expect(store.work.get(record.outcomes[0]?.file ?? '')).not.toContain('demo: true');
   });
 });
 
 describe('when something goes wrong', () => {
   it('records a failed job with the reason, and keeps the work finished before it', async () => {
-    const { job } = setup({
+    const { job, store } = setup({
       reply: (call) => {
         if (call.who.team === 'design' && call.who.phase === 'draft') throw new Error('The model is unavailable.');
         return undefined;
@@ -182,6 +180,6 @@ describe('when something goes wrong', () => {
     expect(record.status).toBe('failed');
     expect(record.reason).toBe('The model is unavailable.');
     expect(record.outcomes.map((o) => o.team)).toEqual(['research']);
-    expect(fs.existsSync(record.outcomes[0]?.file ?? '')).toBe(true);
+    expect(store.work.has(record.outcomes[0]?.file ?? '')).toBe(true);
   });
 });

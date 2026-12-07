@@ -9,7 +9,8 @@ import type { Stamped } from '../src/events.ts';
 import { runJob } from '../src/job/run.ts';
 import { scriptedModel } from '../src/model/scripted.ts';
 import { readRequest } from '../src/request/read.ts';
-import { tempWorkspace, tinyCompany } from './helpers.ts';
+import { memoryStore } from '../src/store/memory.ts';
+import { tinyCompany } from './helpers.ts';
 
 describe('the office floor plan', () => {
   it('gives every team a room and every member a desk', () => {
@@ -68,7 +69,7 @@ describe('the office state during a job', () => {
     const reading = readRequest(request, company);
     if (!reading.ok) throw new Error(reading.problem);
     const events: Stamped[] = [];
-    await runJob({ company, request, steps: reading.steps, model: scriptedModel(script), workspace: tempWorkspace(company), onEvent: (e) => events.push(e) });
+    await runJob({ company, request, steps: reading.steps, model: scriptedModel(script), store: memoryStore(), onEvent: (e) => events.push(e) });
     return events;
   }
 
