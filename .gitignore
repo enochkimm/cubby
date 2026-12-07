@@ -1,0 +1,12 @@
+node_modules/
+dist/
+
+# Everything the teams produce: work, job records, the cost log, approvals.
+# It stays out of git so saving work can never trigger a site deployment.
+# The leading slash limits this to the top-level folder; src/workspace/ is source code.
+/workspace/
+
+.env
+.env.*
+!.env.example
+.DS_Store
