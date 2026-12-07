@@ -398,6 +398,34 @@ button:focus-visible {
   color: var(--quiet);
 }
 
+/* The guided tour's card. */
+.tour .count {
+  margin: 0 0 0.3rem;
+  color: var(--quiet);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.tour .lede {
+  margin-bottom: 1rem;
+  color: var(--ink);
+}
+
+.intro .lede + .actions {
+  margin-top: 1rem;
+}
+
+.tour .skip {
+  margin-left: auto;
+  border-color: transparent;
+  background: none;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.2em;
+}
+
 /* For text that is read out but not shown. */
 .sr-only {
   position: absolute;
@@ -411,14 +439,16 @@ button:focus-visible {
 
 .links {
   display: flex;
-  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.2rem 0.4rem;
   align-items: center;
   margin-left: auto;
 }
 
 .links button,
 .links a {
-  padding: 0.3rem 0.8rem;
+  padding: 0.3rem 0.7rem;
   white-space: nowrap;
   border: 1px solid transparent;
   border-radius: 999px;
@@ -435,7 +465,8 @@ button:focus-visible {
   background: #fff;
 }
 
-a:focus-visible {
+a:focus-visible,
+.panel:focus-visible {
   outline: 3px solid #4f6d8f;
   outline-offset: 2px;
 }
@@ -636,6 +667,11 @@ a:focus-visible {
   border-radius: 50%;
 }
 
+/* A ring keeps a dark dot visible on the dark background of the chosen room. */
+.rooms button[aria-pressed='true'] i {
+  box-shadow: 0 0 0 1.5px #fff;
+}
+
 .rooms i.busy {
   outline: 2px solid currentcolor;
   outline-offset: 2px;
@@ -695,6 +731,12 @@ a:focus-visible {
     border: 0;
     background: none;
     backdrop-filter: none;
+  }
+
+  /* During the tour its words sit straight under the office, above the room buttons. */
+  .intro.tour {
+    order: 2;
+    margin-bottom: 0.8rem;
   }
 
   .panel {
@@ -849,4 +891,21 @@ button:disabled {
 .own-key .actions {
   justify-content: flex-end;
   margin-top: 0.6rem;
+}
+
+/* On a phone the header's three links share one line where they can. */
+@media (max-width: 420px) {
+  .bar {
+    padding-inline: 0.8rem;
+  }
+
+  .links {
+    gap: 0.2rem 0.1rem;
+  }
+
+  .links button,
+  .links a {
+    padding: 0.3rem 0.45rem;
+    font-size: 0.9rem;
+  }
 }

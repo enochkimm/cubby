@@ -155,7 +155,7 @@ npm run build    # the static site, in dist/site
 npm run record   # re-record the scripted demo the site replays
 ```
 
-The site replays files in `site/public/runs/`. A visitor picks a recorded run, plays it, and can pause it. Each room is furnished for the kind of team in it, each member has a face of their own, and the coordinator carries every hand-off down the corridor. "How it works" explains the engine in six steps. A visitor can also run a request on their own Anthropic key: that happens in their browser, the key goes only to Anthropic's API, and it is never stored.
+The site replays files in `site/public/runs/`. A first-time visitor is offered a guided tour: the camera goes to each room in the order work reaches it, the coordinator walks the route with a page in hand, and a caption written from the company file says who does what. It moves only when the visitor presses Next, and can be skipped at any stop. After it, a visitor picks a recorded run, plays it, and can pause it. Each room is furnished for the kind of team in it, each member has a face of their own, and the coordinator carries every hand-off down the corridor. "How it works" explains the engine in six steps. A visitor can also run a request on their own Anthropic key: that happens in their browser, the key goes only to Anthropic's API, and it is never stored.
 
 The office can be stopped with a button, and starts still for anyone whose system asks for reduced motion. [`docs/accessibility.md`](docs/accessibility.md) says what was checked and what was not.
 

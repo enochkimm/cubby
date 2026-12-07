@@ -159,6 +159,11 @@ export class OfficeScene {
     this.courier?.setStill(still);
   }
 
+  /** Has the coordinator walk to a team's room for the guided tour, or lets them go with null. */
+  setEscort(team: string | null): void {
+    this.courier?.escort(team);
+  }
+
   setState(state: OfficeState): void {
     this.state = state;
 
