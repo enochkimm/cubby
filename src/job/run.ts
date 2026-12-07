@@ -103,7 +103,7 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
     log,
     job: id,
     now,
-    onCost: (usd, totalUsd) => emit({ type: 'cost', usd, totalUsd }),
+    onCost: (who, usd, totalUsd) => emit({ type: 'cost', team: who.team, member: who.member, usd, totalUsd }),
   });
 
   emit({ type: 'job-started', job: id, company: company.name, request, billing: model.billing, steps });

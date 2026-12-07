@@ -29,7 +29,7 @@ interface MeterOptions {
   log: CostLog;
   job: string;
   now: () => Date;
-  onCost?: (usd: number, jobTotalUsd: number) => void;
+  onCost?: (who: ModelCall['who'], usd: number, jobTotalUsd: number) => void;
 }
 
 /**
@@ -66,7 +66,7 @@ export function meter(options: MeterOptions): MeteredCall {
       usd,
       billing: model.billing,
     });
-    options.onCost?.(usd, jobSpent + usd);
+    options.onCost?.(call.who, usd, jobSpent + usd);
     return reply;
   };
 }

@@ -39,7 +39,7 @@ export type JobEvent =
   | { type: 'work-saved'; step: number; team: string; title: string; file: string; status: 'done' | 'blocked' }
   | { type: 'approval-asked'; step: number; team: string; approval: Approval }
   | { type: 'handed-off'; step: number; from: string; to: string }
-  | { type: 'cost'; usd: number; totalUsd: number }
+  | { type: 'cost'; team: string; member: string; usd: number; totalUsd: number }
   | { type: 'job-finished'; job: string; status: JobStatus; reason?: string; usd: number };
 
 /** An event with the time it happened. */

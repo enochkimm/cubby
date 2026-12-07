@@ -527,3 +527,115 @@ button:focus-visible {
     animation: none;
   }
 }
+
+/* Buttons that sit side by side. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.actions button {
+  padding: 0.5rem 1rem;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.problem {
+  margin: 0 0 0.8rem;
+  color: var(--rule);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.fine {
+  margin: 0.5rem 0 0;
+  color: var(--quiet);
+  font-size: 0.8rem;
+}
+
+.approvals {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.approvals li {
+  padding: 0.15rem 0.6rem;
+  border-left: 3px dashed var(--line);
+}
+
+.costs {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.costs th {
+  font-weight: 400;
+  text-align: left;
+}
+
+.costs td {
+  color: var(--quiet);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.costs i {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+}
+
+/* The form for a run on the visitor's own key. It shares the reader's dialog. */
+.own-key form {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.8rem 2rem 1.6rem;
+  font: 0.95rem/1.5 system-ui, sans-serif;
+}
+
+.own-key h1 {
+  font: 600 1.5rem/1.2 var(--serif);
+}
+
+.own-key p {
+  margin: 0;
+}
+
+.own-key label {
+  margin-top: 0.4rem;
+  font-weight: 600;
+}
+
+.own-key input,
+.own-key textarea {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.own-key .reading {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding-left: 1.3rem;
+  color: var(--quiet);
+}
+
+.own-key .actions {
+  justify-content: flex-end;
+  margin-top: 0.6rem;
+}

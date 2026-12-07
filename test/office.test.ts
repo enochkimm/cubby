@@ -98,4 +98,19 @@ describe('the office state during a job', () => {
     expect(state.costUsd).toBeGreaterThan(0);
     expect(state.feed.filter((line) => line.tone === 'rule')).toHaveLength(2);
   });
+
+  it('adds up what each team has spent, to the same total as the job', async () => {
+    const state = (await demoEvents()).reduce(applyEvent, initialState);
+    expect(Object.keys(state.spending).sort()).toEqual(['community', 'design', 'research']);
+    const calls = Object.values(state.spending).reduce((sum, team) => sum + team.calls, 0);
+    const usd = Object.values(state.spending).reduce((sum, team) => sum + team.usd, 0);
+    expect(calls).toBe(17);
+    expect(usd).toBeCloseTo(state.costUsd);
+  });
+
+  it('keeps how the job ended, and why when it did not end well', () => {
+    const finished = applyEvent(initialState, { type: 'job-finished', job: 'j', status: 'stopped', reason: 'Stopped at the per-job cost cap.', usd: 0.1, at: '' });
+    expect(finished.result).toEqual({ status: 'stopped', reason: 'Stopped at the per-job cost cap.' });
+    expect(applyEvent(initialState, { type: 'job-finished', job: 'j', status: 'done', usd: 0.1, at: '' }).result).toEqual({ status: 'done' });
+  });
 });

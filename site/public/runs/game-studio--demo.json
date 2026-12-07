@@ -299,6 +299,8 @@
   },
   {
    "type": "cost",
+   "team": "research",
+   "member": "Mara",
    "usd": 0.0000677,
    "totalUsd": 0.0000677,
    "at": "2026-01-05T12:00:14.000Z"
@@ -338,6 +340,8 @@
   },
   {
    "type": "cost",
+   "team": "research",
+   "member": "Ito",
    "usd": 0.0001005,
    "totalUsd": 0.00016820000000000002,
    "at": "2026-01-05T12:00:26.000Z"
@@ -361,6 +365,8 @@
   },
   {
    "type": "cost",
+   "team": "research",
+   "member": "Pell",
    "usd": 0.0001025,
    "totalUsd": 0.0002707,
    "at": "2026-01-05T12:00:36.000Z"
@@ -384,6 +390,8 @@
   },
   {
    "type": "cost",
+   "team": "research",
+   "member": "Mara",
    "usd": 0.0001404,
    "totalUsd": 0.0004111,
    "at": "2026-01-05T12:00:46.000Z"
@@ -420,6 +428,8 @@
   },
   {
    "type": "cost",
+   "team": "research",
+   "member": "Quill",
    "usd": 0.0000806,
    "totalUsd": 0.0004917,
    "at": "2026-01-05T12:00:58.000Z"
@@ -452,6 +462,8 @@
   },
   {
    "type": "cost",
+   "team": "research",
+   "member": "Mara",
    "usd": 0.0001862,
    "totalUsd": 0.0006778999999999999,
    "at": "2026-01-05T12:01:10.000Z"
@@ -498,6 +510,8 @@
   },
   {
    "type": "cost",
+   "team": "design",
+   "member": "Bram",
    "usd": 0.0000835,
    "totalUsd": 0.0007614,
    "at": "2026-01-05T12:01:28.000Z"
@@ -537,6 +551,8 @@
   },
   {
    "type": "cost",
+   "team": "design",
+   "member": "Sunniva",
    "usd": 0.000113,
    "totalUsd": 0.0008744,
    "at": "2026-01-05T12:01:40.000Z"
@@ -560,6 +576,8 @@
   },
   {
    "type": "cost",
+   "team": "design",
+   "member": "Odile",
    "usd": 0.0001099,
    "totalUsd": 0.0009843,
    "at": "2026-01-05T12:01:50.000Z"
@@ -583,6 +601,8 @@
   },
   {
    "type": "cost",
+   "team": "design",
+   "member": "Bram",
    "usd": 0.0002084,
    "totalUsd": 0.0011927,
    "at": "2026-01-05T12:02:00.000Z"
@@ -606,6 +626,8 @@
   },
   {
    "type": "cost",
+   "team": "design",
+   "member": "Teo",
    "usd": 0.00010360000000000001,
    "totalUsd": 0.0012963,
    "at": "2026-01-05T12:02:10.000Z"
@@ -677,6 +699,8 @@
   },
   {
    "type": "cost",
+   "team": "community",
+   "member": "Wren",
    "usd": 0.0000854,
    "totalUsd": 0.0013817,
    "at": "2026-01-05T12:02:34.000Z"
@@ -716,6 +740,8 @@
   },
   {
    "type": "cost",
+   "team": "community",
+   "member": "Kofi",
    "usd": 0.00010290000000000001,
    "totalUsd": 0.0014846,
    "at": "2026-01-05T12:02:46.000Z"
@@ -739,6 +765,8 @@
   },
   {
    "type": "cost",
+   "team": "community",
+   "member": "Anouk",
    "usd": 0.0000937,
    "totalUsd": 0.0015783,
    "at": "2026-01-05T12:02:56.000Z"
@@ -762,6 +790,8 @@
   },
   {
    "type": "cost",
+   "team": "community",
+   "member": "Wren",
    "usd": 0.0001465,
    "totalUsd": 0.0017247999999999999,
    "at": "2026-01-05T12:03:06.000Z"
@@ -798,6 +828,8 @@
   },
   {
    "type": "cost",
+   "team": "community",
+   "member": "Dax",
    "usd": 0.00009810000000000001,
    "totalUsd": 0.0018229,
    "at": "2026-01-05T12:03:18.000Z"
@@ -830,6 +862,8 @@
   },
   {
    "type": "cost",
+   "team": "community",
+   "member": "Wren",
    "usd": 0.0001566,
    "totalUsd": 0.0019795,
    "at": "2026-01-05T12:03:30.000Z"

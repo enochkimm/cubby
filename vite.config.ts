@@ -1,5 +1,31 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import type { Plugin } from 'vite';
+
+/**
+ * A content security policy, written into the built page.
+ *
+ * The site lets a visitor run a job on their own API key. This policy is what backs the
+ * promise that the key goes to the model provider and nowhere else: the browser itself
+ * refuses any connection from the page to another address, whatever the page's code does.
+ * It is left out of the development server, which needs inline scripts for live reload.
+ */
+function contentSecurityPolicy(): Plugin {
+  const policy = [
+    "default-src 'self'",
+    "connect-src 'self' https://api.anthropic.com",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "base-uri 'self'",
+    "form-action 'none'",
+  ].join('; ');
+  return {
+    name: 'cubby-content-security-policy',
+    apply: 'build',
+    transformIndexHtml: (html) => html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />`),
+  };
+}
 
 /**
  * The website. It builds to plain files in dist/site that any static host can serve.
@@ -9,6 +35,6 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   root: 'site',
   base: './',
-  plugins: [react()],
+  plugins: [react(), contentSecurityPolicy()],
   build: { outDir: '../dist/site', emptyOutDir: true },
 });

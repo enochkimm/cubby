@@ -1,5 +1,5 @@
 import type { Approval } from '../../../src/approvals/gate.ts';
-import type { Stamped } from '../../../src/events.ts';
+import type { JobStatus, Stamped } from '../../../src/events.ts';
 import type { Phase } from '../../../src/model/types.ts';
 
 /** What one team member is doing right now, as far as the office needs to know. */
@@ -37,6 +37,10 @@ export interface OfficeState {
   work: SavedWork[];
   approvals: Approval[];
   costUsd: number;
+  /** Model calls and their cost so far, by team id. */
+  spending: Record<string, { calls: number; usd: number }>;
+  /** How the job ended, once it has. */
+  result: { status: JobStatus; reason?: string } | null;
   /** The latest hand-off between teams. `count` goes up each time, so the office can tell a new one from the last. */
   handoff: { from: string; to: string; count: number } | null;
 }
@@ -50,6 +54,8 @@ export const initialState: OfficeState = {
   work: [],
   approvals: [],
   costUsd: 0,
+  spending: {},
+  result: null,
   handoff: null,
 };
 
@@ -137,11 +143,19 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
         feed: say({ team: event.team, who: 'Needs approval', text: event.approval.what, tone: 'approval' }),
       };
 
-    case 'cost':
-      return { ...state, costUsd: event.totalUsd };
+    case 'cost': {
+      const before = state.spending[event.team] ?? { calls: 0, usd: 0 };
+      return { ...state, costUsd: event.totalUsd, spending: { ...state.spending, [event.team]: { calls: before.calls + 1, usd: before.usd + event.usd } } };
+    }
 
     case 'job-finished':
-      return { ...state, status: 'finished', busyTeam: null, activity: {} };
+      return {
+        ...state,
+        status: 'finished',
+        busyTeam: null,
+        activity: {},
+        result: event.reason ? { status: event.status, reason: event.reason } : { status: event.status },
+      };
 
     case 'handed-off':
       return { ...state, handoff: { from: event.from, to: event.to, count: (state.handoff?.count ?? 0) + 1 } };
