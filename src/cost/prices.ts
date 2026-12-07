@@ -1,0 +1,50 @@
+/**
+ * List prices in US dollars per million tokens, from
+ * https://platform.claude.com/docs/en/about-claude/pricing (checked 2026-12-06).
+ *
+ * Costs computed from this table are estimates for budgeting. The provider's console is the
+ * record of what was actually billed.
+ */
+
+export interface Price {
+  inputPerMTok: number;
+  outputPerMTok: number;
+}
+
+interface ModelPricing extends Price {
+  /** Some models charge more once the prompt passes a size threshold. */
+  longPrompt?: { overInputTokens: number } & Price;
+}
+
+const PRICES: Record<string, ModelPricing> = {
+  'claude-haiku-5-5': {
+    inputPerMTok: 0.1,
+    outputPerMTok: 0.5,
+    longPrompt: { overInputTokens: 100_000, inputPerMTok: 0.5, outputPerMTok: 2.5 },
+  },
+  'claude-sonnet-5-5': { inputPerMTok: 2, outputPerMTok: 10 },
+  'claude-opus-5-5': { inputPerMTok: 4, outputPerMTok: 20 },
+  'claude-fable-5-2': { inputPerMTok: 8, outputPerMTok: 40 },
+};
+
+/**
+ * A model missing from the table is priced as the most expensive one in it. Guessing high
+ * makes a cap stop a job early; guessing low would let it overspend.
+ */
+const UNKNOWN_MODEL_PRICE: Price = Object.values(PRICES).reduce((max, p) => (p.outputPerMTok > max.outputPerMTok ? p : max));
+
+export function isKnownModel(model: string): boolean {
+  return model in PRICES;
+}
+
+export function priceFor(model: string, inputTokens: number): Price {
+  const pricing = PRICES[model];
+  if (!pricing) return UNKNOWN_MODEL_PRICE;
+  if (pricing.longPrompt && inputTokens > pricing.longPrompt.overInputTokens) return pricing.longPrompt;
+  return pricing;
+}
+
+export function costUsd(model: string, inputTokens: number, outputTokens: number): number {
+  const price = priceFor(model, inputTokens);
+  return (inputTokens * price.inputPerMTok + outputTokens * price.outputPerMTok) / 1_000_000;
+}
