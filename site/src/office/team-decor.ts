@@ -158,41 +158,31 @@ export function easel(colour: string): THREE.Group {
   return group;
 }
 
-/** A low trolley of paint pots, with a jar of brushes. */
-export function paintCart(): THREE.Group {
+/**
+ * A low white table with a few things set out on it to be looked at: samples, a box, a jar.
+ * What a design team lays its work out on.
+ */
+export function sampleTable(colour: string): THREE.Group {
   const group = new THREE.Group();
-  const body = box(0.56, 0.36, 0.42, cream);
-  body.position.y = 0.26;
-  const top = box(0.62, 0.03, 0.48, wood);
-  top.position.y = 0.455;
-  group.add(body, top);
-  for (const x of [-0.22, 0.22]) {
-    for (const z of [-0.15, 0.15]) {
-      const wheel = cylinder(0.04, 0.04, 0.03, dark, 10);
-      wheel.rotation.z = Math.PI / 2;
-      wheel.position.set(x, 0.04, z);
-      group.add(wheel);
-    }
-  }
-  PAINTS.forEach((tint, i) => {
-    const pot = cylinder(0.055, 0.05, 0.1, paper, 12);
-    pot.position.set(-0.2 + (i % 3) * 0.14, 0.52, i < 3 ? 0.1 : -0.06);
-    const paint = new THREE.Mesh(new THREE.CircleGeometry(0.046, 12), flat(tint));
-    paint.rotation.x = -Math.PI / 2;
-    paint.position.set(pot.position.x, 0.572, pot.position.z);
-    group.add(pot, paint);
-  });
-  const jar = cylinder(0.05, 0.05, 0.12, new THREE.MeshStandardMaterial({ color: '#bfdcec', roughness: 0.2, transparent: true, opacity: 0.7 }), 12);
-  jar.position.set(0.2, 0.53, -0.08);
-  group.add(jar);
-  [-0.12, 0.05, 0.2].forEach((lean, i) => {
-    const brush = cylinder(0.008, 0.008, 0.26, wood, 5);
-    brush.position.set(0.2 + lean * 0.12, 0.64, -0.08);
-    brush.rotation.z = -lean;
-    const bristle = cylinder(0.012, 0.008, 0.04, flat(PAINTS[i] ?? INK), 5);
-    bristle.position.set(0.2 + lean * 0.27, 0.78, -0.08);
-    bristle.rotation.z = -lean;
-    group.add(brush, bristle);
+  const block = box(1.15, 0.36, 0.5, paper);
+  block.position.y = 0.18;
+  const top = box(1.2, 0.04, 0.54, cream);
+  top.position.y = 0.38;
+  group.add(block, top);
+
+  const tall = box(0.16, 0.26, 0.16, dark);
+  tall.position.set(-0.36, 0.53, 0.02);
+  const cube = box(0.2, 0.16, 0.2, paper);
+  cube.position.set(-0.06, 0.48, 0.08);
+  const jar = cylinder(0.075, 0.075, 0.22, tinted(colour), 16);
+  jar.position.set(0.2, 0.51, -0.02);
+  group.add(tall, cube, jar);
+  // A row of colour chips along the front edge.
+  PAINTS.slice(0, 4).forEach((paint, i) => {
+    const chip = box(0.1, 0.012, 0.14, flat(paint));
+    chip.position.set(0.3 + i * 0.07, 0.406 + i * 0.002, 0.16);
+    chip.rotation.y = 0.2 * i - 0.3;
+    group.add(chip);
   });
   return group;
 }
@@ -299,7 +289,7 @@ export function deskTopper(kind: TeamKind | undefined, colour: string): THREE.Gr
       break;
     }
     case 'development': {
-      // A second, larger screen. Its face is towards whoever is sitting at the desk.
+      // A large screen with a few lines of code on it, drawn on both faces so it reads from either side of the desk.
       const foot = box(0.16, 0.012, 0.1, dark);
       foot.position.y = 0.006;
       const neck = box(0.03, 0.14, 0.02, dark);
@@ -309,8 +299,11 @@ export function deskTopper(kind: TeamKind | undefined, colour: string): THREE.Gr
       group.add(foot, neck, screen);
       [colour, '#9fe0b0', '#fdfbf6', '#9fe0b0', colour].forEach((tint, i) => {
         const line = new THREE.Mesh(new THREE.BoxGeometry(0.12 + ((i * 7) % 4) * 0.05, 0.016, 0.004), flat(tint));
-        line.position.set(-0.19 + line.geometry.parameters.width / 2 + (i % 2) * 0.04, 0.35 - i * 0.042, -0.013);
-        group.add(line);
+        const x = -0.19 + line.geometry.parameters.width / 2 + (i % 2) * 0.04;
+        line.position.set(x, 0.35 - i * 0.042, -0.013);
+        const mirrored = line.clone();
+        mirrored.position.set(-x, 0.35 - i * 0.042, 0.013);
+        group.add(line, mirrored);
       });
       break;
     }

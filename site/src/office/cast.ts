@@ -26,7 +26,7 @@ interface Member extends Actor {
  *
  *   their team is not busy    they stand at their place and now and then stroll to the rug
  *   the lead is planning      the whole team gathers on the rug
- *   someone is working        they are at their desk, lamp on, hands going
+ *   someone is working        they are at their place, hands going; the lead's desk lamp is on
  *   the checker is reviewing  the checker walks over to the lead's desk
  *   the team saves its work   everyone jumps
  *
@@ -53,11 +53,10 @@ export class Cast {
     const looks = teamLooks(names);
 
     room.desks.forEach((place, index) => {
-      const behindDesk = place.role !== 'checker';
       const home: Station = {
         id: 'home',
         point: new THREE.Vector3(place.x, FLOOR, place.z),
-        approach: behindDesk ? wayToSeat(place).map(onFloor) : [],
+        approach: place.seated ? wayToSeat(place).map(onFloor) : [],
         facing: place.facing,
       };
 
@@ -67,7 +66,7 @@ export class Cast {
 
       const visit: Station | undefined =
         place.role === 'checker' && beside
-          ? { id: 'visit', point: onFloor(beside), approach: [onFloor({ x: beside.x, z: beside.z + 1.3 })], facing: -Math.PI / 2 }
+          ? { id: 'visit', point: onFloor(beside), approach: [onFloor({ x: beside.x - 0.25, z: beside.z + 1.5 })], facing: Math.PI / 2 }
           : undefined;
 
       const actor = makeActor(scene, { key: memberKey(room.team.id, place.member), team: room.team.id, name: place.member, colour, ...optional(looks[names.indexOf(place.member)]), home, light: deskLights.get(place.member) });

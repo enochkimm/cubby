@@ -20,7 +20,7 @@ The 3D office is a picture of things the page also says in words. Nothing is sho
 
 ## Motion
 
-- A visitor whose system asks for reduced motion gets a still office: nobody walks, nothing sways, and the camera cuts where it would glide. Lamps and thought bubbles still show who is working.
+- A visitor whose system asks for reduced motion gets a still office: nobody walks, nothing sways, and the camera cuts where it would glide. Thought bubbles, and the lamp on a lead's desk, still show who is working.
 - Everyone gets a **Stop motion** button that does the same thing, because the office moves for as long as the page is open.
 - A run that is playing can be **paused** and resumed, so the activity list can be read at any speed.
 - During a run the view **follows the action** from room to room. "Follow the action" turns that off, and so does choosing a room. With motion stopped the view cuts between rooms and nothing glides.

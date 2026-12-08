@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { INK, WALL as WALL_COLOUR, teamColour } from '../theme.ts';
 import { wallClock } from './decor.ts';
 import { furnish } from './furnish.ts';
-import { DESK_AHEAD, WALL, rugOf } from './layout.ts';
+import { DESK_AHEAD, DESK_WIDTH, WALL, rugOf } from './layout.ts';
 import type { Room } from './layout.ts';
 import { standIn } from './place.ts';
 import { desk, pendantLamp, pinboard } from './props.ts';
@@ -29,9 +29,9 @@ export interface RoomParts {
 
 /**
  * Builds one team's room and adds it to the scene: a floor with a rim in the team's colour,
- * a rug, two thick walls, a desk for every member but the checker, the pinboard, a lamp, and
- * three pieces of furniture that suit the kind of team it is. Rooms are kept plain so that
- * the few things in them can be large.
+ * a rug, two thick walls, one wide desk for the lead, the pinboard, a lamp, and two or three
+ * large pieces of furniture that suit the kind of team it is. Rooms are kept plain so that
+ * the few things in them can be told apart from across the office.
  *
  * `wallHeight` is lower for rooms that have another row behind them, so they do not hide it.
  */
@@ -94,7 +94,7 @@ export function buildRoom(scene: THREE.Scene, room: Room, wallHeight: number): R
   // On the walls: one board, where the team's saved work is pinned, and a clock.
   const { board, setCards } = pinboard(colour);
   board.scale.setScalar(1.25);
-  board.position.set(room.x - 0.45, tall ? 1.05 : 0.66, back + 0.03);
+  board.position.set(right - 1.55, tall ? 1.05 : 0.66, back + 0.03);
   const clock = wallClock(colour);
   clock.rotation.y = Math.PI / 2;
   clock.position.set(left + 0.03, tall ? 1.3 : 0.85, back + 0.75);
@@ -103,13 +103,13 @@ export function buildRoom(scene: THREE.Scene, room: Room, wallHeight: number): R
   const { lamp, shade } = pendantLamp();
   lamp.position.set(centre.x, 4.3, room.z + 0.6);
   scene.add(lamp);
-  const { side, corner, edge, shades } = furnish(room.team.kind, room.colour, colour);
+  const { back: feature, corner, edge, shades } = furnish(room.team.kind, room.colour, colour);
   if (room.slots) {
-    // The piece against the left wall is the one that says what the team does, so it is made
-    // large enough to pick out from across the office.
-    standIn(side, room.slots.side, { against: 'left', turn: Math.PI / 2, scale: 1.35 });
-    standIn(corner, room.slots.corner, { against: 'back-right', scale: 1.1 });
-    scene.add(side, corner);
+    // The piece on the back wall is the one that says what the team does, so it faces the
+    // front and is made large enough to pick out from across the office.
+    standIn(feature, room.slots.back, { against: 'back-right', scale: 1.3 });
+    standIn(corner, room.slots.corner, { against: 'back-right', scale: 1.25 });
+    scene.add(feature, corner);
     if (edge) {
       standIn(edge, room.slots.edge, { against: 'right', turn: -Math.PI / 2, scale: 1.1 });
       scene.add(edge);
@@ -127,16 +127,20 @@ export function buildRoom(scene: THREE.Scene, room: Room, wallHeight: number): R
   scene.add(label.mesh);
 
   const deskLights = new Map<string, THREE.MeshStandardMaterial>();
-  // The checker has no desk: they read standing, and walk over to the lead to go through the draft.
+  // One desk, for the lead. Everyone else works standing, by the furniture.
   for (const place of room.desks) {
-    if (place.role === 'checker') continue;
-    const { group, light } = desk();
+    if (!place.seated) continue;
+    const { group, light } = desk(DESK_WIDTH);
     group.position.set(place.x, 0.05, place.z + DESK_AHEAD);
-    // Something on each desk says what its owner does.
-    const topper = deskTopper(room.team.kind, colour);
-    // Most things sit at the near edge of the desk. A screen stands at the far edge, facing its owner.
-    topper.position.set(0.1, 0.45, room.team.kind === 'development' ? 0.17 : -0.14);
-    group.add(topper);
+    // Something on the desk says what the team does. Development gets a second one: two screens.
+    const screens = room.team.kind === 'development';
+    for (const x of screens ? [-0.02, 0.5] : [0.3]) {
+      const topper = deskTopper(room.team.kind, colour);
+      // Most things sit at the near edge of the desk. A screen stands at the far edge.
+      topper.position.set(x, 0.45, screens ? 0.17 : -0.12);
+      if (screens) topper.rotation.y = x > 0.2 ? -0.22 : 0.22;
+      group.add(topper);
+    }
     scene.add(group);
     deskLights.set(place.member, light);
   }

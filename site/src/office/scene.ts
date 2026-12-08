@@ -159,8 +159,8 @@ export class OfficeScene {
 
   /**
    * Stops or restarts everything that moves by itself: people, lamps, the cat, the glide of
-   * the camera. Lamps and thought bubbles still show who is working, so the office stays
-   * readable with nothing moving.
+   * the camera. Thought bubbles and desk lamps still show who is working, so the office
+   * stays readable with nothing moving.
    */
   setStill(still: boolean): void {
     this.still = still;

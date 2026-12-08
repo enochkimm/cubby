@@ -138,7 +138,7 @@ describe('where people stand', () => {
 
   it('never walks anyone through a piece of furniture on the way to or from their seat', () => {
     for (const r of offices.flatMap((floor) => floor.rooms)) {
-      for (const seat of r.desks.filter((d) => d.role !== 'checker')) {
+      for (const seat of r.desks.filter((d) => d.seated)) {
         const [aisle, beside] = wayToSeat(seat);
         if (!aisle || !beside) throw new Error('unreachable');
         expect(walkClearOf(r, aisle, beside)).toBeGreaterThanOrEqual(room);
@@ -157,6 +157,7 @@ describe('where people stand', () => {
   it('keeps people who can be standing at the same time from overlapping', () => {
     for (const r of offices.flatMap((floor) => floor.rooms)) {
       const together: Point[][] = [r.desks, huddleSpots(r), [...r.desks.filter((d) => d.role !== 'checker'), ...(visitSpot(r) ? [visitSpot(r) as Point] : [])]];
+      expect(r.desks.filter((d) => d.seated).map((d) => d.role)).toEqual(['lead']);
       // The coordinator can be just inside any way in while the team is at its desks or on the rug.
       for (const stop of r.stops) together.push([stop.inside, ...r.desks], [stop.inside, ...huddleSpots(r)]);
       for (const group of together) {
@@ -164,7 +165,7 @@ describe('where people stand', () => {
       }
       const stroll = strollArea(r);
       const nearest = (p: Point) => ({ x: Math.min(Math.max(p.x, stroll.x0), stroll.x1), z: Math.min(Math.max(p.z, stroll.z0), stroll.z1) });
-      for (const fixed of [...r.stops.map((s) => s.inside), ...r.desks.filter((d) => d.role === 'checker')]) expect(apart(fixed, nearest(fixed))).toBeGreaterThanOrEqual(FIGURE_RADIUS * 2 - 0.001);
+      for (const fixed of [...r.stops.map((s) => s.inside), ...r.desks.filter((d) => !d.seated)]) expect(apart(fixed, nearest(fixed))).toBeGreaterThanOrEqual(FIGURE_RADIUS * 2 - 0.001);
     }
   });
 

@@ -24,55 +24,39 @@ export function cylinder(top: number, bottom: number, height: number, material: 
 }
 
 /**
- * A low desk with a laptop set to one side, so it does not hide the face of whoever stands
- * behind it, and a small lamp. The lamp's shade is returned separately: it lights up while
- * the desk's owner is working, which shows from any angle.
+ * A low, wide desk with a laptop set to one side, so it does not hide the face of whoever
+ * stands behind it, and a small lamp. The lamp's shade is returned separately: it lights up
+ * while the desk's owner is working, which shows from any angle.
  */
-export function desk(): { group: THREE.Group; light: THREE.MeshStandardMaterial } {
+export function desk(width = 1.05): { group: THREE.Group; light: THREE.MeshStandardMaterial } {
   const group = new THREE.Group();
-  const top = box(1.05, 0.06, 0.58, wood);
+  const half = width / 2;
+  const top = box(width, 0.07, 0.58, wood);
   top.position.y = 0.42;
   group.add(top);
   for (const side of [-1, 1]) {
-    const leg = box(0.06, 0.4, 0.5, wood);
-    leg.position.set(side * 0.46, 0.2, 0);
+    const leg = box(0.07, 0.4, 0.5, wood);
+    leg.position.set(side * (half - 0.07), 0.2, 0);
     group.add(leg);
   }
 
   const base = box(0.3, 0.02, 0.2, dark);
-  base.position.set(-0.26, 0.46, 0.02);
+  base.position.set(-half + 0.28, 0.465, 0.02);
   const lid = box(0.3, 0.2, 0.015, dark);
-  lid.position.set(-0.26, 0.55, 0.13);
+  lid.position.set(-half + 0.28, 0.555, 0.13);
   lid.rotation.x = 0.25;
   const mug = cylinder(0.045, 0.04, 0.08, paper, 12);
-  mug.position.set(0.12, 0.49, 0.1);
+  mug.position.set(-half + 0.62, 0.495, 0.12);
 
   const light = new THREE.MeshStandardMaterial({ color: '#fffdf8', emissive: '#ffd98a', emissiveIntensity: 0, roughness: 0.7, side: THREE.DoubleSide });
-  const stand = cylinder(0.012, 0.012, 0.24, dark, 6);
-  stand.position.set(0.38, 0.57, 0.14);
-  const foot = cylinder(0.06, 0.07, 0.02, dark, 12);
-  foot.position.set(0.38, 0.46, 0.14);
-  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.12, 14, 1, true), light);
-  shade.position.set(0.38, 0.72, 0.14);
+  const stand = cylinder(0.014, 0.014, 0.26, dark, 6);
+  stand.position.set(half - 0.14, 0.585, 0.14);
+  const foot = cylinder(0.07, 0.08, 0.02, dark, 12);
+  foot.position.set(half - 0.14, 0.465, 0.14);
+  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.14, 14, 1, true), light);
+  shade.position.set(half - 0.14, 0.75, 0.14);
   group.add(base, lid, mug, stand, foot, shade);
   return { group, light };
-}
-
-/** A small round table, for the checker, with a stack of pages to go through. */
-export function reviewTable(): THREE.Group {
-  const group = new THREE.Group();
-  const top = cylinder(0.36, 0.36, 0.05, wood, 24);
-  top.position.y = 0.44;
-  const stem = cylinder(0.05, 0.12, 0.42, wood, 12);
-  stem.position.y = 0.21;
-  group.add(top, stem);
-  for (let i = 0; i < 3; i++) {
-    const page = box(0.24, 0.012, 0.31, paper);
-    page.position.set(0.02 * i, 0.475 + i * 0.013, 0);
-    page.rotation.y = 0.2 * i;
-    group.add(page);
-  }
-  return group;
 }
 
 /** A plant in a pot. `tall` gives a floor plant with long leaves; otherwise a small bushy one. */
