@@ -3,6 +3,8 @@ import type { TourStop } from './stops.ts';
 
 interface Props {
   stop: TourStop;
+  /** The colour of the team this stop is about, if it is about one. */
+  colour: string | undefined;
   /** Which stop this is, counting from 1. */
   number: number;
   total: number;
@@ -18,10 +20,10 @@ interface Props {
  * sets the pace: nothing moves on by itself, and the tour can be left at any stop. The last
  * stop asks which request to watch.
  */
-export function TourCard({ stop, number, total, onBack, onNext, onSkip, children }: Props) {
+export function TourCard({ stop, colour, number, total, onBack, onNext, onSkip, children }: Props) {
   const last = number === total;
   return (
-    <section className="intro tour" aria-label="Tour">
+    <section className="intro tour guide" aria-label="Tour" style={colour ? { borderTopColor: colour } : undefined}>
       {/* Read out at each stop, since the camera move that goes with it cannot be seen by everyone. */}
       <div aria-live="polite">
         <p className="count">
@@ -31,6 +33,12 @@ export function TourCard({ stop, number, total, onBack, onNext, onSkip, children
         <p className="lede">{stop.text}</p>
       </div>
       {last && children}
+      {/* How far through the tour this is, at a glance. The count above says the same in words. */}
+      <ol className="steps" aria-hidden="true">
+        {Array.from({ length: total }, (_, i) => (
+          <li key={i} className={i < number ? 'seen' : undefined} />
+        ))}
+      </ol>
       <div className="actions">
         <button type="button" onClick={onBack} disabled={number === 1}>
           Back

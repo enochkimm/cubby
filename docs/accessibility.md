@@ -14,7 +14,8 @@ The 3D office is a picture of things the page also says in words. Nothing is sho
 | What each agent wrote | The activity list, where each new line is read out as it arrives |
 | Name tags over figures | The same names in the heading, the activity list and the team page |
 | Work pinned on a team's board | The work list, where each piece opens as a page |
-| Finished work filed in the cubbies | The front desk's page, which lists every piece |
+| Finished work filed in the cubbies | The front desk's page, which lists every piece, and the reader, which lists them all beside the one being read |
+| Which room a dot in the room bar stands for | Each dot is a button named for its room, and says "up next" when its team is waiting |
 | Clicking a room | The row of room buttons |
 | Dragging to look around | The turn-left, turn-right and reset buttons |
 

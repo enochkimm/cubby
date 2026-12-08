@@ -577,6 +577,70 @@ button:focus-visible {
   font-size: 0.8rem;
 }
 
+/*
+ * The guided tour's card is what a visitor reads, so it is the largest and strongest thing on
+ * the page while the tour runs: wider, lifted off the office, and marked in the colour of
+ * the team it is about.
+ */
+.intro.guide {
+  width: min(25rem, 34%);
+  padding: 1.2rem 1.4rem 1.2rem;
+  border-top: 5px solid var(--ink);
+  background: #fffdf9;
+  box-shadow: 0 18px 50px rgb(35 39 51 / 16%);
+}
+
+.intro.guide h1 {
+  font-size: 1.95rem;
+}
+
+.intro.guide .lede {
+  color: var(--ink);
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.steps {
+  display: flex;
+  gap: 0.3rem;
+  margin: 1.1rem 0 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.steps li.seen {
+  background: var(--ink);
+}
+
+/* Beside it, who is in the room: small and plain, to glance at and not to read first. */
+.panel.brief {
+  width: 14.5rem;
+  padding: 0.8rem 0.9rem;
+  border-color: transparent;
+  background: rgb(253 251 246 / 72%);
+  font-size: 0.85rem;
+}
+
+.panel.brief h2 {
+  font-size: 1rem;
+}
+
+.panel.brief .people {
+  margin-bottom: 0;
+}
+
+.panel.brief .face.large {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
 /* The guided tour's card. */
 .tour .count {
   margin: 0 0 0.3rem;
@@ -690,9 +754,9 @@ a:focus-visible,
   margin: 0.15rem 0 0;
 }
 
-/* The reader: one piece of work, set like a page. */
+/* The reader: the finished work of a job. A list of every piece, and one of them set like a page. */
 .reader {
-  width: min(44rem, calc(100vw - 2rem));
+  width: min(60rem, calc(100vw - 2rem));
   max-height: calc(100dvh - 3rem);
   padding: 0;
   border: 0;
@@ -700,16 +764,142 @@ a:focus-visible,
   background: #fffdf9;
   color: var(--ink);
   box-shadow: 0 24px 80px rgb(35 39 51 / 28%);
+  overflow: hidden;
 }
 
 .reader::backdrop {
   background: rgb(35 39 51 / 35%);
 }
 
+.sheets {
+  display: flex;
+  max-height: calc(100dvh - 3rem);
+}
+
+.sheets nav {
+  flex: 0 0 15.5rem;
+  padding: 1.6rem 0.8rem 1.2rem;
+  border-right: 1px solid var(--line);
+  background: #f8f4ec;
+  overflow-y: auto;
+}
+
+.sheets nav p {
+  margin: 0 0.6rem 0.7rem;
+  color: var(--quiet);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.sheets nav ol {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheets nav button {
+  display: flex;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.55rem 0.6rem;
+  border-color: transparent;
+  border-radius: 0.6rem;
+  background: none;
+  font-size: 0.85rem;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.sheets nav button:hover {
+  background: #efe9dc;
+}
+
+.sheets nav button[aria-current='page'] {
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.sheets nav i {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-top: 0.3rem;
+  border-radius: 50%;
+}
+
+.sheets nav b {
+  display: block;
+}
+
+.sheets nav span {
+  color: var(--quiet);
+}
+
+.sheets nav b {
+  color: var(--ink);
+}
+
 .reader article {
+  flex: 1;
+  min-width: 0;
   padding: 2rem 2.4rem 2.4rem;
   border-top: 6px solid var(--line);
   font: 1.02rem/1.65 var(--serif);
+  overflow-y: auto;
+}
+
+.reader .onward {
+  margin-top: 2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  text-align: right;
+}
+
+.reader .onward button {
+  padding: 0.5rem 1rem;
+  font: 0.9rem system-ui, sans-serif;
+}
+
+/* On a narrow screen the list runs across the top and the page fills the rest. */
+@media (max-width: 760px) {
+  .sheets {
+    flex-direction: column;
+  }
+
+  .sheets nav {
+    flex: none;
+    padding: 0.7rem 0.6rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+  }
+
+  .sheets nav p {
+    display: none;
+  }
+
+  .sheets nav ol {
+    display: flex;
+  }
+
+  .sheets nav button {
+    width: max-content;
+    max-width: 14rem;
+  }
+
+  .sheets nav span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .reader article {
+    padding: 1.4rem 1.2rem 1.8rem;
+  }
 }
 
 .reader header {
@@ -816,33 +1006,44 @@ a:focus-visible,
   bottom: 1.4rem;
   left: 50%;
   display: flex;
-  gap: 0.2rem;
+  align-items: center;
+  gap: 0.15rem;
   max-width: calc(100% - 2rem);
   padding: 0.3rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: #fff;
-  overflow-x: auto;
   transform: translateX(-50%);
 }
 
+/* A room is a dot, big enough to press. The room on show opens out to say its name. */
 .rooms button {
+  position: relative;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
-  padding: 0.45rem 0.95rem;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  padding: 0 0.65rem;
   border-color: transparent;
   white-space: nowrap;
 }
 
+.rooms .whole {
+  padding: 0 0.95rem;
+  margin-right: 0.3rem;
+}
+
 .rooms button[aria-pressed='true'] {
+  padding: 0 0.95rem;
   background: var(--ink);
   color: #fff;
 }
 
 .rooms i {
-  width: 0.6rem;
-  height: 0.6rem;
+  width: 0.7rem;
+  height: 0.7rem;
   border-radius: 50%;
 }
 
@@ -851,19 +1052,31 @@ a:focus-visible,
   box-shadow: 0 0 0 1.5px #fff;
 }
 
+/* The room at work has a solid ring round its dot. One waiting its turn has a dashed one. */
 .rooms i.busy {
   outline: 2px solid currentcolor;
   outline-offset: 2px;
 }
 
-.rooms small {
-  color: var(--quiet);
-  font-size: 0.72rem;
-  font-style: italic;
+.rooms i.next {
+  outline: 2px dashed currentcolor;
+  outline-offset: 2px;
 }
 
-.rooms button[aria-pressed='true'] small {
-  color: #d9d6cf;
+/* The other rooms say their names when pointed at or reached by keyboard. */
+.rooms button[data-name]:not([aria-pressed='true']):hover::after,
+.rooms button[data-name]:not([aria-pressed='true']):focus-visible::after {
+  content: attr(data-name);
+  position: absolute;
+  bottom: calc(100% + 0.55rem);
+  left: 50%;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.8rem;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
 /*
@@ -890,9 +1103,10 @@ a:focus-visible,
   .rooms {
     order: 2;
     position: static;
-    align-self: stretch;
-    max-width: none;
+    align-self: center;
+    max-width: calc(100% - 1.6rem);
     margin: 0 0.8rem;
+    overflow-x: auto;
     transform: none;
   }
 
@@ -910,6 +1124,19 @@ a:focus-visible,
     border: 0;
     background: none;
     backdrop-filter: none;
+  }
+
+  /* The tour's card and the panel beside it take the width of the page like everything else. */
+  .intro.guide {
+    width: auto;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-top: 5px solid var(--ink);
+    box-shadow: none;
+  }
+
+  .panel.brief {
+    width: auto;
   }
 
   /* During the tour its words sit straight under the office, above the room buttons. */

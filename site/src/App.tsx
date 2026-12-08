@@ -91,7 +91,8 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
   const live = useLiveRun(company);
   const [mode, setMode] = useState<'replay' | 'live'>('replay');
   const [team, setTeam] = useState<string | null>(null);
-  const [reading, setReading] = useState<RecordedWork | null>(null);
+  // The piece of work open in the reader, by its file name.
+  const [reading, setReading] = useState<string | null>(null);
   const [askingForKey, setAskingForKey] = useState(false);
   const [explaining, setExplaining] = useState(false);
 
@@ -136,7 +137,16 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
 
   // The side panel turns to a team's page only when the visitor has chosen that team.
   const selected = stop || following ? undefined : company.teams.find((t) => t.id === team);
-  const open = (file: string) => setReading(texts.find((work) => work.file === file) ?? null);
+  const touring = stop ? company.teams.find((t) => t.id === stop.team) : undefined;
+  // What can be read so far, in the order to read it: the coordinator's summary first, then
+  // each team's piece in the order it was saved.
+  const finished = useMemo(() => {
+    const saved = state.work.map((piece) => texts.find((text) => text.file === piece.file)).filter((text): text is RecordedWork => text !== undefined);
+    const summaries = saved.filter((text) => company.teams.find((t) => t.id === text.team)?.kind === 'front-desk');
+    return [...summaries, ...saved.filter((text) => !summaries.includes(text))];
+  }, [state.work, texts, company]);
+  const open = (file: string) => setReading(file);
+  const onPage = finished.find((text) => text.file === reading);
   // Pictures are served from the recording's own folder. A live run in the browser makes none.
   const imageFor = (file: string) => {
     const asset = isLive ? undefined : recording.assets.find((a) => a.name === file);
@@ -207,6 +217,7 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
         {stop && tour !== null ? (
           <TourCard
             stop={stop}
+            colour={stop.team ? colourOf(stop.team) : undefined}
             number={tour + 1}
             total={stops.length}
             onBack={() => setTour(tour - 1)}
@@ -245,8 +256,6 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
             <p className="cost">
               <b>${state.costUsd.toFixed(4)}</b> of ${capUsd.toFixed(2)} for this job{simulated}
             </p>
-            {/* Choosing another run would cut this one short, so the menu waits until it is held or over. */}
-            {(state.status === 'finished' || replay.paused) && picker}
             <div className="actions">
               {!isLive && replay.playing ? (
                 <>
@@ -258,9 +267,17 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
                   </button>
                 </>
               ) : (
-                <button type="button" className="primary" onClick={playRecording} disabled={live.running}>
-                  Play again
-                </button>
+                <>
+                  {/* Once a job is over, what it made is the first thing on offer. */}
+                  {state.status === 'finished' && finished[0] && (
+                    <button type="button" className="primary" onClick={() => open(finished[0]?.file ?? '')}>
+                      {state.result?.status === 'done' ? 'Read the finished work' : 'Read what was finished'}
+                    </button>
+                  )}
+                  <button type="button" className={state.status === 'finished' && finished[0] ? undefined : 'primary'} onClick={playRecording} disabled={live.running}>
+                    Play again
+                  </button>
+                </>
               )}
               {state.status === 'running' && (
                 <button type="button" aria-pressed={follow} onClick={() => setFollow(!follow)}>
@@ -269,14 +286,27 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
               )}
               {state.status === 'finished' && ownKey}
             </div>
+            {/* Choosing another run would cut this one short, so the menu waits until it is held or over. */}
+            {(state.status === 'finished' || replay.paused) && picker}
           </RunCard>
         )}
 
         {/* After the introduction in the page, so a keyboard or a screen reader reaches "play" before the view controls. */}
         <Office company={company} state={state} selectedTeam={shown} escort={stop?.team ?? null} onSelectTeam={choose} />
 
-        {/* The tour has its own words, so the panel steps aside for it. It can scroll, so it takes keyboard focus even when it holds nothing to press. */}
-        {!stop && (
+        {/*
+          During the tour the card on the left does the talking. The panel only says who is in
+          the room on show, in a few quiet lines, and the room buttons are put away, since the
+          tour is choosing the room. The panel can scroll, so it takes keyboard focus even when
+          it holds nothing to press.
+        */}
+        {stop ? (
+          touring && (
+            <aside className="panel brief" aria-label={`Who is in ${touring.name}`}>
+              <TeamPage team={touring} state={state} directory={directory} onOpen={open} brief />
+            </aside>
+          )
+        ) : (
           <aside className="panel" tabIndex={0} aria-label={selected ? `${selected.name} team` : 'This run'}>
             {selected ? (
               <TeamPage team={selected} state={state} directory={directory} onOpen={open} />
@@ -286,21 +316,26 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
           </aside>
         )}
 
-        <nav className="rooms" aria-label="Rooms">
-          <button type="button" aria-pressed={shown === null} onClick={() => choose(null)}>
-            Whole office
-          </button>
-          {company.teams.map((t) => (
-            <button key={t.id} type="button" aria-pressed={shown === t.id} onClick={() => choose(t.id)}>
-              <i className={state.busyTeam === t.id ? 'busy' : undefined} style={{ background: colourOf(t.id) }} />
-              {t.name}
-              {state.upNext.includes(t.id) && <small>up next</small>}
+        {/* One dot for each room. Only the room on show is named in full, which keeps the bar short; the rest are named on hover and to a screen reader. */}
+        {!stop && (
+          <nav className="rooms" aria-label="Rooms">
+            <button type="button" className="whole" aria-pressed={shown === null} onClick={() => choose(null)}>
+              Whole office
             </button>
-          ))}
-        </nav>
+            {company.teams.map((t) => {
+              const next = state.upNext.includes(t.id);
+              return (
+                <button key={t.id} type="button" aria-label={next ? `${t.name}, up next` : t.name} data-name={t.name} aria-pressed={shown === t.id} onClick={() => choose(t.id)}>
+                  <i className={state.busyTeam === t.id ? 'busy' : next ? 'next' : undefined} style={{ background: colourOf(t.id), color: colourOf(t.id) }} />
+                  {shown === t.id && <span>{t.name}</span>}
+                </button>
+              );
+            })}
+          </nav>
+        )}
       </main>
 
-      {reading && <Reader work={reading} teamName={nameOf(reading.team)} colour={colourOf(reading.team)} imageFor={imageFor} onClose={() => setReading(null)} />}
+      {onPage && <Reader work={onPage} all={finished} nameOf={nameOf} colourOf={colourOf} imageFor={imageFor} onPick={setReading} onClose={() => setReading(null)} />}
       {explaining && <HowItWorks company={company} onClose={() => setExplaining(false)} />}
       {askingForKey && (
         <OwnKeyDialog
