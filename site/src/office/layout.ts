@@ -1,5 +1,7 @@
 import { coordinatorOf, positionOf, rolesOf, workingTeams } from '../../../src/company/roles.ts';
 import type { Company, Team } from '../../../src/company/types.ts';
+import { SCENE, sceneFor } from './scenes.ts';
+import type { PieceName, Spot } from './scenes.ts';
 
 export interface Point {
   x: number;
@@ -14,14 +16,30 @@ export interface Rect {
   z1: number;
 }
 
+/** A circle of floor, for a round piece of furniture. */
+export interface Round {
+  x: number;
+  z: number;
+  r: number;
+}
+
 /** Where one member works. Distances are in metres, on the floor plane. */
 export interface Desk extends Point {
   member: string;
   role: 'lead' | 'member' | 'checker';
-  /** True for the one place in a room that is behind the desk. Everyone else works standing. */
-  seated: boolean;
   /** Which way the member faces at their place, in radians. 0 is towards the front of the office. */
   facing: number;
+  /** How to walk here from the open floor, when a straight line would cross furniture. Walked in reverse to leave. */
+  way: Point[];
+}
+
+/** A piece of furniture in a room: what it is, and the patch of floor it fills. */
+export interface Furniture {
+  what: PieceName;
+  rect: Rect;
+  turn: number;
+  /** True for the piece that carries the lead's lamp. */
+  lit: boolean;
 }
 
 /** A place where someone from outside a room stops to hand something in or look the work over. */
@@ -34,16 +52,6 @@ export interface Stop {
   inside: Point;
   /** Which way to face once inside, in radians. */
   facing: number;
-}
-
-/** The three places in a room where a piece of furniture goes. A piece is fitted inside its place. */
-export interface Slots {
-  /** Against the back wall, facing the front: the large piece that says what the team does. */
-  back: Rect;
-  /** The back right corner. */
-  corner: Rect;
-  /** Along the open right-hand edge. */
-  edge: Rect;
 }
 
 export interface Room {
@@ -65,10 +73,22 @@ export interface Room {
   stops: Stop[];
   /** Where the doorway in the back wall is, if the room has one: its centre and width along x. */
   backDoor?: { x: number; width: number };
-  /** Where the room's furniture goes. The front desk has none. */
-  slots?: Slots;
-  /** Every patch of floor that furniture stands on, desks included. Nobody stands or walks here. */
-  obstacles: Rect[];
+  /** Every patch of floor that furniture stands on. Nobody stands or walks here. */
+  obstacles: (Rect | Round)[];
+  /** What a team's room has in it, which the front desk does not: see scenes.ts. */
+  scene?: {
+    furniture: Furniture[];
+    rug: Round;
+    /** Where each member stands when the team gathers, in the order of `desks`. */
+    gather: Point[];
+    /** Where the checker stands to go over the draft with the lead, and how to walk there. */
+    visit: Desk;
+    /** Open floor where someone with nothing to do may wander. */
+    stroll: Rect;
+    /** Where on the back wall the board of saved work hangs. */
+    board: number;
+    lamp: Point;
+  };
 }
 
 export interface Floor {
@@ -101,14 +121,8 @@ const ROOM_DEPTH = 4.6;
 const GAP = 0.45;
 /** Rows are a corridor apart, which is also where each room's name is painted. */
 export const CORRIDOR = 2.3;
-/** How far in front of a seat its desk stands. */
+/** How far in front of the front desk's seat its counter stands. */
 export const DESK_AHEAD = 0.78;
-/** A room has one desk, wide enough for two screens. */
-export const DESK_WIDTH = 1.6;
-const DESK_HALF = { width: DESK_WIDTH / 2, depth: 0.29 };
-/** How far to the left of the seat the way round the desk is. */
-const AISLE = DESK_WIDTH / 2 + 0.5;
-const MIN_ROOM_WIDTH = 5.2;
 /** How far in front of the front row its walkway runs. */
 const FRONT_LANE = 1.0;
 const DOOR_WIDTH = 0.9;
@@ -121,10 +135,9 @@ const LOBBY_WIDTH = 3.2;
  * as wide as its team needs, and narrower rows are stretched to line up with the widest, so
  * a different company gives a different office.
  *
- * A room has one desk, and it is the lead's. Teammates work standing, each by a piece of the
- * room's furniture, and the checker stands apart at the front on the right, turned towards
- * the others. Who is lead and who is checker comes from the order of the team's members, as
- * it does in the engine.
+ * What is in a room, and where its members stand, comes from the scene for its kind of team
+ * (scenes.ts). Who is lead and who is checker comes from the order of the team's members,
+ * as it does in the engine.
  */
 export function layoutOffice(company: Company): Floor {
   const teams = workingTeams(company);
@@ -136,8 +149,8 @@ export function layoutOffice(company: Company): Floor {
   // A team's colour goes by its place in the company file, as it does on the rest of the site.
   const colourOf = (team: Team) => company.teams.indexOf(team);
 
-  // Five people fit in the smallest room. A bigger team gets a wider one.
-  const widthFor = (team: Team) => MIN_ROOM_WIDTH + Math.max(0, team.members.length - 5) * 0.9;
+  // Five people fit in a scene. A bigger team gets a wider room, and the rest stand in the extra.
+  const widthFor = (team: Team) => SCENE.width + Math.max(0, team.members.length - 5) * 0.9;
   const rowWidth = (row: Team[]) => row.reduce((sum, team) => sum + widthFor(team), 0) + GAP * (row.length - 1);
   const floorWidth = Math.max(...rows.map(rowWidth));
   const depth = rows.length * ROOM_DEPTH + (rows.length - 1) * CORRIDOR;
@@ -155,17 +168,45 @@ export function layoutOffice(company: Company): Floor {
       const width = widthFor(team) + stretch;
       const cx = x + width / 2;
       const back = z - ROOM_DEPTH / 2;
+      const scene = sceneFor(team.kind);
+      // A scene is drawn from the room's back left corner.
+      const at = (u: number, v: number): Point => ({ x: x + u, z: back + v });
+      const place = (spot: Spot): Point & { facing: number; way: Point[] } => ({ ...at(spot.u, spot.v), facing: spot.facing, way: (spot.way ?? []).map(([u, v]) => at(u, v)) });
+
       // Whoever comes in at the front stops on the threshold, clear of the rug where the team gathers.
-      const front: Stop = { lane: rowIndex, outside: { x: cx - 1.2, z: lanes[rowIndex] ?? 0 }, inside: { x: cx - 1.2, z: z + ROOM_DEPTH / 2 - 0.1 }, facing: Math.PI };
-      // The doorway is at the left end of the back wall, clear of the furniture and the pinboard.
+      const front: Stop = { lane: rowIndex, outside: { x: x + scene.frontStop, z: lanes[rowIndex] ?? 0 }, inside: at(scene.frontStop, ROOM_DEPTH - 0.1), facing: Math.PI };
+      // The doorway is at the left end of the back wall, which every scene keeps clear.
       const doorX = x + 0.1 + DOOR_WIDTH / 2;
       const door: Stop = { lane: rowIndex - 1, outside: { x: doorX, z: lanes[rowIndex - 1] ?? 0 }, inside: { x: doorX, z: back + 0.5 }, facing: 0.6 };
-      const desks = desksFor(team, cx, z, width);
-      const slots: Slots = {
-        back: { x0: cx - 1.35, x1: cx + 0.15, z0: back + 0.06, z1: back + 0.7 },
-        corner: { x0: x + width - 1.0, x1: x + width - 0.08, z0: back + 0.08, z1: back + 0.7 },
-        edge: { x0: x + width - 0.55, x1: x + width - 0.05, z0: z - 1.2, z1: z + 0.2 },
-      };
+
+      const { lead, checker, teammates } = rolesOf(team);
+      const desks: Desk[] = [{ member: lead.name, role: 'lead', ...place(scene.lead) }];
+      teammates.forEach((member, index) => {
+        // A scene has places for three teammates. Any more stand in a row in the extra width.
+        const spot = scene.teammates[index] ?? { u: SCENE.width + 0.45 + (index - 3) * 0.9, v: 2.3, facing: -0.4 };
+        desks.push({ member: member.name, role: positionOf(team, member), ...place(spot) });
+      });
+      if (checker) desks.push({ member: checker.name, role: 'checker', ...place(scene.checker) });
+
+      const furniture: Furniture[] = scene.pieces.map((piece) => {
+        const [u0, u1, v0, v1] = piece.at;
+        return { what: piece.what, rect: { x0: x + u0, x1: x + u1, z0: back + v0, z1: back + v1 }, turn: piece.turn ?? 0, lit: piece.lit ?? false };
+      });
+      const obstacles = scene.pieces.map((piece, index): Rect | Round => {
+        const rect = furniture[index]?.rect ?? { x0: 0, x1: 0, z0: 0, z1: 0 };
+        return piece.round ? { x: (rect.x0 + rect.x1) / 2, z: (rect.z0 + rect.z1) / 2, r: Math.min(rect.x1 - rect.x0, rect.z1 - rect.z0) / 2 } : rect;
+      });
+
+      const ring = at(scene.ring.u, scene.ring.v);
+      // A big team needs a rounder ring to stand shoulder to shoulder.
+      const big = desks.length > 4;
+      const across = big ? Math.max(scene.ring.across, 0.9) : scene.ring.across;
+      const deep = big ? Math.max(scene.ring.deep, 0.75) : scene.ring.deep;
+      const gather = desks.map((_, index) => {
+        const angle = (index / desks.length) * Math.PI * 2 + Math.PI / 2;
+        return { x: ring.x + Math.cos(angle) * across, z: ring.z + Math.sin(angle) * deep };
+      });
+      const [s0, s1, t0, t1] = scene.stroll;
       rooms.push({
         team,
         x: cx,
@@ -177,8 +218,16 @@ export function layoutOffice(company: Company): Floor {
         row: rowIndex,
         stops: rowIndex > 0 ? [door, front] : [front],
         ...(rowIndex > 0 ? { backDoor: { x: doorX, width: DOOR_WIDTH } } : {}),
-        slots,
-        obstacles: [...desks.filter((desk) => desk.seated).map(deskOf), slots.back, slots.corner, slots.edge],
+        obstacles,
+        scene: {
+          furniture,
+          rug: { ...at(scene.rug.u, scene.rug.v), r: scene.rug.r },
+          gather,
+          visit: { member: checker?.name ?? '', role: 'checker', ...place(scene.visit) },
+          stroll: { x0: x + s0, x1: x + s1, z0: back + t0, z1: back + t1 },
+          board: x + scene.board,
+          lamp: at(scene.lamp[0], scene.lamp[1]),
+        },
       });
       x += width + GAP;
     }
@@ -206,87 +255,17 @@ export function layoutOffice(company: Company): Floor {
 function receptionFor(team: Team, colour: number, lane: number, lobby: Rect, z: number, walkway: number): Room {
   const seat = { x: lobby.x0 + 1.05, z };
   const stop: Stop = { lane, outside: { x: seat.x + 1.9, z: walkway }, inside: { x: seat.x, z: z + 2.3 }, facing: Math.PI / 2 };
-  const desks: Desk[] = team.members.slice(0, 1).map((member) => ({ member: member.name, role: 'lead', seated: true, ...seat, facing: Math.PI / 2 }));
+  const desks: Desk[] = team.members.slice(0, 1).map((member) => ({ member: member.name, role: 'lead', ...seat, facing: Math.PI / 2, way: [] }));
   const counter: Rect = { x0: seat.x + DESK_AHEAD - 0.3, x1: seat.x + DESK_AHEAD + 0.3, z0: z - 0.81, z1: z + 0.81 };
   const middle = (lobby.x0 + lobby.x1) / 2;
   const cubbies: Rect = { x0: middle - 1, x1: middle + 1, z0: lobby.z0, z1: lobby.z0 + 0.42 };
   return { team, x: (lobby.x0 + lobby.x1) / 2, z: z + 0.3, width: lobby.x1 - lobby.x0, depth: 4.4, desks, colour, row: lane, stops: [stop], obstacles: [counter, cubbies] };
 }
 
-function desksFor(team: Team, cx: number, cz: number, width: number): Desk[] {
-  const { lead, checker, teammates } = rolesOf(team);
-  const back = cz - ROOM_DEPTH / 2;
-  const left = cx - width / 2;
-  const right = cx + width / 2;
-
-  // The lead is behind the desk, at the back and to the right of the middle.
-  const desks: Desk[] = [{ member: lead.name, role: 'lead', seated: true, x: cx + 0.9, z: back + 1.15, facing: 0 }];
-
-  // Teammates stand where the work is: by the big piece on the back wall, in front of the
-  // desk on the right, and by the left wall. A team with more than three of them lines the
-  // rest up along the left wall, which a wider room has space for.
-  const places: (Point & { facing: number })[] = [
-    { x: cx - 1.3, z: back + 1.3, facing: 0.2 },
-    { x: right - 1.15, z: back + 2.75, facing: -0.4 },
-    { x: left + 0.75, z: back + 2.6, facing: 0.5 },
-  ];
-  teammates.forEach((member, index) => {
-    const place = places[index] ?? { x: left + 0.75, z: back + 2.6 + (index - 2) * 1.0, facing: 0.5 };
-    desks.push({ member: member.name, role: positionOf(team, member), seated: false, ...place });
-  });
-
-  if (checker) desks.push({ member: checker.name, role: 'checker', seated: false, x: right - 1.0, z: cz + 1.4, facing: -0.5 });
-  return desks;
-}
-
-/** The floor a seat's desk stands on. */
-function deskOf(seat: Desk): Rect {
-  return { x0: seat.x - DESK_HALF.width, x1: seat.x + DESK_HALF.width, z0: seat.z + DESK_AHEAD - DESK_HALF.depth, z1: seat.z + DESK_AHEAD + DESK_HALF.depth };
-}
-
-/** The middle of the rug, where a team gathers. */
-export function rugOf(room: Room): Point {
-  return { x: room.x - 0.2, z: room.z + 1.05 };
-}
-
-/**
- * The way from the open floor to the seat behind the desk: up past the left end of the desk,
- * then sideways. Walked in reverse to leave.
- */
-export function wayToSeat(seat: Desk): Point[] {
-  const aisle = seat.x - AISLE;
-  return [
-    { x: aisle, z: seat.z + DESK_AHEAD + DESK_HALF.depth + FIGURE_RADIUS + 0.05 },
-    { x: aisle, z: seat.z },
-  ];
-}
-
-/** Where each member stands when the team gathers: in a ring on the rug, in the order of the room's desks. */
-export function huddleSpots(room: Room): Point[] {
-  const rug = rugOf(room);
-  const count = room.desks.length;
-  // A big team needs a rounder ring to stand shoulder to shoulder.
-  const deep = count > 4 ? 0.75 : 0.65;
-  return room.desks.map((_, index) => {
-    const angle = (index / count) * Math.PI * 2 + Math.PI / 2;
-    return { x: rug.x + Math.cos(angle) * 0.9, z: rug.z + Math.sin(angle) * deep };
-  });
-}
-
-/** Where the checker stands to go over the draft with the lead: beside the lead's seat, on the left. */
-export function visitSpot(room: Room): Point | undefined {
-  const lead = room.desks.find((desk) => desk.role === 'lead');
-  return lead ? { x: lead.x - 1.05, z: lead.z + 0.1 } : undefined;
-}
-
-/** The open middle of a room, where someone with nothing to do may wander. */
-export function strollArea(room: Room): Rect {
-  return { x0: room.x - 0.95, x1: room.x + 0.55, z0: room.z + 0.4, z1: room.z + 1.0 };
-}
-
-/** How far a point is from a patch of floor. Zero when it is on it. */
-export function clearance(point: Point, rect: Rect): number {
-  const dx = Math.max(rect.x0 - point.x, 0, point.x - rect.x1);
-  const dz = Math.max(rect.z0 - point.z, 0, point.z - rect.z1);
+/** How far a point is from a patch of floor, square or round. Zero when it is on it. */
+export function clearance(point: Point, patch: Rect | Round): number {
+  if ('r' in patch) return Math.max(0, Math.hypot(point.x - patch.x, point.z - patch.z) - patch.r);
+  const dx = Math.max(patch.x0 - point.x, 0, point.x - patch.x1);
+  const dz = Math.max(patch.z0 - point.z, 0, point.z - patch.z1);
   return Math.hypot(dx, dz);
 }
