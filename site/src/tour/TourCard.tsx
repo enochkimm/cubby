@@ -23,11 +23,11 @@ interface Props {
 export function TourCard({ stop, colour, number, total, onBack, onNext, onSkip, children }: Props) {
   const last = number === total;
   return (
-    <section className="intro tour guide" aria-label="Tour" style={colour ? { borderTopColor: colour } : undefined}>
+    <section className="intro tour guide" data-tab="Tour" aria-label="Tour" style={colour ? { borderTopColor: colour } : undefined}>
       {/* Read out at each stop, since the camera move that goes with it cannot be seen by everyone. */}
       <div aria-live="polite">
         <p className="count">
-          Tour, {number} of {total}
+          Stop {number} of {total}
         </p>
         <h1>{stop.title}</h1>
         <p className="lede">{stop.text}</p>

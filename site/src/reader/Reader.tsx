@@ -65,16 +65,33 @@ export function Reader({ work, all, nameOf, colourOf, imageFor, onPick, onClose 
         )}
         <article ref={page} style={{ borderColor: colourOf(work.team) }}>
           <header>
-            <p className="by">
-              {nameOf(work.team)}
-              {meta['lead'] && <> · written by {meta['lead']}</>}
-              {meta['checked_by'] && <> · checked by {meta['checked_by']}</>}
-              {work.status === 'blocked' && <> · blocked by a house rule</>}
-            </p>
             <h1 id="reader-title">{meta['title'] ?? work.title}</h1>
             <form method="dialog">
               <button type="submit">Close</button>
             </form>
+            {/* Headed like a memo: who it is from, who wrote it and who checked it. */}
+            <dl className="memo">
+              <dt>From</dt>
+              <dd>{nameOf(work.team)}</dd>
+              {meta['lead'] && (
+                <>
+                  <dt>Written by</dt>
+                  <dd>{meta['lead']}</dd>
+                </>
+              )}
+              {meta['checked_by'] && (
+                <>
+                  <dt>Checked by</dt>
+                  <dd>{meta['checked_by']}</dd>
+                </>
+              )}
+              {work.status === 'blocked' && (
+                <>
+                  <dt>Status</dt>
+                  <dd>Blocked by a house rule</dd>
+                </>
+              )}
+            </dl>
           </header>
           {renderMarkdown(text, imageFor)}
           {next && (

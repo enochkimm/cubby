@@ -200,7 +200,18 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
   return (
     <div className="app">
       <header className="bar">
-        <strong className="brand">cubby</strong>
+        <strong className="brand">
+          {/* The wall of cubbies in small: a square for each of the first six teams that do the work. */}
+          <span className="mark" aria-hidden="true">
+            {company.teams
+              .filter((t) => t.kind !== 'front-desk')
+              .slice(0, 6)
+              .map((t) => (
+                <i key={t.id} style={{ background: colourOf(t.id) }} />
+              ))}
+          </span>
+          cubby
+        </strong>
         <span className="company">{company.name}</span>
         <nav className="links" aria-label="About">
           <button type="button" onClick={startTour} disabled={tour !== null || replay.playing || live.running}>
@@ -227,8 +238,7 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
             <Requests runs={runs} onPick={playRequest} />
           </TourCard>
         ) : welcome && choosing ? (
-          <section className="intro tour" aria-label="Pick a request">
-            <p className="count">Test run</p>
+          <section className="intro tour" data-tab="Test run" aria-label="Pick a request">
             <h1>Pick a request to watch</h1>
             <Requests runs={runs} onPick={playRequest} />
             <button type="button" className="quiet-link" onClick={() => setChoosing(false)}>
@@ -236,7 +246,7 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
             </button>
           </section>
         ) : welcome ? (
-          <section className="intro" aria-label="Welcome">
+          <section className="intro" data-tab="Start here" aria-label="Welcome">
             <h1>Welcome to cubby</h1>
             <p className="lede">An agency run by AI agents. Every figure in this office is one.</p>
             <div className="actions">
@@ -307,7 +317,7 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
             </aside>
           )
         ) : (
-          <aside className="panel" tabIndex={0} aria-label={selected ? `${selected.name} team` : 'This run'}>
+          <aside className="panel" data-tab={selected ? 'Team' : 'The job'} tabIndex={0} aria-label={selected ? `${selected.name} team` : 'This run'}>
             {selected ? (
               <TeamPage team={selected} state={state} directory={directory} onOpen={open} />
             ) : (

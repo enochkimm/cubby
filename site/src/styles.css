@@ -1,12 +1,18 @@
 /* Team colours and the colours of the 3D scene live in theme.ts. */
 :root {
-  --paper: #f3efe6;
-  --card: rgb(253 251 246 / 88%);
-  --ink: #232733;
-  --quiet: #676b77;
-  --line: #ddd5c5;
-  --rule: #a2620f;
-  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  /* The desk the model office stands on: cool and pale, so the warm model stands out. */
+  --paper: #e6eaee;
+  --card: rgb(255 255 255 / 93%);
+  --ink: #1c2233;
+  --quiet: #566072;
+  --line: #cad2da;
+  /* The colour of a folder tab, used for the tab on each card and for the step a job is on. */
+  --manila: #ecdfbd;
+  --rule: #9a4a12;
+  /* A slab for headings, like the label on a filing drawer, and a plain grotesque for the rest. */
+  --serif: 'Zilla Slab', Rockwell, Georgia, serif;
+  --sans: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --lift: 0 1px 0 rgb(28 34 51 / 5%), 0 12px 32px rgb(28 34 51 / 10%);
   color-scheme: light;
 }
 
@@ -18,7 +24,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font: 15px/1.5 var(--sans);
 }
 
 .loading {
@@ -28,7 +34,7 @@ body {
 
 button {
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 7px;
   background: #fff;
   color: var(--ink);
   font: inherit;
@@ -59,8 +65,10 @@ button:focus-visible {
 }
 
 .brand {
-  font: 600 1.35rem/1 var(--serif);
-  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font: 700 1.45rem/1 var(--serif);
 }
 
 .company {
@@ -77,7 +85,7 @@ button:focus-visible {
   position: relative;
   min-height: 0;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 38%, #fbf8f1 0%, var(--paper) 62%);
+  background: radial-gradient(ellipse at 50% 40%, #f4f6f8 0%, var(--paper) 65%);
 }
 
 .office,
@@ -99,20 +107,20 @@ button:focus-visible {
 /* Like the panel, the intro is a card, so its text stays readable when the office is behind it. */
 .intro {
   position: absolute;
-  top: 1.2rem;
+  top: 2.4rem;
   left: 1.2rem;
   width: min(21rem, 30%);
   padding: 1rem 1.2rem 1.1rem;
+  box-shadow: var(--lift);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 8px;
   background: var(--card);
   backdrop-filter: blur(6px);
 }
 
 .intro h1 {
   margin: 0 0 0.7rem;
-  font: 500 1.7rem/1.15 var(--serif);
-  letter-spacing: -0.01em;
+  font: 600 1.75rem/1.15 var(--serif);
 }
 
 .request,
@@ -133,7 +141,7 @@ button:focus-visible {
   width: 15rem;
   height: 0.45rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 7px;
   background: #fff;
   overflow: hidden;
 }
@@ -174,7 +182,7 @@ button:focus-visible {
 .view-buttons {
   display: inline-flex;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 7px;
   background: #fff;
 }
 
@@ -210,9 +218,10 @@ button:focus-visible {
   font-size: 0.92rem;
   padding: 1rem 1.1rem;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 8px;
   background: var(--card);
   backdrop-filter: blur(6px);
+  box-shadow: var(--lift);
   overflow-y: auto;
 }
 
@@ -232,8 +241,6 @@ button:focus-visible {
   color: var(--quiet);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
 }
 
 .panel h3:not(:first-child),
@@ -372,8 +379,6 @@ button:focus-visible {
   color: var(--quiet);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
 }
 
 .runs select {
@@ -405,8 +410,6 @@ button:focus-visible {
   color: var(--quiet);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
 }
 
 .run h1 {
@@ -586,7 +589,7 @@ button:focus-visible {
   width: min(25rem, 34%);
   padding: 1.2rem 1.4rem 1.2rem;
   border-top: 5px solid var(--ink);
-  background: #fffdf9;
+  background: #fff;
   box-shadow: 0 18px 50px rgb(35 39 51 / 16%);
 }
 
@@ -624,7 +627,7 @@ button:focus-visible {
   width: 14.5rem;
   padding: 0.8rem 0.9rem;
   border-color: transparent;
-  background: rgb(253 251 246 / 72%);
+  background: rgb(255 255 255 / 80%);
   font-size: 0.85rem;
 }
 
@@ -647,8 +650,6 @@ button:focus-visible {
   color: var(--quiet);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
 }
 
 .tour .lede {
@@ -694,7 +695,7 @@ button:focus-visible {
   padding: 0.3rem 0.7rem;
   white-space: nowrap;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 7px;
   background: none;
   color: var(--ink);
   text-decoration: underline;
@@ -742,7 +743,7 @@ a:focus-visible,
   border: 1px solid var(--line);
   border-radius: 50%;
   color: var(--quiet);
-  font: 600 0.85rem/1 system-ui, sans-serif;
+  font: 600 0.85rem/1 var(--sans);
 }
 
 .how .steps h2 {
@@ -760,8 +761,8 @@ a:focus-visible,
   max-height: calc(100dvh - 3rem);
   padding: 0;
   border: 0;
-  border-radius: 14px;
-  background: #fffdf9;
+  border-radius: 8px;
+  background: #fff;
   color: var(--ink);
   box-shadow: 0 24px 80px rgb(35 39 51 / 28%);
   overflow: hidden;
@@ -780,7 +781,7 @@ a:focus-visible,
   flex: 0 0 15.5rem;
   padding: 1.6rem 0.8rem 1.2rem;
   border-right: 1px solid var(--line);
-  background: #f8f4ec;
+  background: #f1f4f6;
   overflow-y: auto;
 }
 
@@ -789,8 +790,6 @@ a:focus-visible,
   color: var(--quiet);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
 }
 
 .sheets nav ol {
@@ -815,7 +814,7 @@ a:focus-visible,
 }
 
 .sheets nav button:hover {
-  background: #efe9dc;
+  background: #e4e9ee;
 }
 
 .sheets nav button[aria-current='page'] {
@@ -848,7 +847,7 @@ a:focus-visible,
   min-width: 0;
   padding: 2rem 2.4rem 2.4rem;
   border-top: 6px solid var(--line);
-  font: 1.02rem/1.65 var(--serif);
+  font: 1rem/1.65 var(--sans);
   overflow-y: auto;
 }
 
@@ -861,7 +860,7 @@ a:focus-visible,
 
 .reader .onward button {
   padding: 0.5rem 1rem;
-  font: 0.9rem system-ui, sans-serif;
+  font: 0.9rem var(--sans);
 }
 
 /* On a narrow screen the list runs across the top and the page fills the rest. */
@@ -916,13 +915,13 @@ a:focus-visible,
 
 .reader header button {
   padding: 0.35rem 0.85rem;
-  font: 0.85rem system-ui, sans-serif;
+  font: 0.85rem var(--sans);
 }
 
 .reader .by {
   margin: 0 0 0.3rem;
   color: var(--quiet);
-  font: 0.82rem system-ui, sans-serif;
+  font: 0.82rem var(--sans);
 }
 
 .reader h1 {
@@ -967,7 +966,7 @@ a:focus-visible,
   padding: 0.5rem 0.9rem;
   border-left: 3px solid var(--line);
   color: var(--quiet);
-  font: 0.88rem/1.5 system-ui, sans-serif;
+  font: 0.88rem/1.5 var(--sans);
 }
 
 .reader a {
@@ -983,7 +982,7 @@ a:focus-visible,
 .reader pre {
   padding: 0.8rem;
   border-radius: 8px;
-  background: #f4f1ea;
+  background: #f1f4f6;
   overflow-x: auto;
 }
 
@@ -1011,7 +1010,7 @@ a:focus-visible,
   max-width: calc(100% - 2rem);
   padding: 0.3rem;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 7px;
   background: #fff;
   transform: translateX(-50%);
 }
@@ -1080,6 +1079,158 @@ a:focus-visible,
 }
 
 /*
+ * The look. cubby is named for the cubbies that work is filed in, so the page borrows from
+ * what goes in them: cards with a folder tab, a routing slip for the steps of a job, and a
+ * small square for each team wherever a team is pointed at.
+ */
+
+/* The mark: the wall of cubbies, one square for each of the first six teams. */
+.mark {
+  display: grid;
+  grid-template-columns: repeat(3, 0.42rem);
+  gap: 2px;
+}
+
+.mark i {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 1px;
+}
+
+.bar {
+  background: rgb(255 255 255 / 70%);
+}
+
+/* A folder tab on each of the two cards that float over the office, saying which it is. */
+.intro[data-tab]::before,
+.panel[data-tab]::before {
+  content: attr(data-tab);
+  position: absolute;
+  bottom: 100%;
+  left: 0.9rem;
+  padding: 0.18rem 0.75rem 0.12rem;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: var(--manila);
+  font: 600 0.76rem/1.4 var(--sans);
+}
+
+/* The panel scrolls, which would cut its tab off, so its tab sits inside the top edge. */
+.panel[data-tab]::before {
+  position: static;
+  display: inline-block;
+  margin: -1rem 0 0.8rem -0.2rem;
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0 0 6px 6px;
+}
+
+button {
+  transition: border-color 0.12s;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.primary:hover:not(:disabled) {
+  background: #2c3550;
+}
+
+/* The steps of a job, as a routing slip: a ruled line for each stop and a box that is ticked when it is done. */
+.flow {
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+.flow > li {
+  padding: 0.32rem 0.45rem;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.flow > li.now {
+  background: #f7f1de;
+  box-shadow: none;
+}
+
+.flow i {
+  position: relative;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 2px;
+}
+
+.flow > li.done i::after {
+  content: '';
+  position: absolute;
+  left: 0.19rem;
+  top: 0.02rem;
+  width: 0.22rem;
+  height: 0.42rem;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(40deg);
+}
+
+/* Wherever a team is pointed at, it is a small square in its colour, like its cubby. */
+.rooms i,
+.sheets nav i,
+.costs i {
+  border-radius: 2px;
+}
+
+.rooms {
+  box-shadow: var(--lift);
+}
+
+/* Saved work is a card with its team's colour down the edge. */
+.cards button {
+  border-left-width: 4px;
+  border-radius: 4px;
+}
+
+.panel h2.label,
+.panel h3 {
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+
+.kind,
+.tour .count,
+.sheets nav p {
+  font-size: 0.82rem;
+}
+
+/* A piece of work is headed like a memo: who it is from, who wrote it, who checked it. */
+.reader h1,
+.reader h2,
+.reader h3,
+.reader h4 {
+  font-family: var(--serif);
+}
+
+.memo {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.1rem 0.9rem;
+  margin: 0.9rem 0 0;
+  padding: 0.7rem 0;
+  border-block: 1px solid var(--line);
+  font-size: 0.88rem;
+}
+
+.memo dt {
+  color: var(--quiet);
+}
+
+.memo dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/*
  * Phones and narrow windows: the office takes the top of the screen and the rest reads as a
  * page below it, instead of floating over a canvas too small to share.
  */
@@ -1124,6 +1275,15 @@ a:focus-visible,
     border: 0;
     background: none;
     backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .intro[data-tab]::before {
+    position: static;
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line);
+    border-radius: 6px;
   }
 
   /* The tour's card and the panel beside it take the width of the page like everything else. */
@@ -1253,7 +1413,7 @@ button:disabled {
   display: grid;
   gap: 0.6rem;
   padding: 1.8rem 2rem 1.6rem;
-  font: 0.95rem/1.5 system-ui, sans-serif;
+  font: 0.95rem/1.5 var(--sans);
 }
 
 .own-key h1 {

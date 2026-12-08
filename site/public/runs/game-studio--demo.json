@@ -300,8 +300,8 @@
     "team": "research",
     "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "status": "done",
-    "title": "What players want from a short cosy puzzle game",
-    "file": "work/research/2026-01-05-what-players-want-from-a-short-cosy-puzzle-game.md",
+    "title": "Is there an audience for a short, cosy sorting game?",
+    "file": "work/research/2026-01-05-is-there-an-audience-for-a-short-cosy-sorting-game.md",
     "violations": [],
     "approvals": [],
     "images": []
@@ -365,7 +365,7 @@
    "title": "Summary: is the mail-sorting game worth making?",
    "file": "work/front-desk/2026-01-05-summary-is-the-mail-sorting-game-worth-making.md"
   },
-  "usd": 0.004671599999999999,
+  "usd": 0.0057263,
   "startedAt": "2026-01-05T12:00:02.000Z",
   "finishedAt": "2026-01-05T12:07:34.000Z"
  },
@@ -436,15 +436,15 @@
    "type": "cost",
    "team": "research",
    "member": "Mara",
-   "usd": 0.0000618,
-   "totalUsd": 0.0000618,
+   "usd": 0.00006630000000000001,
+   "totalUsd": 0.00006630000000000001,
    "at": "2026-01-05T12:00:16.000Z"
   },
   {
    "type": "spoke",
    "member": "Mara",
    "phase": "plan",
-   "text": "Kofi: Find out how players and writers describe cosy games and short puzzle games, and what they say they want from them.",
+   "text": "Kofi: Find games like this one that have already shipped, how they sold, how crowded the shelf is now, and what players and critics say about games this short.",
    "step": 1,
    "team": "research",
    "at": "2026-01-05T12:00:18.000Z"
@@ -454,7 +454,7 @@
    "assignments": [
     {
      "member": "Kofi",
-     "task": "Find out how players and writers describe cosy games and short puzzle games, and what they say they want from them."
+     "task": "Find games like this one that have already shipped, how they sold, how crowded the shelf is now, and what players and critics say about games this short."
     }
    ],
    "step": 1,
@@ -473,15 +473,15 @@
    "type": "cost",
    "team": "research",
    "member": "Kofi",
-   "usd": 0.0001204,
-   "totalUsd": 0.00018219999999999998,
+   "usd": 0.0002284,
+   "totalUsd": 0.0002947,
    "at": "2026-01-05T12:00:28.000Z"
   },
   {
    "type": "spoke",
    "member": "Kofi",
    "phase": "part",
-   "text": "What people say they come for is the tone. Cosy games are described as emphasising non-violence and relaxation, often with open-ended goals that leave room for self-expression (https://en.wikipedia.org/wiki/Cozy_game).\n\nThe examples people name are small. A Short Hike comes up often: one park, explored at your own pace (https://en.wikipedia.org/wiki/A_Short_Hike).\n\nPuzzle games are described as testing logic, pattern recognition and working out a sequence (https://en.wikipedia.org/wiki/Puzzle_video_game).\n\nI did not find anything on how long people want one sitting to last.",
+   "text": "Two close relatives, both tidy-things-away puzzle games from independent studios, each reached about a million copies.\n\n- Unpacking sold 100,000 copies in its first ten days (https://gamedeveloper.com/business/-i-unpacking-i-topped-100k-sales-in-10-days) and more than a million within a year (https://www.vgchartz.com/article/455363/unpacking-sales-top-1-million-units/).\n- A Little to the Left reached 999,999 copies by its first anniversary, according to its publisher (https://www.gonintendo.com/contents/28825-a-little-to-the-left-breaks-1-million-units-sold).\n\nThe shelf is filling fast. Games released on Steam with the Cozy tag: 97 in 2022, 156 in 2023, 382 in 2024, 632 in 2025, and 1,041 by late September 2026. The same count says about one cozy game in nine reaches 1,000 reviews (https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report). A second count gives similar numbers (https://www.pcgamer.com/games/life-sim/are-we-in-the-cozy-gaming-gold-rush-era-cozy-has-grown-over-250-percent-on-steam-and-200-percent-in-my-inbox-since-2024/).\n\nOn length: A Short Hike is short enough that reviewers remarked on it. It was widely praised and won the top prize at the 2020 Independent Games Festival, and some reviewers still marked it down for its length (https://en.wikipedia.org/wiki/A_Short_Hike).\n\nI found no figures for a mail or post office game, and nothing on how long people want one sitting to last.",
    "step": 1,
    "team": "research",
    "at": "2026-01-05T12:00:30.000Z"
@@ -498,15 +498,15 @@
    "type": "cost",
    "team": "research",
    "member": "Mara",
-   "usd": 0.0001376,
-   "totalUsd": 0.00031979999999999997,
+   "usd": 0.0001799,
+   "totalUsd": 0.00047460000000000004,
    "at": "2026-01-05T12:00:38.000Z"
   },
   {
    "type": "spoke",
    "member": "Mara",
    "phase": "draft",
-   "text": "# What players want from a short cosy puzzle game\n\n**How sure we are.** Fairly sure about the tone, from how the genre is defined. Not sure about session length: nothing found.\n\n## Findings\n\n- The genre is defined by non-violence and relaxation, not by difficulty (https://en.wikipedia.org/wiki/Cozy_game).\n- The examples people name are small and complete: one place, explored at the player's own pace.\n- Puzzles fit when they are short and carry no penalty for failing.\n\n## Not known\n\nHow long our own players want a sitting to last. That needs a playtest.",
+   "text": "# Is there an audience for a short, cosy sorting game?\n\n**Short answer.** Yes, there is a proven audience for this kind of game. The risk is being noticed, not whether anyone wants it.\n\n## What we found\n\n- Two games built on the same pleasure, putting things where they belong, each sold about a million copies. Unpacking did it in a year (https://www.vgchartz.com/article/455363/unpacking-sales-top-1-million-units/).\n- The shelf is crowded and getting more so. Cozy releases on Steam have grown every year since 2022.\n- Short is not a problem by itself. A Short Hike is very short and won the biggest prize in independent games.\n\n## What we do not know\n\nHow long our own players want a sitting to last. That needs a playtest.",
    "step": 1,
    "team": "research",
    "at": "2026-01-05T12:00:40.000Z"
@@ -536,15 +536,15 @@
    "type": "cost",
    "team": "research",
    "member": "Quill",
-   "usd": 0.0000882,
-   "totalUsd": 0.00040799999999999994,
+   "usd": 0.00011740000000000001,
+   "totalUsd": 0.0005920000000000001,
    "at": "2026-01-05T12:00:50.000Z"
   },
   {
    "type": "spoke",
    "member": "Quill",
    "phase": "review",
-   "text": "VERDICT: revise\n1. Says who? The second and third findings have no source. Link the example game and the definition of the puzzle genre.\n2. \"Puzzles fit when they are short\" is our inference. Mark it as a hypothesis.",
+   "text": "VERDICT: revise\n1. Says who? Only the first finding has a source. The crowding and the prize each need a link, and the crowding needs its numbers.\n2. \"About a million\" hides that the second game's figure comes from its own publisher. Say so.\n3. Two hits are not a market. Say what the base rate is for a game with this tag, or say we could not find it.\n4. Keep what we found apart from what we think it means for us.",
    "step": 1,
    "team": "research",
    "at": "2026-01-05T12:00:52.000Z"
@@ -553,7 +553,7 @@
    "type": "reviewed",
    "member": "Quill",
    "verdict": "revise",
-   "notes": "1. Says who? The second and third findings have no source. Link the example game and the definition of the puzzle genre.\n2. \"Puzzles fit when they are short\" is our inference. Mark it as a hypothesis.",
+   "notes": "1. Says who? Only the first finding has a source. The crowding and the prize each need a link, and the crowding needs its numbers.\n2. \"About a million\" hides that the second game's figure comes from its own publisher. Say so.\n3. Two hits are not a market. Say what the base rate is for a game with this tag, or say we could not find it.\n4. Keep what we found apart from what we think it means for us.",
    "step": 1,
    "team": "research",
    "at": "2026-01-05T12:00:54.000Z"
@@ -570,15 +570,15 @@
    "type": "cost",
    "team": "research",
    "member": "Mara",
-   "usd": 0.0001974,
-   "totalUsd": 0.0006054,
+   "usd": 0.0004846,
+   "totalUsd": 0.0010766,
    "at": "2026-01-05T12:01:02.000Z"
   },
   {
    "type": "spoke",
    "member": "Mara",
    "phase": "revise",
-   "text": "# What players want from a short cosy puzzle game\n\n**How sure we are.** Fairly sure about the tone, which comes from how the genre is defined. The points about puzzles are our own inferences. Session length is not known.\n\n## Findings\n\n- The genre is defined by non-violence and relaxation, often with open-ended goals. Evidence: a reference definition. https://en.wikipedia.org/wiki/Cozy_game\n- A commonly named example, A Short Hike, is one small park explored at the player's own pace. Evidence: one example, not a survey. https://en.wikipedia.org/wiki/A_Short_Hike\n- Puzzle games test logic, pattern recognition and working out a sequence. Evidence: a reference definition. https://en.wikipedia.org/wiki/Puzzle_video_game\n\n## Hypotheses, not findings\n\n1. Puzzles of a few minutes each let a sitting end anywhere.\n2. No timers and no fail states keep the tone.\n3. A visible end makes finishing feel achievable.\n\n## Not known\n\nHow long our own players want a sitting to last. Nothing was found. It needs a playtest.",
+   "text": "# Is there an audience for a short, cosy sorting game?\n\n**Short answer.** Yes. People have bought this kind of game in large numbers, twice. The risk is being noticed on a shelf that has grown tenfold in four years, and most games on it stay small.\n\n**How sure we are.** Sure about the two sales figures and the release counts, which are published. Less sure what they mean for us: two hits are examples, not a forecast. We found nothing about a mail or post office game.\n\n## What we found\n\n1. **The pleasure sells.** Unpacking, a game about putting belongings away, sold 100,000 copies in ten days and over a million within a year. Evidence: the developer's own announcements, reported by trade press: [Game Developer, December 2021](https://gamedeveloper.com/business/-i-unpacking-i-topped-100k-sales-in-10-days) and [VGChartz, November 2022](https://www.vgchartz.com/article/455363/unpacking-sales-top-1-million-units/)\n2. **It was not a one-off.** A Little to the Left, a tidying puzzle game from the independent studio Max Inferno, reached 999,999 copies by its first anniversary. Evidence: the publisher's press release, so treat it as their claim: [the publisher's release, carried by GoNintendo](https://www.gonintendo.com/contents/28825-a-little-to-the-left-breaks-1-million-units-sold)\n3. **The shelf is crowded.** Games released on Steam with the Cozy tag: 97 in 2022, 156 in 2023, 382 in 2024, 632 in 2025, and 1,041 by 27 September 2026. Part of that is relabelling: more games now use the word. Evidence: a count of Steam's store, with a second count that broadly agrees: [Steam Page Analyzer's 2026 report on cozy games](https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report) and [PC Gamer's count](https://www.pcgamer.com/games/life-sim/are-we-in-the-cozy-gaming-gold-rush-era-cozy-has-grown-over-250-percent-on-steam-and-200-percent-in-my-inbox-since-2024/)\n4. **Most stay small.** In that count, about one cozy game in nine reached 1,000 reviews. That is the base rate to plan against, not the two hits above. Evidence: the same count, [Steam Page Analyzer's 2026 report on cozy games](https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report)\n5. **Short is accepted, with a cost.** A Short Hike is short enough that reviewers remarked on it. It was widely praised and won the top prize at the 2020 Independent Games Festival, and some reviewers still criticised its length. Evidence: one well-known example, [Wikipedia on A Short Hike](https://en.wikipedia.org/wiki/A_Short_Hike)\n\n## What we think it means\n\nThese are our reading, not findings.\n\n1. The idea does not need proving. Standing out does. A post office is a setting neither hit has used.\n2. Plan for the one-in-nine case being the good outcome, and size the game so the usual outcome does not hurt us.\n3. If the game is short, say so on the store page and price it to match. The complaints about short games are about surprise.\n\n## What we do not know\n\n- How long our players want one sitting to last. Nothing found. It needs a playtest.\n- Whether a mail-sorting theme draws people in or reads as work. Nothing found.\n- Sales for the many cozy games that did not announce a number. The published figures are the successes.",
    "step": 1,
    "team": "research",
    "at": "2026-01-05T12:01:04.000Z"
@@ -595,15 +595,15 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.0000892,
-   "totalUsd": 0.0006946,
+   "usd": 0.0001542,
+   "totalUsd": 0.0012308,
    "at": "2026-01-05T12:01:12.000Z"
   },
   {
    "type": "spoke",
    "member": "Noor",
    "phase": "grade",
-   "text": "GRADE: pass\n1. Answers the question it could answer.\n2. Sourced, and the guesses are marked as guesses.\nNext: Strategy.",
+   "text": "GRADE: pass\n1. Answers the question asked, and says what it could not answer.\n2. Every finding has a source and says how strong it is. The reading is kept apart from the findings.\nNext: Strategy.",
    "step": 1,
    "team": "front-desk",
    "at": "2026-01-05T12:01:14.000Z"
@@ -614,15 +614,15 @@
    "team": "research",
    "by": "Noor",
    "verdict": "pass",
-   "notes": "1. Answers the question it could answer.\n2. Sourced, and the guesses are marked as guesses.\nNext: Strategy.",
+   "notes": "1. Answers the question asked, and says what it could not answer.\n2. Every finding has a source and says how strong it is. The reading is kept apart from the findings.\nNext: Strategy.",
    "at": "2026-01-05T12:01:16.000Z"
   },
   {
    "type": "work-saved",
    "step": 1,
    "team": "research",
-   "title": "What players want from a short cosy puzzle game",
-   "file": "work/research/2026-01-05-what-players-want-from-a-short-cosy-puzzle-game.md",
+   "title": "Is there an audience for a short, cosy sorting game?",
+   "file": "work/research/2026-01-05-is-there-an-audience-for-a-short-cosy-sorting-game.md",
    "status": "done",
    "at": "2026-01-05T12:01:20.000Z"
   },
@@ -654,8 +654,8 @@
    "type": "cost",
    "team": "strategy",
    "member": "Bram",
-   "usd": 0.0000952,
-   "totalUsd": 0.0007898,
+   "usd": 0.0001509,
+   "totalUsd": 0.0013817,
    "at": "2026-01-05T12:01:32.000Z"
   },
   {
@@ -691,15 +691,15 @@
    "type": "cost",
    "team": "strategy",
    "member": "Anouk",
-   "usd": 0.00013160000000000003,
-   "totalUsd": 0.0009214000000000001,
+   "usd": 0.0002123,
+   "totalUsd": 0.001594,
    "at": "2026-01-05T12:01:44.000Z"
   },
   {
    "type": "spoke",
    "member": "Anouk",
    "phase": "part",
-   "text": "No sales figures were handed to us, so this is cost only.\n\nScope: twelve puzzles, one room, four of us.\n- Low: 12 weeks (1 week a puzzle, art reused across puzzles).\n- High: 20 weeks (new art per puzzle, 2 rounds of playtest fixes).\n\nSo 12 to 20 weeks, which is 48 to 80 person-weeks.\n\nIt is worth it only if we would be content with a small game. Nothing in the research says how many people would buy it.",
+   "text": "Cost first, since that is the part we control.\n\nScope: twelve puzzles, one room, four of us.\n- Low: 12 weeks (1 week a puzzle, art reused across puzzles).\n- High: 20 weeks (new art per puzzle, 2 rounds of playtest fixes).\n\nSo 12 to 20 weeks, which is 48 to 80 person-weeks.\n\nOn the other side, research gives a base rate and not a forecast: about one cozy game in nine reaches 1,000 reviews, and the two million-sellers are the exceptions. I have not turned that into a sales number, because we have no price and no wishlist count to turn it with.\n\nIt is worth it only if a small result would not hurt us.",
    "step": 2,
    "team": "strategy",
    "at": "2026-01-05T12:01:46.000Z"
@@ -716,15 +716,15 @@
    "type": "cost",
    "team": "strategy",
    "member": "Bram",
-   "usd": 0.00019319999999999998,
-   "totalUsd": 0.0011146,
+   "usd": 0.0002824,
+   "totalUsd": 0.0018763999999999999,
    "at": "2026-01-05T12:01:54.000Z"
   },
   {
    "type": "spoke",
    "member": "Bram",
    "phase": "draft",
-   "text": "# Should we make the mail-sorting game?\n\nCall: go\n\n## Why\n\n- It fits what the research says the genre is for: low pressure, small and complete.\n- It is small enough for four people: 12 to 20 weeks.\n- The idea can be tested cheaply before most of that is spent.\n\n## The plan\n\n1. Build two puzzles and playtest them. Two weeks. This answers the open question about how long a sitting should be.\n2. If people finish both and want a third, build the rest.\n3. If they do not, stop. We will have spent two weeks.\n\n## What we do not know\n\nDemand. Research found nothing on how many people would buy this, and we have not guessed.\n\n## Not our advice to give\n\nPricing it, and any contract with a store, needs an accountant and someone who reads store agreements. This is not that advice.",
+   "text": "# Should we make the mail-sorting game?\n\nCall: go\n\n## Why\n\n- People buy this kind of game. Research found two close relatives that each sold about a million copies.\n- Most games on that shelf stay small, about eight in nine, so we size it for a small result: four people, 12 to 20 weeks.\n- A post office is a setting neither of those games used, which is our way to be noticed.\n- The idea can be tested cheaply before most of the time is spent.\n\n## The plan\n\n1. Build two puzzles and playtest them. Two weeks. This answers the open question about how long a sitting should be.\n2. If people finish both and want a third, build the rest.\n3. If they do not, stop. We will have spent two weeks.\n\n## What we do not know\n\nDemand for this game. Research found a base rate for the genre and nothing about a mail-sorting game, and we have not guessed a number.\n\n## Not our advice to give\n\nPricing it, and any contract with a store, needs an accountant and someone who reads store agreements. This is not that advice.",
    "step": 2,
    "team": "strategy",
    "at": "2026-01-05T12:01:56.000Z"
@@ -741,8 +741,8 @@
    "type": "cost",
    "team": "strategy",
    "member": "Elke",
-   "usd": 0.00013,
-   "totalUsd": 0.0012446,
+   "usd": 0.00019140000000000002,
+   "totalUsd": 0.0020678,
    "at": "2026-01-05T12:02:04.000Z"
   },
   {
@@ -775,8 +775,8 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.00011180000000000001,
-   "totalUsd": 0.0013564,
+   "usd": 0.0001732,
+   "totalUsd": 0.002241,
    "at": "2026-01-05T12:02:16.000Z"
   },
   {
@@ -853,8 +853,8 @@
    "type": "cost",
    "team": "design",
    "member": "Sunniva",
-   "usd": 0.0000769,
-   "totalUsd": 0.0014333,
+   "usd": 0.0000827,
+   "totalUsd": 0.0023236999999999997,
    "at": "2026-01-05T12:02:40.000Z"
   },
   {
@@ -890,8 +890,8 @@
    "type": "cost",
    "team": "design",
    "member": "Ito",
-   "usd": 0.000091,
-   "totalUsd": 0.0015243,
+   "usd": 0.0000967,
+   "totalUsd": 0.0024203999999999996,
    "at": "2026-01-05T12:02:52.000Z"
   },
   {
@@ -915,8 +915,8 @@
    "type": "cost",
    "team": "design",
    "member": "Sunniva",
-   "usd": 0.000189,
-   "totalUsd": 0.0017132999999999998,
+   "usd": 0.0001947,
+   "totalUsd": 0.0026150999999999995,
    "at": "2026-01-05T12:03:02.000Z"
   },
   {
@@ -940,8 +940,8 @@
    "type": "cost",
    "team": "design",
    "member": "Odile",
-   "usd": 0.00010810000000000001,
-   "totalUsd": 0.0018214,
+   "usd": 0.00011380000000000001,
+   "totalUsd": 0.0027288999999999994,
    "at": "2026-01-05T12:03:12.000Z"
   },
   {
@@ -974,8 +974,8 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.0001055,
-   "totalUsd": 0.0019268999999999998,
+   "usd": 0.0001112,
+   "totalUsd": 0.0028400999999999995,
    "at": "2026-01-05T12:03:24.000Z"
   },
   {
@@ -1035,8 +1035,8 @@
    "type": "cost",
    "team": "writing",
    "member": "Pell",
-   "usd": 0.0001156,
-   "totalUsd": 0.0020425,
+   "usd": 0.0001213,
+   "totalUsd": 0.0029613999999999994,
    "at": "2026-01-05T12:03:44.000Z"
   },
   {
@@ -1073,8 +1073,8 @@
    "type": "cost",
    "team": "writing",
    "member": "Ines",
-   "usd": 0.0000963,
-   "totalUsd": 0.0021388,
+   "usd": 0.000102,
+   "totalUsd": 0.0030633999999999995,
    "at": "2026-01-05T12:03:56.000Z"
   },
   {
@@ -1107,8 +1107,8 @@
    "type": "cost",
    "team": "writing",
    "member": "Pell",
-   "usd": 0.00012810000000000002,
-   "totalUsd": 0.0022669,
+   "usd": 0.0001338,
+   "totalUsd": 0.0031971999999999994,
    "at": "2026-01-05T12:04:08.000Z"
   },
   {
@@ -1132,8 +1132,8 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.0001032,
-   "totalUsd": 0.0023701,
+   "usd": 0.0001089,
+   "totalUsd": 0.0033060999999999993,
    "at": "2026-01-05T12:04:18.000Z"
   },
   {
@@ -1166,8 +1166,8 @@
    "type": "cost",
    "team": "writing",
    "member": "Pell",
-   "usd": 0.0001359,
-   "totalUsd": 0.002506,
+   "usd": 0.00014160000000000003,
+   "totalUsd": 0.0034476999999999993,
    "at": "2026-01-05T12:04:30.000Z"
   },
   {
@@ -1208,8 +1208,8 @@
    "type": "cost",
    "team": "development",
    "member": "Idris",
-   "usd": 0.0000843,
-   "totalUsd": 0.0025903,
+   "usd": 0.00009010000000000001,
+   "totalUsd": 0.0035377999999999994,
    "at": "2026-01-05T12:04:46.000Z"
   },
   {
@@ -1245,8 +1245,8 @@
    "type": "cost",
    "team": "development",
    "member": "Petra",
-   "usd": 0.00011910000000000001,
-   "totalUsd": 0.0027094,
+   "usd": 0.0001249,
+   "totalUsd": 0.003662699999999999,
    "at": "2026-01-05T12:04:58.000Z"
   },
   {
@@ -1270,8 +1270,8 @@
    "type": "cost",
    "team": "development",
    "member": "Idris",
-   "usd": 0.0001788,
-   "totalUsd": 0.0028881999999999996,
+   "usd": 0.0001845,
+   "totalUsd": 0.0038471999999999994,
    "at": "2026-01-05T12:05:08.000Z"
   },
   {
@@ -1295,8 +1295,8 @@
    "type": "cost",
    "team": "development",
    "member": "Soren",
-   "usd": 0.0001254,
-   "totalUsd": 0.0030135999999999995,
+   "usd": 0.0001312,
+   "totalUsd": 0.003978399999999999,
    "at": "2026-01-05T12:05:18.000Z"
   },
   {
@@ -1329,8 +1329,8 @@
    "type": "cost",
    "team": "development",
    "member": "Idris",
-   "usd": 0.00023219999999999998,
-   "totalUsd": 0.0032457999999999996,
+   "usd": 0.0002379,
+   "totalUsd": 0.004216299999999999,
    "at": "2026-01-05T12:05:30.000Z"
   },
   {
@@ -1354,8 +1354,8 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.00011970000000000001,
-   "totalUsd": 0.0033654999999999996,
+   "usd": 0.0001254,
+   "totalUsd": 0.0043416999999999996,
    "at": "2026-01-05T12:05:40.000Z"
   },
   {
@@ -1430,7 +1430,7 @@
    "team": "operations",
    "member": "Tomas",
    "usd": 0.000121,
-   "totalUsd": 0.0034864999999999996,
+   "totalUsd": 0.004462699999999999,
    "at": "2026-01-05T12:06:04.000Z"
   },
   {
@@ -1467,7 +1467,7 @@
    "team": "operations",
    "member": "Yuki",
    "usd": 0.0001425,
-   "totalUsd": 0.0036289999999999994,
+   "totalUsd": 0.004605199999999999,
    "at": "2026-01-05T12:06:16.000Z"
   },
   {
@@ -1492,7 +1492,7 @@
    "team": "operations",
    "member": "Tomas",
    "usd": 0.0001974,
-   "totalUsd": 0.0038263999999999993,
+   "totalUsd": 0.0048026,
    "at": "2026-01-05T12:06:26.000Z"
   },
   {
@@ -1517,7 +1517,7 @@
    "team": "operations",
    "member": "Halima",
    "usd": 0.00015610000000000003,
-   "totalUsd": 0.003982499999999999,
+   "totalUsd": 0.0049587,
    "at": "2026-01-05T12:06:36.000Z"
   },
   {
@@ -1551,7 +1551,7 @@
    "team": "operations",
    "member": "Tomas",
    "usd": 0.00024070000000000002,
-   "totalUsd": 0.004223199999999999,
+   "totalUsd": 0.0051994,
    "at": "2026-01-05T12:06:48.000Z"
   },
   {
@@ -1576,7 +1576,7 @@
    "team": "front-desk",
    "member": "Noor",
    "usd": 0.0001564,
-   "totalUsd": 0.004379599999999999,
+   "totalUsd": 0.0053558,
    "at": "2026-01-05T12:06:58.000Z"
   },
   {
@@ -1664,15 +1664,15 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.000292,
-   "totalUsd": 0.004671599999999999,
+   "usd": 0.0003705,
+   "totalUsd": 0.0057263,
    "at": "2026-01-05T12:07:26.000Z"
   },
   {
    "type": "spoke",
    "member": "Noor",
    "phase": "summary",
-   "text": "# Summary: is the mail-sorting game worth making?\n\nYou asked whether a short cosy puzzle game about sorting mail is worth making, and what announcing it would take.\n\n1. **Player Research:** the genre is about low pressure and small, complete games. How long a sitting should be is not known.\n2. **Strategy:** go, starting with a two-week test of two puzzles. Demand is unknown.\n3. **Design:** one room at dusk, with the mail sack as the progress bar. An image brief is written; no image was made.\n4. **Writing:** an announcement is drafted. Nothing is published.\n5. **Development:** the test is about six working days of building. The code is a draft and has not been run.\n6. **Operations:** the test as six steps, ten working days.\n\n**Waiting for you:** the playtest invitation, $40 for a key image, and publishing the announcement.",
+   "text": "# Summary: is the mail-sorting game worth making?\n\nYou asked whether a short cosy puzzle game about sorting mail is worth making, and what announcing it would take.\n\n1. **Player Research:** two games built on the same pleasure each sold about a million copies, but the shelf has grown tenfold since 2022 and about one cozy game in nine does well. How long a sitting should be is not known.\n2. **Strategy:** go, sized for a small result, starting with a two-week test of two puzzles. Demand for this game is unknown.\n3. **Design:** one room at dusk, with the mail sack as the progress bar. An image brief is written; no image was made.\n4. **Writing:** an announcement is drafted. Nothing is published.\n5. **Development:** the test is about six working days of building. The code is a draft and has not been run.\n6. **Operations:** the test as six steps, ten working days.\n\n**Waiting for you:** the playtest invitation, $40 for a key image, and publishing the announcement.",
    "step": 0,
    "team": "front-desk",
    "at": "2026-01-05T12:07:28.000Z"
@@ -1690,24 +1690,24 @@
    "type": "job-finished",
    "job": "demo-game-studio",
    "status": "done",
-   "usd": 0.004671599999999999,
+   "usd": 0.0057263,
    "at": "2026-01-05T12:07:36.000Z"
   }
  ],
  "work": [
   {
-   "file": "work/research/2026-01-05-what-players-want-from-a-short-cosy-puzzle-game.md",
+   "file": "work/research/2026-01-05-is-there-an-audience-for-a-short-cosy-sorting-game.md",
    "team": "research",
-   "title": "What players want from a short cosy puzzle game",
+   "title": "Is there an audience for a short, cosy sorting game?",
    "status": "done",
-   "markdown": "---\ntitle: \"What players want from a short cosy puzzle game\"\nteam: research\njob: demo-game-studio\ndate: 2026-01-05\nlead: \"Mara\"\nchecked_by: \"Quill\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# What players want from a short cosy puzzle game\n\n**How sure we are.** Fairly sure about the tone, which comes from how the genre is defined. The points about puzzles are our own inferences. Session length is not known.\n\n## Findings\n\n- The genre is defined by non-violence and relaxation, often with open-ended goals. Evidence: a reference definition. https://en.wikipedia.org/wiki/Cozy_game\n- A commonly named example, A Short Hike, is one small park explored at the player's own pace. Evidence: one example, not a survey. https://en.wikipedia.org/wiki/A_Short_Hike\n- Puzzle games test logic, pattern recognition and working out a sequence. Evidence: a reference definition. https://en.wikipedia.org/wiki/Puzzle_video_game\n\n## Hypotheses, not findings\n\n1. Puzzles of a few minutes each let a sitting end anywhere.\n2. No timers and no fail states keep the tone.\n3. A visible end makes finishing feel achievable.\n\n## Not known\n\nHow long our own players want a sitting to last. Nothing was found. It needs a playtest.\n"
+   "markdown": "---\ntitle: \"Is there an audience for a short, cosy sorting game?\"\nteam: research\njob: demo-game-studio\ndate: 2026-01-05\nlead: \"Mara\"\nchecked_by: \"Quill\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# Is there an audience for a short, cosy sorting game?\n\n**Short answer.** Yes. People have bought this kind of game in large numbers, twice. The risk is being noticed on a shelf that has grown tenfold in four years, and most games on it stay small.\n\n**How sure we are.** Sure about the two sales figures and the release counts, which are published. Less sure what they mean for us: two hits are examples, not a forecast. We found nothing about a mail or post office game.\n\n## What we found\n\n1. **The pleasure sells.** Unpacking, a game about putting belongings away, sold 100,000 copies in ten days and over a million within a year. Evidence: the developer's own announcements, reported by trade press: [Game Developer, December 2021](https://gamedeveloper.com/business/-i-unpacking-i-topped-100k-sales-in-10-days) and [VGChartz, November 2022](https://www.vgchartz.com/article/455363/unpacking-sales-top-1-million-units/)\n2. **It was not a one-off.** A Little to the Left, a tidying puzzle game from the independent studio Max Inferno, reached 999,999 copies by its first anniversary. Evidence: the publisher's press release, so treat it as their claim: [the publisher's release, carried by GoNintendo](https://www.gonintendo.com/contents/28825-a-little-to-the-left-breaks-1-million-units-sold)\n3. **The shelf is crowded.** Games released on Steam with the Cozy tag: 97 in 2022, 156 in 2023, 382 in 2024, 632 in 2025, and 1,041 by 27 September 2026. Part of that is relabelling: more games now use the word. Evidence: a count of Steam's store, with a second count that broadly agrees: [Steam Page Analyzer's 2026 report on cozy games](https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report) and [PC Gamer's count](https://www.pcgamer.com/games/life-sim/are-we-in-the-cozy-gaming-gold-rush-era-cozy-has-grown-over-250-percent-on-steam-and-200-percent-in-my-inbox-since-2024/)\n4. **Most stay small.** In that count, about one cozy game in nine reached 1,000 reviews. That is the base rate to plan against, not the two hits above. Evidence: the same count, [Steam Page Analyzer's 2026 report on cozy games](https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report)\n5. **Short is accepted, with a cost.** A Short Hike is short enough that reviewers remarked on it. It was widely praised and won the top prize at the 2020 Independent Games Festival, and some reviewers still criticised its length. Evidence: one well-known example, [Wikipedia on A Short Hike](https://en.wikipedia.org/wiki/A_Short_Hike)\n\n## What we think it means\n\nThese are our reading, not findings.\n\n1. The idea does not need proving. Standing out does. A post office is a setting neither hit has used.\n2. Plan for the one-in-nine case being the good outcome, and size the game so the usual outcome does not hurt us.\n3. If the game is short, say so on the store page and price it to match. The complaints about short games are about surprise.\n\n## What we do not know\n\n- How long our players want one sitting to last. Nothing found. It needs a playtest.\n- Whether a mail-sorting theme draws people in or reads as work. Nothing found.\n- Sales for the many cozy games that did not announce a number. The published figures are the successes.\n"
   },
   {
    "file": "work/strategy/2026-01-05-should-we-make-the-mail-sorting-game.md",
    "team": "strategy",
    "title": "Should we make the mail-sorting game?",
    "status": "done",
-   "markdown": "---\ntitle: \"Should we make the mail-sorting game?\"\nteam: strategy\njob: demo-game-studio\ndate: 2026-01-05\nlead: \"Bram\"\nchecked_by: \"Elke\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# Should we make the mail-sorting game?\n\nCall: go\n\n## Why\n\n- It fits what the research says the genre is for: low pressure, small and complete.\n- It is small enough for four people: 12 to 20 weeks.\n- The idea can be tested cheaply before most of that is spent.\n\n## The plan\n\n1. Build two puzzles and playtest them. Two weeks. This answers the open question about how long a sitting should be.\n2. If people finish both and want a third, build the rest.\n3. If they do not, stop. We will have spent two weeks.\n\n## What we do not know\n\nDemand. Research found nothing on how many people would buy this, and we have not guessed.\n\n## Not our advice to give\n\nPricing it, and any contract with a store, needs an accountant and someone who reads store agreements. This is not that advice.\n"
+   "markdown": "---\ntitle: \"Should we make the mail-sorting game?\"\nteam: strategy\njob: demo-game-studio\ndate: 2026-01-05\nlead: \"Bram\"\nchecked_by: \"Elke\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# Should we make the mail-sorting game?\n\nCall: go\n\n## Why\n\n- People buy this kind of game. Research found two close relatives that each sold about a million copies.\n- Most games on that shelf stay small, about eight in nine, so we size it for a small result: four people, 12 to 20 weeks.\n- A post office is a setting neither of those games used, which is our way to be noticed.\n- The idea can be tested cheaply before most of the time is spent.\n\n## The plan\n\n1. Build two puzzles and playtest them. Two weeks. This answers the open question about how long a sitting should be.\n2. If people finish both and want a third, build the rest.\n3. If they do not, stop. We will have spent two weeks.\n\n## What we do not know\n\nDemand for this game. Research found a base rate for the genre and nothing about a mail-sorting game, and we have not guessed a number.\n\n## Not our advice to give\n\nPricing it, and any contract with a store, needs an accountant and someone who reads store agreements. This is not that advice.\n"
   },
   {
    "file": "work/design/2026-01-05-the-look-of-the-sorting-room.md",
@@ -1742,7 +1742,7 @@
    "team": "front-desk",
    "title": "Summary: is the mail-sorting game worth making?",
    "status": "done",
-   "markdown": "---\ntitle: \"Summary: is the mail-sorting game worth making?\"\nteam: front-desk\njob: demo-game-studio\ndate: 2026-01-05\nlead: \"Noor\"\nchecked_by: \"Noor\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# Summary: is the mail-sorting game worth making?\n\nYou asked whether a short cosy puzzle game about sorting mail is worth making, and what announcing it would take.\n\n1. **Player Research:** the genre is about low pressure and small, complete games. How long a sitting should be is not known.\n2. **Strategy:** go, starting with a two-week test of two puzzles. Demand is unknown.\n3. **Design:** one room at dusk, with the mail sack as the progress bar. An image brief is written; no image was made.\n4. **Writing:** an announcement is drafted. Nothing is published.\n5. **Development:** the test is about six working days of building. The code is a draft and has not been run.\n6. **Operations:** the test as six steps, ten working days.\n\n**Waiting for you:** the playtest invitation, $40 for a key image, and publishing the announcement.\n"
+   "markdown": "---\ntitle: \"Summary: is the mail-sorting game worth making?\"\nteam: front-desk\njob: demo-game-studio\ndate: 2026-01-05\nlead: \"Noor\"\nchecked_by: \"Noor\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# Summary: is the mail-sorting game worth making?\n\nYou asked whether a short cosy puzzle game about sorting mail is worth making, and what announcing it would take.\n\n1. **Player Research:** two games built on the same pleasure each sold about a million copies, but the shelf has grown tenfold since 2022 and about one cozy game in nine does well. How long a sitting should be is not known.\n2. **Strategy:** go, sized for a small result, starting with a two-week test of two puzzles. Demand for this game is unknown.\n3. **Design:** one room at dusk, with the mail sack as the progress bar. An image brief is written; no image was made.\n4. **Writing:** an announcement is drafted. Nothing is published.\n5. **Development:** the test is about six working days of building. The code is a draft and has not been run.\n6. **Operations:** the test as six steps, ten working days.\n\n**Waiting for you:** the playtest invitation, $40 for a key image, and publishing the announcement.\n"
   }
  ],
  "assets": [],
@@ -1755,8 +1755,8 @@
    "phase": "plan",
    "model": "claude-haiku-5-5",
    "inputTokens": 463,
-   "outputTokens": 31,
-   "usd": 0.0000618,
+   "outputTokens": 40,
+   "usd": 0.00006630000000000001,
    "billing": "simulated"
   },
   {
@@ -1766,9 +1766,9 @@
    "member": "Kofi",
    "phase": "part",
    "model": "claude-haiku-5-5",
-   "inputTokens": 479,
-   "outputTokens": 145,
-   "usd": 0.0001204,
+   "inputTokens": 489,
+   "outputTokens": 359,
+   "usd": 0.0002284,
    "billing": "simulated"
   },
   {
@@ -1778,9 +1778,9 @@
    "member": "Mara",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 676,
-   "outputTokens": 140,
-   "usd": 0.0001376,
+   "inputTokens": 889,
+   "outputTokens": 182,
+   "usd": 0.0001799,
    "billing": "simulated"
   },
   {
@@ -1790,9 +1790,9 @@
    "member": "Quill",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 612,
-   "outputTokens": 54,
-   "usd": 0.0000882,
+   "inputTokens": 654,
+   "outputTokens": 104,
+   "usd": 0.00011740000000000001,
    "billing": "simulated"
   },
   {
@@ -1802,9 +1802,9 @@
    "member": "Mara",
    "phase": "revise",
    "model": "claude-haiku-5-5",
-   "inputTokens": 704,
-   "outputTokens": 254,
-   "usd": 0.0001974,
+   "inputTokens": 796,
+   "outputTokens": 810,
+   "usd": 0.0004846,
    "billing": "simulated"
   },
   {
@@ -1815,9 +1815,9 @@
    "phase": "grade",
    "about": "research",
    "model": "claude-haiku-5-5",
-   "inputTokens": 742,
-   "outputTokens": 30,
-   "usd": 0.0000892,
+   "inputTokens": 1297,
+   "outputTokens": 49,
+   "usd": 0.0001542,
    "billing": "simulated"
   },
   {
@@ -1827,9 +1827,9 @@
    "member": "Bram",
    "phase": "plan",
    "model": "claude-haiku-5-5",
-   "inputTokens": 787,
+   "inputTokens": 1344,
    "outputTokens": 33,
-   "usd": 0.0000952,
+   "usd": 0.0001509,
    "billing": "simulated"
   },
   {
@@ -1839,9 +1839,9 @@
    "member": "Anouk",
    "phase": "part",
    "model": "claude-haiku-5-5",
-   "inputTokens": 806,
-   "outputTokens": 102,
-   "usd": 0.00013160000000000003,
+   "inputTokens": 1363,
+   "outputTokens": 152,
+   "usd": 0.0002123,
    "billing": "simulated"
   },
   {
@@ -1851,9 +1851,9 @@
    "member": "Bram",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 957,
-   "outputTokens": 195,
-   "usd": 0.00019319999999999998,
+   "inputTokens": 1564,
+   "outputTokens": 252,
+   "usd": 0.0002824,
    "billing": "simulated"
   },
   {
@@ -1863,9 +1863,9 @@
    "member": "Elke",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1005,
+   "inputTokens": 1619,
    "outputTokens": 59,
-   "usd": 0.00013,
+   "usd": 0.00019140000000000002,
    "billing": "simulated"
   },
   {
@@ -1876,9 +1876,9 @@
    "phase": "grade",
    "about": "strategy",
    "model": "claude-haiku-5-5",
-   "inputTokens": 963,
+   "inputTokens": 1577,
    "outputTokens": 31,
-   "usd": 0.00011180000000000001,
+   "usd": 0.0001732,
    "billing": "simulated"
   },
   {
@@ -1888,9 +1888,9 @@
    "member": "Sunniva",
    "phase": "plan",
    "model": "claude-haiku-5-5",
-   "inputTokens": 649,
+   "inputTokens": 707,
    "outputTokens": 24,
-   "usd": 0.0000769,
+   "usd": 0.0000827,
    "billing": "simulated"
   },
   {
@@ -1900,9 +1900,9 @@
    "member": "Ito",
    "phase": "part",
    "model": "claude-haiku-5-5",
-   "inputTokens": 660,
+   "inputTokens": 717,
    "outputTokens": 50,
-   "usd": 0.000091,
+   "usd": 0.0000967,
    "billing": "simulated"
   },
   {
@@ -1912,9 +1912,9 @@
    "member": "Sunniva",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 835,
+   "inputTokens": 892,
    "outputTokens": 211,
-   "usd": 0.000189,
+   "usd": 0.0001947,
    "billing": "simulated"
   },
   {
@@ -1924,9 +1924,9 @@
    "member": "Odile",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 876,
+   "inputTokens": 933,
    "outputTokens": 41,
-   "usd": 0.00010810000000000001,
+   "usd": 0.00011380000000000001,
    "billing": "simulated"
   },
   {
@@ -1937,9 +1937,9 @@
    "phase": "grade",
    "about": "design",
    "model": "claude-haiku-5-5",
-   "inputTokens": 915,
+   "inputTokens": 972,
    "outputTokens": 28,
-   "usd": 0.0001055,
+   "usd": 0.0001112,
    "billing": "simulated"
   },
   {
@@ -1949,9 +1949,9 @@
    "member": "Pell",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 681,
+   "inputTokens": 738,
    "outputTokens": 95,
-   "usd": 0.0001156,
+   "usd": 0.0001213,
    "billing": "simulated"
   },
   {
@@ -1961,9 +1961,9 @@
    "member": "Ines",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 743,
+   "inputTokens": 800,
    "outputTokens": 44,
-   "usd": 0.0000963,
+   "usd": 0.000102,
    "billing": "simulated"
   },
   {
@@ -1973,9 +1973,9 @@
    "member": "Pell",
    "phase": "revise",
    "model": "claude-haiku-5-5",
-   "inputTokens": 816,
+   "inputTokens": 873,
    "outputTokens": 93,
-   "usd": 0.00012810000000000002,
+   "usd": 0.0001338,
    "billing": "simulated"
   },
   {
@@ -1986,9 +1986,9 @@
    "phase": "grade",
    "about": "writing",
    "model": "claude-haiku-5-5",
-   "inputTokens": 797,
+   "inputTokens": 854,
    "outputTokens": 47,
-   "usd": 0.0001032,
+   "usd": 0.0001089,
    "billing": "simulated"
   },
   {
@@ -1998,9 +1998,9 @@
    "member": "Pell",
    "phase": "redo",
    "model": "claude-haiku-5-5",
-   "inputTokens": 769,
+   "inputTokens": 826,
    "outputTokens": 118,
-   "usd": 0.0001359,
+   "usd": 0.00014160000000000003,
    "billing": "simulated"
   },
   {
@@ -2010,9 +2010,9 @@
    "member": "Idris",
    "phase": "plan",
    "model": "claude-haiku-5-5",
-   "inputTokens": 708,
+   "inputTokens": 766,
    "outputTokens": 27,
-   "usd": 0.0000843,
+   "usd": 0.00009010000000000001,
    "billing": "simulated"
   },
   {
@@ -2022,9 +2022,9 @@
    "member": "Petra",
    "phase": "part",
    "model": "claude-haiku-5-5",
-   "inputTokens": 721,
+   "inputTokens": 779,
    "outputTokens": 94,
-   "usd": 0.00011910000000000001,
+   "usd": 0.0001249,
    "billing": "simulated"
   },
   {
@@ -2034,9 +2034,9 @@
    "member": "Idris",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 873,
+   "inputTokens": 930,
    "outputTokens": 183,
-   "usd": 0.0001788,
+   "usd": 0.0001845,
    "billing": "simulated"
   },
   {
@@ -2046,9 +2046,9 @@
    "member": "Soren",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 904,
+   "inputTokens": 962,
    "outputTokens": 70,
-   "usd": 0.0001254,
+   "usd": 0.0001312,
    "billing": "simulated"
   },
   {
@@ -2058,9 +2058,9 @@
    "member": "Idris",
    "phase": "revise",
    "model": "claude-haiku-5-5",
-   "inputTokens": 962,
+   "inputTokens": 1019,
    "outputTokens": 272,
-   "usd": 0.00023219999999999998,
+   "usd": 0.0002379,
    "billing": "simulated"
   },
   {
@@ -2071,9 +2071,9 @@
    "phase": "grade",
    "about": "development",
    "model": "claude-haiku-5-5",
-   "inputTokens": 977,
+   "inputTokens": 1034,
    "outputTokens": 44,
-   "usd": 0.00011970000000000001,
+   "usd": 0.0001254,
    "billing": "simulated"
   },
   {
@@ -2156,9 +2156,9 @@
    "member": "Noor",
    "phase": "summary",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1875,
-   "outputTokens": 209,
-   "usd": 0.000292,
+   "inputTokens": 2490,
+   "outputTokens": 243,
+   "usd": 0.0003705,
    "billing": "simulated"
   }
  ],
