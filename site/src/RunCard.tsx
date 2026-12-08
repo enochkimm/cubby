@@ -34,7 +34,7 @@ export function RunCard({ company, state, paused, problems, colourOf, onLook, ch
   const graded = company.teams.some((team) => team.kind === 'front-desk');
 
   return (
-    <section className="intro run" aria-label="This run">
+    <section className="intro run" data-tab="This run" aria-label="This run">
       <p className="count">
         {state.status === 'finished'
           ? 'Finished'

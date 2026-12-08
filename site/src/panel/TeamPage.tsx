@@ -11,6 +11,8 @@ interface Props {
   state: OfficeState;
   directory: Directory;
   onOpen: (file: string) => void;
+  /** Only the team's name and who is on it, for when something else on the page is doing the explaining. */
+  brief?: boolean;
 }
 
 const POSITION = { lead: 'Lead', checker: 'Checker', member: '' } as const;
@@ -20,7 +22,7 @@ const POSITION = { lead: 'Lead', checker: 'Checker', member: '' } as const;
  * it has made in the run on screen. The longer description, how each member writes, and the
  * house rules are folded away under "More about this team".
  */
-export function TeamPage({ team, state, directory, onOpen }: Props) {
+export function TeamPage({ team, state, directory, onOpen, brief = false }: Props) {
   const { company } = directory;
   const colour = directory.colourOf(team.id);
   // Every finished piece is filed in the cubbies at the front desk, so its page lists all of them.
@@ -31,7 +33,7 @@ export function TeamPage({ team, state, directory, onOpen }: Props) {
 
   const purpose = team.kind && team.kind !== 'front-desk' ? PURPOSE[team.kind] : team.kind === 'front-desk' ? 'Routes every request, grades every piece, files the finished work and writes the summary.' : team.does;
 
-  return (
+  const people = (
     <>
       <h2 className="team-name" style={{ borderColor: colour }}>
         {team.name}
@@ -39,7 +41,7 @@ export function TeamPage({ team, state, directory, onOpen }: Props) {
       <p className="kind">
         {team.members.length} AI {team.members.length === 1 ? 'agent' : 'agents'}
       </p>
-      <p>{purpose}</p>
+      {!brief && <p>{purpose}</p>}
 
       <ul className="people">
         {team.members.map((member) => {
@@ -57,6 +59,13 @@ export function TeamPage({ team, state, directory, onOpen }: Props) {
           );
         })}
       </ul>
+    </>
+  );
+  if (brief) return people;
+
+  return (
+    <>
+      {people}
 
       <h3>{coordinates ? 'Filed in the cubbies' : 'Work in this run'}</h3>
       {work.length > 0 ? <WorkCards work={work} directory={directory} showTeam={coordinates} onOpen={onOpen} /> : <p className="quiet">Nothing yet.</p>}

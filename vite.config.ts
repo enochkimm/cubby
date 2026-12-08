@@ -36,5 +36,7 @@ export default defineConfig({
   root: 'site',
   base: './',
   plugins: [react(), contentSecurityPolicy()],
-  build: { outDir: '../dist/site', emptyOutDir: true },
+  // Nothing is inlined as a data: address, small font files included, so the content security
+  // policy can go on allowing files from this site only.
+  build: { outDir: '../dist/site', emptyOutDir: true, assetsInlineLimit: 0 },
 });

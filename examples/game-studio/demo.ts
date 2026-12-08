@@ -8,7 +8,8 @@ import type { Script } from '#cubby';
  * so it follows the default route, and the script is written so the run shows each part of
  * the engine at least once:
  *
- *   Player Research  the draft has one source where two are required, so code sends it back
+ *   Player Research  the draft has one source where two are required, so code sends it back,
+ *                    and the checker asks for sources, a base rate and the findings kept apart
  *   Strategy         the checker approves, and the work ends with the required "Call:" line
  *   Design           the work carries an image brief (images are off in the demo)
  *   Writing          a banned word in the draft, then the front desk sends the work back once
@@ -16,8 +17,8 @@ import type { Script } from '#cubby';
  *   Operations       the checker asks for changes, and the team asks to spend and to send
  *   Front Desk       grades every team's work, and writes the summary at the end
  *
- * The research text makes only general claims and links to real pages, but it was written for
- * this demo. It is not research.
+ * The research text was written by hand for this demo. Its figures were read from the pages it
+ * links to in December 2026, and each says where it came from and how far to trust it.
  */
 export const label = 'Should our next game be a mail-sorting puzzle?';
 
@@ -28,64 +29,77 @@ export const request =
 export const script: Script = {
   // Player Research
 
-  'research/Mara/plan': `Kofi: Find out how players and writers describe cosy games and short puzzle games, and what they say they want from them.`,
+  'research/Mara/plan': `Kofi: Find games like this one that have already shipped, how they sold, how crowded the shelf is now, and what players and critics say about games this short.`,
 
-  'research/Kofi/part': `What people say they come for is the tone. Cosy games are described as emphasising non-violence and relaxation, often with open-ended goals that leave room for self-expression (https://en.wikipedia.org/wiki/Cozy_game).
+  'research/Kofi/part': `Two close relatives, both tidy-things-away puzzle games from independent studios, each reached about a million copies.
 
-The examples people name are small. A Short Hike comes up often: one park, explored at your own pace (https://en.wikipedia.org/wiki/A_Short_Hike).
+- Unpacking sold 100,000 copies in its first ten days (https://gamedeveloper.com/business/-i-unpacking-i-topped-100k-sales-in-10-days) and more than a million within a year (https://www.vgchartz.com/article/455363/unpacking-sales-top-1-million-units/).
+- A Little to the Left reached 999,999 copies by its first anniversary, according to its publisher (https://www.gonintendo.com/contents/28825-a-little-to-the-left-breaks-1-million-units-sold).
 
-Puzzle games are described as testing logic, pattern recognition and working out a sequence (https://en.wikipedia.org/wiki/Puzzle_video_game).
+The shelf is filling fast. Games released on Steam with the Cozy tag: 97 in 2022, 156 in 2023, 382 in 2024, 632 in 2025, and 1,041 by late September 2026. The same count says about one cozy game in nine reaches 1,000 reviews (https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report). A second count gives similar numbers (https://www.pcgamer.com/games/life-sim/are-we-in-the-cozy-gaming-gold-rush-era-cozy-has-grown-over-250-percent-on-steam-and-200-percent-in-my-inbox-since-2024/).
 
-I did not find anything on how long people want one sitting to last.`,
+On length: A Short Hike is short enough that reviewers remarked on it. It was widely praised and won the top prize at the 2020 Independent Games Festival, and some reviewers still marked it down for its length (https://en.wikipedia.org/wiki/A_Short_Hike).
 
-  'research/Mara/draft': `# What players want from a short cosy puzzle game
+I found no figures for a mail or post office game, and nothing on how long people want one sitting to last.`,
 
-**How sure we are.** Fairly sure about the tone, from how the genre is defined. Not sure about session length: nothing found.
+  'research/Mara/draft': `# Is there an audience for a short, cosy sorting game?
 
-## Findings
+**Short answer.** Yes, there is a proven audience for this kind of game. The risk is being noticed, not whether anyone wants it.
 
-- The genre is defined by non-violence and relaxation, not by difficulty (https://en.wikipedia.org/wiki/Cozy_game).
-- The examples people name are small and complete: one place, explored at the player's own pace.
-- Puzzles fit when they are short and carry no penalty for failing.
+## What we found
 
-## Not known
+- Two games built on the same pleasure, putting things where they belong, each sold about a million copies. Unpacking did it in a year (https://www.vgchartz.com/article/455363/unpacking-sales-top-1-million-units/).
+- The shelf is crowded and getting more so. Cozy releases on Steam have grown every year since 2022.
+- Short is not a problem by itself. A Short Hike is very short and won the biggest prize in independent games.
+
+## What we do not know
 
 How long our own players want a sitting to last. That needs a playtest.`,
 
   'research/Quill/review': `VERDICT: revise
-1. Says who? The second and third findings have no source. Link the example game and the definition of the puzzle genre.
-2. "Puzzles fit when they are short" is our inference. Mark it as a hypothesis.`,
+1. Says who? Only the first finding has a source. The crowding and the prize each need a link, and the crowding needs its numbers.
+2. "About a million" hides that the second game's figure comes from its own publisher. Say so.
+3. Two hits are not a market. Say what the base rate is for a game with this tag, or say we could not find it.
+4. Keep what we found apart from what we think it means for us.`,
 
-  'research/Mara/revise': `# What players want from a short cosy puzzle game
+  'research/Mara/revise': `# Is there an audience for a short, cosy sorting game?
 
-**How sure we are.** Fairly sure about the tone, which comes from how the genre is defined. The points about puzzles are our own inferences. Session length is not known.
+**Short answer.** Yes. People have bought this kind of game in large numbers, twice. The risk is being noticed on a shelf that has grown tenfold in four years, and most games on it stay small.
 
-## Findings
+**How sure we are.** Sure about the two sales figures and the release counts, which are published. Less sure what they mean for us: two hits are examples, not a forecast. We found nothing about a mail or post office game.
 
-- The genre is defined by non-violence and relaxation, often with open-ended goals. Evidence: a reference definition. https://en.wikipedia.org/wiki/Cozy_game
-- A commonly named example, A Short Hike, is one small park explored at the player's own pace. Evidence: one example, not a survey. https://en.wikipedia.org/wiki/A_Short_Hike
-- Puzzle games test logic, pattern recognition and working out a sequence. Evidence: a reference definition. https://en.wikipedia.org/wiki/Puzzle_video_game
+## What we found
 
-## Hypotheses, not findings
+1. **The pleasure sells.** Unpacking, a game about putting belongings away, sold 100,000 copies in ten days and over a million within a year. Evidence: the developer's own announcements, reported by trade press: [Game Developer, December 2021](https://gamedeveloper.com/business/-i-unpacking-i-topped-100k-sales-in-10-days) and [VGChartz, November 2022](https://www.vgchartz.com/article/455363/unpacking-sales-top-1-million-units/)
+2. **It was not a one-off.** A Little to the Left, a tidying puzzle game from the independent studio Max Inferno, reached 999,999 copies by its first anniversary. Evidence: the publisher's press release, so treat it as their claim: [the publisher's release, carried by GoNintendo](https://www.gonintendo.com/contents/28825-a-little-to-the-left-breaks-1-million-units-sold)
+3. **The shelf is crowded.** Games released on Steam with the Cozy tag: 97 in 2022, 156 in 2023, 382 in 2024, 632 in 2025, and 1,041 by 27 September 2026. Part of that is relabelling: more games now use the word. Evidence: a count of Steam's store, with a second count that broadly agrees: [Steam Page Analyzer's 2026 report on cozy games](https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report) and [PC Gamer's count](https://www.pcgamer.com/games/life-sim/are-we-in-the-cozy-gaming-gold-rush-era-cozy-has-grown-over-250-percent-on-steam-and-200-percent-in-my-inbox-since-2024/)
+4. **Most stay small.** In that count, about one cozy game in nine reached 1,000 reviews. That is the base rate to plan against, not the two hits above. Evidence: the same count, [Steam Page Analyzer's 2026 report on cozy games](https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report)
+5. **Short is accepted, with a cost.** A Short Hike is short enough that reviewers remarked on it. It was widely praised and won the top prize at the 2020 Independent Games Festival, and some reviewers still criticised its length. Evidence: one well-known example, [Wikipedia on A Short Hike](https://en.wikipedia.org/wiki/A_Short_Hike)
 
-1. Puzzles of a few minutes each let a sitting end anywhere.
-2. No timers and no fail states keep the tone.
-3. A visible end makes finishing feel achievable.
+## What we think it means
 
-## Not known
+These are our reading, not findings.
 
-How long our own players want a sitting to last. Nothing was found. It needs a playtest.`,
+1. The idea does not need proving. Standing out does. A post office is a setting neither hit has used.
+2. Plan for the one-in-nine case being the good outcome, and size the game so the usual outcome does not hurt us.
+3. If the game is short, say so on the store page and price it to match. The complaints about short games are about surprise.
+
+## What we do not know
+
+- How long our players want one sitting to last. Nothing found. It needs a playtest.
+- Whether a mail-sorting theme draws people in or reads as work. Nothing found.
+- Sales for the many cozy games that did not announce a number. The published figures are the successes.`,
 
   'front-desk/Noor/grade:research': `GRADE: pass
-1. Answers the question it could answer.
-2. Sourced, and the guesses are marked as guesses.
+1. Answers the question asked, and says what it could not answer.
+2. Every finding has a source and says how strong it is. The reading is kept apart from the findings.
 Next: Strategy.`,
 
   // Strategy
 
   'strategy/Bram/plan': `Anouk: Rough out what a game this size costs us in weeks of work, as a range, and what would have to be true for it to be worth it.`,
 
-  'strategy/Anouk/part': `No sales figures were handed to us, so this is cost only.
+  'strategy/Anouk/part': `Cost first, since that is the part we control.
 
 Scope: twelve puzzles, one room, four of us.
 - Low: 12 weeks (1 week a puzzle, art reused across puzzles).
@@ -93,7 +107,9 @@ Scope: twelve puzzles, one room, four of us.
 
 So 12 to 20 weeks, which is 48 to 80 person-weeks.
 
-It is worth it only if we would be content with a small game. Nothing in the research says how many people would buy it.`,
+On the other side, research gives a base rate and not a forecast: about one cozy game in nine reaches 1,000 reviews, and the two million-sellers are the exceptions. I have not turned that into a sales number, because we have no price and no wishlist count to turn it with.
+
+It is worth it only if a small result would not hurt us.`,
 
   'strategy/Bram/draft': `# Should we make the mail-sorting game?
 
@@ -101,9 +117,10 @@ Call: go
 
 ## Why
 
-- It fits what the research says the genre is for: low pressure, small and complete.
-- It is small enough for four people: 12 to 20 weeks.
-- The idea can be tested cheaply before most of that is spent.
+- People buy this kind of game. Research found two close relatives that each sold about a million copies.
+- Most games on that shelf stay small, about eight in nine, so we size it for a small result: four people, 12 to 20 weeks.
+- A post office is a setting neither of those games used, which is our way to be noticed.
+- The idea can be tested cheaply before most of the time is spent.
 
 ## The plan
 
@@ -113,7 +130,7 @@ Call: go
 
 ## What we do not know
 
-Demand. Research found nothing on how many people would buy this, and we have not guessed.
+Demand for this game. Research found a base rate for the genre and nothing about a mail-sorting game, and we have not guessed a number.
 
 ## Not our advice to give
 
@@ -341,8 +358,8 @@ That is the last team.`,
 
 You asked whether a short cosy puzzle game about sorting mail is worth making, and what announcing it would take.
 
-1. **Player Research:** the genre is about low pressure and small, complete games. How long a sitting should be is not known.
-2. **Strategy:** go, starting with a two-week test of two puzzles. Demand is unknown.
+1. **Player Research:** two games built on the same pleasure each sold about a million copies, but the shelf has grown tenfold since 2022 and about one cozy game in nine does well. How long a sitting should be is not known.
+2. **Strategy:** go, sized for a small result, starting with a two-week test of two puzzles. Demand for this game is unknown.
 3. **Design:** one room at dusk, with the mail sack as the progress bar. An image brief is written; no image was made.
 4. **Writing:** an announcement is drafted. Nothing is published.
 5. **Development:** the test is about six working days of building. The code is a draft and has not been run.
