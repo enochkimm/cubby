@@ -29,7 +29,7 @@ describe('the game studio demo', () => {
   it('follows the default route, because its request names no team', async () => {
     const { reading } = await runDemo();
     expect(reading.route).toBe('default');
-    expect(reading.steps.map((s) => `${s.stage}:${s.team}`)).toEqual(['0:research', '1:strategy', '2:design', '2:writing', '3:operations']);
+    expect(reading.steps.map((s) => `${s.stage}:${s.team}`)).toEqual(['0:research', '1:strategy', '2:design', '2:writing', '2:development', '3:operations']);
   });
 
   it('runs from request to saved work and shows each feature once', async () => {
@@ -47,17 +47,22 @@ describe('the game studio demo', () => {
       ['writing', 'draft', 'banned-words'],
     ]);
 
-    // Checkers approve two pieces outright and ask for changes to three.
+    // Checkers approve two pieces outright and ask for changes to four.
     expect(events.filter((e) => e.type === 'reviewed').map((e) => [e.team, e.verdict])).toEqual([
       ['research', 'revise'],
       ['strategy', 'approve'],
       ['design', 'approve'],
       ['writing', 'revise'],
+      ['development', 'revise'],
       ['operations', 'revise'],
     ]);
 
-    // The front desk grades all five and sends one back.
-    expect(events.filter((e) => e.type === 'graded').map((e) => e.verdict)).toEqual(['pass', 'pass', 'pass', 'redo', 'pass']);
+    // The front desk grades all six and sends one back.
+    expect(events.filter((e) => e.type === 'graded').map((e) => e.verdict)).toEqual(['pass', 'pass', 'pass', 'redo', 'pass', 'pass']);
+
+    // Development's work says that none of it has been run, which a house rule requires.
+    const built = record.outcomes.find((o) => o.team === 'development');
+    expect(store.work.get(built?.file ?? '')).toContain('Status: not run');
 
     // Design writes an image brief; with the add-on off, it stays a brief.
     expect(events.filter((e) => e.type === 'image-skipped').map((e) => e.team)).toEqual(['design']);

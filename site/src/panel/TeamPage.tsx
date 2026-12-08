@@ -23,12 +23,13 @@ const POSITION = { lead: 'Lead', checker: 'Checker', member: '' } as const;
 export function TeamPage({ team, state, directory, onOpen }: Props) {
   const { company } = directory;
   const colour = directory.colourOf(team.id);
-  const work = state.work.filter((piece) => piece.team === team.id);
+  // Every finished piece is filed in the cubbies at the front desk, so its page lists all of them.
+  const work = team.kind === 'front-desk' ? state.work : state.work.filter((piece) => piece.team === team.id);
   const spent = state.spending[team.id];
   const rules = describeRules(team.id, company.rules);
   const coordinates = team.kind === 'front-desk';
 
-  const purpose = team.kind && team.kind !== 'front-desk' ? PURPOSE[team.kind] : team.kind === 'front-desk' ? 'Routes every request, grades every piece, writes the summary.' : team.does;
+  const purpose = team.kind && team.kind !== 'front-desk' ? PURPOSE[team.kind] : team.kind === 'front-desk' ? 'Routes every request, grades every piece, files the finished work and writes the summary.' : team.does;
 
   return (
     <>
@@ -57,8 +58,8 @@ export function TeamPage({ team, state, directory, onOpen }: Props) {
         })}
       </ul>
 
-      <h3>Work in this run</h3>
-      {work.length > 0 ? <WorkCards work={work} directory={directory} showTeam={false} onOpen={onOpen} /> : <p className="quiet">Nothing yet.</p>}
+      <h3>{coordinates ? 'Filed in the cubbies' : 'Work in this run'}</h3>
+      {work.length > 0 ? <WorkCards work={work} directory={directory} showTeam={coordinates} onOpen={onOpen} /> : <p className="quiet">Nothing yet.</p>}
       {spent && (
         <p className="fine">
           {spent.calls} {spent.calls === 1 ? 'call' : 'calls'} so far, ${spent.usd.toFixed(4)}.

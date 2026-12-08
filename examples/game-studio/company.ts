@@ -4,7 +4,7 @@ import { defineCompany, standardTeams } from '#cubby';
  * An example company: a small independent game studio. Everything cubby knows about the
  * studio is in this file.
  *
- * It uses the six standard teams and changes one of them, to show how: Research is renamed
+ * It uses the seven standard teams and changes one of them, to show how: Research is renamed
  * and reworded for a studio. Everything this file leaves out (the other teams, their rules,
  * the order they work in, the cost caps) takes its default.
  */

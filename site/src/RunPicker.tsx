@@ -18,7 +18,7 @@ export function RunPicker({ runs, current, disabled, onPick }: Props) {
   const companies = [...new Set(runs.map((run) => run.companyName))];
   return (
     <div className="runs">
-      <label htmlFor="run">Pick a request to watch</label>
+      <label htmlFor="run">The request for the test run</label>
       <select id="run" value={current ?? ''} disabled={disabled} onChange={(event) => onPick(event.target.value)}>
         {/* Shown only while a live run is on screen, when none of the recordings is the current one. */}
         {current === null && <option value="">Your own run</option>}

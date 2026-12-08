@@ -47,7 +47,8 @@ describe('telling a run as it happens', () => {
       'Mara is fixing what the check found.',
       'Noor is grading the work from Player Research.',
       'Noor is carrying the work from Player Research to Strategy.',
-      'Noor is carrying the work from Strategy to Design and Writing.',
+      'Noor is carrying the work from Strategy to Design, Writing and Development.',
+      'Soren is checking the draft.',
       'Pell is reworking it after the grade.',
       'Noor is writing the summary for you.',
       'The job is done.',
@@ -64,19 +65,19 @@ describe('telling a run as it happens', () => {
       return flowOf(entry.state, company).map((step) => `${step.id}:${step.progress}`);
     };
 
-    expect(at(({ event }) => event.type === 'routed')).toEqual(['route:now', 'research:later', 'strategy:later', 'design:later', 'writing:later', 'operations:later', 'summary:later']);
+    expect(at(({ event }) => event.type === 'routed')).toEqual(['route:now', 'research:later', 'strategy:later', 'design:later', 'writing:later', 'development:later', 'operations:later', 'summary:later']);
     expect(at(({ event }) => event.type === 'step-started' && event.team === 'design')).toEqual([
-      'route:done', 'research:done', 'strategy:done', 'design:now', 'writing:next', 'operations:later', 'summary:later',
+      'route:done', 'research:done', 'strategy:done', 'design:now', 'writing:next', 'development:next', 'operations:later', 'summary:later',
     ]);
     expect(at(({ event }) => event.type === 'speaking' && event.phase === 'summary')).toEqual([
-      'route:done', 'research:done', 'strategy:done', 'design:done', 'writing:done', 'operations:done', 'summary:now',
+      'route:done', 'research:done', 'strategy:done', 'design:done', 'writing:done', 'development:done', 'operations:done', 'summary:now',
     ]);
     expect(flowOf(states.at(-1)?.state ?? initialState, company).every((step) => step.progress === 'done')).toBe(true);
   });
 
   it('uses the names a company gives its teams, and lists only the teams on this run', async () => {
     const flow = flowOf((await story()).at(-1)?.state ?? initialState, company);
-    expect(flow.map((step) => step.label)).toEqual(['Noor reads the request', 'Player Research', 'Strategy', 'Design', 'Writing', 'Operations', 'Noor writes the summary']);
+    expect(flow.map((step) => step.label)).toEqual(['Noor reads the request', 'Player Research', 'Strategy', 'Design', 'Writing', 'Development', 'Operations', 'Noor writes the summary']);
 
     const named = applyEvent(initialState, { type: 'job-started', at: '', job: 'j', company: 'c', request: 'r', billing: 'simulated', steps: [{ team: 'writing', task: 't', stage: 0 }] });
     expect(flowOf(named, company).map((step) => step.id)).toEqual(['route', 'writing', 'summary']);
@@ -102,7 +103,7 @@ describe('telling a run as it happens', () => {
     expect(teamSteps(grading, team('research'), true).current).toBe('Grade');
   });
 
-  it('says which room to watch: the team at work, the front desk for the summary, the whole office for a hand-off', async () => {
+  it('says which room to watch: the team at work, and the whole office for a hand-off or the summary', async () => {
     const states = await story();
     const watch = (when: (event: Stamped) => boolean) => roomToWatch(states.find(({ event }) => when(event))?.state ?? initialState);
 
@@ -110,7 +111,7 @@ describe('telling a run as it happens', () => {
     expect(watch((e) => e.type === 'speaking' && e.team === 'strategy')).toBe('strategy');
     expect(watch((e) => e.type === 'speaking' && e.phase === 'grade')).toBe('research');
     expect(watch((e) => e.type === 'handed-off')).toBeNull();
-    expect(watch((e) => e.type === 'speaking' && e.phase === 'summary')).toBe('front-desk');
+    expect(watch((e) => e.type === 'speaking' && e.phase === 'summary')).toBeNull();
     expect(roomToWatch(states.at(-1)?.state ?? initialState)).toBeNull();
   });
 });

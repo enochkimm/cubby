@@ -17,20 +17,20 @@ function problemsOf(input: CompanyInput): string[] {
 }
 
 describe('defining a company', () => {
-  it('needs only a name and an "about" to get the six standard teams, their rules and their route', () => {
+  it('needs only a name and an "about" to get the seven standard teams, their rules and their route', () => {
     const company = defineCompany(valid);
-    expect(company.teams.map((t) => t.id)).toEqual(['front-desk', 'research', 'strategy', 'design', 'writing', 'operations']);
-    expect(company.route).toEqual(['research', 'strategy', ['design', 'writing'], 'operations']);
-    expect(company.rules.map((r) => r.kind)).toEqual(['required-sources', 'required-phrase', 'guideline', 'guideline']);
+    expect(company.teams.map((t) => t.id)).toEqual(['front-desk', 'research', 'strategy', 'design', 'writing', 'development', 'operations']);
+    expect(company.route).toEqual(['research', 'strategy', ['design', 'writing', 'development'], 'operations']);
+    expect(company.rules.map((r) => r.kind)).toEqual(['required-sources', 'required-phrase', 'guideline', 'guideline', 'required-phrase']);
     expect(company.budget).toEqual(DEFAULT_BUDGET);
     expect(company.model).toBe(DEFAULT_MODEL);
     expect(company.slug).toBe('tiny-co');
   });
 
-  it('gives the standard teams fifteen members, each with a title and a personality', () => {
+  it('gives the standard teams eighteen members, each with a title and a personality', () => {
     const members = standardTeams().flatMap((t) => t.members);
-    expect(members).toHaveLength(15);
-    expect(new Set(members.map((m) => m.name)).size).toBe(15);
+    expect(members).toHaveLength(18);
+    expect(new Set(members.map((m) => m.name)).size).toBe(18);
     for (const member of members) expect(member.title && member.personality).toBeTruthy();
   });
 
@@ -40,14 +40,15 @@ describe('defining a company', () => {
       writing: { members: [{ name: 'Zed', title: 'Writer', personality: 'Dry.' }] },
       operations: false,
     });
-    expect(teams.map((t) => t.name)).toEqual(['Front Desk', 'Player Research', 'Strategy', 'Design', 'Writing']);
+    expect(teams.map((t) => t.name)).toEqual(['Front Desk', 'Player Research', 'Strategy', 'Design', 'Writing', 'Development']);
     expect(teams.find((t) => t.name === 'Player Research')).toMatchObject({ id: 'research', kind: 'research' });
     expect(teams.find((t) => t.id === 'writing')?.members.map((m) => m.name)).toEqual(['Zed']);
   });
 
   it('drops a team from the default route and the standard rules when the company drops the team', () => {
     const company = defineCompany({ ...valid, teams: standardTeams({ strategy: false, writing: false }) });
-    expect(company.route).toEqual(['research', 'design', 'operations']);
+    expect(company.route).toEqual(['research', ['design', 'development'], 'operations']);
+    expect(defineCompany({ ...valid, teams: standardTeams({ writing: false, development: false }) }).route).toEqual(['research', 'strategy', 'design', 'operations']);
     expect(company.rules.some((r) => r.teams?.includes('strategy'))).toBe(false);
   });
 
@@ -122,6 +123,6 @@ describe('roles on a team', () => {
 
   it('finds the coordinator, and leaves its team out of the teams that do the work', () => {
     expect(coordinatorOf(company)?.member.name).toBe('Noor');
-    expect(workingTeams(company).map((t) => t.id)).toEqual(['research', 'strategy', 'design', 'writing', 'operations']);
+    expect(workingTeams(company).map((t) => t.id)).toEqual(['research', 'strategy', 'design', 'writing', 'development', 'operations']);
   });
 });

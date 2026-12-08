@@ -67,7 +67,7 @@ export function Office({ company, state, selectedTeam, escort, onSelectTeam }: P
 
   return (
     <div className="office">
-      <canvas ref={canvas} role="img" aria-label={`The ${company.name} office: ${company.teams.length} rooms, one per team. The room buttons and the activity list say everything it shows.`} />
+      <canvas ref={canvas} role="img" aria-label={`The ${company.name} office: ${floor.rooms.length} rooms, one per team${floor.reception ? ', and a front desk' : ''}. The room buttons and the activity list say everything it shows.`} />
       <div className="view">
         <div className="view-buttons">
           <button type="button" aria-label="Turn the view left" onClick={() => scene.current?.turn(-1)}>

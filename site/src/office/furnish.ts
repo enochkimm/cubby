@@ -2,12 +2,12 @@ import type * as THREE from 'three';
 import type { TeamKind } from '../../../src/company/types.ts';
 import { bookcase, boxStack, equipmentRack, filingCabinet, floorLamp, sofa, standingBoard, waterCooler } from './decor.ts';
 import { plant } from './props.ts';
-import { armchair, chartBoard, easel, globe, kanban, paintCart, paperStacks, pigeonholes } from './team-decor.ts';
+import { armchair, chartBoard, easel, globe, kanban, paperStacks, sampleTable } from './team-decor.ts';
 
-/** What a room is given besides its desks. */
+/** What a room is given besides its desk. A few large things, so each can be told from across the office. */
 export interface Furnishing {
-  /** Stands against the left wall. */
-  side: THREE.Group;
+  /** Stands against the back wall, facing the front: the piece that says what the team does. */
+  back: THREE.Group;
   /** Stands in the back right corner. */
   corner: THREE.Group;
   /** Stands against the open right-hand edge, if the room has a third piece. Must be narrow. */
@@ -19,7 +19,8 @@ export interface Furnishing {
 /**
  * Chooses a room's furniture. A team that says what kind of team it is gets the furniture of
  * its trade. A team that does not gets a set chosen by its place in the office, so a company
- * with teams of its own invention still has rooms that differ.
+ * with teams of its own invention still has rooms that differ. The front desk is not here:
+ * it has a lobby, built in reception.ts.
  */
 export function furnish(kind: TeamKind | undefined, place: number, colour: string): Furnishing {
   const shades: THREE.MeshStandardMaterial[] = [];
@@ -30,34 +31,30 @@ export function furnish(kind: TeamKind | undefined, place: number, colour: strin
   };
 
   switch (kind) {
-    case 'front-desk':
-      return { side: sofa(colour), corner: pigeonholes(colour), edge: plant(true), shades };
     case 'research':
-      return { side: bookcase(colour), corner: globe(), edge: filingCabinet(colour), shades };
+      return { back: bookcase(colour), corner: globe(), edge: filingCabinet(colour), shades };
     case 'strategy':
-      return { side: chartBoard(colour), corner: lampHere(), edge: waterCooler(), shades };
+      return { back: chartBoard(colour), corner: lampHere(), edge: waterCooler(), shades };
     case 'design':
-      return { side: easel(colour), corner: paintCart(), edge: plant(true), shades };
+      return { back: sampleTable(colour), corner: easel(colour), edge: plant(true), shades };
     case 'writing':
-      return { side: armchair(colour), corner: lampHere(), edge: paperStacks(colour), shades };
+      return { back: armchair(colour), corner: lampHere(), edge: paperStacks(colour), shades };
+    case 'development':
+      return { back: standingBoard(colour), corner: equipmentRack(colour), shades };
     case 'operations':
-      return { side: kanban(colour), corner: boxStack(), edge: filingCabinet(colour), shades };
+      return { back: kanban(colour), corner: boxStack(), edge: filingCabinet(colour), shades };
     default:
       break;
   }
 
-  switch (place % 6) {
+  switch (place % 4) {
     case 0:
-      return { side: bookcase(colour), corner: lampHere(), shades };
+      return { back: bookcase(colour), corner: lampHere(), shades };
     case 1:
-      return { side: standingBoard(colour), corner: plant(true), shades };
+      return { back: standingBoard(colour), corner: plant(true), shades };
     case 2:
-      return { side: sofa(colour), corner: lampHere(), shades };
-    case 3:
-      return { side: filingCabinet(colour), corner: waterCooler(), shades };
-    case 4:
-      return { side: boxStack(), corner: plant(true), shades };
+      return { back: sofa(colour), corner: lampHere(), shades };
     default:
-      return { side: equipmentRack(colour), corner: filingCabinet(colour), shades };
+      return { back: bookcase(colour), corner: filingCabinet(colour), edge: waterCooler(), shades };
   }
 }

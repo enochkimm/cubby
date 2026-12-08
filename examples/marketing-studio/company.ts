@@ -3,10 +3,10 @@ import { defineCompany, standardTeams } from '#cubby';
 /**
  * An example company: a small marketing studio that works for independent local shops.
  *
- * It keeps the six standard teams and makes them its own: every team has this studio's
- * people, four are renamed for agency work, and Copy has three members where the standard
- * Writing team has two. The teams' ids and kinds stay the same, so the standard rules, the
- * default route and the furniture in each room still apply.
+ * It takes the standard teams and makes them its own: every team has this studio's people,
+ * five are renamed for agency work, and Copy has three members where the standard Writing
+ * team has two. The teams' ids and kinds stay the same, so the standard rules, the default
+ * route and the furniture in each room still apply.
  */
 export default defineCompany({
   name: 'Slow Tuesday Studio',
@@ -53,6 +53,19 @@ export default defineCompany({
         { name: 'Imani', title: 'Copywriter', personality: 'Warm and brief. Writes the way the shopkeeper talks.' },
         { name: 'Rafa', title: 'Social and email', personality: 'Quick. Offers three options and marks a favourite.' },
         { name: 'Colette', title: 'Editor', personality: 'Firm. Removes any promise the client could not keep.' },
+      ],
+    },
+    development: {
+      name: 'Digital',
+      aliases: ['developers'],
+      does:
+        'Builds the small working things a shop needs online: a landing page, a sign-up form, an email template. ' +
+        'Everything it writes is a draft. It cannot run, test or publish anything, and says so. ' +
+        'The reviewer reads every line for bugs and for anything a shopkeeper could not keep up alone.',
+      members: [
+        { name: 'Emeka', title: 'Digital lead', personality: 'Plain-spoken. Builds the smallest page that does the job.' },
+        { name: 'Linnea', title: 'Web developer', personality: 'Tidy. Hands over code a stranger could change.' },
+        { name: 'Baptiste', title: 'Code reviewer', personality: 'Patient. Tries every form with the wrong input first.' },
       ],
     },
     operations: {

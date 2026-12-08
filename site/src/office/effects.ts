@@ -13,6 +13,7 @@ interface Flight {
   to: THREE.Vector3;
   /** How high the page rises at the middle of its flight. */
   rise: number;
+  seconds: number;
   age: number;
 }
 
@@ -49,12 +50,13 @@ export class Effects {
     }
   }
 
-  page(from: THREE.Vector3, to: THREE.Vector3, rise: number): void {
+  /** Sends a page through the air from one place to another, arcing `rise` high, in `seconds`. */
+  page(from: THREE.Vector3, to: THREE.Vector3, rise: number, seconds = 0.8): void {
     const card = new THREE.Mesh(PAGE, new THREE.MeshStandardMaterial({ color: '#fdfbf6', roughness: 0.9 }));
     card.castShadow = true;
     this.scene.add(card);
     card.position.copy(from);
-    this.flights.push({ card, from, to, rise, age: 0 });
+    this.flights.push({ card, from, to, rise, seconds, age: 0 });
   }
 
   update(dt: number): void {
@@ -75,7 +77,7 @@ export class Effects {
     }
 
     for (const flight of [...this.flights]) {
-      flight.age += dt / 0.8;
+      flight.age += dt / flight.seconds;
       const t = Math.min(flight.age, 1);
       const eased = t * t * (3 - 2 * t);
       flight.card.position.lerpVectors(flight.from, flight.to, eased);

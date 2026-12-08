@@ -133,6 +133,32 @@
     ]
    },
    {
+    "id": "development",
+    "kind": "development",
+    "name": "Digital",
+    "aliases": [
+     "developers"
+    ],
+    "does": "Builds the small working things a shop needs online: a landing page, a sign-up form, an email template. Everything it writes is a draft. It cannot run, test or publish anything, and says so. The reviewer reads every line for bugs and for anything a shopkeeper could not keep up alone.",
+    "members": [
+     {
+      "name": "Emeka",
+      "title": "Digital lead",
+      "personality": "Plain-spoken. Builds the smallest page that does the job."
+     },
+     {
+      "name": "Linnea",
+      "title": "Web developer",
+      "personality": "Tidy. Hands over code a stranger could change."
+     },
+     {
+      "name": "Baptiste",
+      "title": "Code reviewer",
+      "personality": "Patient. Tries every form with the wrong input first."
+     }
+    ]
+   },
+   {
     "id": "operations",
     "kind": "operations",
     "name": "Production",
@@ -195,6 +221,16 @@
     "text": "Original work only. Do not copy or imitate real brands, logos, characters or artworks."
    },
    {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Status: not run"
+    ],
+    "teams": [
+     "development"
+    ],
+    "why": "Nothing the team writes has been run or tested, because it has no way to run code. Its work has to say so on a line of its own: \"Status: not run\"."
+   },
+   {
     "kind": "banned-words",
     "words": [
      "viral",
@@ -218,7 +254,8 @@
    "strategy",
    [
     "design",
-    "writing"
+    "writing",
+    "development"
    ],
    "operations"
   ],

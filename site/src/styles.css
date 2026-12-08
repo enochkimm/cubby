@@ -523,6 +523,22 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+/* A lesser choice on the welcome card, set as a line of text. */
+.quiet-link {
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  color: var(--quiet);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.2em;
+}
+
+.quiet-link:hover {
+  color: var(--ink);
+}
+
 /* The guided tour's card. */
 .tour .count {
   margin: 0 0 0.3rem;

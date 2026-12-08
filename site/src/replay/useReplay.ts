@@ -7,8 +7,9 @@ import type { OfficeState } from './state.ts';
 function pause(event: Stamped): number {
   switch (event.type) {
     case 'speaking':
-      // Planning, reviewing and grading involve a walk, so they are given longer.
-      return event.phase === 'plan' ? 3200 : event.phase === 'review' ? 2600 : event.phase === 'grade' ? 3400 : 1500;
+      // Planning, reviewing and grading involve a walk, so they are given longer. The summary is
+      // written at the front desk, which is the longest walk of all from the last room graded.
+      return event.phase === 'plan' ? 3200 : event.phase === 'review' ? 2600 : event.phase === 'grade' ? 3400 : event.phase === 'summary' ? 4600 : 1500;
     case 'spoke':
     case 'reviewed':
     case 'graded':

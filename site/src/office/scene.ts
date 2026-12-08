@@ -9,8 +9,11 @@ import { Cat } from './cat.ts';
 import { Courier } from './courier.ts';
 import { bench, nameSign } from './decor.ts';
 import { Effects } from './effects.ts';
+import type { Cubbies } from './cubbies.ts';
+import { WALL } from './layout.ts';
 import type { Floor } from './layout.ts';
 import { plant } from './props.ts';
+import { buildReception } from './reception.ts';
 import { buildRoom } from './room.ts';
 import type { RoomParts } from './room.ts';
 
@@ -46,8 +49,8 @@ export interface OfficeOptions {
  * or at the engine.
  *
  * This file sets the stage, frames the camera and runs the frame loop. Rooms are built in
- * room.ts, team members live in cast.ts, the coordinator who walks between rooms is in
- * courier.ts, and things in the air are in effects.ts.
+ * room.ts and the front desk in reception.ts, team members live in cast.ts, the coordinator
+ * who walks between rooms is in courier.ts, and things in the air are in effects.ts.
  */
 export class OfficeScene {
   private readonly renderer: THREE.WebGLRenderer;
@@ -57,6 +60,7 @@ export class OfficeScene {
   private readonly rooms = new Map<string, RoomParts>();
   private readonly cast: Cast;
   private courier: Courier | undefined;
+  private cubbies: Cubbies | undefined;
   private readonly effects: Effects;
   private readonly cat: Cat;
   private readonly floor: Floor;
@@ -105,18 +109,22 @@ export class OfficeScene {
     for (const room of floor.rooms) {
       const parts = buildRoom(this.scene, room, room.row === 0 || floor.rows === 1 ? TALL_WALL : LOW_WALL);
       this.rooms.set(room.team.id, parts);
-      if (room.team.kind === 'front-desk' && !this.courier) {
-        this.courier = new Courier(this.scene, {
-          floor,
-          room,
-          colour: parts.colour,
-          light: parts.deskLights.get(room.desks[0]?.member ?? ''),
-          still: this.still,
-          onDeliver: (to, at) => this.deliver(to.team.id, at),
-        });
-      } else {
-        this.cast.addRoom(this.scene, room, parts.colour, parts.deskLights);
-      }
+      this.cast.addRoom(this.scene, room, parts.colour, parts.deskLights);
+    }
+    if (floor.reception && floor.lobby) {
+      const teams = floor.rooms.map((room) => ({ id: room.team.id, colour: this.rooms.get(room.team.id)?.colour ?? '' }));
+      const perRow = floor.rooms.filter((room) => room.row === 0).length;
+      const parts = buildReception(this.scene, floor.reception, floor.lobby, TALL_WALL, teams, perRow);
+      this.cubbies = parts.cubbies;
+      this.rooms.set(floor.reception.team.id, parts);
+      this.courier = new Courier(this.scene, {
+        floor,
+        room: floor.reception,
+        colour: parts.colour,
+        light: parts.deskLights.get(floor.reception.desks[0]?.member ?? ''),
+        still: this.still,
+        onDeliver: (to, at) => this.deliver(to.team.id, at),
+      });
     }
 
     this.addCorridors();
@@ -151,8 +159,8 @@ export class OfficeScene {
 
   /**
    * Stops or restarts everything that moves by itself: people, lamps, the cat, the glide of
-   * the camera. Lamps and thought bubbles still show who is working, so the office stays
-   * readable with nothing moving.
+   * the camera. Thought bubbles and desk lamps still show who is working, so the office
+   * stays readable with nothing moving.
    */
   setStill(still: boolean): void {
     this.still = still;
@@ -177,9 +185,13 @@ export class OfficeScene {
       parts.workCount = count;
       parts.setCards(count);
       parts.setCaption(captionFor(titles));
+      this.cubbies?.setFiled(parts.room.team.id, count);
       if (saved && !this.still) {
         this.cast.celebrate(parts.room.team.id);
         this.effects.confetti(new THREE.Vector3(parts.room.x - 0.2, 1.6, parts.room.z + 0.6), parts.colour);
+        // A copy of what was saved flies to the team's cubby at the front desk.
+        const cubby = this.cubbies?.mouthOf(parts.room.team.id);
+        if (cubby) this.effects.page(new THREE.Vector3(parts.room.x - 0.2, 1.2, parts.room.z), cubby, 2.4, 1.5);
       }
     }
 
@@ -194,16 +206,20 @@ export class OfficeScene {
     parts.tile.material.emissiveIntensity = 0.5;
   }
 
-  /** Frames one team's room, or the whole office, clear of the panels that float over the view. */
+  /** Frames one team's room, the reception, or the whole office, clear of the panels that float over the view. */
   focus(team: string | null): void {
     this.cast.watch(team);
     this.courier?.watch(team);
     this.focused = team;
     const room = team ? this.rooms.get(team)?.room : undefined;
     const half = new THREE.Vector3(this.floor.width / 2 + 0.6, 0, this.floor.depth / 2);
+    const leftmost = this.floor.lobby ? this.floor.lobby.x0 - WALL - 0.3 : -half.x;
+    // A room is framed with its name, which is painted on the floor in front of it. The front
+    // desk's name is at the far end of the lobby, so it is framed without.
+    const label = room === this.floor.reception ? 0 : 1.5;
     const bounds = room
-      ? new THREE.Box3(new THREE.Vector3(room.x - room.width / 2 - 0.3, 0, room.z - room.depth / 2 - 0.2), new THREE.Vector3(room.x + room.width / 2 + 0.3, TALL_WALL + 0.5, room.z + room.depth / 2 + 1.5))
-      : new THREE.Box3(new THREE.Vector3(-half.x, -0.4, -half.z - 0.2), new THREE.Vector3(half.x, TALL_WALL + 1.2, half.z + APRON));
+      ? new THREE.Box3(new THREE.Vector3(room.x - room.width / 2 - 0.3, 0, room.z - room.depth / 2 - 0.2), new THREE.Vector3(room.x + room.width / 2 + 0.3, TALL_WALL + 0.5, room.z + room.depth / 2 + label))
+      : new THREE.Box3(new THREE.Vector3(leftmost, -0.4, -half.z - 0.2), new THREE.Vector3(half.x, TALL_WALL + 1.2, half.z + APRON));
 
     const framed = this.frameBox(bounds);
     if (this.still) {
@@ -309,29 +325,33 @@ export class OfficeScene {
     this.scene.add(sun);
   }
 
-  /** The base the whole office stands on: a thick slab with rounded edges, like a model on a table. */
+  /**
+   * The base the whole office stands on: a thick slab with rounded edges, like a model on a
+   * table. It runs under the lobby as well as the rooms.
+   */
   private addSlab(): void {
-    const slab = new THREE.Mesh(
-      new RoundedBoxGeometry(this.floor.width + MARGIN * 2, 0.7, this.floor.depth + APRON + MARGIN, 6, 0.3),
-      new THREE.MeshStandardMaterial({ color: SLAB, roughness: 0.95 }),
-    );
-    slab.position.set(0, -0.35, (APRON - MARGIN) / 2);
+    const left = this.floor.lobby ? this.floor.lobby.x0 - WALL - 0.9 : -this.floor.width / 2 - MARGIN;
+    const right = this.floor.width / 2 + MARGIN;
+    const slab = new THREE.Mesh(new RoundedBoxGeometry(right - left, 0.7, this.floor.depth + APRON + MARGIN, 6, 0.3), new THREE.MeshStandardMaterial({ color: SLAB, roughness: 0.95 }));
+    slab.position.set((left + right) / 2, -0.35, (APRON - MARGIN) / 2);
     slab.receiveShadow = true;
     this.scene.add(slab);
   }
 
-  /** The strip in front of the front row: the company's sign, a bench and a plant. */
+  /** The strip in front of the front row: the company's sign, and somewhere to sit if there is no lobby for that. */
   private addFrontOfHouse(front: number): void {
     const sign = nameSign(this.options.name);
     sign.position.set(this.floor.width / 2 + 0.5, 0, front + APRON - 0.8);
     sign.rotation.y = 0.3;
+    this.scene.add(sign);
+    if (this.floor.lobby) return;
 
     const seat = bench();
     seat.position.set(-this.floor.width / 2 - 0.55, 0, front + 0.6);
     seat.rotation.y = Math.PI / 2;
     const greenery = plant(true);
     greenery.position.set(-this.floor.width / 2 - 0.55, 0, front + 1.6);
-    this.scene.add(sign, seat, greenery);
+    this.scene.add(seat, greenery);
   }
 
   /**
@@ -341,22 +361,25 @@ export class OfficeScene {
   private addCorridors(): void {
     const runner = new THREE.MeshStandardMaterial({ color: '#e4dccb', roughness: 1 });
     const edge = new THREE.MeshStandardMaterial({ color: '#cfc4ae', roughness: 1 });
+    const reception = this.floor.reception;
     // The last walkway is the open floor at the front, which has its own furniture.
-    for (const z of this.floor.lanes.slice(0, -1)) {
-      const length = this.floor.width - 0.9;
-      const strip = new THREE.Mesh(new THREE.BoxGeometry(length, 0.012, 0.95), runner);
-      strip.position.set(0, 0.056, z);
+    this.floor.lanes.slice(0, -1).forEach((z, lane) => {
+      // The runner of the reception's corridor starts at the reception.
+      const from = reception?.row === lane ? reception.x + reception.width / 2 : -this.floor.width / 2 + 0.45;
+      const to = this.floor.width / 2 - 0.45;
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(to - from, 0.012, 0.95), runner);
+      strip.position.set((from + to) / 2, 0.056, z);
       strip.receiveShadow = true;
       this.scene.add(strip);
       for (const side of [-1, 1]) {
-        const line = new THREE.Mesh(new THREE.BoxGeometry(length, 0.014, 0.05), edge);
-        line.position.set(0, 0.057, z + side * 0.38);
+        const line = new THREE.Mesh(new THREE.BoxGeometry(to - from, 0.014, 0.05), edge);
+        line.position.set((from + to) / 2, 0.057, z + side * 0.38);
         this.scene.add(line);
       }
       const greenery = plant(true);
       greenery.position.set(this.floor.width / 2 - 0.3, 0.05, z - 0.72);
       this.scene.add(greenery);
-    }
+    });
   }
 
   private readonly onPointerDown = (event: PointerEvent): void => {
@@ -391,8 +414,10 @@ export class OfficeScene {
     for (const [team, parts] of this.rooms) {
       const busy = this.state?.busyTeam === team;
       const waiting = this.state?.upNext.includes(team) ?? false;
-      parts.upNext.visible = waiting;
-      if (waiting && !still) parts.upNext.position.y = parts.upNext.userData['restY'] + Math.sin(time * 2.4) * 0.06;
+      if (parts.upNext) {
+        parts.upNext.visible = waiting;
+        if (waiting && !still) parts.upNext.position.y = parts.upNext.userData['restY'] + Math.sin(time * 2.4) * 0.06;
+      }
       const pulse = still ? 0 : Math.sin(time * 2.2) * 0.08;
       const ease = Math.min(1, dt * 6);
       const material = parts.tile.material;

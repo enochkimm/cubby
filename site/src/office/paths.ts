@@ -1,9 +1,6 @@
-import type { Floor, Room, Stop } from './layout.ts';
+import type { Floor, Point, Room, Stop } from './layout.ts';
 
-export interface Point {
-  x: number;
-  z: number;
-}
+export type { Point };
 
 export interface Trip {
   /** The points to walk through, ending just inside the room. */
@@ -14,8 +11,8 @@ export interface Trip {
   stop: Stop;
 }
 
-/** How far outside the outermost rooms the side paths run. */
-const SIDE = 0.8;
+/** How far outside the outermost rooms the side paths run. Near enough to pass between the rooms and the reception. */
+const SIDE = 0.55;
 
 /**
  * Works out how someone walks from the way in they are standing at to another room, along

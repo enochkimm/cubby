@@ -8,6 +8,8 @@ import { tripTo } from './paths.ts';
 import type { Point } from './paths.ts';
 
 const SPEED = 3.3;
+/** Faster, for the walk back to the desk when there is something to write there. */
+const HURRY = 5.2;
 /** How long the coordinator stays in a room with nothing to do there before stepping back out. */
 const LINGER = 2;
 
@@ -27,7 +29,7 @@ interface Errand {
 
 export interface CourierOptions {
   floor: Floor;
-  /** The coordinator's own room. */
+  /** The coordinator's own place: the reception. */
   room: Room;
   colour: string;
   light: THREE.MeshStandardMaterial | undefined;
@@ -38,8 +40,8 @@ export interface CourierOptions {
 }
 
 /**
- * The coordinator, who is the one person in the office that leaves their room. What they do
- * follows from the office state:
+ * The coordinator, who has a desk at the reception and no room, and is the one person in the
+ * office who goes into other teams' rooms. What they do follows from the office state:
  *
  *   grading a team's work     they walk to that team's room and look it over there
  *   a hand-off                they collect a page from the team that finished and carry it
@@ -66,6 +68,7 @@ export class Courier {
   private heading: Place | null = null;
   private carrying = false;
   private idle = 0;
+  private hurrying = false;
   /** The room the guided tour has asked them to walk to, if it is running. */
   private escorting: Room | null = null;
   /** Whether any room is being looked at closely. */
@@ -75,7 +78,7 @@ export class Courier {
   constructor(scene: THREE.Scene, options: CourierOptions) {
     this.options = options;
     this.still = options.still;
-    this.rooms = new Map(options.floor.rooms.map((room) => [room.team.id, room]));
+    this.rooms = new Map([...options.floor.rooms, options.room].map((room) => [room.team.id, room]));
     const place = options.room.desks[0];
     const at = new THREE.Vector3(place?.x ?? options.room.x, FLOOR, place?.z ?? options.room.z);
     const name = place?.member ?? '';
@@ -84,7 +87,8 @@ export class Courier {
       team: options.room.team.id,
       name,
       colour: options.colour,
-      home: { id: 'home', point: at, approach: [new THREE.Vector3(at.x + 0.95, FLOOR, at.z + 1.3), new THREE.Vector3(at.x + 0.95, FLOOR, at.z)], facing: place?.facing ?? 0 },
+      // The way to and from the desk is worked out per trip, from the reception's own way in.
+      home: { id: 'home', point: at, approach: [], facing: place?.facing ?? 0 },
       light: options.light,
     });
 
@@ -128,7 +132,7 @@ export class Courier {
 
     this.collect(state?.handoffs ?? []);
 
-    const moving = walk(actor, SPEED, dt, time);
+    const moving = walk(actor, this.hurrying ? HURRY : SPEED, dt, time);
     if (!moving) {
       if (this.heading !== this.place) this.place = this.heading;
       rest(actor, working, dt, time);
@@ -204,7 +208,7 @@ export class Courier {
 
     if (this.place === null) return;
     // Anything else the coordinator does (the summary) is desk work, and so is waiting for a job.
-    if (working || quiet) return this.goHome();
+    if (working || quiet) return this.goHome(working);
     this.idle += dt;
     if (this.place.inside && this.idle > LINGER) this.stepOut(this.place);
   }
@@ -212,17 +216,17 @@ export class Courier {
   private goTo(room: Room): void {
     const { floor, room: own } = this.options;
     if (room === own) return this.goHome();
-    const ownFront = own.stops.at(-1);
-    if (!ownFront) return;
+    const way = own.stops[0];
+    if (!way) return;
 
     if (this.place?.room === room) {
       // Waiting just outside it: step back in.
       this.walkTo([this.place.stop.inside], this.place.stop.facing, { ...this.place, inside: true });
       return;
     }
-    const trip = tripTo(floor, this.place?.stop ?? ownFront, room);
-    // From the desk: out from behind it and to the front of the room first.
-    const leaving = this.place ? [] : [...[...this.actor.home.approach].reverse(), vector(ownFront.inside)];
+    const trip = tripTo(floor, this.place?.stop ?? way, room);
+    // From the desk: a step out from behind the counter first.
+    const leaving = this.place ? [] : [vector(way.inside)];
     this.walkTo(trip.points, trip.facing, { room, stop: trip.stop, inside: true }, leaving);
   }
 
@@ -231,11 +235,12 @@ export class Courier {
     this.walkTo([place.stop.outside], 0, { ...place, inside: false });
   }
 
-  private goHome(): void {
+  private goHome(hurry = false): void {
     const { floor, room: own } = this.options;
     if (!this.place) return;
+    this.hurrying = hurry;
     const trip = tripTo(floor, this.place.stop, own);
-    this.actor.route = [...trip.points.map(vector), ...this.actor.home.approach.map((p) => p.clone()), this.actor.home.point.clone()];
+    this.actor.route = [...trip.points.map(vector), this.actor.home.point.clone()];
     this.actor.station = this.actor.home;
     this.actor.arrived = false;
     this.heading = null;
@@ -250,6 +255,7 @@ export class Courier {
     this.actor.arrived = false;
     this.heading = heading;
     this.idle = 0;
+    this.hurrying = false;
   }
 }
 

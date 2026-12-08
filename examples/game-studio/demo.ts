@@ -12,6 +12,7 @@ import type { Script } from '#cubby';
  *   Strategy         the checker approves, and the work ends with the required "Call:" line
  *   Design           the work carries an image brief (images are off in the demo)
  *   Writing          a banned word in the draft, then the front desk sends the work back once
+ *   Development      the reviewer finds a bug in the code, and the work says it has not been run
  *   Operations       the checker asks for changes, and the team asks to spend and to send
  *   Front Desk       grades every team's work, and writes the summary at the end
  *
@@ -198,6 +199,88 @@ It's early. We have the idea and the first two puzzles. Next, we're going to wat
 
 *The Sorting Room is a working title.*`,
 
+  // Development
+
+  'development/Idris/plan': `Petra: Write the smallest data format for one puzzle, and the function that says whether the mail is sorted.`,
+
+  'development/Petra/part': `One puzzle is a list of letters and a list of pigeonholes.
+
+\`\`\`ts
+type Puzzle = { letters: { id: string; street: string }[]; holes: { street: string; holds: string[] }[] };
+
+function isSorted(puzzle: Puzzle): boolean {
+  return puzzle.letters.every((letter, i) => puzzle.holes[i].holds.includes(letter.id));
+}
+\`\`\`
+
+A letter is in the right place when its pigeonhole holds it.`,
+
+  'development/Idris/draft': `# Building the two-week test
+
+Status: not run
+
+## What we would build
+
+Two puzzles, in the browser, with no accounts and nothing saved. That is enough to answer Strategy's question: do people finish both and want a third.
+
+## The one piece of logic
+
+\`\`\`ts
+type Puzzle = { letters: { id: string; street: string }[]; holes: { street: string; holds: string[] }[] };
+
+function isSorted(puzzle: Puzzle): boolean {
+  return puzzle.letters.every((letter, i) => puzzle.holes[i].holds.includes(letter.id));
+}
+\`\`\`
+
+## What it would take
+
+About six working days for one developer: two for the board, two for dragging letters, two for the two puzzles themselves.
+
+## Left out on purpose
+
+Sound, saving progress, and any puzzle past the second.`,
+
+  'development/Soren/review': `VERDICT: revise
+1. \`isSorted\` matches letter 3 to pigeonhole 3 by position. A puzzle with more letters than pigeonholes reads past the end of the list and throws. Match on street instead.
+2. Say what "six working days" assumes: one developer who has used the drag library before.`,
+
+  'development/Idris/revise': `# Building the two-week test
+
+Status: not run
+
+## What we would build
+
+Two puzzles, in the browser, with no accounts and nothing saved. That is enough to answer Strategy's question: do people finish both and want a third.
+
+## The one piece of logic
+
+\`\`\`ts
+type Puzzle = { letters: { id: string; street: string }[]; holes: { street: string; holds: string[] }[] };
+
+// A letter is sorted when the pigeonhole for its street holds it.
+function isSorted(puzzle: Puzzle): boolean {
+  return puzzle.letters.every((letter) => {
+    const hole = puzzle.holes.find((h) => h.street === letter.street);
+    return hole !== undefined && hole.holds.includes(letter.id);
+  });
+}
+\`\`\`
+
+The first version matched letters to pigeonholes by position, which broke when a puzzle had more letters than pigeonholes. The reviewer caught it.
+
+## What it would take
+
+About six working days, assuming one developer who has used the drag library before: two for the board, two for dragging letters, two for the two puzzles themselves.
+
+## Left out on purpose
+
+Sound, saving progress, and any puzzle past the second.`,
+
+  'front-desk/Noor/grade:development': `GRADE: pass
+1. Answers what building the test would take, with the days broken down.
+2. The code is marked as not run, and the bug the reviewer found is fixed and explained.`,
+
   // Operations
 
   'operations/Tomas/plan': `Yuki: Lay out the two-week test as dates-free steps with a budget line for anything that costs money.`,
@@ -262,7 +345,8 @@ You asked whether a short cosy puzzle game about sorting mail is worth making, a
 2. **Strategy:** go, starting with a two-week test of two puzzles. Demand is unknown.
 3. **Design:** one room at dusk, with the mail sack as the progress bar. An image brief is written; no image was made.
 4. **Writing:** an announcement is drafted. Nothing is published.
-5. **Operations:** the test as six steps, ten working days.
+5. **Development:** the test is about six working days of building. The code is a draft and has not been run.
+6. **Operations:** the test as six steps, ten working days.
 
 **Waiting for you:** the playtest invitation, $40 for a key image, and publishing the announcement.`,
 };

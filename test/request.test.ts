@@ -84,7 +84,7 @@ describe('reading a request', () => {
   it('puts teams that share a stop on the default route in the same stage', () => {
     const reading = readRequest('Is a kettle shop worth opening?', defineCompany({ name: 'Standard Co', about: 'Uses the standard teams.' }));
     if (!reading.ok) throw new Error(reading.problem);
-    expect(reading.steps.map((s) => `${s.stage}:${s.team}`)).toEqual(['0:research', '1:strategy', '2:design', '2:writing', '3:operations']);
+    expect(reading.steps.map((s) => `${s.stage}:${s.team}`)).toEqual(['0:research', '1:strategy', '2:design', '2:writing', '2:development', '3:operations']);
   });
 
   it('marks a request that names teams as following the order it names', () => {

@@ -14,12 +14,13 @@ The 3D office is a picture of things the page also says in words. Nothing is sho
 | What each agent wrote | The activity list, where each new line is read out as it arrives |
 | Name tags over figures | The same names in the heading, the activity list and the team page |
 | Work pinned on a team's board | The work list, where each piece opens as a page |
+| Finished work filed in the cubbies | The front desk's page, which lists every piece |
 | Clicking a room | The row of room buttons |
 | Dragging to look around | The turn-left, turn-right and reset buttons |
 
 ## Motion
 
-- A visitor whose system asks for reduced motion gets a still office: nobody walks, nothing sways, and the camera cuts where it would glide. Lamps and thought bubbles still show who is working.
+- A visitor whose system asks for reduced motion gets a still office: nobody walks, nothing sways, and the camera cuts where it would glide. Thought bubbles, and the lamp on a lead's desk, still show who is working.
 - Everyone gets a **Stop motion** button that does the same thing, because the office moves for as long as the page is open.
 - A run that is playing can be **paused** and resumed, so the activity list can be read at any speed.
 - During a run the view **follows the action** from room to room. "Follow the action" turns that off, and so does choosing a room. With motion stopped the view cuts between rooms and nothing glides.
@@ -29,8 +30,8 @@ The 3D office is a picture of things the page also says in words. Nothing is sho
 
 All of this was done on the built site in headless Chrome.
 
-- **Automated rules** (axe-core, WCAG 2 A and AA, 2.1, 2.2 and best practices) on seven states: the welcome, a finished run, a team page, the reader, "how it works", the own-key form, and a phone-sized window. No violations remain.
-- **Keyboard.** Every control is reached with Tab, in this order: the header links, the tour or the run menu and play, the view controls, the side panel, the room buttons. Each shows a focus ring. Dialogs take focus when they open, keep it while open, close on Escape, and hand focus back to the button that opened them.
+- **Automated rules** (axe-core, WCAG 2 A and AA, 2.1, 2.2 and best practices) on seven states: the landing, a finished run, a team page, the reader, "how it works", the own-key form, and a phone-sized window. No violations remain.
+- **Keyboard.** Every control is reached with Tab, in this order: the header links, the tour and test-run buttons, the request menu, the view controls, the side panel, the room buttons. Each shows a focus ring. Dialogs take focus when they open, keep it while open, close on Escape, and hand focus back to the button that opened them.
 - **Contrast.** Every piece of text was measured against what is behind it. The lowest is 4.6 to 1, for the grey secondary text on the page background; the minimum for text this size is 4.5.
 - **Target size.** No button, link or field is smaller than 24 by 24 CSS pixels.
 - **Narrow screens.** At 320 pixels wide nothing scrolls sideways.

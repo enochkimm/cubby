@@ -38,7 +38,7 @@ export function HowItWorks({ company, onClose }: Props) {
 
         <p>
           cubby is a small company of AI teams. A company is one file: its teams, who is on them, its house rules and what it may spend. This office is drawn from that
-          file, one room for each team and one figure for each member.
+          file: a room for each team, a front desk, and one figure for each member.
         </p>
 
         <ol className="steps">

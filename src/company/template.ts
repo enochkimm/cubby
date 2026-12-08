@@ -1,7 +1,7 @@
 import type { Member, RouteStop, Rule, Team, TeamKind } from './types.ts';
 
 /**
- * The six teams every company starts with. The engine and the office are built around them,
+ * The seven teams every company starts with. The engine and the office are built around them,
  * and a company file can rename, reword, restaff or drop any of them (see `standardTeams`).
  *
  * Members are listed lead first and checker last. Each has a job on the team and a line on
@@ -78,6 +78,21 @@ const TEAMS: Team[] = [
     ],
   },
   {
+    id: 'development',
+    kind: 'development',
+    name: 'Development',
+    aliases: ['dev', 'developers', 'engineering'],
+    does:
+      'Builds the working parts: technical plans, code, scripts, data formats, and estimates of what building something would take. ' +
+      'Everything it writes is a draft. It cannot run, test or ship code, and says so. ' +
+      'The reviewer reads every line for bugs, security holes and anything that would not work as written.',
+    members: [
+      { name: 'Idris', title: 'Development lead', personality: 'Pragmatic. Picks the simplest thing that works and says what it leaves out.' },
+      { name: 'Petra', title: 'Developer', personality: 'Concrete. Shows the code first, then explains it in two lines.' },
+      { name: 'Soren', title: 'Code reviewer', personality: 'Unhurried. Reads every line as if it will break on a Friday night.' },
+    ],
+  },
+  {
     id: 'operations',
     kind: 'operations',
     name: 'Operations',
@@ -93,8 +108,11 @@ const TEAMS: Team[] = [
   },
 ];
 
-/** The order teams work in when a request names none: Design and Writing start from the same hand-off. */
-const ROUTE: RouteStop[] = ['research', 'strategy', ['design', 'writing'], 'operations'];
+/**
+ * The order teams work in when a request names none. Design, Writing and Development all
+ * start from Strategy's plan, and Operations gets what all three made.
+ */
+const ROUTE: RouteStop[] = ['research', 'strategy', ['design', 'writing', 'development'], 'operations'];
 
 /** A change to one standard team: new wording, new people, or `false` to leave the team out. */
 export type TeamChange = false | Partial<Omit<Team, 'id' | 'kind' | 'members'>> | (Partial<Omit<Team, 'id' | 'kind'>> & { members: Member[] });
@@ -102,7 +120,7 @@ export type TeamChange = false | Partial<Omit<Team, 'id' | 'kind' | 'members'>> 
 /**
  * The standard teams, with a company's own changes applied.
  *
- *   standardTeams()                                           all six, as they come
+ *   standardTeams()                                           all seven, as they come
  *   standardTeams({ research: { name: 'Player Research' } })  one renamed
  *   standardTeams({ operations: false })                      one dropped
  *
@@ -152,6 +170,14 @@ export function standardRules(teams: Team[]): Rule[] {
   }
   if (has('design')) {
     rules.push({ kind: 'guideline', teams: ['design'], text: 'Original work only. Do not copy or imitate real brands, logos, characters or artworks.' });
+  }
+  if (has('development')) {
+    rules.push({
+      kind: 'required-phrase',
+      anyOf: ['Status: not run'],
+      teams: ['development'],
+      why: 'Nothing the team writes has been run or tested, because it has no way to run code. Its work has to say so on a line of its own: "Status: not run".',
+    });
   }
   return rules;
 }

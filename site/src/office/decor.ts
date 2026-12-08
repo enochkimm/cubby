@@ -177,20 +177,6 @@ export function waterCooler(): THREE.Group {
   return group;
 }
 
-/** A window for a wall: a frame with four pale panes. */
-export function wallWindow(): THREE.Group {
-  const group = new THREE.Group();
-  const frame = box(1.2, 0.8, 0.05, paper);
-  const sky = new THREE.MeshStandardMaterial({ color: '#d6e8f0', emissive: '#d6e8f0', emissiveIntensity: 0.35, roughness: 0.3 });
-  group.add(frame);
-  for (const [x, y] of [[-0.28, 0.18], [0.28, 0.18], [-0.28, -0.18], [0.28, -0.18]] as const) {
-    const pane = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.01), sky);
-    pane.position.set(x, y, 0.03);
-    group.add(pane);
-  }
-  return group;
-}
-
 /** A wall clock. The hands are named "hour" and "minute"; the scene sets them to the visitor's own time. */
 export function wallClock(colour: string): THREE.Group {
   const group = new THREE.Group();
@@ -207,36 +193,6 @@ export function wallClock(colour: string): THREE.Group {
     hand.position.y = length / 2;
     pivot.add(hand);
     group.add(pivot);
-  }
-  return group;
-}
-
-/** A framed picture: a sun over two hills, in the room's colour. */
-export function picture(colour: string): THREE.Group {
-  const group = new THREE.Group();
-  group.add(box(0.5, 0.62, 0.035, wood));
-  const mat = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.54, 0.01), paper);
-  mat.position.z = 0.02;
-  const sun = new THREE.Mesh(new THREE.CircleGeometry(0.07, 20), new THREE.MeshBasicMaterial({ color: '#e9c46a' }));
-  sun.position.set(0.06, 0.1, 0.027);
-  const hill = new THREE.Mesh(new THREE.CircleGeometry(0.19, 24, 0, Math.PI), new THREE.MeshBasicMaterial({ color: colour }));
-  hill.position.set(-0.03, -0.2, 0.028);
-  group.add(mat, sun, hill);
-  return group;
-}
-
-/** A string of small flags, hung between two points `width` apart, sagging in the middle. */
-export function bunting(width: number, colour: string): THREE.Group {
-  const group = new THREE.Group();
-  const count = Math.max(5, Math.round(width / 0.42));
-  const tints = [tinted(colour), paper, tinted(colour, 0.2)];
-  for (let i = 0; i < count; i++) {
-    const t = (i + 0.5) / count;
-    const flag = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.2, 3), tints[i % 3] ?? paper);
-    flag.scale.z = 0.12;
-    flag.rotation.x = Math.PI;
-    flag.position.set((t - 0.5) * width, -Math.sin(Math.PI * t) * 0.16 - 0.1, 0);
-    group.add(flag);
   }
   return group;
 }

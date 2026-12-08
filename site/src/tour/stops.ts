@@ -15,6 +15,7 @@ export const PURPOSE: Record<Exclude<TeamKind, 'front-desk'>, string> = {
   strategy: 'They turn findings into a plan that ends in go, maybe or no.',
   design: 'They decide how it looks, and brief any picture.',
   writing: 'They draft the words. They never send anything.',
+  development: 'They plan the build and write the code. None of it has been run.',
   operations: 'They turn the plan into steps. Spending waits for a person.',
 };
 
@@ -77,7 +78,7 @@ export function tourFor(company: Company): TourStop[] {
     team: null,
     title: 'Checked twice, with a spending cap',
     text: coordinator
-      ? `Every piece is checked by its own team and by ${coordinator.member.name}, and every job has a spending cap. Now watch them take a request.`
+      ? `Every piece is checked by its own team and by ${coordinator.member.name}, then filed in the cubbies in the lobby. Every job has a spending cap. Now watch them take a request.`
       : 'Every piece is checked by its own team, and every job has a spending cap. Now watch them take a request.',
   });
   return stops;

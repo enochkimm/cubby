@@ -128,6 +128,34 @@
     ]
    },
    {
+    "id": "development",
+    "kind": "development",
+    "name": "Development",
+    "aliases": [
+     "dev",
+     "developers",
+     "engineering"
+    ],
+    "does": "Builds the working parts: technical plans, code, scripts, data formats, and estimates of what building something would take. Everything it writes is a draft. It cannot run, test or ship code, and says so. The reviewer reads every line for bugs, security holes and anything that would not work as written.",
+    "members": [
+     {
+      "name": "Idris",
+      "title": "Development lead",
+      "personality": "Pragmatic. Picks the simplest thing that works and says what it leaves out."
+     },
+     {
+      "name": "Petra",
+      "title": "Developer",
+      "personality": "Concrete. Shows the code first, then explains it in two lines."
+     },
+     {
+      "name": "Soren",
+      "title": "Code reviewer",
+      "personality": "Unhurried. Reads every line as if it will break on a Friday night."
+     }
+    ]
+   },
+   {
     "id": "operations",
     "kind": "operations",
     "name": "Operations",
@@ -190,6 +218,16 @@
     "text": "Original work only. Do not copy or imitate real brands, logos, characters or artworks."
    },
    {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Status: not run"
+    ],
+    "teams": [
+     "development"
+    ],
+    "why": "Nothing the team writes has been run or tested, because it has no way to run code. Its work has to say so on a line of its own: \"Status: not run\"."
+   },
+   {
     "kind": "banned-words",
     "words": [
      "addictive",
@@ -208,7 +246,8 @@
    "strategy",
    [
     "design",
-    "writing"
+    "writing",
+    "development"
    ],
    "operations"
   ],
@@ -241,6 +280,11 @@
    },
    {
     "team": "writing",
+    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "stage": 2
+   },
+   {
+    "team": "development",
     "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "stage": 2
    },
@@ -293,6 +337,16 @@
     "images": []
    },
    {
+    "team": "development",
+    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "status": "done",
+    "title": "Building the two-week test",
+    "file": "work/development/2026-01-05-building-the-two-week-test.md",
+    "violations": [],
+    "approvals": [],
+    "images": []
+   },
+   {
     "team": "operations",
     "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "status": "done",
@@ -311,9 +365,9 @@
    "title": "Summary: is the mail-sorting game worth making?",
    "file": "work/front-desk/2026-01-05-summary-is-the-mail-sorting-game-worth-making.md"
   },
-  "usd": 0.0035926,
+  "usd": 0.004671599999999999,
   "startedAt": "2026-01-05T12:00:02.000Z",
-  "finishedAt": "2026-01-05T12:06:18.000Z"
+  "finishedAt": "2026-01-05T12:07:34.000Z"
  },
  "events": [
   {
@@ -340,6 +394,11 @@
     },
     {
      "team": "writing",
+     "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+     "stage": 2
+    },
+    {
+     "team": "development",
      "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
      "stage": 2
     },
@@ -764,14 +823,23 @@
    "at": "2026-01-05T12:02:28.000Z"
   },
   {
+   "type": "handed-off",
+   "step": 2,
+   "from": "strategy",
+   "to": "development",
+   "by": "Noor",
+   "at": "2026-01-05T12:02:30.000Z"
+  },
+  {
    "type": "step-started",
    "step": 3,
    "team": "design",
    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
    "upNext": [
-    "writing"
+    "writing",
+    "development"
    ],
-   "at": "2026-01-05T12:02:30.000Z"
+   "at": "2026-01-05T12:02:32.000Z"
   },
   {
    "type": "speaking",
@@ -779,7 +847,7 @@
    "phase": "plan",
    "step": 3,
    "team": "design",
-   "at": "2026-01-05T12:02:32.000Z"
+   "at": "2026-01-05T12:02:34.000Z"
   },
   {
    "type": "cost",
@@ -787,7 +855,7 @@
    "member": "Sunniva",
    "usd": 0.0000769,
    "totalUsd": 0.0014333,
-   "at": "2026-01-05T12:02:38.000Z"
+   "at": "2026-01-05T12:02:40.000Z"
   },
   {
    "type": "spoke",
@@ -796,7 +864,7 @@
    "text": "Ito: Write the brief for one key image of the post office that sets the look of the whole game.",
    "step": 3,
    "team": "design",
-   "at": "2026-01-05T12:02:40.000Z"
+   "at": "2026-01-05T12:02:42.000Z"
   },
   {
    "type": "assigned",
@@ -808,7 +876,7 @@
    ],
    "step": 3,
    "team": "design",
-   "at": "2026-01-05T12:02:42.000Z"
+   "at": "2026-01-05T12:02:44.000Z"
   },
   {
    "type": "speaking",
@@ -816,7 +884,7 @@
    "phase": "part",
    "step": 3,
    "team": "design",
-   "at": "2026-01-05T12:02:44.000Z"
+   "at": "2026-01-05T12:02:46.000Z"
   },
   {
    "type": "cost",
@@ -824,7 +892,7 @@
    "member": "Ito",
    "usd": 0.000091,
    "totalUsd": 0.0015243,
-   "at": "2026-01-05T12:02:50.000Z"
+   "at": "2026-01-05T12:02:52.000Z"
   },
   {
    "type": "spoke",
@@ -833,7 +901,7 @@
    "text": "One room. Evening. A wall of wooden pigeonholes, most empty, a few holding letters. A mail sack on the counter, half full. One lamp. Rain on the window. Paper textures, warm light, no people, no text.",
    "step": 3,
    "team": "design",
-   "at": "2026-01-05T12:02:52.000Z"
+   "at": "2026-01-05T12:02:54.000Z"
   },
   {
    "type": "speaking",
@@ -841,7 +909,7 @@
    "phase": "draft",
    "step": 3,
    "team": "design",
-   "at": "2026-01-05T12:02:54.000Z"
+   "at": "2026-01-05T12:02:56.000Z"
   },
   {
    "type": "cost",
@@ -849,7 +917,7 @@
    "member": "Sunniva",
    "usd": 0.000189,
    "totalUsd": 0.0017132999999999998,
-   "at": "2026-01-05T12:03:00.000Z"
+   "at": "2026-01-05T12:03:02.000Z"
   },
   {
    "type": "spoke",
@@ -858,7 +926,7 @@
    "text": "# The look of The Sorting Room\n\n**What you will see.** One small room at the end of the day: a wall of wooden pigeonholes, a counter, a mail sack, a single lamp, rain on the window. Everything you need is in one view.\n\n## Why it looks like this\n\n- **One room.** Research found that the games people name are small and complete. The whole game is this room.\n- **Warm and dim.** The genre is about relaxation. Lamplight says the day's rush is over.\n- **The sack empties.** It is the progress bar. You always know how much is left.\n\n## Palette\n\nLamp yellow, wood brown, envelope cream, and one dark blue for the window.\n\n## Images\n\n- [image 4:3] A one-room village post office at dusk: a wall of wooden pigeonholes holding a few letters, a half-full mail sack on the counter, one warm lamp, rain on the window, paper textures, no people, no text",
    "step": 3,
    "team": "design",
-   "at": "2026-01-05T12:03:02.000Z"
+   "at": "2026-01-05T12:03:04.000Z"
   },
   {
    "type": "speaking",
@@ -866,7 +934,7 @@
    "phase": "review",
    "step": 3,
    "team": "design",
-   "at": "2026-01-05T12:03:04.000Z"
+   "at": "2026-01-05T12:03:06.000Z"
   },
   {
    "type": "cost",
@@ -874,7 +942,7 @@
    "member": "Odile",
    "usd": 0.00010810000000000001,
    "totalUsd": 0.0018214,
-   "at": "2026-01-05T12:03:10.000Z"
+   "at": "2026-01-05T12:03:12.000Z"
   },
   {
    "type": "spoke",
@@ -883,7 +951,7 @@
    "text": "VERDICT: approve\nOn brief, uncrowded, and nothing in it is borrowed from a real brand or game. The sack as the progress bar follows directly from Strategy's plan.",
    "step": 3,
    "team": "design",
-   "at": "2026-01-05T12:03:12.000Z"
+   "at": "2026-01-05T12:03:14.000Z"
   },
   {
    "type": "reviewed",
@@ -892,7 +960,7 @@
    "notes": "On brief, uncrowded, and nothing in it is borrowed from a real brand or game. The sack as the progress bar follows directly from Strategy's plan.",
    "step": 3,
    "team": "design",
-   "at": "2026-01-05T12:03:14.000Z"
+   "at": "2026-01-05T12:03:16.000Z"
   },
   {
    "type": "speaking",
@@ -900,7 +968,7 @@
    "phase": "grade",
    "step": 3,
    "team": "front-desk",
-   "at": "2026-01-05T12:03:16.000Z"
+   "at": "2026-01-05T12:03:18.000Z"
   },
   {
    "type": "cost",
@@ -908,7 +976,7 @@
    "member": "Noor",
    "usd": 0.0001055,
    "totalUsd": 0.0019268999999999998,
-   "at": "2026-01-05T12:03:22.000Z"
+   "at": "2026-01-05T12:03:24.000Z"
   },
   {
    "type": "spoke",
@@ -917,7 +985,7 @@
    "text": "GRADE: pass\n1. Specific: one room, one image, four colours.\n2. Follows the research and the plan.\nNext: Writing.",
    "step": 3,
    "team": "front-desk",
-   "at": "2026-01-05T12:03:24.000Z"
+   "at": "2026-01-05T12:03:26.000Z"
   },
   {
    "type": "graded",
@@ -926,7 +994,7 @@
    "by": "Noor",
    "verdict": "pass",
    "notes": "1. Specific: one room, one image, four colours.\n2. Follows the research and the plan.\nNext: Writing.",
-   "at": "2026-01-05T12:03:26.000Z"
+   "at": "2026-01-05T12:03:28.000Z"
   },
   {
    "type": "image-skipped",
@@ -934,7 +1002,7 @@
    "team": "design",
    "brief": "A one-room village post office at dusk: a wall of wooden pigeonholes holding a few letters, a half-full mail sack on the counter, one warm lamp, rain on the window, paper textures, no people, no text",
    "reason": "The images add-on is off, so the brief is kept as text.",
-   "at": "2026-01-05T12:03:28.000Z"
+   "at": "2026-01-05T12:03:30.000Z"
   },
   {
    "type": "work-saved",
@@ -943,15 +1011,17 @@
    "title": "The look of The Sorting Room",
    "file": "work/design/2026-01-05-the-look-of-the-sorting-room.md",
    "status": "done",
-   "at": "2026-01-05T12:03:32.000Z"
+   "at": "2026-01-05T12:03:34.000Z"
   },
   {
    "type": "step-started",
    "step": 4,
    "team": "writing",
    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
-   "upNext": [],
-   "at": "2026-01-05T12:03:34.000Z"
+   "upNext": [
+    "development"
+   ],
+   "at": "2026-01-05T12:03:36.000Z"
   },
   {
    "type": "speaking",
@@ -959,7 +1029,7 @@
    "phase": "draft",
    "step": 4,
    "team": "writing",
-   "at": "2026-01-05T12:03:36.000Z"
+   "at": "2026-01-05T12:03:38.000Z"
   },
   {
    "type": "cost",
@@ -967,7 +1037,7 @@
    "member": "Pell",
    "usd": 0.0001156,
    "totalUsd": 0.0020425,
-   "at": "2026-01-05T12:03:42.000Z"
+   "at": "2026-01-05T12:03:44.000Z"
   },
   {
    "type": "spoke",
@@ -976,7 +1046,7 @@
    "text": "# Announcing The Sorting Room\n\nWe're making a small game about sorting mail.\n\nIt's evening in a village post office. There's a wall of pigeonholes and a sack of letters. You work out where each one goes. No timer. Nothing to lose. Just one addictive puzzle after another.\n\nIt's early. We have the idea and the first two puzzles. More soon.\n\n*The Sorting Room is a working title.*",
    "step": 4,
    "team": "writing",
-   "at": "2026-01-05T12:03:44.000Z"
+   "at": "2026-01-05T12:03:46.000Z"
   },
   {
    "type": "rule-broken",
@@ -989,7 +1059,7 @@
    ],
    "step": 4,
    "team": "writing",
-   "at": "2026-01-05T12:03:46.000Z"
+   "at": "2026-01-05T12:03:48.000Z"
   },
   {
    "type": "speaking",
@@ -997,7 +1067,7 @@
    "phase": "review",
    "step": 4,
    "team": "writing",
-   "at": "2026-01-05T12:03:48.000Z"
+   "at": "2026-01-05T12:03:50.000Z"
   },
   {
    "type": "cost",
@@ -1005,7 +1075,7 @@
    "member": "Ines",
    "usd": 0.0000963,
    "totalUsd": 0.0021388,
-   "at": "2026-01-05T12:03:54.000Z"
+   "at": "2026-01-05T12:03:56.000Z"
   },
   {
    "type": "spoke",
@@ -1014,7 +1084,7 @@
    "text": "VERDICT: revise\n1. \"One puzzle after another\" is the opposite of what Design described. Say you can stop after any of them.\n2. Cut \"Just\". The sentence is stronger without it.",
    "step": 4,
    "team": "writing",
-   "at": "2026-01-05T12:03:56.000Z"
+   "at": "2026-01-05T12:03:58.000Z"
   },
   {
    "type": "reviewed",
@@ -1023,7 +1093,7 @@
    "notes": "1. \"One puzzle after another\" is the opposite of what Design described. Say you can stop after any of them.\n2. Cut \"Just\". The sentence is stronger without it.",
    "step": 4,
    "team": "writing",
-   "at": "2026-01-05T12:03:58.000Z"
+   "at": "2026-01-05T12:04:00.000Z"
   },
   {
    "type": "speaking",
@@ -1031,7 +1101,7 @@
    "phase": "revise",
    "step": 4,
    "team": "writing",
-   "at": "2026-01-05T12:04:00.000Z"
+   "at": "2026-01-05T12:04:02.000Z"
   },
   {
    "type": "cost",
@@ -1039,7 +1109,7 @@
    "member": "Pell",
    "usd": 0.00012810000000000002,
    "totalUsd": 0.0022669,
-   "at": "2026-01-05T12:04:06.000Z"
+   "at": "2026-01-05T12:04:08.000Z"
   },
   {
    "type": "spoke",
@@ -1048,7 +1118,7 @@
    "text": "# Announcing The Sorting Room\n\nWe're making a small game about sorting mail.\n\nIt's evening in a village post office. There's a wall of pigeonholes and a sack of letters. You work out where each one goes. No timer. Nothing to lose. You can stop after any puzzle.\n\nIt's early. We have the idea and the first two puzzles. More soon.\n\n*The Sorting Room is a working title.*",
    "step": 4,
    "team": "writing",
-   "at": "2026-01-05T12:04:08.000Z"
+   "at": "2026-01-05T12:04:10.000Z"
   },
   {
    "type": "speaking",
@@ -1056,7 +1126,7 @@
    "phase": "grade",
    "step": 4,
    "team": "front-desk",
-   "at": "2026-01-05T12:04:10.000Z"
+   "at": "2026-01-05T12:04:12.000Z"
   },
   {
    "type": "cost",
@@ -1064,7 +1134,7 @@
    "member": "Noor",
    "usd": 0.0001032,
    "totalUsd": 0.0023701,
-   "at": "2026-01-05T12:04:16.000Z"
+   "at": "2026-01-05T12:04:18.000Z"
   },
   {
    "type": "spoke",
@@ -1073,7 +1143,7 @@
    "text": "GRADE: redo\n1. \"More soon\" is not specific. Say what happens next: the first two puzzles get playtested.\n2. Say that the game may change after that. Strategy's plan allows for stopping.",
    "step": 4,
    "team": "front-desk",
-   "at": "2026-01-05T12:04:18.000Z"
+   "at": "2026-01-05T12:04:20.000Z"
   },
   {
    "type": "graded",
@@ -1082,7 +1152,7 @@
    "by": "Noor",
    "verdict": "redo",
    "notes": "1. \"More soon\" is not specific. Say what happens next: the first two puzzles get playtested.\n2. Say that the game may change after that. Strategy's plan allows for stopping.",
-   "at": "2026-01-05T12:04:20.000Z"
+   "at": "2026-01-05T12:04:22.000Z"
   },
   {
    "type": "speaking",
@@ -1090,7 +1160,7 @@
    "phase": "redo",
    "step": 4,
    "team": "writing",
-   "at": "2026-01-05T12:04:22.000Z"
+   "at": "2026-01-05T12:04:24.000Z"
   },
   {
    "type": "cost",
@@ -1098,7 +1168,7 @@
    "member": "Pell",
    "usd": 0.0001359,
    "totalUsd": 0.002506,
-   "at": "2026-01-05T12:04:28.000Z"
+   "at": "2026-01-05T12:04:30.000Z"
   },
   {
    "type": "spoke",
@@ -1107,7 +1177,7 @@
    "text": "# Announcing The Sorting Room\n\nWe're making a small game about sorting mail.\n\nIt's evening in a village post office. There's a wall of pigeonholes and a sack of letters. You work out where each one goes. No timer. Nothing to lose. You can stop after any puzzle.\n\nIt's early. We have the idea and the first two puzzles. Next, we're going to watch people play them. What we learn may change the game, and we'll say so here if it does.\n\n*The Sorting Room is a working title.*",
    "step": 4,
    "team": "writing",
-   "at": "2026-01-05T12:04:30.000Z"
+   "at": "2026-01-05T12:04:32.000Z"
   },
   {
    "type": "work-saved",
@@ -1116,56 +1186,261 @@
    "title": "Announcing The Sorting Room",
    "file": "work/writing/2026-01-05-announcing-the-sorting-room.md",
    "status": "done",
-   "at": "2026-01-05T12:04:34.000Z"
-  },
-  {
-   "type": "handed-off",
-   "step": 4,
-   "from": "design",
-   "to": "operations",
-   "by": "Noor",
    "at": "2026-01-05T12:04:36.000Z"
-  },
-  {
-   "type": "handed-off",
-   "step": 4,
-   "from": "writing",
-   "to": "operations",
-   "by": "Noor",
-   "at": "2026-01-05T12:04:38.000Z"
   },
   {
    "type": "step-started",
    "step": 5,
+   "team": "development",
+   "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+   "upNext": [],
+   "at": "2026-01-05T12:04:38.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Idris",
+   "phase": "plan",
+   "step": 5,
+   "team": "development",
+   "at": "2026-01-05T12:04:40.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Idris",
+   "usd": 0.0000843,
+   "totalUsd": 0.0025903,
+   "at": "2026-01-05T12:04:46.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Idris",
+   "phase": "plan",
+   "text": "Petra: Write the smallest data format for one puzzle, and the function that says whether the mail is sorted.",
+   "step": 5,
+   "team": "development",
+   "at": "2026-01-05T12:04:48.000Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Petra",
+     "task": "Write the smallest data format for one puzzle, and the function that says whether the mail is sorted."
+    }
+   ],
+   "step": 5,
+   "team": "development",
+   "at": "2026-01-05T12:04:50.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Petra",
+   "phase": "part",
+   "step": 5,
+   "team": "development",
+   "at": "2026-01-05T12:04:52.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Petra",
+   "usd": 0.00011910000000000001,
+   "totalUsd": 0.0027094,
+   "at": "2026-01-05T12:04:58.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Petra",
+   "phase": "part",
+   "text": "One puzzle is a list of letters and a list of pigeonholes.\n\n```ts\ntype Puzzle = { letters: { id: string; street: string }[]; holes: { street: string; holds: string[] }[] };\n\nfunction isSorted(puzzle: Puzzle): boolean {\n  return puzzle.letters.every((letter, i) => puzzle.holes[i].holds.includes(letter.id));\n}\n```\n\nA letter is in the right place when its pigeonhole holds it.",
+   "step": 5,
+   "team": "development",
+   "at": "2026-01-05T12:05:00.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Idris",
+   "phase": "draft",
+   "step": 5,
+   "team": "development",
+   "at": "2026-01-05T12:05:02.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Idris",
+   "usd": 0.0001788,
+   "totalUsd": 0.0028881999999999996,
+   "at": "2026-01-05T12:05:08.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Idris",
+   "phase": "draft",
+   "text": "# Building the two-week test\n\nStatus: not run\n\n## What we would build\n\nTwo puzzles, in the browser, with no accounts and nothing saved. That is enough to answer Strategy's question: do people finish both and want a third.\n\n## The one piece of logic\n\n```ts\ntype Puzzle = { letters: { id: string; street: string }[]; holes: { street: string; holds: string[] }[] };\n\nfunction isSorted(puzzle: Puzzle): boolean {\n  return puzzle.letters.every((letter, i) => puzzle.holes[i].holds.includes(letter.id));\n}\n```\n\n## What it would take\n\nAbout six working days for one developer: two for the board, two for dragging letters, two for the two puzzles themselves.\n\n## Left out on purpose\n\nSound, saving progress, and any puzzle past the second.",
+   "step": 5,
+   "team": "development",
+   "at": "2026-01-05T12:05:10.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Soren",
+   "phase": "review",
+   "step": 5,
+   "team": "development",
+   "at": "2026-01-05T12:05:12.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Soren",
+   "usd": 0.0001254,
+   "totalUsd": 0.0030135999999999995,
+   "at": "2026-01-05T12:05:18.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Soren",
+   "phase": "review",
+   "text": "VERDICT: revise\n1. `isSorted` matches letter 3 to pigeonhole 3 by position. A puzzle with more letters than pigeonholes reads past the end of the list and throws. Match on street instead.\n2. Say what \"six working days\" assumes: one developer who has used the drag library before.",
+   "step": 5,
+   "team": "development",
+   "at": "2026-01-05T12:05:20.000Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Soren",
+   "verdict": "revise",
+   "notes": "1. `isSorted` matches letter 3 to pigeonhole 3 by position. A puzzle with more letters than pigeonholes reads past the end of the list and throws. Match on street instead.\n2. Say what \"six working days\" assumes: one developer who has used the drag library before.",
+   "step": 5,
+   "team": "development",
+   "at": "2026-01-05T12:05:22.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Idris",
+   "phase": "revise",
+   "step": 5,
+   "team": "development",
+   "at": "2026-01-05T12:05:24.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Idris",
+   "usd": 0.00023219999999999998,
+   "totalUsd": 0.0032457999999999996,
+   "at": "2026-01-05T12:05:30.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Idris",
+   "phase": "revise",
+   "text": "# Building the two-week test\n\nStatus: not run\n\n## What we would build\n\nTwo puzzles, in the browser, with no accounts and nothing saved. That is enough to answer Strategy's question: do people finish both and want a third.\n\n## The one piece of logic\n\n```ts\ntype Puzzle = { letters: { id: string; street: string }[]; holes: { street: string; holds: string[] }[] };\n\n// A letter is sorted when the pigeonhole for its street holds it.\nfunction isSorted(puzzle: Puzzle): boolean {\n  return puzzle.letters.every((letter) => {\n    const hole = puzzle.holes.find((h) => h.street === letter.street);\n    return hole !== undefined && hole.holds.includes(letter.id);\n  });\n}\n```\n\nThe first version matched letters to pigeonholes by position, which broke when a puzzle had more letters than pigeonholes. The reviewer caught it.\n\n## What it would take\n\nAbout six working days, assuming one developer who has used the drag library before: two for the board, two for dragging letters, two for the two puzzles themselves.\n\n## Left out on purpose\n\nSound, saving progress, and any puzzle past the second.",
+   "step": 5,
+   "team": "development",
+   "at": "2026-01-05T12:05:32.000Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 5,
+   "team": "front-desk",
+   "at": "2026-01-05T12:05:34.000Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.00011970000000000001,
+   "totalUsd": 0.0033654999999999996,
+   "at": "2026-01-05T12:05:40.000Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n1. Answers what building the test would take, with the days broken down.\n2. The code is marked as not run, and the bug the reviewer found is fixed and explained.",
+   "step": 5,
+   "team": "front-desk",
+   "at": "2026-01-05T12:05:42.000Z"
+  },
+  {
+   "type": "graded",
+   "step": 5,
+   "team": "development",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "1. Answers what building the test would take, with the days broken down.\n2. The code is marked as not run, and the bug the reviewer found is fixed and explained.",
+   "at": "2026-01-05T12:05:44.000Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 5,
+   "team": "development",
+   "title": "Building the two-week test",
+   "file": "work/development/2026-01-05-building-the-two-week-test.md",
+   "status": "done",
+   "at": "2026-01-05T12:05:48.000Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 5,
+   "from": "design",
+   "to": "operations",
+   "by": "Noor",
+   "at": "2026-01-05T12:05:50.000Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 5,
+   "from": "writing",
+   "to": "operations",
+   "by": "Noor",
+   "at": "2026-01-05T12:05:52.000Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 5,
+   "from": "development",
+   "to": "operations",
+   "by": "Noor",
+   "at": "2026-01-05T12:05:54.000Z"
+  },
+  {
+   "type": "step-started",
+   "step": 6,
    "team": "operations",
    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
    "upNext": [],
-   "at": "2026-01-05T12:04:40.000Z"
+   "at": "2026-01-05T12:05:56.000Z"
   },
   {
    "type": "speaking",
    "member": "Tomas",
    "phase": "plan",
-   "step": 5,
+   "step": 6,
    "team": "operations",
-   "at": "2026-01-05T12:04:42.000Z"
+   "at": "2026-01-05T12:05:58.000Z"
   },
   {
    "type": "cost",
    "team": "operations",
    "member": "Tomas",
-   "usd": 0.0000916,
-   "totalUsd": 0.0025976,
-   "at": "2026-01-05T12:04:48.000Z"
+   "usd": 0.000121,
+   "totalUsd": 0.0034864999999999996,
+   "at": "2026-01-05T12:06:04.000Z"
   },
   {
    "type": "spoke",
    "member": "Tomas",
    "phase": "plan",
    "text": "Yuki: Lay out the two-week test as dates-free steps with a budget line for anything that costs money.",
-   "step": 5,
+   "step": 6,
    "team": "operations",
-   "at": "2026-01-05T12:04:50.000Z"
+   "at": "2026-01-05T12:06:06.000Z"
   },
   {
    "type": "assigned",
@@ -1175,165 +1450,165 @@
      "task": "Lay out the two-week test as dates-free steps with a budget line for anything that costs money."
     }
    ],
-   "step": 5,
+   "step": 6,
    "team": "operations",
-   "at": "2026-01-05T12:04:52.000Z"
+   "at": "2026-01-05T12:06:08.000Z"
   },
   {
    "type": "speaking",
    "member": "Yuki",
    "phase": "part",
-   "step": 5,
+   "step": 6,
    "team": "operations",
-   "at": "2026-01-05T12:04:54.000Z"
+   "at": "2026-01-05T12:06:10.000Z"
   },
   {
    "type": "cost",
    "team": "operations",
    "member": "Yuki",
-   "usd": 0.00011310000000000001,
-   "totalUsd": 0.0027107,
-   "at": "2026-01-05T12:05:00.000Z"
+   "usd": 0.0001425,
+   "totalUsd": 0.0036289999999999994,
+   "at": "2026-01-05T12:06:16.000Z"
   },
   {
    "type": "spoke",
    "member": "Yuki",
    "phase": "part",
    "text": "| Step | Days | Cost |\n|---|---|---|\n| Build puzzle 1 | 4 | $0 |\n| Build puzzle 2 | 4 | $0 |\n| Playtest with 5 people | 1 | $0 |\n| Read notes, decide | 1 | $0 |\n| Key image from an illustrator, if we go ahead | - | $40 |\n\nTotal: 10 working days, $40 if we go ahead.",
-   "step": 5,
+   "step": 6,
    "team": "operations",
-   "at": "2026-01-05T12:05:02.000Z"
+   "at": "2026-01-05T12:06:18.000Z"
   },
   {
    "type": "speaking",
    "member": "Tomas",
    "phase": "draft",
-   "step": 5,
+   "step": 6,
    "team": "operations",
-   "at": "2026-01-05T12:05:04.000Z"
+   "at": "2026-01-05T12:06:20.000Z"
   },
   {
    "type": "cost",
    "team": "operations",
    "member": "Tomas",
-   "usd": 0.000168,
-   "totalUsd": 0.0028787,
-   "at": "2026-01-05T12:05:10.000Z"
+   "usd": 0.0001974,
+   "totalUsd": 0.0038263999999999993,
+   "at": "2026-01-05T12:06:26.000Z"
   },
   {
    "type": "spoke",
    "member": "Tomas",
    "phase": "draft",
    "text": "# The two-week test, step by step\n\n1. Build puzzle 1. Owner: the two of us who build.\n2. Build puzzle 2. Owner: the same two.\n3. Find five people to play. Owner: whoever runs the playtest.\n4. Run the playtest. Owner: the same person.\n5. Decide: build the rest, or stop. Owner: all four.\n6. If we go on, announce it. Owner: whoever posts for the studio.\n\nTen working days. No spending until step 5.\n\n## Needs approval\n\n- [spend $40] One key image of the post office from a freelance illustrator, only if step 5 says go\n- [send] Publish the announcement from Writing on the studio's devlog, only after step 5",
-   "step": 5,
+   "step": 6,
    "team": "operations",
-   "at": "2026-01-05T12:05:12.000Z"
+   "at": "2026-01-05T12:06:28.000Z"
   },
   {
    "type": "speaking",
    "member": "Halima",
    "phase": "review",
-   "step": 5,
+   "step": 6,
    "team": "operations",
-   "at": "2026-01-05T12:05:14.000Z"
+   "at": "2026-01-05T12:06:30.000Z"
   },
   {
    "type": "cost",
    "team": "operations",
    "member": "Halima",
-   "usd": 0.0001267,
-   "totalUsd": 0.0030054,
-   "at": "2026-01-05T12:05:20.000Z"
+   "usd": 0.00015610000000000003,
+   "totalUsd": 0.003982499999999999,
+   "at": "2026-01-05T12:06:36.000Z"
   },
   {
    "type": "spoke",
    "member": "Halima",
    "phase": "review",
    "text": "VERDICT: revise\n1. Step 3 cannot be followed as written. Say where the five people come from, and that inviting them means contacting people outside the studio.\n2. Step 5 has no rule for deciding. Use Strategy's: did they finish both and want a third?",
-   "step": 5,
+   "step": 6,
    "team": "operations",
-   "at": "2026-01-05T12:05:22.000Z"
+   "at": "2026-01-05T12:06:38.000Z"
   },
   {
    "type": "reviewed",
    "member": "Halima",
    "verdict": "revise",
    "notes": "1. Step 3 cannot be followed as written. Say where the five people come from, and that inviting them means contacting people outside the studio.\n2. Step 5 has no rule for deciding. Use Strategy's: did they finish both and want a third?",
-   "step": 5,
+   "step": 6,
    "team": "operations",
-   "at": "2026-01-05T12:05:24.000Z"
+   "at": "2026-01-05T12:06:40.000Z"
   },
   {
    "type": "speaking",
    "member": "Tomas",
    "phase": "revise",
-   "step": 5,
+   "step": 6,
    "team": "operations",
-   "at": "2026-01-05T12:05:26.000Z"
+   "at": "2026-01-05T12:06:42.000Z"
   },
   {
    "type": "cost",
    "team": "operations",
    "member": "Tomas",
-   "usd": 0.00021140000000000002,
-   "totalUsd": 0.0032168,
-   "at": "2026-01-05T12:05:32.000Z"
+   "usd": 0.00024070000000000002,
+   "totalUsd": 0.004223199999999999,
+   "at": "2026-01-05T12:06:48.000Z"
   },
   {
    "type": "spoke",
    "member": "Tomas",
    "phase": "revise",
    "text": "# The two-week test, step by step\n\n1. Build puzzle 1. Owner: the two of us who build.\n2. Build puzzle 2. Owner: the same two.\n3. Invite five people from our own mailing list to play. Owner: whoever runs the playtest. This contacts people outside the studio, so the invitation is a draft until it is approved.\n4. Run the playtest. Owner: the same person.\n5. Decide, using Strategy's test: did they finish both puzzles and want a third? If yes, build the rest. If no, stop. Owner: all four.\n6. If we go on, announce it. Owner: whoever posts for the studio.\n\nTen working days. No spending until step 5.\n\n## Needs approval\n\n- [send] Email a playtest invitation to five people on the studio's mailing list\n- [spend $40] One key image of the post office from a freelance illustrator, only if step 5 says go\n- [send] Publish the announcement from Writing on the studio's devlog, only after step 5",
-   "step": 5,
+   "step": 6,
    "team": "operations",
-   "at": "2026-01-05T12:05:34.000Z"
+   "at": "2026-01-05T12:06:50.000Z"
   },
   {
    "type": "speaking",
    "member": "Noor",
    "phase": "grade",
-   "step": 5,
+   "step": 6,
    "team": "front-desk",
-   "at": "2026-01-05T12:05:36.000Z"
+   "at": "2026-01-05T12:06:52.000Z"
   },
   {
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.000127,
-   "totalUsd": 0.0033438,
-   "at": "2026-01-05T12:05:42.000Z"
+   "usd": 0.0001564,
+   "totalUsd": 0.004379599999999999,
+   "at": "2026-01-05T12:06:58.000Z"
   },
   {
    "type": "spoke",
    "member": "Noor",
    "phase": "grade",
    "text": "GRADE: pass\n1. Every step has an owner and can be followed.\n2. Everything that spends or contacts anyone is waiting for approval.\nThat is the last team.",
-   "step": 5,
+   "step": 6,
    "team": "front-desk",
-   "at": "2026-01-05T12:05:44.000Z"
+   "at": "2026-01-05T12:07:00.000Z"
   },
   {
    "type": "graded",
-   "step": 5,
+   "step": 6,
    "team": "operations",
    "by": "Noor",
    "verdict": "pass",
    "notes": "1. Every step has an owner and can be followed.\n2. Everything that spends or contacts anyone is waiting for approval.\nThat is the last team.",
-   "at": "2026-01-05T12:05:46.000Z"
+   "at": "2026-01-05T12:07:02.000Z"
   },
   {
    "type": "work-saved",
-   "step": 5,
+   "step": 6,
    "team": "operations",
    "title": "The two-week test, step by step",
    "file": "work/operations/2026-01-05-the-two-week-test-step-by-step.md",
    "status": "done",
-   "at": "2026-01-05T12:05:50.000Z"
+   "at": "2026-01-05T12:07:06.000Z"
   },
   {
    "type": "approval-asked",
-   "step": 5,
+   "step": 6,
    "team": "operations",
    "approval": {
     "id": "A1",
@@ -1342,13 +1617,13 @@
     "job": "demo-game-studio",
     "team": "operations",
     "status": "pending",
-    "askedAt": "2026-01-05T12:05:52.000Z"
+    "askedAt": "2026-01-05T12:07:08.000Z"
    },
-   "at": "2026-01-05T12:05:54.000Z"
+   "at": "2026-01-05T12:07:10.000Z"
   },
   {
    "type": "approval-asked",
-   "step": 5,
+   "step": 6,
    "team": "operations",
    "approval": {
     "id": "A2",
@@ -1358,13 +1633,13 @@
     "job": "demo-game-studio",
     "team": "operations",
     "status": "pending",
-    "askedAt": "2026-01-05T12:05:56.000Z"
+    "askedAt": "2026-01-05T12:07:12.000Z"
    },
-   "at": "2026-01-05T12:05:58.000Z"
+   "at": "2026-01-05T12:07:14.000Z"
   },
   {
    "type": "approval-asked",
-   "step": 5,
+   "step": 6,
    "team": "operations",
    "approval": {
     "id": "A3",
@@ -1373,9 +1648,9 @@
     "job": "demo-game-studio",
     "team": "operations",
     "status": "pending",
-    "askedAt": "2026-01-05T12:06:00.000Z"
+    "askedAt": "2026-01-05T12:07:16.000Z"
    },
-   "at": "2026-01-05T12:06:02.000Z"
+   "at": "2026-01-05T12:07:18.000Z"
   },
   {
    "type": "speaking",
@@ -1383,24 +1658,24 @@
    "phase": "summary",
    "step": 0,
    "team": "front-desk",
-   "at": "2026-01-05T12:06:04.000Z"
+   "at": "2026-01-05T12:07:20.000Z"
   },
   {
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.00024880000000000003,
-   "totalUsd": 0.0035926,
-   "at": "2026-01-05T12:06:10.000Z"
+   "usd": 0.000292,
+   "totalUsd": 0.004671599999999999,
+   "at": "2026-01-05T12:07:26.000Z"
   },
   {
    "type": "spoke",
    "member": "Noor",
    "phase": "summary",
-   "text": "# Summary: is the mail-sorting game worth making?\n\nYou asked whether a short cosy puzzle game about sorting mail is worth making, and what announcing it would take.\n\n1. **Player Research:** the genre is about low pressure and small, complete games. How long a sitting should be is not known.\n2. **Strategy:** go, starting with a two-week test of two puzzles. Demand is unknown.\n3. **Design:** one room at dusk, with the mail sack as the progress bar. An image brief is written; no image was made.\n4. **Writing:** an announcement is drafted. Nothing is published.\n5. **Operations:** the test as six steps, ten working days.\n\n**Waiting for you:** the playtest invitation, $40 for a key image, and publishing the announcement.",
+   "text": "# Summary: is the mail-sorting game worth making?\n\nYou asked whether a short cosy puzzle game about sorting mail is worth making, and what announcing it would take.\n\n1. **Player Research:** the genre is about low pressure and small, complete games. How long a sitting should be is not known.\n2. **Strategy:** go, starting with a two-week test of two puzzles. Demand is unknown.\n3. **Design:** one room at dusk, with the mail sack as the progress bar. An image brief is written; no image was made.\n4. **Writing:** an announcement is drafted. Nothing is published.\n5. **Development:** the test is about six working days of building. The code is a draft and has not been run.\n6. **Operations:** the test as six steps, ten working days.\n\n**Waiting for you:** the playtest invitation, $40 for a key image, and publishing the announcement.",
    "step": 0,
    "team": "front-desk",
-   "at": "2026-01-05T12:06:12.000Z"
+   "at": "2026-01-05T12:07:28.000Z"
   },
   {
    "type": "work-saved",
@@ -1409,14 +1684,14 @@
    "title": "Summary: is the mail-sorting game worth making?",
    "file": "work/front-desk/2026-01-05-summary-is-the-mail-sorting-game-worth-making.md",
    "status": "done",
-   "at": "2026-01-05T12:06:16.000Z"
+   "at": "2026-01-05T12:07:32.000Z"
   },
   {
    "type": "job-finished",
    "job": "demo-game-studio",
    "status": "done",
-   "usd": 0.0035926,
-   "at": "2026-01-05T12:06:20.000Z"
+   "usd": 0.004671599999999999,
+   "at": "2026-01-05T12:07:36.000Z"
   }
  ],
  "work": [
@@ -1449,6 +1724,13 @@
    "markdown": "---\ntitle: \"Announcing The Sorting Room\"\nteam: writing\njob: demo-game-studio\ndate: 2026-01-05\nlead: \"Pell\"\nchecked_by: \"Ines\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# Announcing The Sorting Room\n\nWe're making a small game about sorting mail.\n\nIt's evening in a village post office. There's a wall of pigeonholes and a sack of letters. You work out where each one goes. No timer. Nothing to lose. You can stop after any puzzle.\n\nIt's early. We have the idea and the first two puzzles. Next, we're going to watch people play them. What we learn may change the game, and we'll say so here if it does.\n\n*The Sorting Room is a working title.*\n"
   },
   {
+   "file": "work/development/2026-01-05-building-the-two-week-test.md",
+   "team": "development",
+   "title": "Building the two-week test",
+   "status": "done",
+   "markdown": "---\ntitle: \"Building the two-week test\"\nteam: development\njob: demo-game-studio\ndate: 2026-01-05\nlead: \"Idris\"\nchecked_by: \"Soren\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# Building the two-week test\n\nStatus: not run\n\n## What we would build\n\nTwo puzzles, in the browser, with no accounts and nothing saved. That is enough to answer Strategy's question: do people finish both and want a third.\n\n## The one piece of logic\n\n```ts\ntype Puzzle = { letters: { id: string; street: string }[]; holes: { street: string; holds: string[] }[] };\n\n// A letter is sorted when the pigeonhole for its street holds it.\nfunction isSorted(puzzle: Puzzle): boolean {\n  return puzzle.letters.every((letter) => {\n    const hole = puzzle.holes.find((h) => h.street === letter.street);\n    return hole !== undefined && hole.holds.includes(letter.id);\n  });\n}\n```\n\nThe first version matched letters to pigeonholes by position, which broke when a puzzle had more letters than pigeonholes. The reviewer caught it.\n\n## What it would take\n\nAbout six working days, assuming one developer who has used the drag library before: two for the board, two for dragging letters, two for the two puzzles themselves.\n\n## Left out on purpose\n\nSound, saving progress, and any puzzle past the second.\n"
+  },
+  {
    "file": "work/operations/2026-01-05-the-two-week-test-step-by-step.md",
    "team": "operations",
    "title": "The two-week test, step by step",
@@ -1460,7 +1742,7 @@
    "team": "front-desk",
    "title": "Summary: is the mail-sorting game worth making?",
    "status": "done",
-   "markdown": "---\ntitle: \"Summary: is the mail-sorting game worth making?\"\nteam: front-desk\njob: demo-game-studio\ndate: 2026-01-05\nlead: \"Noor\"\nchecked_by: \"Noor\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# Summary: is the mail-sorting game worth making?\n\nYou asked whether a short cosy puzzle game about sorting mail is worth making, and what announcing it would take.\n\n1. **Player Research:** the genre is about low pressure and small, complete games. How long a sitting should be is not known.\n2. **Strategy:** go, starting with a two-week test of two puzzles. Demand is unknown.\n3. **Design:** one room at dusk, with the mail sack as the progress bar. An image brief is written; no image was made.\n4. **Writing:** an announcement is drafted. Nothing is published.\n5. **Operations:** the test as six steps, ten working days.\n\n**Waiting for you:** the playtest invitation, $40 for a key image, and publishing the announcement.\n"
+   "markdown": "---\ntitle: \"Summary: is the mail-sorting game worth making?\"\nteam: front-desk\njob: demo-game-studio\ndate: 2026-01-05\nlead: \"Noor\"\nchecked_by: \"Noor\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# Summary: is the mail-sorting game worth making?\n\nYou asked whether a short cosy puzzle game about sorting mail is worth making, and what announcing it would take.\n\n1. **Player Research:** the genre is about low pressure and small, complete games. How long a sitting should be is not known.\n2. **Strategy:** go, starting with a two-week test of two puzzles. Demand is unknown.\n3. **Design:** one room at dusk, with the mail sack as the progress bar. An image brief is written; no image was made.\n4. **Writing:** an announcement is drafted. Nothing is published.\n5. **Development:** the test is about six working days of building. The code is a draft and has not been run.\n6. **Operations:** the test as six steps, ten working days.\n\n**Waiting for you:** the playtest invitation, $40 for a key image, and publishing the announcement.\n"
   }
  ],
  "assets": [],
@@ -1600,7 +1882,7 @@
    "billing": "simulated"
   },
   {
-   "at": "2026-01-05T12:02:36.000Z",
+   "at": "2026-01-05T12:02:38.000Z",
    "job": "demo-game-studio",
    "team": "design",
    "member": "Sunniva",
@@ -1612,7 +1894,7 @@
    "billing": "simulated"
   },
   {
-   "at": "2026-01-05T12:02:48.000Z",
+   "at": "2026-01-05T12:02:50.000Z",
    "job": "demo-game-studio",
    "team": "design",
    "member": "Ito",
@@ -1624,7 +1906,7 @@
    "billing": "simulated"
   },
   {
-   "at": "2026-01-05T12:02:58.000Z",
+   "at": "2026-01-05T12:03:00.000Z",
    "job": "demo-game-studio",
    "team": "design",
    "member": "Sunniva",
@@ -1636,7 +1918,7 @@
    "billing": "simulated"
   },
   {
-   "at": "2026-01-05T12:03:08.000Z",
+   "at": "2026-01-05T12:03:10.000Z",
    "job": "demo-game-studio",
    "team": "design",
    "member": "Odile",
@@ -1648,7 +1930,7 @@
    "billing": "simulated"
   },
   {
-   "at": "2026-01-05T12:03:20.000Z",
+   "at": "2026-01-05T12:03:22.000Z",
    "job": "demo-game-studio",
    "team": "front-desk",
    "member": "Noor",
@@ -1661,7 +1943,7 @@
    "billing": "simulated"
   },
   {
-   "at": "2026-01-05T12:03:40.000Z",
+   "at": "2026-01-05T12:03:42.000Z",
    "job": "demo-game-studio",
    "team": "writing",
    "member": "Pell",
@@ -1673,7 +1955,7 @@
    "billing": "simulated"
   },
   {
-   "at": "2026-01-05T12:03:52.000Z",
+   "at": "2026-01-05T12:03:54.000Z",
    "job": "demo-game-studio",
    "team": "writing",
    "member": "Ines",
@@ -1685,7 +1967,7 @@
    "billing": "simulated"
   },
   {
-   "at": "2026-01-05T12:04:04.000Z",
+   "at": "2026-01-05T12:04:06.000Z",
    "job": "demo-game-studio",
    "team": "writing",
    "member": "Pell",
@@ -1697,7 +1979,7 @@
    "billing": "simulated"
   },
   {
-   "at": "2026-01-05T12:04:14.000Z",
+   "at": "2026-01-05T12:04:16.000Z",
    "job": "demo-game-studio",
    "team": "front-desk",
    "member": "Noor",
@@ -1710,7 +1992,7 @@
    "billing": "simulated"
   },
   {
-   "at": "2026-01-05T12:04:26.000Z",
+   "at": "2026-01-05T12:04:28.000Z",
    "job": "demo-game-studio",
    "team": "writing",
    "member": "Pell",
@@ -1722,88 +2004,161 @@
    "billing": "simulated"
   },
   {
-   "at": "2026-01-05T12:04:46.000Z",
+   "at": "2026-01-05T12:04:44.000Z",
+   "job": "demo-game-studio",
+   "team": "development",
+   "member": "Idris",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 708,
+   "outputTokens": 27,
+   "usd": 0.0000843,
+   "billing": "simulated"
+  },
+  {
+   "at": "2026-01-05T12:04:56.000Z",
+   "job": "demo-game-studio",
+   "team": "development",
+   "member": "Petra",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 721,
+   "outputTokens": 94,
+   "usd": 0.00011910000000000001,
+   "billing": "simulated"
+  },
+  {
+   "at": "2026-01-05T12:05:06.000Z",
+   "job": "demo-game-studio",
+   "team": "development",
+   "member": "Idris",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 873,
+   "outputTokens": 183,
+   "usd": 0.0001788,
+   "billing": "simulated"
+  },
+  {
+   "at": "2026-01-05T12:05:16.000Z",
+   "job": "demo-game-studio",
+   "team": "development",
+   "member": "Soren",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 904,
+   "outputTokens": 70,
+   "usd": 0.0001254,
+   "billing": "simulated"
+  },
+  {
+   "at": "2026-01-05T12:05:28.000Z",
+   "job": "demo-game-studio",
+   "team": "development",
+   "member": "Idris",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 962,
+   "outputTokens": 272,
+   "usd": 0.00023219999999999998,
+   "billing": "simulated"
+  },
+  {
+   "at": "2026-01-05T12:05:38.000Z",
+   "job": "demo-game-studio",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "development",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 977,
+   "outputTokens": 44,
+   "usd": 0.00011970000000000001,
+   "billing": "simulated"
+  },
+  {
+   "at": "2026-01-05T12:06:02.000Z",
    "job": "demo-game-studio",
    "team": "operations",
    "member": "Tomas",
    "phase": "plan",
    "model": "claude-haiku-5-5",
-   "inputTokens": 786,
+   "inputTokens": 1080,
    "outputTokens": 26,
-   "usd": 0.0000916,
+   "usd": 0.000121,
    "billing": "simulated"
   },
   {
-   "at": "2026-01-05T12:04:58.000Z",
+   "at": "2026-01-05T12:06:14.000Z",
    "job": "demo-game-studio",
    "team": "operations",
    "member": "Yuki",
    "phase": "part",
    "model": "claude-haiku-5-5",
-   "inputTokens": 796,
+   "inputTokens": 1090,
    "outputTokens": 67,
-   "usd": 0.00011310000000000001,
+   "usd": 0.0001425,
    "billing": "simulated"
   },
   {
-   "at": "2026-01-05T12:05:08.000Z",
+   "at": "2026-01-05T12:06:24.000Z",
    "job": "demo-game-studio",
    "team": "operations",
    "member": "Tomas",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 920,
+   "inputTokens": 1214,
    "outputTokens": 152,
-   "usd": 0.000168,
+   "usd": 0.0001974,
    "billing": "simulated"
   },
   {
-   "at": "2026-01-05T12:05:18.000Z",
+   "at": "2026-01-05T12:06:34.000Z",
    "job": "demo-game-studio",
    "team": "operations",
    "member": "Halima",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 952,
+   "inputTokens": 1246,
    "outputTokens": 63,
-   "usd": 0.0001267,
+   "usd": 0.00015610000000000003,
    "billing": "simulated"
   },
   {
-   "at": "2026-01-05T12:05:30.000Z",
+   "at": "2026-01-05T12:06:46.000Z",
    "job": "demo-game-studio",
    "team": "operations",
    "member": "Tomas",
    "phase": "revise",
    "model": "claude-haiku-5-5",
-   "inputTokens": 999,
+   "inputTokens": 1292,
    "outputTokens": 223,
-   "usd": 0.00021140000000000002,
+   "usd": 0.00024070000000000002,
    "billing": "simulated"
   },
   {
-   "at": "2026-01-05T12:05:40.000Z",
+   "at": "2026-01-05T12:06:56.000Z",
    "job": "demo-game-studio",
    "team": "front-desk",
    "member": "Noor",
    "phase": "grade",
    "about": "operations",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1080,
+   "inputTokens": 1374,
    "outputTokens": 38,
-   "usd": 0.000127,
+   "usd": 0.0001564,
    "billing": "simulated"
   },
   {
-   "at": "2026-01-05T12:06:08.000Z",
+   "at": "2026-01-05T12:07:24.000Z",
    "job": "demo-game-studio",
    "team": "front-desk",
    "member": "Noor",
    "phase": "summary",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1583,
-   "outputTokens": 181,
-   "usd": 0.00024880000000000003,
+   "inputTokens": 1875,
+   "outputTokens": 209,
+   "usd": 0.000292,
    "billing": "simulated"
   }
  ],
@@ -1815,7 +2170,7 @@
    "job": "demo-game-studio",
    "team": "operations",
    "status": "pending",
-   "askedAt": "2026-01-05T12:05:52.000Z"
+   "askedAt": "2026-01-05T12:07:08.000Z"
   },
   {
    "id": "A2",
@@ -1825,7 +2180,7 @@
    "job": "demo-game-studio",
    "team": "operations",
    "status": "pending",
-   "askedAt": "2026-01-05T12:05:56.000Z"
+   "askedAt": "2026-01-05T12:07:12.000Z"
   },
   {
    "id": "A3",
@@ -1834,7 +2189,7 @@
    "job": "demo-game-studio",
    "team": "operations",
    "status": "pending",
-   "askedAt": "2026-01-05T12:06:00.000Z"
+   "askedAt": "2026-01-05T12:07:16.000Z"
   }
  ]
 }
