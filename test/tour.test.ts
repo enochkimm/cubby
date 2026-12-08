@@ -55,6 +55,6 @@ describe('the guided tour', () => {
     expect(tour.map((stop) => stop.team)).toEqual([null, 'research', 'design', 'legal', null]);
     expect(tour.find((stop) => stop.team === 'design')?.text).toContain('It starts from what Research finished.');
     expect(tour.find((stop) => stop.team === 'legal')?.text).toBe('It starts from what Design finished. Reads the small print.');
-    expect(tour.at(-1)?.text).toBe('Every piece is checked by its own team, and every job has a spending cap. Now watch them take a request.');
+    expect(tour.at(-1)?.text).toBe('Every piece is checked by its own team, and every job has a spending cap. Now pick a request and watch them take it.');
   });
 });

@@ -160,7 +160,7 @@ npm run record   # re-record the scripted demo the site replays
 
 The site replays files in `site/public/runs/`.
 
-- **It says what it is first.** The landing is one line, "An agency run by AI agents", and two buttons: take the tour, or watch a test run.
+- **It says what it is first.** The landing is one line, "An agency run by AI agents", and two buttons: take the tour, or watch a test run. The tour ends by asking which request to watch, and so does the second button, so the choice comes once a visitor knows what they are choosing.
 - **The office is the company file.** Each working team has a room, in the order work reaches them. The front desk is a counter in the lobby, facing the rooms, since the coordinator belongs to no one team and visits them all.
 - **Finished work has somewhere to go.** The lobby's back wall is a set of cubbies, one for each team. When a team saves a piece, a page flies to its cubby, and the front desk's page lists everything filed.
 - **A guided tour** takes the camera to each room in the order work reaches it, while the coordinator walks the route with a page in hand. Each stop is two or three short sentences written from the company file. It moves only on Next and can be skipped at any stop.
