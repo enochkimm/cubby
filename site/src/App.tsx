@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Recording, RecordedWork, RunSummary } from '../../src/recording.ts';
 import { HowItWorks, REPOSITORY } from './HowItWorks.tsx';
+import { Requests } from './Requests.tsx';
 import { RunPicker } from './RunPicker.tsx';
 import { OwnKeyDialog } from './live/OwnKeyDialog.tsx';
 import { useLiveRun } from './live/useLiveRun.ts';
@@ -53,9 +54,15 @@ function useRuns(): { runs: RunSummary[]; recording: Recording | null; pick: (id
 
 export function App() {
   const { runs, recording, pick } = useRuns();
+  // The run a visitor asked to watch, which starts playing as soon as it has loaded.
+  const [wanted, setWanted] = useState<string | null>(null);
   if (!recording) return <p className="loading">Opening the office…</p>;
+  const watch = (id: string) => {
+    setWanted(id);
+    pick(id);
+  };
   // A different run may be a different company, so everything on the page starts again.
-  return <Site key={recording.summary.id} runs={runs} recording={recording} pick={pick} />;
+  return <Site key={recording.summary.id} runs={runs} recording={recording} watch={watch} playAtOnce={wanted === recording.summary.id} onPlaying={() => setWanted(null)} />;
 }
 
 /** A reason for stopping, in words a visitor can act on where the raw one would not help. */
@@ -66,7 +73,11 @@ function explain(reason: string): string {
 interface SiteProps {
   runs: RunSummary[];
   recording: Recording;
-  pick: (id: string) => void;
+  /** Loads another recording and plays it. */
+  watch: (id: string) => void;
+  /** True when this recording was loaded because the visitor asked to watch it. */
+  playAtOnce: boolean;
+  onPlaying: () => void;
 }
 
 /**
@@ -74,7 +85,7 @@ interface SiteProps {
  * a recorded run being replayed or a live run on the visitor's own key, and both reach the
  * office the same way, as an OfficeState.
  */
-function Site({ runs, recording, pick }: SiteProps) {
+function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
   const { company, summary } = recording;
   const replay = useReplay(recording.events);
   const live = useLiveRun(company);
@@ -148,20 +159,27 @@ function Site({ runs, recording, pick }: SiteProps) {
     setTeam(null);
     replay.play();
   };
+  // Plays the request a visitor picked. One from another company has to be loaded first,
+  // which starts the page again, and it plays when it arrives.
+  const [choosing, setChoosing] = useState(false);
+  const playRequest = (id: string) => {
+    setTour(null);
+    setChoosing(false);
+    if (id === summary.id) playRecording();
+    else watch(id);
+  };
+  useEffect(() => {
+    if (!playAtOnce) return;
+    playRecording();
+    onPlaying();
+    // Only when the page for this recording first appears.
+  }, []);
+  // With one recording there is nothing to choose between.
+  const watchOne = () => (runs.length > 1 ? setChoosing(true) : playRecording());
+
   // Until something has been played, the card introduces the project to a first-time visitor.
   const welcome = !isLive && replay.state.status === 'waiting';
-  const picker = (
-    <RunPicker
-      runs={runs}
-      current={isLive ? null : summary.id}
-      disabled={live.running}
-      onPick={(id) => {
-        // Choosing a recording leaves a live run, even when it is the recording already loaded.
-        setMode('replay');
-        pick(id);
-      }}
-    />
-  );
+  const picker = <RunPicker runs={runs} current={isLive ? null : summary.id} disabled={live.running} onPick={playRequest} />;
   const ownKey = (
     <button type="button" onClick={() => setAskingForKey(true)} disabled={live.running}>
       {live.running ? 'Running…' : 'Use your own key'}
@@ -194,11 +212,18 @@ function Site({ runs, recording, pick }: SiteProps) {
             onBack={() => setTour(tour - 1)}
             onNext={() => setTour(tour + 1)}
             onSkip={endTour}
-            onPlay={() => {
-              endTour();
-              playRecording();
-            }}
-          />
+          >
+            <Requests runs={runs} onPick={playRequest} />
+          </TourCard>
+        ) : welcome && choosing ? (
+          <section className="intro tour" aria-label="Pick a request">
+            <p className="count">Test run</p>
+            <h1>Pick a request to watch</h1>
+            <Requests runs={runs} onPick={playRequest} />
+            <button type="button" className="quiet-link" onClick={() => setChoosing(false)}>
+              Back
+            </button>
+          </section>
         ) : welcome ? (
           <section className="intro" aria-label="Welcome">
             <h1>Welcome to cubby</h1>
@@ -207,11 +232,10 @@ function Site({ runs, recording, pick }: SiteProps) {
               <button type="button" className="primary" onClick={startTour}>
                 Take the tour
               </button>
-              <button type="button" onClick={playRecording} disabled={live.running}>
+              <button type="button" onClick={watchOne} disabled={live.running}>
                 Watch a test run
               </button>
             </div>
-            {picker}
             <button type="button" className="quiet-link" onClick={() => setAskingForKey(true)} disabled={live.running}>
               {live.running ? 'Running…' : 'Or run a request on your own key'}
             </button>

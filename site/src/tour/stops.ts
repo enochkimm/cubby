@@ -78,8 +78,8 @@ export function tourFor(company: Company): TourStop[] {
     team: null,
     title: 'Checked twice, with a spending cap',
     text: coordinator
-      ? `Every piece is checked by its own team and by ${coordinator.member.name}, then filed in the cubbies in the lobby. Every job has a spending cap. Now watch them take a request.`
-      : 'Every piece is checked by its own team, and every job has a spending cap. Now watch them take a request.',
+      ? `Every piece is checked by its own team and by ${coordinator.member.name}, then filed in the cubbies in the lobby. Every job has a spending cap. Now pick a request and watch them take it.`
+      : 'Every piece is checked by its own team, and every job has a spending cap. Now pick a request and watch them take it.',
   });
   return stops;
 }

@@ -5,7 +5,7 @@ import { box, cylinder, dark, paper, wood } from './props.ts';
 /**
  * Decoration that any room might have, and the pieces of the walls and the front of the
  * office. None of it means anything to the engine. Furniture that belongs to one kind of
- * team is in team-decor.ts, and furnish.ts decides which room gets what.
+ * team is in team-decor.ts and pieces.ts, and scenes.ts decides which room gets what.
  *
  * Every builder returns a group standing on y = 0 at the origin, facing +z.
  */

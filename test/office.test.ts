@@ -5,7 +5,7 @@ import { request, script } from '../examples/game-studio/demo.ts';
 import { captionFor } from '../site/src/office/caption.ts';
 import { faceOf, lookFor, teamLooks } from '../site/src/office/character.ts';
 import { lengthOf, tripTo } from '../site/src/office/paths.ts';
-import { FIGURE_RADIUS, clearance, huddleSpots, layoutOffice, strollArea, visitSpot, wayToSeat } from '../site/src/office/layout.ts';
+import { FIGURE_RADIUS, clearance, layoutOffice } from '../site/src/office/layout.ts';
 import type { Point, Room } from '../site/src/office/layout.ts';
 import { applyEvent, initialState, memberKey } from '../site/src/replay/state.ts';
 import type { OfficeState } from '../site/src/replay/state.ts';
@@ -109,75 +109,108 @@ describe('the office floor plan', () => {
 });
 
 describe('where people stand', () => {
-  // Both examples, and a company with a team of every size from one to five.
-  const [first] = workingTeams(company);
-  if (!first) throw new Error('unreachable');
-  const sized = [1, 2, 4, 5].map((size) => ({ ...first, id: `team-${size}`, name: `Team ${size}`, members: Array.from({ length: size }, (_, i) => ({ name: `Member ${size}.${i}`, title: 'Member', personality: 'Plain.' })) }));
-  const offices = [company, studio, { ...company, teams: [...company.teams.filter((t) => t.kind === 'front-desk'), ...sized] }].map(layoutOffice);
-  const everywhere = offices.flatMap((floor) => [...floor.rooms, ...(floor.reception ? [floor.reception] : [])]);
+  // Both examples, and companies whose every team has one, two, four and five members.
+  const sized = (size: number) => ({
+    ...company,
+    teams: company.teams.map((team) => (team.kind === 'front-desk' ? team : { ...team, members: Array.from({ length: size }, (_, i) => ({ name: `${team.name} ${i}`, title: 'Member', personality: 'Plain.' })) })),
+  });
+  const offices = [company, studio, ...[1, 2, 4, 5].map(sized)].map(layoutOffice);
+  const rooms = offices.flatMap((floor) => floor.rooms);
   const apart = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.z - b.z);
-  const clearOf = (room: Room, point: Point) => Math.min(...room.obstacles.map((rect) => clearance(point, rect)));
-  /** The least distance between a straight walk from a to b and any furniture in the room. */
-  const walkClearOf = (room: Room, a: Point, b: Point) => {
+  const clearOf = (room: Room, point: Point) => Math.min(...room.obstacles.map((patch) => clearance(point, patch)));
+  /** The least distance between a walk through these points and any furniture in the room. */
+  const walkClearOf = (room: Room, points: Point[]) => {
     let least = Infinity;
-    for (let step = 0; step <= 40; step++) least = Math.min(least, clearOf(room, { x: a.x + ((b.x - a.x) * step) / 40, z: a.z + ((b.z - a.z) * step) / 40 }));
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1];
+      const b = points[i];
+      if (!a || !b) continue;
+      for (let step = 0; step <= 40; step++) least = Math.min(least, clearOf(room, { x: a.x + ((b.x - a.x) * step) / 40, z: a.z + ((b.z - a.z) * step) / 40 }));
+    }
     return least;
   };
   // A hair under a figure's radius, since several of these are set to exactly that.
-  const room = FIGURE_RADIUS - 0.01;
+  const elbow = FIGURE_RADIUS - 0.01;
+  const where = (room: Room, what: string, point: Point) => `${room.team.id} (${room.desks.length}), ${what} at ${point.x.toFixed(2)}, ${point.z.toFixed(2)}`;
 
   it('never puts anyone on a piece of furniture', () => {
-    for (const r of everywhere) {
-      // The reception has a seat and a way in. Only a team's room has a rug to gather on.
-      const gathering = r.slots ? [...huddleSpots(r), ...(visitSpot(r) ? [visitSpot(r) as Point] : [])] : [];
-      for (const spot of [...r.desks, ...r.stops.map((s) => s.inside), ...gathering]) expect(clearOf(r, spot)).toBeGreaterThanOrEqual(room);
-      const stroll = strollArea(r);
-      if (r.slots) for (const corner of [{ x: stroll.x0, z: stroll.z0 }, { x: stroll.x1, z: stroll.z0 }, { x: stroll.x0, z: stroll.z1 }, { x: stroll.x1, z: stroll.z1 }]) expect(clearOf(r, corner)).toBeGreaterThanOrEqual(room);
+    for (const r of rooms) {
+      if (!r.scene) throw new Error('unreachable');
+      const spots: [string, Point][] = [...r.desks.map((d): [string, Point] => [d.role, d]), ...r.stops.map((s): [string, Point] => ['way in', s.inside]), ...r.scene.gather.map((p): [string, Point] => ['gather', p]), ['visit', r.scene.visit]];
+      const { stroll } = r.scene;
+      for (const x of [stroll.x0, stroll.x1]) for (const z of [stroll.z0, stroll.z1]) spots.push(['stroll', { x, z }]);
+      for (const [what, spot] of spots) expect(clearOf(r, spot), where(r, what, spot)).toBeGreaterThanOrEqual(elbow);
+    }
+    for (const floor of offices) {
+      const reception = floor.reception;
+      if (!reception) throw new Error('no reception');
+      for (const spot of [...reception.desks, ...reception.stops.map((s) => s.inside)]) expect(clearOf(reception, spot)).toBeGreaterThanOrEqual(elbow);
     }
   });
 
-  it('never walks anyone through a piece of furniture on the way to or from their seat', () => {
-    for (const r of offices.flatMap((floor) => floor.rooms)) {
-      for (const seat of r.desks.filter((d) => d.seated)) {
-        const [aisle, beside] = wayToSeat(seat);
-        if (!aisle || !beside) throw new Error('unreachable');
-        expect(walkClearOf(r, aisle, beside)).toBeGreaterThanOrEqual(room);
-        expect(walkClearOf(r, beside, seat)).toBeGreaterThanOrEqual(room);
+  it('keeps everyone inside their own room', () => {
+    for (const r of rooms) {
+      if (!r.scene) throw new Error('unreachable');
+      for (const spot of [...r.desks, ...r.scene.gather, r.scene.visit]) {
+        expect(Math.abs(spot.x - r.x), where(r, 'spot', spot)).toBeLessThanOrEqual(r.width / 2 - FIGURE_RADIUS + 0.01);
+        expect(Math.abs(spot.z - r.z), where(r, 'spot', spot)).toBeLessThanOrEqual(r.depth / 2 - FIGURE_RADIUS + 0.21);
+      }
+    }
+  });
+
+  it('never walks anyone through a piece of furniture on the way to or from their place', () => {
+    for (const r of rooms) {
+      if (!r.scene) throw new Error('unreachable');
+      for (const desk of [...r.desks, r.scene.visit]) {
+        if (desk.way.length === 0) continue;
+        expect(walkClearOf(r, [...desk.way, desk]), where(r, `way for ${desk.role}`, desk)).toBeGreaterThanOrEqual(elbow);
       }
     }
     for (const floor of offices) {
       const way = floor.reception?.stops[0];
       const seat = floor.reception?.desks[0];
       if (!floor.reception || !way || !seat) throw new Error('no reception');
-      expect(walkClearOf(floor.reception, seat, way.inside)).toBeGreaterThanOrEqual(room);
-      expect(walkClearOf(floor.reception, way.inside, way.outside)).toBeGreaterThanOrEqual(room);
+      expect(walkClearOf(floor.reception, [seat, way.inside, way.outside])).toBeGreaterThanOrEqual(elbow);
     }
   });
 
   it('keeps people who can be standing at the same time from overlapping', () => {
-    for (const r of offices.flatMap((floor) => floor.rooms)) {
-      const together: Point[][] = [r.desks, huddleSpots(r), [...r.desks.filter((d) => d.role !== 'checker'), ...(visitSpot(r) ? [visitSpot(r) as Point] : [])]];
-      expect(r.desks.filter((d) => d.seated).map((d) => d.role)).toEqual(['lead']);
-      // The coordinator can be just inside any way in while the team is at its desks or on the rug.
-      for (const stop of r.stops) together.push([stop.inside, ...r.desks], [stop.inside, ...huddleSpots(r)]);
+    for (const r of rooms) {
+      if (!r.scene) throw new Error('unreachable');
+      const { gather, visit, stroll } = r.scene;
+      const together: Point[][] = [r.desks, gather, [...r.desks.filter((d) => d.role !== 'checker'), visit]];
+      // The coordinator can be just inside any way in while the team is at its places or gathered.
+      for (const stop of r.stops) together.push([stop.inside, ...r.desks], [stop.inside, ...gather]);
       for (const group of together) {
-        for (const a of group) for (const b of group) if (a !== b) expect(apart(a, b), `${r.team.id}: ${JSON.stringify(a)} and ${JSON.stringify(b)}`).toBeGreaterThanOrEqual(FIGURE_RADIUS * 2 - 0.001);
+        for (const a of group) for (const b of group) if (a !== b) expect(apart(a, b), `${where(r, 'one', a)} and ${where(r, 'another', b)}`).toBeGreaterThanOrEqual(FIGURE_RADIUS * 2 - 0.001);
       }
-      const stroll = strollArea(r);
+      // Someone wandering keeps clear of teammates as they go, but not of the coordinator.
       const nearest = (p: Point) => ({ x: Math.min(Math.max(p.x, stroll.x0), stroll.x1), z: Math.min(Math.max(p.z, stroll.z0), stroll.z1) });
-      for (const fixed of [...r.stops.map((s) => s.inside), ...r.desks.filter((d) => !d.seated)]) expect(apart(fixed, nearest(fixed))).toBeGreaterThanOrEqual(FIGURE_RADIUS * 2 - 0.001);
+      for (const stop of r.stops) expect(apart(stop.inside, nearest(stop.inside)), where(r, 'stroll near the way in', stop.inside)).toBeGreaterThanOrEqual(FIGURE_RADIUS * 2 - 0.001);
     }
   });
 
-  it('keeps every piece of furniture inside its own room', () => {
-    for (const r of offices.flatMap((floor) => floor.rooms)) {
-      for (const rect of r.obstacles) {
+  it('keeps every piece of furniture inside its own room, and no two pieces on the same floor', () => {
+    for (const r of rooms) {
+      if (!r.scene) throw new Error('unreachable');
+      const rects = r.scene.furniture.map((piece) => piece.rect);
+      for (const rect of rects) {
         expect(rect.x0).toBeGreaterThanOrEqual(r.x - r.width / 2);
         expect(rect.x1).toBeLessThanOrEqual(r.x + r.width / 2);
         expect(rect.z0).toBeGreaterThanOrEqual(r.z - r.depth / 2);
         expect(rect.z1).toBeLessThanOrEqual(r.z + r.depth / 2);
       }
+      for (const a of rects) for (const b of rects) if (a !== b) expect(a.x1 <= b.x0 || b.x1 <= a.x0 || a.z1 <= b.z0 || b.z1 <= a.z0, `${r.team.id}: two pieces overlap`).toBe(true);
     }
+  });
+
+  it('gives every kind of team a room unlike the others', () => {
+    const shape = (r: Room) => JSON.stringify([r.scene?.furniture.map((piece) => [piece.what, Math.round((piece.rect.x0 - (r.x - r.width / 2)) * 10)]), r.desks.map((d) => Math.round((d.x - r.x) * 10))]);
+    const shapes = layoutOffice(company).rooms.map(shape);
+    expect(new Set(shapes).size).toBe(shapes.length);
+    // No piece of furniture is the centrepiece of two rooms.
+    const centrepieces = layoutOffice(company).rooms.map((r) => r.scene?.furniture.find((piece) => piece.lit)?.what);
+    expect(new Set(centrepieces).size).toBe(centrepieces.length);
   });
 });
 

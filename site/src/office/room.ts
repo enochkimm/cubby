@@ -1,12 +1,11 @@
 import * as THREE from 'three';
 import { INK, WALL as WALL_COLOUR, teamColour } from '../theme.ts';
 import { wallClock } from './decor.ts';
-import { furnish } from './furnish.ts';
-import { DESK_AHEAD, DESK_WIDTH, WALL, rugOf } from './layout.ts';
+import { WALL } from './layout.ts';
 import type { Room } from './layout.ts';
+import { buildPiece } from './pieces.ts';
 import { standIn } from './place.ts';
-import { desk, pendantLamp, pinboard } from './props.ts';
-import { deskTopper } from './team-decor.ts';
+import { pendantLamp, pinboard } from './props.ts';
 
 /** The parts of a built room that change while the office runs. */
 export interface RoomParts {
@@ -29,9 +28,8 @@ export interface RoomParts {
 
 /**
  * Builds one team's room and adds it to the scene: a floor with a rim in the team's colour,
- * a rug, two thick walls, one wide desk for the lead, the pinboard, a lamp, and two or three
- * large pieces of furniture that suit the kind of team it is. Rooms are kept plain so that
- * the few things in them can be told apart from across the office.
+ * a rug, two thick walls, the board of saved work, a lamp, and the furniture of the scene for
+ * its kind of team (scenes.ts). No two kinds of room are laid out alike.
  *
  * `wallHeight` is lower for rooms that have another row behind them, so they do not hide it.
  */
@@ -57,8 +55,9 @@ export function buildRoom(scene: THREE.Scene, room: Room, wallHeight: number): R
   rim.position.set(room.x + 0.02, 0.018, room.z + 0.02);
   rim.receiveShadow = true;
 
-  const centre = rugOf(room);
-  const rug = new THREE.Mesh(new THREE.CircleGeometry(1.25, 48), new THREE.MeshStandardMaterial({ color: '#fbfaf7', roughness: 1 }));
+  const plan = room.scene;
+  const centre = plan?.rug ?? { x: room.x, z: room.z, r: 1.2 };
+  const rug = new THREE.Mesh(new THREE.CircleGeometry(centre.r, 48), new THREE.MeshStandardMaterial({ color: '#fbfaf7', roughness: 1 }));
   rug.rotation.x = -Math.PI / 2;
   rug.position.set(centre.x, 0.056, centre.z);
   rug.receiveShadow = true;
@@ -94,26 +93,27 @@ export function buildRoom(scene: THREE.Scene, room: Room, wallHeight: number): R
   // On the walls: one board, where the team's saved work is pinned, and a clock.
   const { board, setCards } = pinboard(colour);
   board.scale.setScalar(1.25);
-  board.position.set(right - 1.55, tall ? 1.05 : 0.66, back + 0.03);
+  board.position.set(plan?.board ?? room.x, tall ? 1.05 : 0.66, back + 0.03);
   const clock = wallClock(colour);
   clock.rotation.y = Math.PI / 2;
   clock.position.set(left + 0.03, tall ? 1.3 : 0.85, back + 0.75);
   scene.add(board, clock);
 
   const { lamp, shade } = pendantLamp();
-  lamp.position.set(centre.x, 4.3, room.z + 0.6);
+  lamp.position.set(plan?.lamp.x ?? room.x, 4.3, plan?.lamp.z ?? room.z);
   scene.add(lamp);
-  const { back: feature, corner, edge, shades } = furnish(room.team.kind, room.colour, colour);
-  if (room.slots) {
-    // The piece on the back wall is the one that says what the team does, so it faces the
-    // front and is made large enough to pick out from across the office.
-    standIn(feature, room.slots.back, { against: 'back-right', scale: 1.3 });
-    standIn(corner, room.slots.corner, { against: 'back-right', scale: 1.25 });
-    scene.add(feature, corner);
-    if (edge) {
-      standIn(edge, room.slots.edge, { against: 'right', turn: -Math.PI / 2, scale: 1.1 });
-      scene.add(edge);
-    }
+
+  // The furniture, each piece drawn to fill the patch of floor the plan gives it. The lamp
+  // on the room's centrepiece is the lead's: it lights while they work.
+  const shades = [shade];
+  const deskLights = new Map<string, THREE.MeshStandardMaterial>();
+  const lead = room.desks.find((place) => place.role === 'lead');
+  for (const piece of plan?.furniture ?? []) {
+    const built = buildPiece(piece.what, colour);
+    standIn(built.group, piece.rect, { against: built.against, turn: piece.turn, grow: built.grow });
+    scene.add(built.group);
+    if (built.shade) shades.push(built.shade);
+    if (built.light && piece.lit && lead) deskLights.set(lead.member, built.light);
   }
 
   const upNext = upNextSign(colour);
@@ -126,26 +126,7 @@ export function buildRoom(scene: THREE.Scene, room: Room, wallHeight: number): R
   label.mesh.position.set(room.x, 0.012, front + 0.72);
   scene.add(label.mesh);
 
-  const deskLights = new Map<string, THREE.MeshStandardMaterial>();
-  // One desk, for the lead. Everyone else works standing, by the furniture.
-  for (const place of room.desks) {
-    if (!place.seated) continue;
-    const { group, light } = desk(DESK_WIDTH);
-    group.position.set(place.x, 0.05, place.z + DESK_AHEAD);
-    // Something on the desk says what the team does. Development gets a second one: two screens.
-    const screens = room.team.kind === 'development';
-    for (const x of screens ? [-0.02, 0.5] : [0.3]) {
-      const topper = deskTopper(room.team.kind, colour);
-      // Most things sit at the near edge of the desk. A screen stands at the far edge.
-      topper.position.set(x, 0.45, screens ? 0.17 : -0.12);
-      if (screens) topper.rotation.y = x > 0.2 ? -0.22 : 0.22;
-      group.add(topper);
-    }
-    scene.add(group);
-    deskLights.set(place.member, light);
-  }
-
-  return { room, colour, tile, lamp, shades: [shade, ...shades], deskLights, upNext, setCards, setCaption: label.setCaption, workCount: 0 };
+  return { room, colour, tile, lamp, shades, deskLights, upNext, setCards, setCaption: label.setCaption, workCount: 0 };
 }
 
 /** A small tag reading "up next", in the team colour. It always faces the viewer. */

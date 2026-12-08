@@ -2,7 +2,7 @@
 
 **[See it running: hellocubby.vercel.app](https://hellocubby.vercel.app)**
 
-![The cubby office during a run. The view is close on the Strategy team, each agent under a name tag, while its checker reads the draft and the coordinator comes in to grade it. Then it pulls back over the six rooms and the front desk as she carries the finished work down the corridor to Design](docs/office.gif)
+![The cubby office during a run. The view is close on the Strategy team at its round table, each agent under a name tag, while its checker reads the draft and the coordinator comes in to grade it. Then it pulls back over six rooms, each laid out differently, as she carries the finished work down the corridor](docs/office.gif)
 
 A small company of AI teams. You describe a company in one file and cubby runs it: a front desk takes a request written in plain words and sends it round the teams, each team splits the work and checks its own, the front desk grades what comes back, and the result is handed to the next team.
 
@@ -160,13 +160,13 @@ npm run record   # re-record the scripted demo the site replays
 
 The site replays files in `site/public/runs/`.
 
-- **It says what it is first.** The landing is one line, "An agency run by AI agents", and two buttons: take the tour, or watch a test run.
+- **It says what it is first.** The landing is one line, "An agency run by AI agents", and two buttons: take the tour, or watch a test run. The tour ends by asking which request to watch, and so does the second button, so the choice comes once a visitor knows what they are choosing.
 - **The office is the company file.** Each working team has a room, in the order work reaches them. The front desk is a counter in the lobby, facing the rooms, since the coordinator belongs to no one team and visits them all.
 - **Finished work has somewhere to go.** The lobby's back wall is a set of cubbies, one for each team. When a team saves a piece, a page flies to its cubby, and the front desk's page lists everything filed.
 - **A guided tour** takes the camera to each room in the order work reaches it, while the coordinator walks the route with a page in hand. Each stop is two or three short sentences written from the company file. It moves only on Next and can be skipped at any stop.
 - **A run is told as a story.** One sentence says what is happening this second ("Quill is checking the draft."). Under it is every step of the job, from the request to the summary, with the team that is working opened up to show the steps inside it. The view follows the action from room to room, and pulls back to the whole office when work is carried between them.
 - **Names.** Everyone in the room being looked at wears a name tag, and so does whoever is working. Tags are the same size on screen however far away their owner is.
-- **The rest.** A run can be paused. Each room has one desk, for the lead, and a few large pieces of furniture for the kind of team in it; teammates work standing beside them. Each member has a face of their own. "How it works" explains the engine in six steps. A visitor can also run a request on their own Anthropic key: that happens in their browser, the key goes only to Anthropic's API, and it is never stored.
+- **The rest.** A run can be paused. Each kind of team has a room laid out for it and unlike the others: a library with a wall of books, a meeting room round one table, a studio with an easel and no desk, a study with a typewriter, a two-screen desk beside a row of racks, a packing room with a bench and a pallet. Each member has a face of their own. "How it works" explains the engine in six steps. A visitor can also run a request on their own Anthropic key: that happens in their browser, the key goes only to Anthropic's API, and it is never stored.
 
 The office can be stopped with a button, and starts still for anyone whose system asks for reduced motion. [`docs/accessibility.md`](docs/accessibility.md) says what was checked and what was not.
 

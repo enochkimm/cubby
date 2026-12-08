@@ -83,9 +83,9 @@ export function buildReception(scene: THREE.Scene, reception: Room, lobby: Rect,
 
   // Somewhere to wait at each end: a sofa at the back, a bench by the way in.
   const couch = sofa(colour);
-  standIn(couch, { x0: lobby.x0 + 0.06, x1: lobby.x0 + 0.95, z0: lobby.z0 + 1.2, z1: lobby.z0 + 3.4 }, { against: 'left', turn: Math.PI / 2, scale: 1.2 });
+  standIn(couch, { x0: lobby.x0 + 0.06, x1: lobby.x0 + 0.95, z0: lobby.z0 + 1.2, z1: lobby.z0 + 3.4 }, { against: 'left', turn: Math.PI / 2, grow: 1.2 });
   const seatByDoor = bench();
-  standIn(seatByDoor, { x0: lobby.x0 + 0.1, x1: lobby.x0 + 0.7, z0: lobby.z1 - 3.1, z1: lobby.z1 - 1.3 }, { against: 'left', turn: Math.PI / 2, scale: 1.15 });
+  standIn(seatByDoor, { x0: lobby.x0 + 0.1, x1: lobby.x0 + 0.7, z0: lobby.z1 - 3.1, z1: lobby.z1 - 1.3 }, { against: 'left', turn: Math.PI / 2, grow: 1.15 });
   const greenery = [plant(true), plant(true), plant()];
   greenery[0]?.position.set(lobby.x0 + 0.32, 0.05, lobby.z0 + 0.4);
   greenery[1]?.position.set(lobby.x0 + 0.4, 0.05, lobby.z1 - 0.6);

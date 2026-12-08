@@ -5,7 +5,6 @@ import { memberKey } from '../replay/state.ts';
 import { FLOOR, blink, makeActor, rest, send, setLamp, walk } from './actor.ts';
 import type { Actor, Station } from './actor.ts';
 import { teamLooks } from './character.ts';
-import { huddleSpots, rugOf, strollArea, visitSpot, wayToSeat } from './layout.ts';
 import type { Point, Room } from './layout.ts';
 
 const STROLL = 1.15;
@@ -26,12 +25,12 @@ interface Member extends Actor {
  *
  *   their team is not busy    they stand at their place and now and then stroll to the rug
  *   the lead is planning      the whole team gathers on the rug
- *   someone is working        they are at their place, hands going; the lead's desk lamp is on
+ *   someone is working        they are at their place, hands going; the lead's lamp is on
  *   the checker is reviewing  the checker walks over to the lead's desk
  *   the team saves its work   everyone jumps
  *
- * People behind a desk step sideways out of it before going anywhere, so nobody walks
- * through furniture. The coordinator is not here: see courier.ts.
+ * Where furniture is in the way, the floor plan gives the way round it, so nobody walks
+ * through a table. The coordinator is not here: see courier.ts.
  */
 export class Cast {
   private readonly members: Member[] = [];
@@ -46,28 +45,20 @@ export class Cast {
 
   addRoom(scene: THREE.Scene, room: Room, colour: string, deskLights: Map<string, THREE.MeshStandardMaterial>): void {
     this.rooms.set(room.team.id, room);
-    const rug = rugOf(room);
-    const ring = huddleSpots(room);
-    const beside = visitSpot(room);
+    const plan = room.scene;
+    const rug = plan?.rug ?? room;
     const names = room.team.members.map((m) => m.name);
     const looks = teamLooks(names);
 
     room.desks.forEach((place, index) => {
-      const home: Station = {
-        id: 'home',
-        point: new THREE.Vector3(place.x, FLOOR, place.z),
-        approach: place.seated ? wayToSeat(place).map(onFloor) : [],
-        facing: place.facing,
-      };
+      const home: Station = { id: 'home', point: onFloor(place), approach: place.way.map(onFloor), facing: place.facing };
 
-      // The team stands in a ring on the rug, each facing the middle.
-      const spot = onFloor(ring[index] ?? rug);
+      // The team gathers in a ring, each facing the middle.
+      const spot = onFloor(plan?.gather[index] ?? rug);
       const huddle: Station = { id: 'huddle', point: spot, approach: [], facing: Math.atan2(rug.x - spot.x, rug.z - spot.z) };
 
-      const visit: Station | undefined =
-        place.role === 'checker' && beside
-          ? { id: 'visit', point: onFloor(beside), approach: [onFloor({ x: beside.x - 0.25, z: beside.z + 1.5 })], facing: Math.PI / 2 }
-          : undefined;
+      const beside = plan?.visit;
+      const visit: Station | undefined = place.role === 'checker' && beside ? { id: 'visit', point: onFloor(beside), approach: beside.way.map(onFloor), facing: beside.facing } : undefined;
 
       const actor = makeActor(scene, { key: memberKey(room.team.id, place.member), team: room.team.id, name: place.member, colour, ...optional(looks[names.indexOf(place.member)]), home, light: deskLights.get(place.member) });
       this.members.push({ ...actor, huddle, visit, restless: 2 + Math.random() * 20 });
@@ -143,7 +134,8 @@ export class Cast {
     // Somewhere in the open middle of the room: clear of the furniture, of the checker's place
     // on the right, of the front edge where the coordinator stands, and of anywhere a teammate
     // is or is going.
-    const area = strollArea(room);
+    const area = room.scene?.stroll;
+    if (!area) return;
     const others = this.members.filter((other) => other !== member && other.team === member.team).map((other) => other.station.point);
     for (let attempt = 0; attempt < 6; attempt++) {
       const point = onFloor({ x: area.x0 + Math.random() * (area.x1 - area.x0), z: area.z0 + Math.random() * (area.z1 - area.z0) });

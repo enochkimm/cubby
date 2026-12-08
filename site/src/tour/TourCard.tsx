@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { TourStop } from './stops.ts';
 
 interface Props {
@@ -8,15 +9,16 @@ interface Props {
   onBack: () => void;
   onNext: () => void;
   onSkip: () => void;
-  /** Ends the tour by starting a run. Offered on the last stop. */
-  onPlay: () => void;
+  /** The requests to choose from, shown on the last stop, where picking one ends the tour. */
+  children: ReactNode;
 }
 
 /**
  * The words for one stop of the tour, with the buttons that move through it. The visitor
- * sets the pace: nothing moves on by itself, and the tour can be left at any stop.
+ * sets the pace: nothing moves on by itself, and the tour can be left at any stop. The last
+ * stop asks which request to watch.
  */
-export function TourCard({ stop, number, total, onBack, onNext, onSkip, onPlay }: Props) {
+export function TourCard({ stop, number, total, onBack, onNext, onSkip, children }: Props) {
   const last = number === total;
   return (
     <section className="intro tour" aria-label="Tour">
@@ -28,13 +30,16 @@ export function TourCard({ stop, number, total, onBack, onNext, onSkip, onPlay }
         <h1>{stop.title}</h1>
         <p className="lede">{stop.text}</p>
       </div>
+      {last && children}
       <div className="actions">
         <button type="button" onClick={onBack} disabled={number === 1}>
           Back
         </button>
-        <button type="button" className="primary" onClick={last ? onPlay : onNext}>
-          {last ? 'Play a run' : 'Next'}
-        </button>
+        {!last && (
+          <button type="button" className="primary" onClick={onNext}>
+            Next
+          </button>
+        )}
         <button type="button" className="skip" onClick={onSkip}>
           {last ? 'Close' : 'Skip tour'}
         </button>

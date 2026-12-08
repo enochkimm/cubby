@@ -23,42 +23,6 @@ export function cylinder(top: number, bottom: number, height: number, material: 
   return mesh;
 }
 
-/**
- * A low, wide desk with a laptop set to one side, so it does not hide the face of whoever
- * stands behind it, and a small lamp. The lamp's shade is returned separately: it lights up
- * while the desk's owner is working, which shows from any angle.
- */
-export function desk(width = 1.05): { group: THREE.Group; light: THREE.MeshStandardMaterial } {
-  const group = new THREE.Group();
-  const half = width / 2;
-  const top = box(width, 0.07, 0.58, wood);
-  top.position.y = 0.42;
-  group.add(top);
-  for (const side of [-1, 1]) {
-    const leg = box(0.07, 0.4, 0.5, wood);
-    leg.position.set(side * (half - 0.07), 0.2, 0);
-    group.add(leg);
-  }
-
-  const base = box(0.3, 0.02, 0.2, dark);
-  base.position.set(-half + 0.28, 0.465, 0.02);
-  const lid = box(0.3, 0.2, 0.015, dark);
-  lid.position.set(-half + 0.28, 0.555, 0.13);
-  lid.rotation.x = 0.25;
-  const mug = cylinder(0.045, 0.04, 0.08, paper, 12);
-  mug.position.set(-half + 0.62, 0.495, 0.12);
-
-  const light = new THREE.MeshStandardMaterial({ color: '#fffdf8', emissive: '#ffd98a', emissiveIntensity: 0, roughness: 0.7, side: THREE.DoubleSide });
-  const stand = cylinder(0.014, 0.014, 0.26, dark, 6);
-  stand.position.set(half - 0.14, 0.585, 0.14);
-  const foot = cylinder(0.07, 0.08, 0.02, dark, 12);
-  foot.position.set(half - 0.14, 0.465, 0.14);
-  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.14, 14, 1, true), light);
-  shade.position.set(half - 0.14, 0.75, 0.14);
-  group.add(base, lid, mug, stand, foot, shade);
-  return { group, light };
-}
-
 /** A plant in a pot. `tall` gives a floor plant with long leaves; otherwise a small bushy one. */
 export function plant(tall = false): THREE.Group {
   const group = new THREE.Group();
