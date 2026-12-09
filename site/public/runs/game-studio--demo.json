@@ -4,7 +4,7 @@
   "company": "game-studio",
   "companyName": "Quiet Kettle Games",
   "label": "Should our next game be a mail-sorting puzzle?",
-  "request": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+  "request": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
   "source": {
    "kind": "scripted"
   }
@@ -260,37 +260,37 @@
  "job": {
   "id": "demo-game-studio",
   "company": "quiet-kettle-games",
-  "request": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+  "request": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
   "billing": "simulated",
   "steps": [
    {
     "team": "research",
-    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "stage": 0
    },
    {
     "team": "strategy",
-    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "stage": 1
    },
    {
     "team": "design",
-    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "stage": 2
    },
    {
     "team": "writing",
-    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "stage": 2
    },
    {
     "team": "development",
-    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "stage": 2
    },
    {
     "team": "operations",
-    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "stage": 3
    }
   ],
@@ -298,17 +298,17 @@
   "outcomes": [
    {
     "team": "research",
-    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "status": "done",
-    "title": "Is there an audience for a short, cosy sorting game?",
-    "file": "work/research/2026-01-05-is-there-an-audience-for-a-short-cosy-sorting-game.md",
+    "title": "Is there an audience for a short, cozy sorting game?",
+    "file": "work/research/2026-01-05-is-there-an-audience-for-a-short-cozy-sorting-game.md",
     "violations": [],
     "approvals": [],
     "images": []
    },
    {
     "team": "strategy",
-    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "status": "done",
     "title": "Should we make the mail-sorting game?",
     "file": "work/strategy/2026-01-05-should-we-make-the-mail-sorting-game.md",
@@ -318,7 +318,7 @@
    },
    {
     "team": "design",
-    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "status": "done",
     "title": "The look of The Sorting Room",
     "file": "work/design/2026-01-05-the-look-of-the-sorting-room.md",
@@ -328,7 +328,7 @@
    },
    {
     "team": "writing",
-    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "status": "done",
     "title": "Announcing The Sorting Room",
     "file": "work/writing/2026-01-05-announcing-the-sorting-room.md",
@@ -338,7 +338,7 @@
    },
    {
     "team": "development",
-    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "status": "done",
     "title": "Building the two-week test",
     "file": "work/development/2026-01-05-building-the-two-week-test.md",
@@ -348,7 +348,7 @@
    },
    {
     "team": "operations",
-    "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
     "status": "done",
     "title": "The two-week test, step by step",
     "file": "work/operations/2026-01-05-the-two-week-test-step-by-step.md",
@@ -365,7 +365,7 @@
    "title": "Summary: is the mail-sorting game worth making?",
    "file": "work/front-desk/2026-01-05-summary-is-the-mail-sorting-game-worth-making.md"
   },
-  "usd": 0.0057263,
+  "usd": 0.0057896,
   "startedAt": "2026-01-05T12:00:02.000Z",
   "finishedAt": "2026-01-05T12:07:34.000Z"
  },
@@ -374,37 +374,37 @@
    "type": "job-started",
    "job": "demo-game-studio",
    "company": "Quiet Kettle Games",
-   "request": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+   "request": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
    "billing": "simulated",
    "steps": [
     {
      "team": "research",
-     "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+     "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
      "stage": 0
     },
     {
      "team": "strategy",
-     "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+     "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
      "stage": 1
     },
     {
      "team": "design",
-     "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+     "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
      "stage": 2
     },
     {
      "team": "writing",
-     "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+     "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
      "stage": 2
     },
     {
      "team": "development",
-     "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+     "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
      "stage": 2
     },
     {
      "team": "operations",
-     "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+     "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
      "stage": 3
     }
    ],
@@ -420,7 +420,7 @@
    "type": "step-started",
    "step": 1,
    "team": "research",
-   "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+   "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
    "upNext": [],
    "at": "2026-01-05T12:00:08.000Z"
   },
@@ -506,7 +506,7 @@
    "type": "spoke",
    "member": "Mara",
    "phase": "draft",
-   "text": "# Is there an audience for a short, cosy sorting game?\n\n**Short answer.** Yes, there is a proven audience for this kind of game. The risk is being noticed, not whether anyone wants it.\n\n## What we found\n\n- Two games built on the same pleasure, putting things where they belong, each sold about a million copies. Unpacking did it in a year (https://www.vgchartz.com/article/455363/unpacking-sales-top-1-million-units/).\n- The shelf is crowded and getting more so. Cozy releases on Steam have grown every year since 2022.\n- Short is not a problem by itself. A Short Hike is very short and won the biggest prize in independent games.\n\n## What we do not know\n\nHow long our own players want a sitting to last. That needs a playtest.",
+   "text": "# Is there an audience for a short, cozy sorting game?\n\n**Short answer.** Yes, there is a proven audience for this kind of game. The risk is being noticed, not whether anyone wants it.\n\n## What we found\n\n- Two games built on the same pleasure, putting things where they belong, each sold about a million copies. Unpacking did it in a year (https://www.vgchartz.com/article/455363/unpacking-sales-top-1-million-units/).\n- The shelf is crowded and getting more so. Cozy releases on Steam have grown every year since 2022.\n- Short is not a problem by itself. A Short Hike is very short and won the biggest prize in independent games.\n\n## What we do not know\n\nHow long our own players want a sitting to last. That needs a playtest.",
    "step": 1,
    "team": "research",
    "at": "2026-01-05T12:00:40.000Z"
@@ -578,7 +578,7 @@
    "type": "spoke",
    "member": "Mara",
    "phase": "revise",
-   "text": "# Is there an audience for a short, cosy sorting game?\n\n**Short answer.** Yes. People have bought this kind of game in large numbers, twice. The risk is being noticed on a shelf that has grown tenfold in four years, and most games on it stay small.\n\n**How sure we are.** Sure about the two sales figures and the release counts, which are published. Less sure what they mean for us: two hits are examples, not a forecast. We found nothing about a mail or post office game.\n\n## What we found\n\n1. **The pleasure sells.** Unpacking, a game about putting belongings away, sold 100,000 copies in ten days and over a million within a year. Evidence: the developer's own announcements, reported by trade press: [Game Developer, December 2021](https://gamedeveloper.com/business/-i-unpacking-i-topped-100k-sales-in-10-days) and [VGChartz, November 2022](https://www.vgchartz.com/article/455363/unpacking-sales-top-1-million-units/)\n2. **It was not a one-off.** A Little to the Left, a tidying puzzle game from the independent studio Max Inferno, reached 999,999 copies by its first anniversary. Evidence: the publisher's press release, so treat it as their claim: [the publisher's release, carried by GoNintendo](https://www.gonintendo.com/contents/28825-a-little-to-the-left-breaks-1-million-units-sold)\n3. **The shelf is crowded.** Games released on Steam with the Cozy tag: 97 in 2022, 156 in 2023, 382 in 2024, 632 in 2025, and 1,041 by 27 September 2026. Part of that is relabelling: more games now use the word. Evidence: a count of Steam's store, with a second count that broadly agrees: [Steam Page Analyzer's 2026 report on cozy games](https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report) and [PC Gamer's count](https://www.pcgamer.com/games/life-sim/are-we-in-the-cozy-gaming-gold-rush-era-cozy-has-grown-over-250-percent-on-steam-and-200-percent-in-my-inbox-since-2024/)\n4. **Most stay small.** In that count, about one cozy game in nine reached 1,000 reviews. That is the base rate to plan against, not the two hits above. Evidence: the same count, [Steam Page Analyzer's 2026 report on cozy games](https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report)\n5. **Short is accepted, with a cost.** A Short Hike is short enough that reviewers remarked on it. It was widely praised and won the top prize at the 2020 Independent Games Festival, and some reviewers still criticised its length. Evidence: one well-known example, [Wikipedia on A Short Hike](https://en.wikipedia.org/wiki/A_Short_Hike)\n\n## What we think it means\n\nThese are our reading, not findings.\n\n1. The idea does not need proving. Standing out does. A post office is a setting neither hit has used.\n2. Plan for the one-in-nine case being the good outcome, and size the game so the usual outcome does not hurt us.\n3. If the game is short, say so on the store page and price it to match. The complaints about short games are about surprise.\n\n## What we do not know\n\n- How long our players want one sitting to last. Nothing found. It needs a playtest.\n- Whether a mail-sorting theme draws people in or reads as work. Nothing found.\n- Sales for the many cozy games that did not announce a number. The published figures are the successes.",
+   "text": "# Is there an audience for a short, cozy sorting game?\n\n**Short answer.** Yes. People have bought this kind of game in large numbers, twice. The risk is being noticed on a shelf that has grown tenfold in four years, and most games on it stay small.\n\n**How sure we are.** Sure about the two sales figures and the release counts, which are published. Less sure what they mean for us: two hits are examples, not a forecast. We found nothing about a mail or post office game.\n\n## What we found\n\n1. **The pleasure sells.** Unpacking, a game about putting belongings away, sold 100,000 copies in ten days and over a million within a year. Evidence: the developer's own announcements, reported by trade press: [Game Developer, December 2021](https://gamedeveloper.com/business/-i-unpacking-i-topped-100k-sales-in-10-days) and [VGChartz, November 2022](https://www.vgchartz.com/article/455363/unpacking-sales-top-1-million-units/)\n2. **It was not a one-off.** A Little to the Left, a tidying puzzle game from the independent studio Max Inferno, reached 999,999 copies by its first anniversary. Evidence: the publisher's press release, so treat it as their claim: [the publisher's release, carried by GoNintendo](https://www.gonintendo.com/contents/28825-a-little-to-the-left-breaks-1-million-units-sold)\n3. **The shelf is crowded.** Games released on Steam with the Cozy tag: 97 in 2022, 156 in 2023, 382 in 2024, 632 in 2025, and 1,041 by 27 September 2026. Part of that is relabelling: more games now use the word. Evidence: a count of Steam's store, with a second count that broadly agrees: [Steam Page Analyzer's 2026 report on cozy games](https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report) and [PC Gamer's count](https://www.pcgamer.com/games/life-sim/are-we-in-the-cozy-gaming-gold-rush-era-cozy-has-grown-over-250-percent-on-steam-and-200-percent-in-my-inbox-since-2024/)\n4. **Most stay small.** In that count, about one cozy game in nine reached 1,000 reviews. That is the base rate to plan against, not the two hits above. Evidence: the same count, [Steam Page Analyzer's 2026 report on cozy games](https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report)\n5. **Short is accepted, with a cost.** A Short Hike is short enough that reviewers remarked on it. It was widely praised and won the top prize at the 2020 Independent Games Festival, and some reviewers still criticised its length. Evidence: one well-known example, [Wikipedia on A Short Hike](https://en.wikipedia.org/wiki/A_Short_Hike)\n\n## What we think it means\n\nThese are our reading, not findings.\n\n1. The idea does not need proving. Standing out does. A post office is a setting neither hit has used.\n2. Plan for the one-in-nine case being the good outcome, and size the game so the usual outcome does not hurt us.\n3. If the game is short, say so on the store page and price it to match. The complaints about short games are about surprise.\n\n## What we do not know\n\n- How long our players want one sitting to last. Nothing found. It needs a playtest.\n- Whether a mail-sorting theme draws people in or reads as work. Nothing found.\n- Sales for the many cozy games that did not announce a number. The published figures are the successes.",
    "step": 1,
    "team": "research",
    "at": "2026-01-05T12:01:04.000Z"
@@ -621,8 +621,8 @@
    "type": "work-saved",
    "step": 1,
    "team": "research",
-   "title": "Is there an audience for a short, cosy sorting game?",
-   "file": "work/research/2026-01-05-is-there-an-audience-for-a-short-cosy-sorting-game.md",
+   "title": "Is there an audience for a short, cozy sorting game?",
+   "file": "work/research/2026-01-05-is-there-an-audience-for-a-short-cozy-sorting-game.md",
    "status": "done",
    "at": "2026-01-05T12:01:20.000Z"
   },
@@ -638,7 +638,7 @@
    "type": "step-started",
    "step": 2,
    "team": "strategy",
-   "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+   "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
    "upNext": [],
    "at": "2026-01-05T12:01:24.000Z"
   },
@@ -834,7 +834,7 @@
    "type": "step-started",
    "step": 3,
    "team": "design",
-   "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+   "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
    "upNext": [
     "writing",
     "development"
@@ -1017,7 +1017,7 @@
    "type": "step-started",
    "step": 4,
    "team": "writing",
-   "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+   "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
    "upNext": [
     "development"
    ],
@@ -1192,7 +1192,7 @@
    "type": "step-started",
    "step": 5,
    "team": "development",
-   "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+   "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
    "upNext": [],
    "at": "2026-01-05T12:04:38.000Z"
   },
@@ -1413,7 +1413,7 @@
    "type": "step-started",
    "step": 6,
    "team": "operations",
-   "task": "Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+   "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
    "upNext": [],
    "at": "2026-01-05T12:05:56.000Z"
   },
@@ -1664,15 +1664,15 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.0003705,
-   "totalUsd": 0.0057263,
+   "usd": 0.00043380000000000003,
+   "totalUsd": 0.0057896,
    "at": "2026-01-05T12:07:26.000Z"
   },
   {
    "type": "spoke",
    "member": "Noor",
    "phase": "summary",
-   "text": "# Summary: is the mail-sorting game worth making?\n\nYou asked whether a short cosy puzzle game about sorting mail is worth making, and what announcing it would take.\n\n1. **Player Research:** two games built on the same pleasure each sold about a million copies, but the shelf has grown tenfold since 2022 and about one cozy game in nine does well. How long a sitting should be is not known.\n2. **Strategy:** go, sized for a small result, starting with a two-week test of two puzzles. Demand for this game is unknown.\n3. **Design:** one room at dusk, with the mail sack as the progress bar. An image brief is written; no image was made.\n4. **Writing:** an announcement is drafted. Nothing is published.\n5. **Development:** the test is about six working days of building. The code is a draft and has not been run.\n6. **Operations:** the test as six steps, ten working days.\n\n**Waiting for you:** the playtest invitation, $40 for a key image, and publishing the announcement.",
+   "text": "# Summary: is the mail-sorting game worth making?\n\n**The answer: yes, as a small game.** Run a two-week test of two puzzles before committing to the rest.\n\n## Why\n\n- **People buy this kind of game.** Two close relatives each sold about a million copies. *Player Research*\n- **Most games like it stay small.** The shelf has grown tenfold since 2022 and about one cozy game in nine does well, so the plan is sized for a small result. *Player Research, Strategy*\n- **We can afford to find out.** The whole game is four people for 12 to 20 weeks. The test is ten working days, about six of them building. *Strategy, Operations, Development*\n\n## What is ready\n\n- **Design:** the look of the game, one room at dusk with the mail sack as the progress bar, and a brief for a key image. No image has been made.\n- **Writing:** the announcement, drafted. Nothing is published.\n- **Development:** a plan and code for the test. The code is a draft and has not been run.\n- **Operations:** the test laid out as six steps.\n\n## What we do not know\n\n- How long a sitting should be, and whether a mail theme draws people in or reads as work. The test is how we find out.\n- Demand for this game. Nobody has guessed a sales number.\n\n## Waiting for you\n\n1. Send the playtest invitation.\n2. Spend $40 on a key image, only if the test says go.\n3. Publish the announcement, only after the test.",
    "step": 0,
    "team": "front-desk",
    "at": "2026-01-05T12:07:28.000Z"
@@ -1690,17 +1690,17 @@
    "type": "job-finished",
    "job": "demo-game-studio",
    "status": "done",
-   "usd": 0.0057263,
+   "usd": 0.0057896,
    "at": "2026-01-05T12:07:36.000Z"
   }
  ],
  "work": [
   {
-   "file": "work/research/2026-01-05-is-there-an-audience-for-a-short-cosy-sorting-game.md",
+   "file": "work/research/2026-01-05-is-there-an-audience-for-a-short-cozy-sorting-game.md",
    "team": "research",
-   "title": "Is there an audience for a short, cosy sorting game?",
+   "title": "Is there an audience for a short, cozy sorting game?",
    "status": "done",
-   "markdown": "---\ntitle: \"Is there an audience for a short, cosy sorting game?\"\nteam: research\njob: demo-game-studio\ndate: 2026-01-05\nlead: \"Mara\"\nchecked_by: \"Quill\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# Is there an audience for a short, cosy sorting game?\n\n**Short answer.** Yes. People have bought this kind of game in large numbers, twice. The risk is being noticed on a shelf that has grown tenfold in four years, and most games on it stay small.\n\n**How sure we are.** Sure about the two sales figures and the release counts, which are published. Less sure what they mean for us: two hits are examples, not a forecast. We found nothing about a mail or post office game.\n\n## What we found\n\n1. **The pleasure sells.** Unpacking, a game about putting belongings away, sold 100,000 copies in ten days and over a million within a year. Evidence: the developer's own announcements, reported by trade press: [Game Developer, December 2021](https://gamedeveloper.com/business/-i-unpacking-i-topped-100k-sales-in-10-days) and [VGChartz, November 2022](https://www.vgchartz.com/article/455363/unpacking-sales-top-1-million-units/)\n2. **It was not a one-off.** A Little to the Left, a tidying puzzle game from the independent studio Max Inferno, reached 999,999 copies by its first anniversary. Evidence: the publisher's press release, so treat it as their claim: [the publisher's release, carried by GoNintendo](https://www.gonintendo.com/contents/28825-a-little-to-the-left-breaks-1-million-units-sold)\n3. **The shelf is crowded.** Games released on Steam with the Cozy tag: 97 in 2022, 156 in 2023, 382 in 2024, 632 in 2025, and 1,041 by 27 September 2026. Part of that is relabelling: more games now use the word. Evidence: a count of Steam's store, with a second count that broadly agrees: [Steam Page Analyzer's 2026 report on cozy games](https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report) and [PC Gamer's count](https://www.pcgamer.com/games/life-sim/are-we-in-the-cozy-gaming-gold-rush-era-cozy-has-grown-over-250-percent-on-steam-and-200-percent-in-my-inbox-since-2024/)\n4. **Most stay small.** In that count, about one cozy game in nine reached 1,000 reviews. That is the base rate to plan against, not the two hits above. Evidence: the same count, [Steam Page Analyzer's 2026 report on cozy games](https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report)\n5. **Short is accepted, with a cost.** A Short Hike is short enough that reviewers remarked on it. It was widely praised and won the top prize at the 2020 Independent Games Festival, and some reviewers still criticised its length. Evidence: one well-known example, [Wikipedia on A Short Hike](https://en.wikipedia.org/wiki/A_Short_Hike)\n\n## What we think it means\n\nThese are our reading, not findings.\n\n1. The idea does not need proving. Standing out does. A post office is a setting neither hit has used.\n2. Plan for the one-in-nine case being the good outcome, and size the game so the usual outcome does not hurt us.\n3. If the game is short, say so on the store page and price it to match. The complaints about short games are about surprise.\n\n## What we do not know\n\n- How long our players want one sitting to last. Nothing found. It needs a playtest.\n- Whether a mail-sorting theme draws people in or reads as work. Nothing found.\n- Sales for the many cozy games that did not announce a number. The published figures are the successes.\n"
+   "markdown": "---\ntitle: \"Is there an audience for a short, cozy sorting game?\"\nteam: research\njob: demo-game-studio\ndate: 2026-01-05\nlead: \"Mara\"\nchecked_by: \"Quill\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# Is there an audience for a short, cozy sorting game?\n\n**Short answer.** Yes. People have bought this kind of game in large numbers, twice. The risk is being noticed on a shelf that has grown tenfold in four years, and most games on it stay small.\n\n**How sure we are.** Sure about the two sales figures and the release counts, which are published. Less sure what they mean for us: two hits are examples, not a forecast. We found nothing about a mail or post office game.\n\n## What we found\n\n1. **The pleasure sells.** Unpacking, a game about putting belongings away, sold 100,000 copies in ten days and over a million within a year. Evidence: the developer's own announcements, reported by trade press: [Game Developer, December 2021](https://gamedeveloper.com/business/-i-unpacking-i-topped-100k-sales-in-10-days) and [VGChartz, November 2022](https://www.vgchartz.com/article/455363/unpacking-sales-top-1-million-units/)\n2. **It was not a one-off.** A Little to the Left, a tidying puzzle game from the independent studio Max Inferno, reached 999,999 copies by its first anniversary. Evidence: the publisher's press release, so treat it as their claim: [the publisher's release, carried by GoNintendo](https://www.gonintendo.com/contents/28825-a-little-to-the-left-breaks-1-million-units-sold)\n3. **The shelf is crowded.** Games released on Steam with the Cozy tag: 97 in 2022, 156 in 2023, 382 in 2024, 632 in 2025, and 1,041 by 27 September 2026. Part of that is relabelling: more games now use the word. Evidence: a count of Steam's store, with a second count that broadly agrees: [Steam Page Analyzer's 2026 report on cozy games](https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report) and [PC Gamer's count](https://www.pcgamer.com/games/life-sim/are-we-in-the-cozy-gaming-gold-rush-era-cozy-has-grown-over-250-percent-on-steam-and-200-percent-in-my-inbox-since-2024/)\n4. **Most stay small.** In that count, about one cozy game in nine reached 1,000 reviews. That is the base rate to plan against, not the two hits above. Evidence: the same count, [Steam Page Analyzer's 2026 report on cozy games](https://www.steampageanalyzer.com/blog/cozy-games-steam-2026-niche-report)\n5. **Short is accepted, with a cost.** A Short Hike is short enough that reviewers remarked on it. It was widely praised and won the top prize at the 2020 Independent Games Festival, and some reviewers still criticised its length. Evidence: one well-known example, [Wikipedia on A Short Hike](https://en.wikipedia.org/wiki/A_Short_Hike)\n\n## What we think it means\n\nThese are our reading, not findings.\n\n1. The idea does not need proving. Standing out does. A post office is a setting neither hit has used.\n2. Plan for the one-in-nine case being the good outcome, and size the game so the usual outcome does not hurt us.\n3. If the game is short, say so on the store page and price it to match. The complaints about short games are about surprise.\n\n## What we do not know\n\n- How long our players want one sitting to last. Nothing found. It needs a playtest.\n- Whether a mail-sorting theme draws people in or reads as work. Nothing found.\n- Sales for the many cozy games that did not announce a number. The published figures are the successes.\n"
   },
   {
    "file": "work/strategy/2026-01-05-should-we-make-the-mail-sorting-game.md",
@@ -1742,7 +1742,7 @@
    "team": "front-desk",
    "title": "Summary: is the mail-sorting game worth making?",
    "status": "done",
-   "markdown": "---\ntitle: \"Summary: is the mail-sorting game worth making?\"\nteam: front-desk\njob: demo-game-studio\ndate: 2026-01-05\nlead: \"Noor\"\nchecked_by: \"Noor\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# Summary: is the mail-sorting game worth making?\n\nYou asked whether a short cosy puzzle game about sorting mail is worth making, and what announcing it would take.\n\n1. **Player Research:** two games built on the same pleasure each sold about a million copies, but the shelf has grown tenfold since 2022 and about one cozy game in nine does well. How long a sitting should be is not known.\n2. **Strategy:** go, sized for a small result, starting with a two-week test of two puzzles. Demand for this game is unknown.\n3. **Design:** one room at dusk, with the mail sack as the progress bar. An image brief is written; no image was made.\n4. **Writing:** an announcement is drafted. Nothing is published.\n5. **Development:** the test is about six working days of building. The code is a draft and has not been run.\n6. **Operations:** the test as six steps, ten working days.\n\n**Waiting for you:** the playtest invitation, $40 for a key image, and publishing the announcement.\n"
+   "markdown": "---\ntitle: \"Summary: is the mail-sorting game worth making?\"\nteam: front-desk\njob: demo-game-studio\ndate: 2026-01-05\nlead: \"Noor\"\nchecked_by: \"Noor\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# Summary: is the mail-sorting game worth making?\n\n**The answer: yes, as a small game.** Run a two-week test of two puzzles before committing to the rest.\n\n## Why\n\n- **People buy this kind of game.** Two close relatives each sold about a million copies. *Player Research*\n- **Most games like it stay small.** The shelf has grown tenfold since 2022 and about one cozy game in nine does well, so the plan is sized for a small result. *Player Research, Strategy*\n- **We can afford to find out.** The whole game is four people for 12 to 20 weeks. The test is ten working days, about six of them building. *Strategy, Operations, Development*\n\n## What is ready\n\n- **Design:** the look of the game, one room at dusk with the mail sack as the progress bar, and a brief for a key image. No image has been made.\n- **Writing:** the announcement, drafted. Nothing is published.\n- **Development:** a plan and code for the test. The code is a draft and has not been run.\n- **Operations:** the test laid out as six steps.\n\n## What we do not know\n\n- How long a sitting should be, and whether a mail theme draws people in or reads as work. The test is how we find out.\n- Demand for this game. Nobody has guessed a sales number.\n\n## Waiting for you\n\n1. Send the playtest invitation.\n2. Spend $40 on a key image, only if the test says go.\n3. Publish the announcement, only after the test.\n"
   }
  ],
  "assets": [],
@@ -2156,9 +2156,9 @@
    "member": "Noor",
    "phase": "summary",
    "model": "claude-haiku-5-5",
-   "inputTokens": 2490,
-   "outputTokens": 243,
-   "usd": 0.0003705,
+   "inputTokens": 2623,
+   "outputTokens": 343,
+   "usd": 0.00043380000000000003,
    "billing": "simulated"
   }
  ],

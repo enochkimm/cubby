@@ -1,5 +1,8 @@
 import * as THREE from 'three';
 
+/** How wide a rising square starts out, in metres. */
+const MOTE = 0.19;
+
 interface Flake {
   mesh: THREE.Mesh;
   velocity: THREE.Vector3;
@@ -28,6 +31,7 @@ export class Effects {
   private readonly scene: THREE.Scene;
   private readonly flakes: Flake[] = [];
   private readonly flights: Flight[] = [];
+  private readonly motes: { mesh: THREE.Sprite; drift: number; age: number }[] = [];
 
   constructor(scene: THREE.Scene) {
     this.scene = scene;
@@ -59,7 +63,41 @@ export class Effects {
     this.flights.push({ card, from, to, rise, seconds, age: 0 });
   }
 
+  /**
+   * A small square in a team's colour that rises from someone at work and fades, like a
+   * thought leaving them. A steady trickle of these is what says, from across the office,
+   * that work is going on.
+   */
+  mote(at: THREE.Vector3, colour: string): void {
+    // A sprite, so the square faces the viewer from every side of the office. A shade deeper
+    // than the team's colour, so it shows against that team's own walls and furniture.
+    const deeper = new THREE.Color(colour).offsetHSL(0, 0.08, -0.14);
+    const mesh = new THREE.Sprite(new THREE.SpriteMaterial({ color: deeper, transparent: true, depthWrite: false }));
+    // Spread wider than the figure, so the squares are not all hidden behind its name tag.
+    mesh.position.set(at.x + (Math.random() - 0.5) * 1.0, at.y - Math.random() * 0.5, at.z + (Math.random() - 0.5) * 0.5);
+    mesh.material.rotation = Math.random() * Math.PI;
+    mesh.scale.setScalar(MOTE);
+    this.motes.push({ mesh, drift: (Math.random() - 0.5) * 0.3, age: 0 });
+    this.scene.add(mesh);
+  }
+
   update(dt: number): void {
+    for (let i = this.motes.length - 1; i >= 0; i--) {
+      const mote = this.motes[i];
+      if (!mote) continue;
+      mote.age += dt / 1.5;
+      mote.mesh.position.y += dt * 0.75;
+      mote.mesh.position.x += mote.drift * dt;
+      mote.mesh.material.rotation += dt * 1.5;
+      // Solid for the first half of the climb, then fading out.
+      mote.mesh.material.opacity = Math.min(1, 2 * (1 - mote.age));
+      mote.mesh.scale.setScalar(MOTE * (1 - mote.age * 0.4));
+      if (mote.age >= 1) {
+        this.scene.remove(mote.mesh);
+        mote.mesh.material.dispose();
+        this.motes.splice(i, 1);
+      }
+    }
     for (const flake of [...this.flakes]) {
       flake.life -= dt;
       flake.velocity.y -= 7 * dt;

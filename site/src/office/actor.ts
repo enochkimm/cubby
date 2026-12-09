@@ -84,16 +84,6 @@ export function makeActor(scene: THREE.Scene, options: { key: string; team: stri
   };
 }
 
-/** Sets an actor walking to a station, leaving the one they are at by the way they came in. */
-export function send(actor: Actor, station: Station): void {
-  if (station.id === actor.station.id) return;
-  // If caught part-way, set off from here.
-  const out = actor.arrived ? [...actor.station.approach].reverse() : [];
-  actor.route = [...out, ...station.approach, station.point].map((p) => p.clone());
-  actor.station = station;
-  actor.arrived = false;
-}
-
 /** Moves an actor along their route. Returns false once they are standing still. */
 export function walk(actor: Actor, speed: number, dt: number, time: number): boolean {
   const next = actor.route[0];

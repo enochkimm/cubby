@@ -29,8 +29,6 @@ export interface Desk extends Point {
   role: 'lead' | 'member' | 'checker';
   /** Which way the member faces at their place, in radians. 0 is towards the front of the office. */
   facing: number;
-  /** How to walk here from the open floor, when a straight line would cross furniture. Walked in reverse to leave. */
-  way: Point[];
 }
 
 /** A piece of furniture in a room: what it is, and the patch of floor it fills. */
@@ -81,8 +79,8 @@ export interface Room {
     rug: Round;
     /** Where each member stands when the team gathers, in the order of `desks`. */
     gather: Point[];
-    /** Where the checker stands to go over the draft with the lead, and how to walk there. */
-    visit: Desk;
+    /** Where the checker stands to go over the draft with the lead. */
+    visit: Point & { facing: number };
     /** Open floor where someone with nothing to do may wander. */
     stroll: Rect;
     /** Where on the back wall the board of saved work hangs. */
@@ -171,7 +169,7 @@ export function layoutOffice(company: Company): Floor {
       const scene = sceneFor(team.kind);
       // A scene is drawn from the room's back left corner.
       const at = (u: number, v: number): Point => ({ x: x + u, z: back + v });
-      const place = (spot: Spot): Point & { facing: number; way: Point[] } => ({ ...at(spot.u, spot.v), facing: spot.facing, way: (spot.way ?? []).map(([u, v]) => at(u, v)) });
+      const place = (spot: Spot): Point & { facing: number } => ({ ...at(spot.u, spot.v), facing: spot.facing });
 
       // Whoever comes in at the front stops on the threshold, clear of the rug where the team gathers.
       const front: Stop = { lane: rowIndex, outside: { x: x + scene.frontStop, z: lanes[rowIndex] ?? 0 }, inside: at(scene.frontStop, ROOM_DEPTH - 0.1), facing: Math.PI };
@@ -223,7 +221,7 @@ export function layoutOffice(company: Company): Floor {
           furniture,
           rug: { ...at(scene.rug.u, scene.rug.v), r: scene.rug.r },
           gather,
-          visit: { member: checker?.name ?? '', role: 'checker', ...place(scene.visit) },
+          visit: place(scene.visit),
           stroll: { x0: x + s0, x1: x + s1, z0: back + t0, z1: back + t1 },
           board: x + scene.board,
           lamp: at(scene.lamp[0], scene.lamp[1]),
@@ -255,7 +253,7 @@ export function layoutOffice(company: Company): Floor {
 function receptionFor(team: Team, colour: number, lane: number, lobby: Rect, z: number, walkway: number): Room {
   const seat = { x: lobby.x0 + 1.05, z };
   const stop: Stop = { lane, outside: { x: seat.x + 1.9, z: walkway }, inside: { x: seat.x, z: z + 2.3 }, facing: Math.PI / 2 };
-  const desks: Desk[] = team.members.slice(0, 1).map((member) => ({ member: member.name, role: 'lead', ...seat, facing: Math.PI / 2, way: [] }));
+  const desks: Desk[] = team.members.slice(0, 1).map((member) => ({ member: member.name, role: 'lead', ...seat, facing: Math.PI / 2 }));
   const counter: Rect = { x0: seat.x + DESK_AHEAD - 0.3, x1: seat.x + DESK_AHEAD + 0.3, z0: z - 0.81, z1: z + 0.81 };
   const middle = (lobby.x0 + lobby.x1) / 2;
   const cubbies: Rect = { x0: middle - 1, x1: middle + 1, z0: lobby.z0, z1: lobby.z0 + 0.42 };

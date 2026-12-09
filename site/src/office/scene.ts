@@ -14,6 +14,7 @@ import { WALL } from './layout.ts';
 import type { Floor } from './layout.ts';
 import { plant } from './props.ts';
 import { buildReception } from './reception.ts';
+import type { Mover } from './pieces.ts';
 import { buildRoom } from './room.ts';
 import type { RoomParts } from './room.ts';
 
@@ -60,6 +61,10 @@ export class OfficeScene {
   private readonly rooms = new Map<string, RoomParts>();
   private readonly cast: Cast;
   private courier: Courier | undefined;
+  /** The room under the pointer, and how far each room has warmed to being pointed at, from 0 to 1. */
+  private sinceMote = 0;
+  private pointedAt: string | null = null;
+  private readonly warmth = new Map<string, number>();
   private cubbies: Cubbies | undefined;
   private readonly effects: Effects;
   private readonly cat: Cat;
@@ -144,6 +149,8 @@ export class OfficeScene {
     });
 
     canvas.addEventListener('pointerdown', this.onPointerDown);
+    canvas.addEventListener('pointermove', this.onPointerMove);
+    canvas.addEventListener('pointerleave', this.onPointerLeave);
     canvas.addEventListener('click', this.onClick);
     this.resize();
 
@@ -254,6 +261,8 @@ export class OfficeScene {
   dispose(): void {
     cancelAnimationFrame(this.frame);
     this.renderer.domElement.removeEventListener('pointerdown', this.onPointerDown);
+    this.renderer.domElement.removeEventListener('pointermove', this.onPointerMove);
+    this.renderer.domElement.removeEventListener('pointerleave', this.onPointerLeave);
     this.renderer.domElement.removeEventListener('click', this.onClick);
     this.controls.dispose();
     this.renderer.dispose();
@@ -386,17 +395,36 @@ export class OfficeScene {
     this.pressedAt = { x: event.clientX, y: event.clientY };
   };
 
+  /**
+   * A room answers to being pointed at, which says it can be clicked. Only a mouse or a pen
+   * points without pressing, and a room does not answer while the view is being dragged.
+   */
+  private readonly onPointerMove = (event: PointerEvent): void => {
+    const pointing = event.pointerType !== 'touch' && event.buttons === 0;
+    this.pointedAt = pointing ? this.roomAt(event) : null;
+    this.renderer.domElement.style.cursor = this.pointedAt ? 'pointer' : '';
+  };
+
+  private readonly onPointerLeave = (): void => {
+    this.pointedAt = null;
+    this.renderer.domElement.style.cursor = '';
+  };
+
   private readonly onClick = (event: MouseEvent): void => {
     // The browser also sends a click at the end of a drag. Rotating the view must not select a room.
     if (Math.hypot(event.clientX - this.pressedAt.x, event.clientY - this.pressedAt.y) > 5) return;
-    const canvas = this.renderer.domElement;
-    const box = canvas.getBoundingClientRect();
+    this.options.onSelectTeam(this.roomAt(event));
+  };
+
+  /** The team whose floor is under a point on the screen, if any. */
+  private roomAt(event: MouseEvent): string | null {
+    const box = this.renderer.domElement.getBoundingClientRect();
     const pointer = new THREE.Vector2(((event.clientX - box.left) / box.width) * 2 - 1, -((event.clientY - box.top) / box.height) * 2 + 1);
     const ray = new THREE.Raycaster();
     ray.setFromCamera(pointer, this.camera);
     const hit = ray.intersectObjects([...this.rooms.values()].map((parts) => parts.tile))[0];
-    this.options.onSelectTeam((hit?.object.userData as { team?: string } | undefined)?.team ?? null);
-  };
+    return (hit?.object.userData as { team?: string } | undefined)?.team ?? null;
+  }
 
   private readonly tick = (): void => {
     this.frame = requestAnimationFrame(this.tick);
@@ -420,11 +448,34 @@ export class OfficeScene {
       }
       const pulse = still ? 0 : Math.sin(time * 2.2) * 0.08;
       const ease = Math.min(1, dt * 6);
+
+      // Pointed at, a room warms over a moment: its floor and lamp brighten a little and the
+      // band of colour round it widens. With motion stopped the band stays put and the light
+      // changes at once.
+      const before = this.warmth.get(team) ?? 0;
+      const warm = still ? (this.pointedAt === team ? 1 : 0) : before + ((this.pointedAt === team ? 1 : 0) - before) * Math.min(1, dt * 9);
+      this.warmth.set(team, warm);
+      const swell = still ? 1 : 1 + warm * 0.03;
+      parts.rim.scale.set(swell, 1, swell);
+
       const material = parts.tile.material;
-      material.emissiveIntensity += ((busy ? 0.28 + pulse : 0) - material.emissiveIntensity) * ease;
+      material.emissiveIntensity += ((busy ? 0.28 + pulse : 0) + warm * 0.14 - material.emissiveIntensity) * ease;
       // The lamps come up when a team gets to work.
-      for (const shade of parts.shades) shade.emissiveIntensity += ((busy ? 1.1 : 0.3) - shade.emissiveIntensity) * ease;
+      for (const shade of parts.shades) shade.emissiveIntensity += ((busy ? 1.1 : 0.3) + warm * 0.4 - shade.emissiveIntensity) * ease;
       if (!still) parts.lamp.rotation.z = Math.sin(time * 0.9 + parts.room.x) * 0.035;
+
+      // The furniture joins in while the team is at work, and settles when it stops.
+      for (const mover of parts.movers) moveWith(mover, busy && !still, dt, time);
+    }
+
+    // A trickle of small squares rises from everyone who is working.
+    this.sinceMote += dt;
+    if (!still && this.sinceMote > 0.22) {
+      this.sinceMote = 0;
+      for (const worker of this.cast.working()) {
+        const colour = this.rooms.get(worker.team)?.colour;
+        if (colour) this.effects.mote(new THREE.Vector3(worker.at.x, 1.55, worker.at.z), colour);
+      }
     }
 
     if (!still) {
@@ -455,5 +506,35 @@ export class OfficeScene {
       minute.rotation.z = -(minutes / 60) * Math.PI * 2;
       hour.rotation.z = -(hours / 12) * Math.PI * 2;
     }
+  }
+}
+
+/** Moves one part of a piece of furniture for a frame: on with its work if its room is busy, back to rest if not. */
+function moveWith(mover: Mover, busy: boolean, dt: number, time: number): void {
+  const { part, kind, phase, rest } = mover;
+  switch (kind) {
+    case 'spin':
+      if (busy) part.rotation.y += dt * 1.3;
+      break;
+    case 'roll':
+      if (busy) part.rotation.z += dt * 4;
+      break;
+    case 'feed':
+      // The page climbs out of the machine, then a new one starts.
+      part.position.y = rest + (busy ? ((time * 0.045 + phase) % 0.14) : 0);
+      break;
+    case 'type': {
+      // The line grows from its left-hand end.
+      const length = busy ? 0.08 + ((time * 0.8 + phase) % 1) * 0.92 : 0.6;
+      part.scale.x = length;
+      part.position.x = rest - 0.15 * (1 - length);
+      break;
+    }
+    case 'hop':
+      part.position.y = rest + (busy ? Math.max(0, Math.sin(time * 5 + phase)) * 0.05 : 0);
+      break;
+    case 'shuffle':
+      part.rotation.y = rest + (busy ? Math.sin(time * 2.2 + phase) * 0.2 : 0);
+      break;
   }
 }

@@ -23,7 +23,7 @@ import type { Script } from '#cubby';
 export const label = 'Should our next game be a mail-sorting puzzle?';
 
 export const request =
-  'Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? ' +
+  'Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? ' +
   'If it is, what would it take to announce it?';
 
 export const script: Script = {
@@ -42,7 +42,7 @@ On length: A Short Hike is short enough that reviewers remarked on it. It was wi
 
 I found no figures for a mail or post office game, and nothing on how long people want one sitting to last.`,
 
-  'research/Mara/draft': `# Is there an audience for a short, cosy sorting game?
+  'research/Mara/draft': `# Is there an audience for a short, cozy sorting game?
 
 **Short answer.** Yes, there is a proven audience for this kind of game. The risk is being noticed, not whether anyone wants it.
 
@@ -62,7 +62,7 @@ How long our own players want a sitting to last. That needs a playtest.`,
 3. Two hits are not a market. Say what the base rate is for a game with this tag, or say we could not find it.
 4. Keep what we found apart from what we think it means for us.`,
 
-  'research/Mara/revise': `# Is there an audience for a short, cosy sorting game?
+  'research/Mara/revise': `# Is there an audience for a short, cozy sorting game?
 
 **Short answer.** Yes. People have bought this kind of game in large numbers, twice. The risk is being noticed on a shelf that has grown tenfold in four years, and most games on it stay small.
 
@@ -356,14 +356,29 @@ That is the last team.`,
 
   'front-desk/Noor/summary': `# Summary: is the mail-sorting game worth making?
 
-You asked whether a short cosy puzzle game about sorting mail is worth making, and what announcing it would take.
+**The answer: yes, as a small game.** Run a two-week test of two puzzles before committing to the rest.
 
-1. **Player Research:** two games built on the same pleasure each sold about a million copies, but the shelf has grown tenfold since 2022 and about one cozy game in nine does well. How long a sitting should be is not known.
-2. **Strategy:** go, sized for a small result, starting with a two-week test of two puzzles. Demand for this game is unknown.
-3. **Design:** one room at dusk, with the mail sack as the progress bar. An image brief is written; no image was made.
-4. **Writing:** an announcement is drafted. Nothing is published.
-5. **Development:** the test is about six working days of building. The code is a draft and has not been run.
-6. **Operations:** the test as six steps, ten working days.
+## Why
 
-**Waiting for you:** the playtest invitation, $40 for a key image, and publishing the announcement.`,
+- **People buy this kind of game.** Two close relatives each sold about a million copies. *Player Research*
+- **Most games like it stay small.** The shelf has grown tenfold since 2022 and about one cozy game in nine does well, so the plan is sized for a small result. *Player Research, Strategy*
+- **We can afford to find out.** The whole game is four people for 12 to 20 weeks. The test is ten working days, about six of them building. *Strategy, Operations, Development*
+
+## What is ready
+
+- **Design:** the look of the game, one room at dusk with the mail sack as the progress bar, and a brief for a key image. No image has been made.
+- **Writing:** the announcement, drafted. Nothing is published.
+- **Development:** a plan and code for the test. The code is a draft and has not been run.
+- **Operations:** the test laid out as six steps.
+
+## What we do not know
+
+- How long a sitting should be, and whether a mail theme draws people in or reads as work. The test is how we find out.
+- Demand for this game. Nobody has guessed a sales number.
+
+## Waiting for you
+
+1. Send the playtest invitation.
+2. Spend $40 on a key image, only if the test says go.
+3. Publish the announcement, only after the test.`,
 };

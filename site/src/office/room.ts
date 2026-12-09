@@ -4,6 +4,7 @@ import { wallClock } from './decor.ts';
 import { WALL } from './layout.ts';
 import type { Room } from './layout.ts';
 import { buildPiece } from './pieces.ts';
+import type { Mover } from './pieces.ts';
 import { standIn } from './place.ts';
 import { pendantLamp, pinboard } from './props.ts';
 
@@ -13,6 +14,10 @@ export interface RoomParts {
   colour: string;
   /** The floor, which takes clicks and glows while the team is busy. */
   tile: THREE.Mesh<THREE.BoxGeometry, THREE.MeshStandardMaterial>;
+  /** The parts of the furniture that move while the team is at work. */
+  movers: Mover[];
+  /** The band of the team's colour round the floor, which widens a little while the room is pointed at. */
+  rim: THREE.Mesh;
   /** The lamp over the room, pivoting at the top of its cord. */
   lamp: THREE.Group;
   /** Lamp shades that brighten while the team is busy. */
@@ -106,6 +111,7 @@ export function buildRoom(scene: THREE.Scene, room: Room, wallHeight: number): R
   // The furniture, each piece drawn to fill the patch of floor the plan gives it. The lamp
   // on the room's centrepiece is the lead's: it lights while they work.
   const shades = [shade];
+  const movers: Mover[] = [];
   const deskLights = new Map<string, THREE.MeshStandardMaterial>();
   const lead = room.desks.find((place) => place.role === 'lead');
   for (const piece of plan?.furniture ?? []) {
@@ -113,6 +119,7 @@ export function buildRoom(scene: THREE.Scene, room: Room, wallHeight: number): R
     standIn(built.group, piece.rect, { against: built.against, turn: piece.turn, grow: built.grow });
     scene.add(built.group);
     if (built.shade) shades.push(built.shade);
+    movers.push(...(built.movers ?? []));
     if (built.light && piece.lit && lead) deskLights.set(lead.member, built.light);
   }
 
@@ -126,7 +133,7 @@ export function buildRoom(scene: THREE.Scene, room: Room, wallHeight: number): R
   label.mesh.position.set(room.x, 0.012, front + 0.72);
   scene.add(label.mesh);
 
-  return { room, colour, tile, lamp, shades, deskLights, upNext, setCards, setCaption: label.setCaption, workCount: 0 };
+  return { room, colour, tile, rim, movers, lamp, shades, deskLights, upNext, setCards, setCaption: label.setCaption, workCount: 0 };
 }
 
 /** A small tag reading "up next", in the team colour. It always faces the viewer. */

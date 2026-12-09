@@ -109,5 +109,5 @@ export function buildReception(scene: THREE.Scene, reception: Room, lobby: Rect,
   label.mesh.position.set(middle.x, 0.012, lobby.z1 + 0.72);
   scene.add(label.mesh);
 
-  return { room: reception, colour, tile, lamp, shades: [shade], deskLights, cubbies, setCards: () => {}, setCaption: label.setCaption, workCount: 0 };
+  return { room: reception, colour, tile, rim, movers: [], lamp, shades: [shade], deskLights, cubbies, setCards: () => {}, setCaption: label.setCaption, workCount: 0 };
 }
