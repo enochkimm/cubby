@@ -57,6 +57,11 @@ describe('image briefs', () => {
     ]);
   });
 
+  it('finds a brief whose marker was set in bold, and leaves the bold out of the description', () => {
+    const line = '- **[image 16:9] Key image:** A letter tray on a kitchen table';
+    expect(findImageBriefs(`## Images\n\n${line}\n`)).toEqual([{ line, aspect: '16:9', prompt: 'Key image: A letter tray on a kitchen table' }]);
+  });
+
   it('puts the picture under its brief, as a link to a file beside the work', () => {
     expect(placeImage('- [image] A [copper] kettle\n\nMore.', '- [image] A [copper] kettle', 'A [copper] kettle', 'kettle 1.png')).toBe(
       '- [image] A [copper] kettle\n\n  ![A copper kettle](<./kettle 1.png>)\n\nMore.',
