@@ -33,6 +33,9 @@ import { workspaceFor } from '../src/workspace/paths.ts';
  *   ... --images 4                 with HF_CREDENTIALS set, also make the images the Design
  *                                  team briefs, at most this many across the whole recording.
  *                                  Without the flag no image is made, whatever keys are set.
+ *   ... --only store-page          record only the preset requests whose id contains this,
+ *                                  to redo one run without paying for the rest. Repeat the
+ *                                  flag to name more than one.
  *
  * Scripted recordings are rebuilt on every build. Real recordings are made by hand and
  * committed; nothing on the website can start one. Pictures are copied into
@@ -150,11 +153,13 @@ async function recordScripted(name: string): Promise<void> {
   );
 }
 
-async function recordReal(name: string, images: LimitedImages | undefined): Promise<void> {
+async function recordReal(name: string, images: LimitedImages | undefined, only: string[]): Promise<number> {
   const presetFile = path.join(EXAMPLES, name, 'requests.ts');
-  if (!fs.existsSync(presetFile)) return;
+  if (!fs.existsSync(presetFile)) return 0;
   const company = await loadCompany(path.join(EXAMPLES, name, 'company.ts'));
-  const { requests } = await importFrom<{ requests: Preset[] }>(presetFile);
+  const all = (await importFrom<{ requests: Preset[] }>(presetFile)).requests;
+  const requests = only.length > 0 ? all.filter((preset) => only.some((part) => preset.id.includes(part))) : all;
+  if (requests.length === 0) return 0;
 
   // Real runs use the company's real workspace, so they count against its monthly cap.
   const workspace = workspaceFor(company, 'real');
@@ -188,6 +193,7 @@ async function recordReal(name: string, images: LimitedImages | undefined): Prom
       }),
     );
   }
+  return requests.length;
 }
 
 /** The number after a flag, as in `--images 4` or `--images=4`. */
@@ -197,6 +203,11 @@ function numberAfter(flag: string): number | undefined {
   const value = Number(process.argv[at]?.includes('=') ? process.argv[at]?.split('=')[1] : process.argv[at + 1]);
   if (!Number.isInteger(value) || value < 0) throw new Error(`${flag} needs a whole number, such as ${flag} 4.`);
   return value;
+}
+
+/** Every value given for a flag that may be repeated, as in `--only a --only=b`. */
+function valuesAfter(flag: string): string[] {
+  return process.argv.flatMap((arg, at) => (arg === flag ? [process.argv[at + 1] ?? ''] : arg.startsWith(`${flag}=`) ? [arg.slice(flag.length + 1)] : [])).filter(Boolean);
 }
 
 const real = process.argv.includes('--real');
@@ -216,7 +227,10 @@ if (real) {
   const images = maker && imageLimit ? limitImages(maker, imageLimit) : undefined;
   console.log(images ? `Images are on: at most ${imageLimit}, at about $${images.usdEach.toFixed(2)} each.` : 'Images are off. Add --images <how many> to make them.');
 
-  for (const name of names) await recordReal(name, images);
+  const only = valuesAfter('--only');
+  let recorded = 0;
+  for (const name of names) recorded += await recordReal(name, images, only);
+  if (only.length > 0 && recorded === 0) throw new Error(`No preset request has an id containing ${only.map((part) => `"${part}"`).join(' or ')}. Nothing was run or spent.`);
 
   if (images) {
     console.log(

@@ -193,6 +193,7 @@ The office can be stopped with a button, and starts still for anyone whose syste
 ```sh
 npm run record -- --real --yes               # record each preset request with a real model
 npm run record -- --real --yes --images 4    # the same, and make at most 4 images
+npm run record -- --real --yes --only store-page   # redo one run, by part of its id
 ```
 
 Real recordings are made by hand, within the company's cost caps, and committed; that is what visitors see. A key in `.env` is not enough to make images: the number allowed has to be given each time. Pictures are copied into `site/public/runs/<recording>/`, so the site serves its own files. Nothing on the site can start a model call on anyone's money but the visitor's own.

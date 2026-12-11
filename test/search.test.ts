@@ -39,6 +39,7 @@ describe("a job's searches", () => {
     ledger.record([found(KETTLES)], 1);
     expect(ledger.knows('https://Kettles.example/guide/')).toBe(true);
     expect(ledger.knows(`${KETTLES}.`)).toBe(true);
+    expect(ledger.knows('http://kettles.example/guide')).toBe(true);
     expect(ledger.knows(TEAPOTS)).toBe(false);
     expect(ledger.sources()).toEqual([{ url: KETTLES, title: 'A page' }]);
   });
@@ -51,6 +52,11 @@ describe('the rule that research needs sources, when the team could search', () 
 
   it('passes work whose links were all returned by a search', () => {
     expect(checkRules(`Kettles boil (${KETTLES}). Teapots pour (${TEAPOTS}).`, 'research', rules, ledger)).toEqual([]);
+  });
+
+  it('passes a found page cited once as http and once as https', () => {
+    const text = `Kettles boil (${KETTLES}), as the same guide says (${KETTLES.replace('https:', 'http:')}). Teapots pour (${TEAPOTS}).`;
+    expect(checkRules(text, 'research', rules, ledger)).toEqual([]);
   });
 
   it('rejects a link no search returned, and does not count it as a source', () => {

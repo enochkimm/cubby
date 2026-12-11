@@ -96,6 +96,14 @@ describe('the front desk', () => {
     expect(model.calls.at(-1)?.prompt).toContain('blocked');
   });
 
+  it('tells the front desk which rule the blocked work broke, without handing on the work', async () => {
+    const { model } = await run((call) => (call.who.team === 'research' && (call.who.phase === 'draft' || call.who.phase === 'revise') ? '# Kettles\n\nNo links, and a secret aside.' : undefined));
+    const summary = model.calls.at(-1)?.prompt ?? '';
+    expect(summary).toContain('It still broke this house rule after revision');
+    expect(summary).toMatch(/source/iu);
+    expect(summary).not.toContain('a secret aside');
+  });
+
   it('runs without a front desk: nobody grades and there is no summary', async () => {
     const { record, model, events } = await run(undefined, request, tinyCompany());
     expect(spoken(model).some((s) => s.startsWith('Gus'))).toBe(false);

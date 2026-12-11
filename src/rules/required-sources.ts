@@ -1,12 +1,15 @@
 /**
  * A link as it is compared: without the punctuation a sentence leaves after it, without a
- * closing slash, and in lower case. Two spellings of one address come out the same.
+ * closing slash, in lower case, and with `http` read as `https`. Two spellings of one
+ * address come out the same. A search can return a page under one scheme and a writer cite
+ * it under the other, and that is one source, not a second page nobody found.
  */
 export function sameLink(link: string): string {
   return link
     .replace(/[.,;:!?]+$/u, '')
     .replace(/\/$/u, '')
-    .toLowerCase();
+    .toLowerCase()
+    .replace(/^http:/u, 'https:');
 }
 
 /** The distinct web links in a piece of work, each as `sameLink` gives it. */
