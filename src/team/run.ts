@@ -67,7 +67,9 @@ export async function say(
     model: company.model,
     system: systemFor(company, team, member),
     prompt: searches > 0 ? `${prompt}\n\n${searchNote(searches)}` : prompt,
-    maxOutputTokens: OUTPUT_ALLOWANCE[phase],
+    // A reply that searches thinks about what it found before it writes, and needs the room.
+    // Without it the first real revision ran out, and was paid for twice.
+    maxOutputTokens: OUTPUT_ALLOWANCE[phase] * (searches > 0 ? 2 : 1),
     who: { team: team.id, member: member.name, phase, ...(about ? { about } : {}) },
     ...(searches > 0 ? { search: { maxUses: searches } } : {}),
   });

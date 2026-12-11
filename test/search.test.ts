@@ -15,7 +15,7 @@ import { checkRules } from '../src/rules/check.ts';
 import { SEARCHES_PER_CALL, SEARCHES_PER_JOB, SearchLedger } from '../src/search/ledger.ts';
 import type { Search } from '../src/search/ledger.ts';
 import { memoryStore } from '../src/store/memory.ts';
-import { runTeam } from '../src/team/run.ts';
+import { OUTPUT_ALLOWANCE, runTeam } from '../src/team/run.ts';
 import { fakeModel, tinyCompany } from './helpers.ts';
 
 const KETTLES = 'https://kettles.example/guide';
@@ -115,10 +115,10 @@ describe('the Anthropic model, searching', () => {
     expect(sent[1]).not.toHaveProperty('tools');
   });
 
-  it('takes the answer from after the last search, and links each claim to the page it came from', async () => {
+  it('takes the answer from after the last search, and links each claim to the page it came from, by its site name', async () => {
     const { client } = fakeClient(searchedReply);
     const reply = await anthropicModel(client).complete(call);
-    expect(reply.text).toBe(`From what I found: a kettle boils a litre in about three minutes ([The Kettle Guide](${KETTLES})). I could not find sales figures.`);
+    expect(reply.text).toBe(`From what I found: a kettle boils a litre in about three minutes ([kettles.example](${KETTLES})). I could not find sales figures.`);
   });
 
   it('reports each search with what it returned, and how many were charged for', async () => {
@@ -218,6 +218,8 @@ describe('a team with a member who searches', () => {
     const { calls } = await run(CITED);
     expect(calls.filter((c) => c.search).map((c) => `${c.who.member}:${c.who.phase}`)).toEqual(['Ben:part']);
     expect(said(calls, 'part')?.search).toEqual({ maxUses: SEARCHES_PER_CALL });
+    // Twice the usual room for a piece, since the reply has what it found to think over.
+    expect(said(calls, 'part')?.maxOutputTokens).toBe(2 * (said(calls, 'draft')?.maxOutputTokens ?? 0) * (OUTPUT_ALLOWANCE.part / OUTPUT_ALLOWANCE.draft));
     expect(said(calls, 'part')?.prompt).toContain('You can search the web');
     expect(said(calls, 'plan')?.prompt).not.toContain('You can search the web');
   });

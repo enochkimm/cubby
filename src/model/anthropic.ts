@@ -91,7 +91,8 @@ function usageOf(message: Anthropic.Messages.Message): { inputTokens: number; ou
  *
  * The API marks which page each claim in the answer came from. Those marks become links
  * placed straight after the claim, so the sources in a piece of work are the pages the
- * model was actually shown, not ones it wrote from memory.
+ * model was actually shown, not ones it wrote from memory. A link is labelled with its
+ * site's name: a page's full title after every claim buries the sentence it follows.
  */
 function answerIn(blocks: Block[]): string {
   const lastResult = blocks.findLastIndex((block) => block.type === 'web_search_tool_result');
@@ -99,11 +100,11 @@ function answerIn(blocks: Block[]): string {
     .slice(lastResult + 1)
     .map((block) => {
       if (block.type !== 'text') return '';
-      const pages = new Map<string, string>();
+      const pages = new Set<string>();
       for (const citation of block.citations ?? []) {
-        if (citation.type === 'web_search_result_location') pages.set(citation.url, citation.title ?? hostOf(citation.url));
+        if (citation.type === 'web_search_result_location') pages.add(citation.url);
       }
-      return block.text + [...pages].map(([url, title]) => ` ([${linkText(title)}](${linkAddress(url)}))`).join('');
+      return block.text + [...pages].map((url) => ` ([${siteOf(url)}](${linkAddress(url)}))`).join('');
     })
     .join('');
 }
@@ -126,19 +127,16 @@ function searchesIn(blocks: Block[]): Search[] {
   return searches;
 }
 
-function hostOf(url: string): string {
+/** The name a reader knows a site by: its host, without the "www". */
+function siteOf(url: string): string {
   try {
-    return new URL(url).hostname;
+    return new URL(url).hostname.replace(/^www\./u, '');
   } catch {
-    return url;
+    return 'source';
   }
 }
 
-/** Square brackets would end a Markdown link's text early, and round ones its address. */
-function linkText(title: string): string {
-  return title.replace(/[[\]]/gu, '').replace(/\s+/gu, ' ').trim();
-}
-
+/** Round brackets and spaces would end a Markdown link's address early. */
 function linkAddress(url: string): string {
   return url.replace(/\(/gu, '%28').replace(/\)/gu, '%29').replace(/\s/gu, '%20');
 }
