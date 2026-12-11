@@ -98,6 +98,7 @@ export class Cast {
       if (this.still) {
         member.bubble.visible = working;
         if (member.light) member.light.emissiveIntensity = working ? 1.4 : 0;
+        blink(member, dt, true);
         continue;
       }
 
@@ -108,7 +109,7 @@ export class Cast {
       member.bubble.visible = working && !moving;
       if (working && !moving) this.atWork.push({ team: member.team, at: member.figure.position });
       setLamp(member, working && !moving && member.station === member.home, dt);
-      blink(member, dt);
+      blink(member, dt, false);
     }
   }
 

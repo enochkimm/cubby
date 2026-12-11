@@ -143,8 +143,13 @@ export function rest(actor: Actor, working: boolean, dt: number, time: number): 
   figure.rotation.y = turnTowards(figure.rotation.y, facing, dt * 6);
 }
 
-export function blink(actor: Actor, dt: number): void {
+/** Blinks now and then. With motion stopped the eyes stay open. */
+export function blink(actor: Actor, dt: number, still: boolean): void {
   if (!actor.eyes) return;
+  if (still) {
+    actor.eyes.scale.y = 1;
+    return;
+  }
   actor.blink -= dt;
   // Closed for the last tenth of a second of each cycle.
   actor.eyes.scale.y = actor.blink < 0.11 ? 0.12 : 1;

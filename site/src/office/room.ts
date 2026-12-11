@@ -53,7 +53,6 @@ export function buildRoom(scene: THREE.Scene, room: Room, wallHeight: number): R
   );
   tile.position.set(room.x, 0.025, room.z);
   tile.receiveShadow = true;
-  tile.userData = { team: room.team.id };
 
   // A rim in a stronger tint shows round the floor, which sets each room apart from the next.
   const rim = new THREE.Mesh(new THREE.BoxGeometry(room.width + 0.18, 0.04, room.depth + 0.18), new THREE.MeshStandardMaterial({ color: new THREE.Color(colour).lerp(new THREE.Color('#ffffff'), 0.35), roughness: 0.95 }));

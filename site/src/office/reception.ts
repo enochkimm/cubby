@@ -39,7 +39,6 @@ export function buildReception(scene: THREE.Scene, reception: Room, lobby: Rect,
   );
   tile.position.set(middle.x, 0.025, middle.z);
   tile.receiveShadow = true;
-  tile.userData = { team: reception.team.id };
   const rim = new THREE.Mesh(new THREE.BoxGeometry(width + 0.18, 0.04, depth + 0.18), new THREE.MeshStandardMaterial({ color: new THREE.Color(colour).lerp(new THREE.Color('#ffffff'), 0.5), roughness: 0.95 }));
   rim.position.set(middle.x + 0.02, 0.018, middle.z + 0.02);
   rim.receiveShadow = true;

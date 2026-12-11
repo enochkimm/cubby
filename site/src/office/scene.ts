@@ -59,6 +59,8 @@ export class OfficeScene {
   private readonly camera = new THREE.PerspectiveCamera(30, 1, 0.1, 400);
   private readonly controls: OrbitControls;
   private readonly rooms = new Map<string, RoomParts>();
+  /** The space each room takes up, floor to the top of its walls, for telling which one is pointed at. */
+  private readonly bounds = new Map<string, THREE.Box3>();
   private readonly cast: Cast;
   private courier: Courier | undefined;
   /** The room under the pointer, and how far each room has warmed to being pointed at, from 0 to 1. */
@@ -97,6 +99,9 @@ export class OfficeScene {
     this.renderer.shadowMap.enabled = true;
 
     this.controls = new OrbitControls(this.camera, canvas);
+    // The controls claim every touch on the canvas for themselves. The stylesheet decides instead,
+    // so that on a page that scrolls, a swipe up or down on the office still scrolls it.
+    canvas.style.touchAction = '';
     this.controls.enablePan = false;
     this.controls.enableDamping = !this.still;
     this.controls.minDistance = 7;
@@ -112,8 +117,10 @@ export class OfficeScene {
     this.addSlab();
 
     for (const room of floor.rooms) {
-      const parts = buildRoom(this.scene, room, room.row === 0 || floor.rows === 1 ? TALL_WALL : LOW_WALL);
+      const wallHeight = room.row === 0 || floor.rows === 1 ? TALL_WALL : LOW_WALL;
+      const parts = buildRoom(this.scene, room, wallHeight);
       this.rooms.set(room.team.id, parts);
+      this.bounds.set(room.team.id, spaceOver(parts.tile, wallHeight));
       this.cast.addRoom(this.scene, room, parts.colour, parts.deskLights);
     }
     if (floor.reception && floor.lobby) {
@@ -122,6 +129,7 @@ export class OfficeScene {
       const parts = buildReception(this.scene, floor.reception, floor.lobby, TALL_WALL, teams, perRow);
       this.cubbies = parts.cubbies;
       this.rooms.set(floor.reception.team.id, parts);
+      this.bounds.set(floor.reception.team.id, spaceOver(parts.tile, TALL_WALL));
       this.courier = new Courier(this.scene, {
         floor,
         room: floor.reception,
@@ -416,14 +424,28 @@ export class OfficeScene {
     this.options.onSelectTeam(this.roomAt(event));
   };
 
-  /** The team whose floor is under a point on the screen, if any. */
+  /**
+   * The team whose room is under a point on the screen, if any. A room counts as everything
+   * inside its walls, so a tap on a bookcase or on someone's head opens the room as surely as
+   * a tap on bare floor, which matters most on a phone, where a room is the width of a thumb.
+   */
   private roomAt(event: MouseEvent): string | null {
     const box = this.renderer.domElement.getBoundingClientRect();
     const pointer = new THREE.Vector2(((event.clientX - box.left) / box.width) * 2 - 1, -((event.clientY - box.top) / box.height) * 2 + 1);
     const ray = new THREE.Raycaster();
     ray.setFromCamera(pointer, this.camera);
-    const hit = ray.intersectObjects([...this.rooms.values()].map((parts) => parts.tile))[0];
-    return (hit?.object.userData as { team?: string } | undefined)?.team ?? null;
+    const entry = new THREE.Vector3();
+    let found: string | null = null;
+    let nearest = Infinity;
+    for (const [team, space] of this.bounds) {
+      if (!ray.ray.intersectBox(space, entry)) continue;
+      const distance = entry.distanceToSquared(ray.ray.origin);
+      if (distance < nearest) {
+        nearest = distance;
+        found = team;
+      }
+    }
+    return found;
   }
 
   private readonly tick = (): void => {
@@ -507,6 +529,13 @@ export class OfficeScene {
       hour.rotation.z = -(hours / 12) * Math.PI * 2;
     }
   }
+}
+
+/** The box from a room's floor up to the top of its walls. */
+function spaceOver(tile: THREE.Mesh, wallHeight: number): THREE.Box3 {
+  const space = new THREE.Box3().setFromObject(tile);
+  space.max.y = wallHeight;
+  return space;
 }
 
 /** Moves one part of a piece of furniture for a frame: on with its work if its room is busy, back to rest if not. */

@@ -82,7 +82,7 @@ export function HowItWorks({ company, onClose }: Props) {
           The office replays runs that were recorded earlier. Each run says where its words came from: written by a model, or scripted by hand for a demo. Watching costs nothing and
           calls no model. If you run a request on your own key, it runs in your browser, and the key goes only to Anthropic and is never stored.
         </p>
-        <p>
+        <p className="onward-link">
           <a href={REPOSITORY}>Read the code on GitHub</a>
         </p>
       </article>

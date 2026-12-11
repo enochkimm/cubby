@@ -148,7 +148,7 @@ export class Courier {
     }
     actor.bubble.visible = working && !moving;
     setLamp(actor, working && !moving && this.place === null, dt);
-    blink(actor, dt);
+    blink(actor, dt, this.still);
   }
 
   /** Turns hand-offs not yet seen into errands. Several from one team become one trip with several stops. */

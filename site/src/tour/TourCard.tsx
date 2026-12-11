@@ -33,24 +33,27 @@ export function TourCard({ stop, colour, number, total, onBack, onNext, onSkip, 
         <p className="lede">{stop.text}</p>
       </div>
       {last && children}
-      {/* How far through the tour this is, at a glance. The count above says the same in words. */}
-      <ol className="steps" aria-hidden="true">
-        {Array.from({ length: total }, (_, i) => (
-          <li key={i} className={i < number ? 'seen' : undefined} />
-        ))}
-      </ol>
-      <div className="actions">
-        <button type="button" onClick={onBack} disabled={number === 1}>
-          Back
-        </button>
-        {!last && (
-          <button type="button" className="primary" onClick={onNext}>
-            Next
+      {/* On a phone this foot stays at the bottom of the screen, so the way on is always in reach. */}
+      <div className="foot">
+        {/* How far through the tour this is, at a glance. The count above says the same in words. */}
+        <ol className="progress" aria-hidden="true">
+          {Array.from({ length: total }, (_, i) => (
+            <li key={i} className={i < number ? 'seen' : undefined} />
+          ))}
+        </ol>
+        <div className="actions">
+          <button type="button" onClick={onBack} disabled={number === 1}>
+            Back
           </button>
-        )}
-        <button type="button" className="skip" onClick={onSkip}>
-          {last ? 'Close' : 'Skip tour'}
-        </button>
+          {!last && (
+            <button type="button" className="primary" onClick={onNext}>
+              Next
+            </button>
+          )}
+          <button type="button" className="skip" onClick={onSkip}>
+            {last ? 'Close' : 'Skip tour'}
+          </button>
+        </div>
       </div>
     </section>
   );
