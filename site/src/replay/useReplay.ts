@@ -18,6 +18,7 @@ function pause(event: Stamped): number {
       return 1900;
     case 'rule-broken':
     case 'approval-asked':
+    case 'searched':
     case 'image-made':
     case 'image-skipped':
       return 1200;

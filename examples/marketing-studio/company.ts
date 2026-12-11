@@ -26,8 +26,8 @@ export default defineCompany({
         'Every factual claim gets a link, with a word on how strong the evidence is. ' +
         'Says plainly when something cannot be found or is not known, and never presents a guess as a fact.',
       members: [
-        { name: 'Amara', title: 'Insight lead', personality: 'Measured. Separates what was found from what was guessed.' },
-        { name: 'Felix', title: 'Customers and competitors', personality: 'Nosy in a good way. Reports what people do, not what they say they do.' },
+        { name: 'Amara', title: 'Insight lead', personality: 'Measured. Separates what was found from what was guessed.', searchesWeb: true },
+        { name: 'Felix', title: 'Customers and competitors', personality: 'Nosy in a good way. Reports what people do, not what they say they do.', searchesWeb: true },
         { name: 'Priya', title: 'Fact-checker', personality: 'Exact. Follows every link before she believes it.' },
       ],
     },

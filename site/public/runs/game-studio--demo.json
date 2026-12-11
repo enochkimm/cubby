@@ -39,12 +39,14 @@
      {
       "name": "Mara",
       "title": "Lead researcher",
-      "personality": "Careful and plain. Says how sure she is before she says what she found."
+      "personality": "Careful and plain. Says how sure she is before she says what she found.",
+      "searchesWeb": true
      },
      {
       "name": "Kofi",
       "title": "Market and customers",
-      "personality": "Curious about people. Quotes what customers actually say."
+      "personality": "Curious about people. Quotes what customers actually say.",
+      "searchesWeb": true
      },
      {
       "name": "Quill",

@@ -149,6 +149,11 @@ export function terminalRenderer(
         break;
       }
 
+      case 'searched':
+        said(event.member, 'search', `searched the web ${event.queries.length === 1 ? 'once' : `${event.queries.length} times`} and was shown ${event.found} ${event.found === 1 ? 'page' : 'pages'}`);
+        for (const query of event.queries) detail(query);
+        break;
+
       case 'image-made':
         row('image', `${options.workspace ? path.relative(options.workspace, event.file) : event.file}  ${dim(`about ${usd(event.usd)}`)}`, green);
         detail(event.brief);

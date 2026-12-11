@@ -11,6 +11,11 @@ export interface Member {
   personality: string;
   /** True for a member who writes briefs for generated images. Only matters when the images add-on is on. */
   makesImages?: boolean;
+  /**
+   * True for a member who may search the web while writing: their own piece of the work, or
+   * the draft and its revisions if they lead. Only matters when the model can search.
+   */
+  searchesWeb?: boolean;
 }
 
 /**

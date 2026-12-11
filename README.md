@@ -50,6 +50,19 @@ npm run cubby -- costs        # this month's spending against the caps
 npm run cubby -- approvals    # what teams have asked a person to approve
 ```
 
+### Web search
+
+In a real run the two researchers search the web, using [Anthropic's search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool), so research rests on pages that were found and read. Nothing needs setting up beyond the key above.
+
+- A reply may make at most three searches and a job at most eight. Each costs $0.01, and the pages it returns are read by the model as input, which is paid for too. Both count against the per-job and monthly caps.
+- The link after a claim is not written by the model. The API says which page each claim came from, and cubby places the link from that.
+- The rule that research needs sources then accepts only pages a search returned, or links given in the request. A link to any other page sends the work back, and blocks it if it is still there after revision.
+- Who searches is set in the company file, with `searchesWeb: true` on a member. Only those members search, and only while writing.
+
+How much a search adds to the input is not known until its pages arrive, so the check made before a searching call uses a guess (15,000 tokens a search). That makes the caps slightly less exact for those calls than for the rest. The scripted demo does not search.
+
+Web search is covered by tests that use stand-ins for the API. It has not yet been run against the live one.
+
 ### Images (optional)
 
 The Design team's visual designer writes a brief for any picture the work needs. With no more set up than above, the brief stays in the work as text. To have briefs turned into pictures, put a [Higgsfield](https://higgsfield.ai) API key in `.env` as `HF_CREDENTIALS=key-id:key-secret`. Then, in a real run:

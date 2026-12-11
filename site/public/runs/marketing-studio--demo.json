@@ -39,12 +39,14 @@
      {
       "name": "Amara",
       "title": "Insight lead",
-      "personality": "Measured. Separates what was found from what was guessed."
+      "personality": "Measured. Separates what was found from what was guessed.",
+      "searchesWeb": true
      },
      {
       "name": "Felix",
       "title": "Customers and competitors",
-      "personality": "Nosy in a good way. Reports what people do, not what they say they do."
+      "personality": "Nosy in a good way. Reports what people do, not what they say they do.",
+      "searchesWeb": true
      },
      {
       "name": "Priya",

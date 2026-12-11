@@ -28,8 +28,8 @@ const TEAMS: Team[] = [
       'Every factual claim gets a link, with a word on how strong the evidence is. ' +
       'Says plainly when something cannot be found or is not known, and never presents a guess as a fact.',
     members: [
-      { name: 'Mara', title: 'Lead researcher', personality: 'Careful and plain. Says how sure she is before she says what she found.' },
-      { name: 'Kofi', title: 'Market and customers', personality: 'Curious about people. Quotes what customers actually say.' },
+      { name: 'Mara', title: 'Lead researcher', personality: 'Careful and plain. Says how sure she is before she says what she found.', searchesWeb: true },
+      { name: 'Kofi', title: 'Market and customers', personality: 'Curious about people. Quotes what customers actually say.', searchesWeb: true },
       { name: 'Quill', title: 'Fact-checker', personality: 'Sceptical and exact. Asks "says who?" of every sentence.' },
     ],
   },

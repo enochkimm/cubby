@@ -1,7 +1,7 @@
 import type { Budget } from '../company/types.ts';
 import type { Model, ModelCall, ModelReply } from '../model/types.ts';
 import type { CostLog } from './log.ts';
-import { costUsd } from './prices.ts';
+import { SEARCH_INPUT_TOKENS, SEARCH_USD, costUsd } from './prices.ts';
 
 /** Thrown instead of making a call that could take spending past a cap. */
 export class BudgetStop extends Error {
@@ -47,7 +47,11 @@ export function meter(options: MeterOptions): MeteredCall {
 
   return async (call) => {
     const inputTokens = await model.countInputTokens(call);
-    const worstCase = costUsd(call.model, inputTokens, call.maxOutputTokens);
+    // A call that may search is priced as if it made every search it is allowed, each at its
+    // fee and with a guess at the reading it adds. That guess is the one soft spot in the
+    // caps: see SEARCH_INPUT_TOKENS.
+    const searches = call.search?.maxUses ?? 0;
+    const worstCase = costUsd(call.model, inputTokens + searches * SEARCH_INPUT_TOKENS, call.maxOutputTokens) + searches * SEARCH_USD;
 
     const jobSpent = log.spentOnJob(job);
     if (jobSpent + worstCase > budget.perJobUsd) throw new BudgetStop('job', budget.perJobUsd, jobSpent, worstCase);
@@ -55,7 +59,8 @@ export function meter(options: MeterOptions): MeteredCall {
     if (monthSpent + worstCase > budget.perMonthUsd) throw new BudgetStop('month', budget.perMonthUsd, monthSpent, worstCase);
 
     const reply = await model.complete(call);
-    const usd = costUsd(call.model, reply.inputTokens, reply.outputTokens);
+    const charged = reply.searchesCharged ?? 0;
+    const usd = costUsd(call.model, reply.inputTokens, reply.outputTokens) + charged * SEARCH_USD;
     log.record({
       at: now().toISOString(),
       job,
@@ -63,6 +68,7 @@ export function meter(options: MeterOptions): MeteredCall {
       model: call.model,
       inputTokens: reply.inputTokens,
       outputTokens: reply.outputTokens,
+      ...(charged > 0 ? { searches: charged } : {}),
       usd,
       billing: model.billing,
     });

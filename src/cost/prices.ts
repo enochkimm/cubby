@@ -28,6 +28,20 @@ const PRICES: Record<string, ModelPricing> = {
 };
 
 /**
+ * What one web search costs on top of the tokens, from the same page: $10 for 1,000 searches.
+ */
+export const SEARCH_USD = 0.01;
+
+/**
+ * What a search is assumed to add to the input, in tokens. The pages a search returns are
+ * read by the model and billed as input, and how long they are is not known until they
+ * arrive. This is a guess on the high side, used only to check a call against the caps
+ * before it is made. The log records what was really used: about 11,000 to 13,000 a search
+ * in the first real run.
+ */
+export const SEARCH_INPUT_TOKENS = 15_000;
+
+/**
  * A model missing from the table is priced as the most expensive one in it. Guessing high
  * makes a cap stop a job early; guessing low would let it overspend.
  */

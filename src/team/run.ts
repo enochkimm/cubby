@@ -4,9 +4,11 @@ import type { MeteredCall } from '../cost/meter.ts';
 import type { TeamEvent } from '../events.ts';
 import type { Phase } from '../model/types.ts';
 import { checkRules } from '../rules/check.ts';
-import type { Violation } from '../rules/check.ts';
+import type { KnownSources, Violation } from '../rules/check.ts';
+import { linksIn } from '../rules/required-sources.ts';
+import type { SearchLedger, Source } from '../search/ledger.ts';
 import { parseAssignments, parseReview, titleOf } from './parse.ts';
-import { draftPrompt, partPrompt, planPrompt, reviewPrompt, revisePrompt, systemFor } from './prompts.ts';
+import { KEEP_LINKS, draftPrompt, partPrompt, planPrompt, reviewPrompt, revisePrompt, searchNote, systemFor } from './prompts.ts';
 import type { Brief } from './prompts.ts';
 
 /**
@@ -33,6 +35,8 @@ export interface TeamRunOptions {
   brief: Brief;
   /** The only way to reach a model. It checks the cost caps before each call. */
   call: MeteredCall;
+  /** The job's searches, when its model can search the web. Without it nobody searches. */
+  search?: SearchLedger;
   notify: (event: TeamEvent) => void;
 }
 
@@ -46,22 +50,33 @@ export interface TeamResult {
   checker: string;
 }
 
+/** The moments when a member who may search does: writing something, not planning or judging it. */
+const SEARCHING: ReadonlySet<Phase> = new Set(['part', 'draft', 'revise', 'redo']);
+
 /** Has one member say one thing, and tells whoever is watching before and after. */
 export async function say(
-  { company, team, call, notify }: Pick<TeamRunOptions, 'company' | 'team' | 'call' | 'notify'>,
+  { company, team, call, notify, search }: Pick<TeamRunOptions, 'company' | 'team' | 'call' | 'notify' | 'search'>,
   member: Member,
   phase: Phase,
   prompt: string,
   about?: string,
 ): Promise<string> {
+  const searches = member.searchesWeb && SEARCHING.has(phase) ? (search?.allow() ?? 0) : 0;
   notify({ type: 'speaking', member: member.name, phase });
   const reply = await call({
     model: company.model,
     system: systemFor(company, team, member),
-    prompt,
-    maxOutputTokens: OUTPUT_ALLOWANCE[phase],
+    prompt: searches > 0 ? `${prompt}\n\n${searchNote(searches)}` : prompt,
+    // A reply that searches thinks about what it found before it writes, and needs the room.
+    // Without it the first real revision ran out, and was paid for twice.
+    maxOutputTokens: OUTPUT_ALLOWANCE[phase] * (searches > 0 ? 2 : 1),
     who: { team: team.id, member: member.name, phase, ...(about ? { about } : {}) },
+    ...(searches > 0 ? { search: { maxUses: searches } } : {}),
   });
+  if (search && reply.searches?.length) {
+    search.record(reply.searches, reply.searchesCharged ?? 0);
+    notify({ type: 'searched', member: member.name, queries: reply.searches.map((s) => s.query), found: reply.searches.reduce((n, s) => n + s.found.length, 0) });
+  }
   const text = reply.text.trim();
   if (!text) throw new Error(`${member.name} on the ${team.name} team returned an empty reply.`);
   notify({ type: 'spoke', member: member.name, phase, text });
@@ -88,6 +103,10 @@ export async function say(
 export async function runTeam(options: TeamRunOptions): Promise<TeamResult> {
   const { company, team, brief, notify } = options;
   const { lead, checker, teammates } = rolesOf(team);
+  // A team that can search has its sources held to what its searches returned.
+  const searched = searchedBy(options);
+  // Once anything has been found, whoever writes next is told to keep the links and add none.
+  const keepLinks = () => (searched && searched.sources().length > 0 ? `\n\n${KEEP_LINKS}` : '');
 
   const pieces: { member: string; text: string }[] = [];
   if (teammates.length > 0) {
@@ -100,8 +119,8 @@ export async function runTeam(options: TeamRunOptions): Promise<TeamResult> {
     }
   }
 
-  const draft = await say(options, lead, 'draft', draftPrompt(team, brief, pieces));
-  const draftViolations = checkRules(draft, team.id, company.rules);
+  const draft = await say(options, lead, 'draft', draftPrompt(team, brief, pieces) + keepLinks());
+  const draftViolations = checkRules(draft, team.id, company.rules, searched);
   if (draftViolations.length > 0) notify({ type: 'rule-broken', stage: 'draft', violations: draftViolations });
 
   let notes = '';
@@ -113,9 +132,9 @@ export async function runTeam(options: TeamRunOptions): Promise<TeamResult> {
 
   // An approval from the checker does not excuse a broken rule: either one sends the draft back.
   const needsRevision = verdict === 'revise' || draftViolations.length > 0;
-  const text = needsRevision ? await say(options, lead, 'revise', revisePrompt(brief, checker?.name, draft, notes, draftViolations)) : draft;
+  const text = needsRevision ? await say(options, lead, 'revise', revisePrompt(brief, checker?.name, draft, notes, draftViolations) + keepLinks()) : draft;
 
-  const violations = checkRules(text, team.id, company.rules);
+  const violations = checkRules(text, team.id, company.rules, searched);
   if (violations.length > 0) notify({ type: 'rule-broken', stage: 'final', violations });
 
   return { title: titleOf(text, brief.task), text, violations, lead: lead.name, checker: (checker ?? lead).name };
@@ -127,8 +146,21 @@ export async function runTeam(options: TeamRunOptions): Promise<TeamResult> {
  */
 export async function redoWork(options: TeamRunOptions, from: string, work: string, fixes: string): Promise<Pick<TeamResult, 'title' | 'text' | 'violations'>> {
   const { company, team, brief, notify } = options;
-  const text = await say(options, rolesOf(team).lead, 'redo', revisePrompt(brief, from, work, fixes, []));
-  const violations = checkRules(text, team.id, company.rules);
+  const searched = searchedBy(options);
+  const keepLinks = searched && searched.sources().length > 0 ? `\n\n${KEEP_LINKS}` : '';
+  const text = await say(options, rolesOf(team).lead, 'redo', revisePrompt(brief, from, work, fixes, []) + keepLinks);
+  const violations = checkRules(text, team.id, company.rules, searched);
   if (violations.length > 0) notify({ type: 'rule-broken', stage: 'final', violations });
   return { title: titleOf(text, brief.task), text, violations };
+}
+
+/**
+ * What this team's links are held to, if it has anyone who may search: the pages the job's
+ * searches returned, and any link it was given in the request or a hand-off, which it did
+ * not make up. A team with nobody who searches has its links counted and nothing more.
+ */
+function searchedBy({ team, search, brief }: Pick<TeamRunOptions, 'team' | 'search' | 'brief'>): (KnownSources & { sources(): Source[] }) | undefined {
+  if (!search || !team.members.some((member) => member.searchesWeb)) return undefined;
+  const given = new Set(linksIn([brief.request, brief.task, ...(brief.handoffs ?? []).map((handoff) => handoff.text)].join('\n')));
+  return { knows: (link) => search.knows(link) || given.has(link), sources: () => search.sources() };
 }

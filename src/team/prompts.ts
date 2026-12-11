@@ -52,6 +52,24 @@ export function briefText(brief: Brief): string {
   return parts.join('\n\n');
 }
 
+/**
+ * Added to a prompt when its speaker may search the web. The links are not left to the
+ * model to write: the model adapter places one after each claim, from the page the claim
+ * was drawn from, so a link in the work is always a page a search returned.
+ */
+export function searchNote(uses: number): string {
+  return (
+    `You can search the web for this, up to ${uses} ${uses === 1 ? 'time' : 'times'}. Search before you write. ` +
+    'State as fact only what the pages you find say, and say plainly what you looked for and did not find. ' +
+    'A link to the page is added after each claim you take from it, so do not write web addresses yourself.'
+  );
+}
+
+/** Added when the work in front of the speaker already carries links from a teammate's searches. */
+export const KEEP_LINKS =
+  'The links in the material are to pages that were found by searching. Keep each one beside the claim it supports, ' +
+  'and add no link that is not already there: a link to any other page will be rejected.';
+
 export function planPrompt(brief: Brief, teammates: Member[]): string {
   return [
     briefText(brief),

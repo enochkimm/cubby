@@ -1,6 +1,6 @@
 import type { Rule } from '../company/types.ts';
 import { findBannedWords } from './banned-words.ts';
-import { countSources } from './required-sources.ts';
+import { linksIn } from './required-sources.ts';
 
 /** A house rule that a piece of work breaks, in words a person or a model can act on. */
 export interface Violation {
@@ -13,12 +13,20 @@ export function rulesFor(teamId: string, rules: Rule[]): Rule[] {
   return rules.filter((rule) => !rule.teams || rule.teams.includes(teamId));
 }
 
+/** Something that can say whether a link, as `sameLink` gives it, is to a page this job really came by. */
+export interface KnownSources {
+  knows(link: string): boolean;
+}
+
 /**
  * Checks a team's work against the house rules that code can verify. This is where a rule is
  * enforced: the result decides whether work is saved as done and handed on, or blocked,
  * whatever the model was told and whatever the checker said.
+ *
+ * `searched` is given when the team could search the web. Then a source only counts if a
+ * search returned it, and a link to any other page breaks the rule: it may be invented.
  */
-export function checkRules(text: string, teamId: string, rules: Rule[]): Violation[] {
+export function checkRules(text: string, teamId: string, rules: Rule[], searched?: KnownSources): Violation[] {
   const violations: Violation[] = [];
 
   for (const rule of rulesFor(teamId, rules)) {
@@ -31,11 +39,21 @@ export function checkRules(text: string, teamId: string, rules: Rule[]): Violati
         });
       }
     } else if (rule.kind === 'required-sources') {
-      const count = countSources(text);
+      const links = linksIn(text);
+      const unknown = searched ? links.filter((link) => !searched.knows(link)) : [];
+      const count = links.length - unknown.length;
+      if (unknown.length > 0) {
+        violations.push({
+          rule: 'required-sources',
+          message:
+            `Links to ${unknown.length === 1 ? 'a page' : `${unknown.length} pages`} that no search in this job returned (${unknown.slice(0, 3).join(', ')}${unknown.length > 3 ? ', and more' : ''}). ` +
+            'A source has to be a page that was found and read, so remove the link or search for it.',
+        });
+      }
       if (count < rule.atLeast) {
         violations.push({
           rule: 'required-sources',
-          message: `Has ${count} source ${count === 1 ? 'link' : 'links'} and needs at least ${rule.atLeast}. ${rule.why}`,
+          message: `Has ${count} source ${count === 1 ? 'link' : 'links'}${searched ? ' from its searches' : ''} and needs at least ${rule.atLeast}. ${rule.why}`,
         });
       }
     } else if (rule.kind === 'required-phrase') {

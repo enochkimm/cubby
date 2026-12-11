@@ -188,6 +188,18 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
         }),
       };
 
+    case 'searched':
+      return {
+        ...state,
+        feed: say({
+          team: event.team,
+          who: event.member,
+          text: `searched the web ${event.queries.length === 1 ? 'once' : `${event.queries.length} times`} and was shown ${event.found} ${event.found === 1 ? 'page' : 'pages'}`,
+          excerpt: excerptOf(event.queries.map((query) => `“${query}”`).join(', ')),
+          tone: 'plain',
+        }),
+      };
+
     case 'image-made':
       return {
         ...state,
