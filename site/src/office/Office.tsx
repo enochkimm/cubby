@@ -43,7 +43,7 @@ export function Office({ company, state, selectedTeam, escort, onSelectTeam }: P
       if (window.matchMedia('(max-width: 1240px)').matches) return { left: -0.94, right: 0.94, bottom: -0.92, top: 0.74 };
       const view = canvas.current?.getBoundingClientRect();
       const across = (x: number | undefined, fallback: number) => (view && x !== undefined ? ((x - view.left) / view.width) * 2 - 1 : fallback);
-      const gap = 14;
+      const gap = 28;
       const card = stage?.querySelector('.intro')?.getBoundingClientRect();
       const panel = stage?.querySelector('.panel')?.getBoundingClientRect();
       return { left: across(card && card.right + gap, -0.5), right: across(panel && panel.left - gap, 0.52), bottom: -0.78, top: 0.6 };

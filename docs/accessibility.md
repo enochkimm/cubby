@@ -12,7 +12,7 @@ The 3D office is a picture of things the page also says in words. Nothing is sho
 | Where the job has got to | The list of steps under it, with the current one marked for assistive technology, and a ring on that team's button |
 | A team waiting its turn (the "up next" sign) | "up next" beside the team's button, and in the heading |
 | What each agent wrote | The activity list, where each new line is read out as it arrives |
-| Name tags over figures | The same names in the heading, the activity list and the team page |
+| Name tags over figures, never less than 17 pixels tall | The same names in the heading, the activity list and the team page |
 | Work pinned on a team's board | The work list, where each piece opens as a page |
 | Finished work filed in the cubbies | The front desk's page, which lists every piece, and the reader, which lists them all beside the one being read |
 | Which room a dot in the room bar stands for | Each dot is a button named for its room, and says "up next" when its team is waiting |
@@ -38,7 +38,7 @@ All of this was done on the built site in headless Chrome.
 - **Contrast.** Every piece of text was measured against what is behind it. The lowest is 4.6 to 1, for the grey secondary text on the page background; the minimum for text this size is 4.5.
 - **Target size.** No button, link or field is smaller than 24 by 24 CSS pixels.
 - **Narrow screens.** At 320 pixels wide nothing scrolls sideways.
-- **Phone-sized touch screens**, emulated at 390 by 664 (a common iPhone with the browser's bars showing), 375 by 553, 360 by 660, 430 by 740, 320 by 568, and 664 by 390 held sideways. At each upright size from 360 wide, the landing's two buttons, the tour's Next button and the sentence that tells a run are on the first screen without scrolling. A swipe up or down that starts on the office scrolls the page; a swipe sideways turns the office and does not scroll. A tap anywhere inside a room's walls opens it. Text boxes are 16 pixels, so Safari does not zoom the page when one is tapped. The automated rules above were run again on seven phone states with no violations.
+- **Phone-sized touch screens**, emulated at 390 by 664 (a common iPhone with the browser's bars showing), 375 by 553, 360 by 660, 430 by 740, 320 by 568, and 664 by 390 held sideways. At each upright size from 360 wide, the landing's two buttons, the tour's Next button and the sentence that tells a run are on the first screen without scrolling. A swipe up or down that starts on the office scrolls the page; a swipe sideways turns the office and does not scroll. A tap anywhere inside a room's walls opens it. Text boxes are 16 pixels, so Safari does not zoom the page when one is tapped. The automated rules above were run again on seven phone states, and on the landing at 820 by 1180, 1024 by 768 and 1280 by 720, with no violations.
 - **Stillness.** With motion stopped and the run paused, two pictures of the office three seconds apart are identical.
 
 ## What the review changed

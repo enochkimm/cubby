@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { Phase } from '../../../src/model/types.ts';
 import type { OfficeState } from '../replay/state.ts';
 import { memberKey } from '../replay/state.ts';
-import { FLOOR, blink, makeActor, rest, setLamp, walk } from './actor.ts';
+import { FLOOR, blink, makeActor, rest, setLamp, sizeTag, walk } from './actor.ts';
 import type { Actor, Station } from './actor.ts';
 import { teamLooks } from './character.ts';
 import type { Point, Room } from './layout.ts';
@@ -68,6 +68,16 @@ export class Cast {
 
   setStill(still: boolean): void {
     this.still = still;
+  }
+
+  /** Everyone's name tag, shown or not. */
+  tags(): THREE.Sprite[] {
+    return this.members.map((member) => member.tag);
+  }
+
+  /** Sets how tall everyone's name tag is drawn. See `tagHeightFor`. */
+  setTagHeight(height: number): void {
+    for (const member of this.members) sizeTag(member, height);
   }
 
   /** Says which team's room is being looked at closely, so its members wear their names. */

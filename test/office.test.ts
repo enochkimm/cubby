@@ -7,6 +7,7 @@ import { faceOf, lookFor, teamLooks } from '../site/src/office/character.ts';
 import { lengthOf, tripTo } from '../site/src/office/paths.ts';
 import { FIGURE_RADIUS, clearance, layoutOffice } from '../site/src/office/layout.ts';
 import type { Point, Room } from '../site/src/office/layout.ts';
+import { stack } from '../site/src/office/tags.ts';
 import { WALK_CLEAR, routeIn } from '../site/src/office/walk.ts';
 import { applyEvent, initialState, memberKey } from '../site/src/replay/state.ts';
 import type { OfficeState } from '../site/src/replay/state.ts';
@@ -449,5 +450,25 @@ describe('the office state during a job', () => {
     const finished = applyEvent(initialState, { type: 'job-finished', job: 'j', status: 'stopped', reason: 'Stopped at the per-job cost cap.', usd: 0.1, at: '' });
     expect(finished.result).toEqual({ status: 'stopped', reason: 'Stopped at the per-job cost cap.' });
     expect(applyEvent(initialState, { type: 'job-finished', job: 'j', status: 'done', usd: 0.1, at: '' }).result).toEqual({ status: 'done' });
+  });
+});
+
+describe('name tags that would cover each other', () => {
+  const tag = (x: number, y: number) => ({ x, y, width: 40, height: 16 });
+
+  it('leaves tags alone when they are clear of each other', () => {
+    expect(stack([tag(0, 100), tag(60, 100), tag(0, 60)])).toEqual([0, 0, 0]);
+  });
+
+  it('lifts the one further up the screen, and keeps the nearer one where it is', () => {
+    expect(stack([tag(100, 90), tag(110, 100)])).toEqual([1, 0]);
+  });
+
+  it('stacks a pile of three in three rows', () => {
+    expect(stack([tag(100, 100), tag(104, 98), tag(96, 96)])).toEqual([0, 1, 2]);
+  });
+
+  it('does not treat tags that only touch as overlapping', () => {
+    expect(stack([tag(100, 100), tag(140, 100)])).toEqual([0, 0]);
   });
 });

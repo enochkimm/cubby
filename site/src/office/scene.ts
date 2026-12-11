@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import type { OfficeState } from '../replay/state.ts';
 import { SLAB } from '../theme.ts';
+import { tagHeightFor, tagPixelsFor } from './actor.ts';
 import { Cast } from './cast.ts';
 import { captionFor } from './caption.ts';
 import { Cat } from './cat.ts';
@@ -17,6 +18,7 @@ import { buildReception } from './reception.ts';
 import type { Mover } from './pieces.ts';
 import { buildRoom } from './room.ts';
 import type { RoomParts } from './room.ts';
+import { TAG_ROW, stack } from './tags.ts';
 
 const TALL_WALL = 1.7;
 /** Rooms with another row behind them get low walls, so the row behind stays in view. */
@@ -59,6 +61,8 @@ export class OfficeScene {
   private readonly camera = new THREE.PerspectiveCamera(30, 1, 0.1, 400);
   private readonly controls: OrbitControls;
   private readonly rooms = new Map<string, RoomParts>();
+  /** How tall name tags are drawn, in CSS pixels. Set with the size of the view. */
+  private tagPixels = 0;
   /** The space each room takes up, floor to the top of its walls, for telling which one is pointed at. */
   private readonly bounds = new Map<string, THREE.Box3>();
   private readonly cast: Cast;
@@ -262,6 +266,10 @@ export class OfficeScene {
     this.renderer.setSize(clientWidth, clientHeight, false);
     this.camera.aspect = clientWidth / Math.max(clientHeight, 1);
     this.camera.updateProjectionMatrix();
+    const tagHeight = tagHeightFor(clientHeight, this.camera.fov);
+    this.tagPixels = tagPixelsFor(clientHeight, this.camera.fov);
+    this.cast.setTagHeight(tagHeight);
+    this.courier?.setTagHeight(tagHeight);
     // Reframe for the new shape, unless the visitor has taken the camera somewhere themselves.
     if (this.glide) this.focus(this.focused);
   }
@@ -425,6 +433,27 @@ export class OfficeScene {
   };
 
   /**
+   * Lifts any name tag that would cover another. `ease` is how much of the way to its new
+   * place a tag moves this frame, from 0 to 1.
+   */
+  private spreadTags(ease: number): void {
+    const canvas = this.renderer.domElement;
+    const tags = [...this.cast.tags(), ...(this.courier ? [this.courier.tag] : [])];
+    const shown = tags.filter((tag) => tag.visible);
+    const at = new THREE.Vector3();
+    const boxes = shown.map((tag) => {
+      // Where the tag was drawn last frame, which is near enough to where it will be in this one.
+      at.setFromMatrixPosition(tag.matrixWorld).project(this.camera);
+      const { aspect } = tag.userData as { aspect: number };
+      return { x: ((at.x + 1) / 2) * canvas.clientWidth, y: ((1 - at.y) / 2) * canvas.clientHeight, width: aspect * this.tagPixels, height: this.tagPixels };
+    });
+    const rows = stack(boxes);
+    // A sprite's centre is measured in its own heights, so a negative one lifts it that many.
+    shown.forEach((tag, i) => (tag.center.y += (-(rows[i] ?? 0) * TAG_ROW - tag.center.y) * ease));
+    for (const tag of tags) if (!tag.visible) tag.center.y = 0;
+  }
+
+  /**
    * The team whose room is under a point on the screen, if any. A room counts as everything
    * inside its walls, so a tap on a bookcase or on someone's head opens the room as surely as
    * a tap on bare floor, which matters most on a phone, where a room is the width of a thumb.
@@ -511,6 +540,7 @@ export class OfficeScene {
     this.courier?.update(this.state, dt, time);
     this.cat.update(dt, time, still);
     this.effects.update(dt);
+    this.spreadTags(still ? 1 : Math.min(1, dt * 12));
 
     this.controls.update();
     this.renderer.render(this.scene, this.camera);

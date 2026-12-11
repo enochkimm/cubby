@@ -135,6 +135,21 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
     const left = bar.scrollLeft + offset - (bar.clientWidth - chosen.offsetWidth) / 2;
     bar.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }, [shown]);
+
+  // The row fades at whichever edge has more rooms past it, so it has to know where it stands.
+  const markEdges = (bar: HTMLElement) => {
+    bar.toggleAttribute('data-more-left', bar.scrollLeft > 4);
+    bar.toggleAttribute('data-more-right', bar.scrollLeft < bar.scrollWidth - bar.clientWidth - 4);
+  };
+  useEffect(() => {
+    const bar = roomsBar.current;
+    if (!bar) return;
+    markEdges(bar);
+    const watcher = new ResizeObserver(() => markEdges(bar));
+    watcher.observe(bar);
+    return () => watcher.disconnect();
+    // The row is taken away during the tour and put back after it.
+  }, [stop]);
   const choose = (id: string | null) => {
     setTour(null);
     setFollow(false);
@@ -232,7 +247,10 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
           <button type="button" onClick={() => setExplaining(true)}>
             How it works
           </button>
-          <a href={REPOSITORY}>Code on GitHub</a>
+          <a href={REPOSITORY}>
+            {/* The first two words give way on a phone, where the header has one line to itself. */}
+            <span className="wide">Code on </span>GitHub
+          </a>
         </nav>
       </header>
 
@@ -278,7 +296,8 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
             <p className="cost">
               <b>${state.costUsd.toFixed(4)}</b> of ${capUsd.toFixed(2)} for this job{simulated}
             </p>
-            <div className="actions">
+            {/* When a job is over there are three things to do next, and on a phone the first of them gets a line to itself. */}
+            <div className={state.status === 'finished' ? 'actions after' : 'actions'}>
               {!isLive && replay.playing ? (
                 <>
                   <button type="button" className="primary" onClick={replay.paused ? replay.resume : replay.pause}>
@@ -340,7 +359,7 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
 
         {/* One button for each room. On a wide screen only the room on show is named, which keeps the bar short, and the rest are named on hover. A phone has no hover, so there every room is named and the row scrolls sideways. */}
         {!stop && (
-          <nav ref={roomsBar} className="rooms" aria-label="Rooms">
+          <nav ref={roomsBar} className="rooms" aria-label="Rooms" onScroll={(event) => markEdges(event.currentTarget)}>
             <button type="button" className="whole" aria-pressed={shown === null} onClick={() => choose(null)}>
               Whole office
             </button>
