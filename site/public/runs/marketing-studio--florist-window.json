@@ -1,0 +1,1001 @@
+{
+ "summary": {
+  "id": "marketing-studio--florist-window",
+  "company": "marketing-studio",
+  "companyName": "Slow Tuesday Studio",
+  "label": "How should a florist's spring window look?",
+  "request": "Creative describes a simple, original look for a florist's spring window, with one key image, then production turns it into a checklist for the week before.",
+  "source": {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "recordedOn": "2026-12-11"
+  }
+ },
+ "company": {
+  "name": "Slow Tuesday Studio",
+  "slug": "slow-tuesday-studio",
+  "about": "Slow Tuesday Studio is a small marketing studio for independent local shops: bakeries, bookshops, florists. Our clients have little time and less budget, so we make a few small things that can be kept up. We sound like a friendly neighbour, never like an advert.",
+  "teams": [
+   {
+    "id": "front-desk",
+    "kind": "front-desk",
+    "name": "Front Desk",
+    "does": "Takes every request, works out which teams do what and in what order, and hands each result to the next team. Grades every finished piece against a clear rubric and sends weak work back once with concrete fixes. Writes the short summary the owner reads. Does not do the teams' work itself.",
+    "members": [
+     {
+      "name": "Greta",
+      "title": "Account lead",
+      "personality": "Unhurried and clear. Says what happens next and who has it."
+     }
+    ]
+   },
+   {
+    "id": "research",
+    "kind": "research",
+    "name": "Insight",
+    "aliases": [
+     "researchers"
+    ],
+    "does": "Finds out what is true about a client's customers, street and competitors. Every factual claim gets a link, with a word on how strong the evidence is. Says plainly when something cannot be found or is not known, and never presents a guess as a fact.",
+    "members": [
+     {
+      "name": "Amara",
+      "title": "Insight lead",
+      "personality": "Measured. Separates what was found from what was guessed."
+     },
+     {
+      "name": "Felix",
+      "title": "Customers and competitors",
+      "personality": "Nosy in a good way. Reports what people do, not what they say they do."
+     },
+     {
+      "name": "Priya",
+      "title": "Fact-checker",
+      "personality": "Exact. Follows every link before she believes it."
+     }
+    ]
+   },
+   {
+    "id": "strategy",
+    "kind": "strategy",
+    "name": "Strategy",
+    "aliases": [
+     "strategists"
+    ],
+    "does": "Turns findings into ideas and plans: concepts, positioning, pricing, priorities, what to try first. Ends with a clear call of go, maybe or no, and the reasons. Flags when a lawyer, an accountant or another professional is needed, and says that it is not giving that kind of advice.",
+    "members": [
+     {
+      "name": "Cormac",
+      "title": "Strategy lead",
+      "personality": "Direct. One recommendation, then why."
+     },
+     {
+      "name": "Leila",
+      "title": "Budgets and pricing",
+      "personality": "Frugal. Costs everything in hours as well as money."
+     },
+     {
+      "name": "Otis",
+      "title": "Risks and feasibility",
+      "personality": "Gently doubtful. Asks who will keep this going in month three."
+     }
+    ]
+   },
+   {
+    "id": "design",
+    "kind": "design",
+    "name": "Creative",
+    "aliases": [
+     "designers"
+    ],
+    "does": "Makes things you look at: mockups, brand looks, slide decks, product and packaging images. Writes a short brief before any image is generated. Original work only: no copying real brands, logos, characters or artworks.",
+    "members": [
+     {
+      "name": "Saskia",
+      "title": "Creative lead",
+      "personality": "Playful. Starts from what a passer-by would notice."
+     },
+     {
+      "name": "Deniz",
+      "title": "Visual designer",
+      "personality": "Spare. One idea per image, described in a sentence.",
+      "makesImages": true
+     },
+     {
+      "name": "Marguerite",
+      "title": "Creative reviewer",
+      "personality": "Sharp-eyed. Spots anything borrowed from a bigger brand."
+     }
+    ]
+   },
+   {
+    "id": "writing",
+    "kind": "writing",
+    "name": "Copy",
+    "aliases": [
+     "copywriters"
+    ],
+    "does": "Drafts the words: website copy, emails, posts, docs and scripts, in the company's own voice. Drafts only: it never sends, posts or publishes anything. The editor checks for claims that cannot be backed up, the house rules, and plain clear language.",
+    "members": [
+     {
+      "name": "Imani",
+      "title": "Copywriter",
+      "personality": "Warm and brief. Writes the way the shopkeeper talks."
+     },
+     {
+      "name": "Rafa",
+      "title": "Social and email",
+      "personality": "Quick. Offers three options and marks a favourite."
+     },
+     {
+      "name": "Colette",
+      "title": "Editor",
+      "personality": "Firm. Removes any promise the client could not keep."
+     }
+    ]
+   },
+   {
+    "id": "development",
+    "kind": "development",
+    "name": "Digital",
+    "aliases": [
+     "developers"
+    ],
+    "does": "Builds the small working things a shop needs online: a landing page, a sign-up form, an email template. Everything it writes is a draft. It cannot run, test or publish anything, and says so. The reviewer reads every line for bugs and for anything a shopkeeper could not keep up alone.",
+    "members": [
+     {
+      "name": "Emeka",
+      "title": "Digital lead",
+      "personality": "Plain-spoken. Builds the smallest page that does the job."
+     },
+     {
+      "name": "Linnea",
+      "title": "Web developer",
+      "personality": "Tidy. Hands over code a stranger could change."
+     },
+     {
+      "name": "Baptiste",
+      "title": "Code reviewer",
+      "personality": "Patient. Tries every form with the wrong input first."
+     }
+    ]
+   },
+   {
+    "id": "operations",
+    "kind": "operations",
+    "name": "Production",
+    "aliases": [
+     "producers"
+    ],
+    "does": "Turns plans into steps: checklists, timelines, vendor lists, launch plans and budgets. Anything that would contact an outside person, sign up for a service or spend money is a draft that waits for a person to approve it.",
+    "members": [
+     {
+      "name": "Viktor",
+      "title": "Producer",
+      "personality": "Steady. Turns every idea into who does what by when."
+     },
+     {
+      "name": "Nell",
+      "title": "Schedules and budgets",
+      "personality": "Orderly. Tables, totals, and a line for what was left out."
+     },
+     {
+      "name": "Aiko",
+      "title": "Launch reviewer",
+      "personality": "Practical. Checks a plan against a shop's actual week."
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "kind": "required-sources",
+    "atLeast": 2,
+    "teams": [
+     "research"
+    ],
+    "why": "Research is only useful if a reader can check it."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Call: go",
+     "Call: maybe",
+     "Call: no"
+    ],
+    "teams": [
+     "strategy"
+    ],
+    "why": "A plan has to end with a clear call, written on its own line as \"Call: go\", \"Call: maybe\" or \"Call: no\"."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "strategy"
+    ],
+    "text": "When a question needs a lawyer, an accountant or another professional, say so, and say that this is not that kind of advice."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "design"
+    ],
+    "text": "Original work only. Do not copy or imitate real brands, logos, characters or artworks."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Status: not run"
+    ],
+    "teams": [
+     "development"
+    ],
+    "why": "Nothing the team writes has been run or tested, because it has no way to run code. Its work has to say so on a line of its own: \"Status: not run\"."
+   },
+   {
+    "kind": "banned-words",
+    "words": [
+     "viral",
+     "guaranteed",
+     "world-class",
+     "game-changing"
+    ],
+    "why": "Slow Tuesday Studio does not use these words."
+   },
+   {
+    "kind": "guideline",
+    "text": "Never promise a result such as sales, followers or search rankings. Say what will be made, not what it will achieve."
+   },
+   {
+    "kind": "guideline",
+    "text": "Nothing reaches a client's customers until the client has approved it."
+   }
+  ],
+  "route": [
+   "research",
+   "strategy",
+   [
+    "design",
+    "writing",
+    "development"
+   ],
+   "operations"
+  ],
+  "budget": {
+   "perJobUsd": 0.25,
+   "perMonthUsd": 5
+  },
+  "model": "claude-haiku-5-5"
+ },
+ "job": {
+  "id": "20261211-131614-creative-describes-a-sim",
+  "company": "slow-tuesday-studio",
+  "request": "Creative describes a simple, original look for a florist's spring window, with one key image, then production turns it into a checklist for the week before.",
+  "billing": "real",
+  "steps": [
+   {
+    "team": "design",
+    "task": "describes a simple, original look for a florist's spring window, with one key image",
+    "stage": 0
+   },
+   {
+    "team": "operations",
+    "task": "turns it into a checklist for the week before",
+    "stage": 1
+   }
+  ],
+  "status": "done",
+  "outcomes": [
+   {
+    "team": "design",
+    "task": "describes a simple, original look for a florist's spring window, with one key image",
+    "status": "done",
+    "title": "Morning Stems: spring window look",
+    "file": "work/design/2026-12-11-morning-stems-spring-window-look.md",
+    "violations": [],
+    "approvals": [
+     "A18"
+    ],
+    "images": []
+   },
+   {
+    "team": "operations",
+    "task": "turns it into a checklist for the week before",
+    "status": "done",
+    "title": "Morning Stems: Week-Before Checklist",
+    "file": "work/operations/2026-12-11-morning-stems-week-before-checklist.md",
+    "violations": [],
+    "approvals": [
+     "A19"
+    ],
+    "images": []
+   }
+  ],
+  "summary": {
+   "title": "Morning Stems: spring window look",
+   "file": "work/front-desk/2026-12-11-morning-stems-spring-window-look.md"
+  },
+  "usd": 0.0081581,
+  "startedAt": "2026-12-11T18:16:14.814Z",
+  "finishedAt": "2026-12-11T18:17:21.920Z"
+ },
+ "events": [
+  {
+   "type": "job-started",
+   "job": "20261211-131614-creative-describes-a-sim",
+   "company": "Slow Tuesday Studio",
+   "request": "Creative describes a simple, original look for a florist's spring window, with one key image, then production turns it into a checklist for the week before.",
+   "billing": "real",
+   "steps": [
+    {
+     "team": "design",
+     "task": "describes a simple, original look for a florist's spring window, with one key image",
+     "stage": 0
+    },
+    {
+     "team": "operations",
+     "task": "turns it into a checklist for the week before",
+     "stage": 1
+    }
+   ],
+   "at": "2026-12-11T18:16:14.814Z"
+  },
+  {
+   "type": "routed",
+   "by": "Greta",
+   "route": "named",
+   "at": "2026-12-11T18:16:14.815Z"
+  },
+  {
+   "type": "step-started",
+   "step": 1,
+   "team": "design",
+   "task": "describes a simple, original look for a florist's spring window, with one key image",
+   "upNext": [],
+   "at": "2026-12-11T18:16:14.815Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Saskia",
+   "phase": "plan",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T18:16:14.815Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Saskia",
+   "usd": 0.0000791,
+   "totalUsd": 0.0000791,
+   "at": "2026-12-11T18:16:15.475Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Saskia",
+   "phase": "plan",
+   "text": "Deniz: Design a simple, original spring window look for a florist, with one key image and a short brief written before any image is generated.",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T18:16:15.475Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Deniz",
+     "task": "Design a simple, original spring window look for a florist, with one key image and a short brief written before any image is generated."
+    }
+   ],
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T18:16:15.476Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Deniz",
+   "phase": "part",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T18:16:15.476Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Deniz",
+   "usd": 0.0002403,
+   "totalUsd": 0.0003194,
+   "at": "2026-12-11T18:16:18.284Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Deniz",
+   "phase": "part",
+   "text": "Window look: \"Morning Stems\" (working title for a small independent florist).\n\nPalette: warm off-white paper, a soft sage green, and one blush-pink accent. Nothing glossy.\n\nLayout: the window is treated as a single sheet of kraft paper, stuck to the glass from the inside. A row of three hand-cut paper stems rises from the bottom edge, each a different height, so the eye moves up the glass the way a stem does.\n\nKey image: one loose bunch of pale tulips in a clear jug, shot from slightly below, with the morning light coming through the glass behind it. Original photograph or illustration only, no stock florals that match a known shop or brand.\n\nType: one line, hand-lettered or set in a plain serif, reading \"Spring, by the stem.\" Placed low on the paper, left-aligned.\n\nBrief for the image: a single clear jug of pale tulips on a plain wooden table, soft side light from a window, slightly low angle, muted sage and blush tones, no people, no text in the frame.\n\nNext step: this goes to the client for approval before any image is generated or any window is dressed.",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T18:16:18.284Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Saskia",
+   "phase": "draft",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T18:16:18.285Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Saskia",
+   "usd": 0.0008626,
+   "totalUsd": 0.001182,
+   "at": "2026-12-11T18:16:24.862Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Saskia",
+   "phase": "draft",
+   "text": "# Morning Stems: spring window look\n\nStart from the pavement. Someone walking past at eight in the morning sees a pale sheet of paper in the glass, three paper stems climbing up it, and a jug of tulips they want to look at twice. That's the whole idea.\n\n## The look\n\n- **Palette:** warm off-white paper, soft sage green, one blush-pink accent. Nothing glossy.\n- **Window:** one sheet of kraft paper stuck to the glass from the inside.\n- **Stems:** three hand-cut paper stems rise from the bottom edge, each a different height, so the eye travels up the window the way a stem does.\n- **Type:** one line, low on the paper and left-aligned: \"Spring, by the stem.\" Hand-lettered or a plain serif.\n\n## Key image\n\nOne loose bunch of pale tulips in a clear jug, shot from slightly below, with morning light coming through the glass behind it. Original photograph or illustration only. No stock florals that match a known shop or brand.\n\n## Images\n\n- [image 3:4] A single clear jug of pale tulips on a plain wooden table, with soft side light from a window. Slightly low angle. Muted sage and blush tones. No people. No text in the frame.\n\n## Next step\n\nThe look and image brief go to the florist for approval. Nothing is generated and no window is dressed until they say yes.\n\n## Needs approval\n\n- [send] Morning Stems look and image brief to the florist, for approval before any image is generated or the window is dressed.",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T18:16:24.862Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Marguerite",
+   "phase": "review",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T18:16:24.862Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Marguerite",
+   "usd": 0.000743,
+   "totalUsd": 0.001925,
+   "at": "2026-12-11T18:16:31.798Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Marguerite",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Reconcile the lighting. The key image section puts morning light through the glass behind the jug, but the image brief asks for soft side light from a window. Choose one and use it in both places.\n2. Merge \"Key image\" and \"Images\" into one section. The jug of tulips is described twice, and the two descriptions differ, so the brief has no single source of truth.\n3. Say where the key image appears. The window look contains only paper stems and type, so the reader cannot tell whether the photo goes in the glass, on the shop's social channels, or only serves as a reference.\n4. State how the key image is made. \"Original photograph or illustration\" leaves open whether the florist shoots it or the studio illustrates it, and that affects what the florist is asked to approve.\n5. Make the brief's table, background and angle match the key image section, so the image brief can be used as written when generation is approved.",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T18:16:31.799Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Marguerite",
+   "verdict": "revise",
+   "notes": "1. Reconcile the lighting. The key image section puts morning light through the glass behind the jug, but the image brief asks for soft side light from a window. Choose one and use it in both places.\n2. Merge \"Key image\" and \"Images\" into one section. The jug of tulips is described twice, and the two descriptions differ, so the brief has no single source of truth.\n3. Say where the key image appears. The window look contains only paper stems and type, so the reader cannot tell whether the photo goes in the glass, on the shop's social channels, or only serves as a reference.\n4. State how the key image is made. \"Original photograph or illustration\" leaves open whether the florist shoots it or the studio illustrates it, and that affects what the florist is asked to approve.\n5. Make the brief's table, background and angle match the key image section, so the image brief can be used as written when generation is approved.",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T18:16:31.799Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Saskia",
+   "phase": "revise",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T18:16:31.800Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Saskia",
+   "usd": 0.0008166,
+   "totalUsd": 0.0027416000000000003,
+   "at": "2026-12-11T18:16:38.640Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Saskia",
+   "phase": "revise",
+   "text": "# Morning Stems: spring window look\n\nStart from the pavement. Someone walking past at eight in the morning sees a pale sheet of paper in the glass, three paper stems climbing up it, and a jug of tulips they want to look at twice. That's the whole idea.\n\n## The look\n\n- **Palette:** warm off-white paper, soft sage green, one blush-pink accent. Nothing glossy.\n- **Window:** one sheet of kraft paper stuck to the glass from the inside. No photograph goes in the window.\n- **Stems:** three hand-cut paper stems rise from the bottom edge, each a different height, so the eye travels up the window the way a stem does.\n- **Type:** one line, low on the paper and left-aligned: \"Spring, by the stem.\" Hand-lettered or a plain serif.\n\n## Key image\n\n**Use:** The image appears on the shop's social channels and nowhere else. It also serves as the reference for the paper tulips in the window, so the two look like they belong together. It is not printed or placed in the glass.\n\n**How it is made:** The studio generates an original illustration from the brief below. The florist does not shoot or supply any photograph. Nothing is copied from a real shop, brand or existing floral image.\n\n**Brief:**\n- **Format:** 3:4 portrait.\n- **Subject:** One loose bunch of pale tulips in a single clear jug.\n- **Table:** A plain pale wooden table, surface only, no cloth and no other objects.\n- **Background:** A plain warm off-white wall. No people, no text in the frame.\n- **Light:** Soft morning light from a window on the left, falling across the jug and table. No light source is visible in the frame.\n- **Angle:** Slightly low, camera just below the height of the jug's rim.\n- **Palette:** Muted sage and blush tones, matching the window.\n\n## Next step\n\nThe look and the image brief go to the florist for approval. Nothing is generated and no window is dressed until they say yes. Once approved, the brief above is used as written.\n\n## Needs approval\n\n- [send] Morning Stems look and image brief, including the proposed use (social channels only) and the studio-generated illustration method, to the florist for approval before any image is generated or the window is dressed.",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T18:16:38.641Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "grade",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-11T18:16:38.641Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.0005167,
+   "totalUsd": 0.0032583000000000004,
+   "at": "2026-12-11T18:16:43.270Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "grade",
+   "text": "GRADE: pass\n\nThe work answers the request: a simple, original window look with one key image, and it is specific throughout. It makes no factual claims that need sourcing, and it uses none of the banned words or result promises. The image is studio-generated, and the proposed use is held for florist approval before anything is made or placed.\n\nOne small inconsistency for the next team: the key image is described as a reference for \"the paper tulips in the window,\" but the window section only describes paper stems. Production should confirm whether the window needs tulip shapes or whether the stems alone are meant.",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-11T18:16:43.272Z"
+  },
+  {
+   "type": "graded",
+   "step": 1,
+   "team": "design",
+   "by": "Greta",
+   "verdict": "pass",
+   "notes": "The work answers the request: a simple, original window look with one key image, and it is specific throughout. It makes no factual claims that need sourcing, and it uses none of the banned words or result promises. The image is studio-generated, and the proposed use is held for florist approval before anything is made or placed.\n\nOne small inconsistency for the next team: the key image is described as a reference for \"the paper tulips in the window,\" but the window section only describes paper stems. Production should confirm whether the window needs tulip shapes or whether the stems alone are meant.",
+   "at": "2026-12-11T18:16:43.273Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 1,
+   "team": "design",
+   "title": "Morning Stems: spring window look",
+   "file": "work/design/2026-12-11-morning-stems-spring-window-look.md",
+   "status": "done",
+   "at": "2026-12-11T18:16:43.274Z"
+  },
+  {
+   "type": "approval-asked",
+   "step": 1,
+   "team": "design",
+   "approval": {
+    "id": "A18",
+    "kind": "send",
+    "what": "Morning Stems look and image brief, including the proposed use (social channels only) and the studio-generated illustration method, to the florist for approval before any image is generated or the window is dressed.",
+    "job": "20261211-131614-creative-describes-a-sim",
+    "team": "design",
+    "status": "pending",
+    "askedAt": "2026-12-11T18:16:43.275Z"
+   },
+   "at": "2026-12-11T18:16:43.276Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 1,
+   "from": "design",
+   "to": "operations",
+   "by": "Greta",
+   "at": "2026-12-11T18:16:43.277Z"
+  },
+  {
+   "type": "step-started",
+   "step": 2,
+   "team": "operations",
+   "task": "turns it into a checklist for the week before",
+   "upNext": [],
+   "at": "2026-12-11T18:16:43.277Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Viktor",
+   "phase": "plan",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T18:16:43.278Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Viktor",
+   "usd": 0.0003319,
+   "totalUsd": 0.0035902000000000004,
+   "at": "2026-12-11T18:16:45.948Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Viktor",
+   "phase": "plan",
+   "text": "Nell: Draft the week-before checklist as a day-by-day schedule and budget, with the florist's approval of the look and image brief as the first item, held as a draft until a person signs it off, and no image generation or window dressing scheduled until that approval is in.",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T18:16:45.950Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Nell",
+     "task": "Draft the week-before checklist as a day-by-day schedule and budget, with the florist's approval of the look and image brief as the first item, held as a draft until a person signs it off, and no image generation or window dressing scheduled until that approval is in."
+    }
+   ],
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T18:16:45.951Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Nell",
+   "phase": "part",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T18:16:45.952Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Nell",
+   "usd": 0.0008292000000000001,
+   "totalUsd": 0.0044194,
+   "at": "2026-12-11T18:16:53.035Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Nell",
+   "phase": "part",
+   "text": "**Status: DRAFT. Held until a person signs it off.**\n\n**Week-before schedule** (Day 1 = the day the florist approves the look)\n\n| Day | Item | Owner |\n|---|---|---|\n| Before Day 1 | [send] Look and image brief to florist for approval. Held as draft. | Production (Viktor signs off) |\n| Day 1 | Approval in. Nothing below starts before this. | Florist |\n| Day 2 | Generate the illustration from the brief. Check it copies no real shop, brand or floral image. | Creative |\n| Day 3 | Florist reviews and approves the image. | Florist |\n| Day 4 | Order tulips, jug and kraft paper. Cut three paper stems. | Florist |\n| Day 5 | Cut sage and blush accents. Hand-letter \"Spring, by the stem.\" | Creative |\n| Day 6 | Clean the glass. Dry-fit the paper in the window. | Florist |\n| Day 7 | Fix kraft sheet inside the glass. Place stems and tulips. | Florist |\n\n**Budget** (estimates, to confirm with suppliers)\n\n| Item | Estimate |\n|---|---|\n| Kraft paper, card and adhesive | 25 |\n| Tulips and jug | 40 |\n| Contingency (about 10%) | 7 |\n| **Total** | **72** |\n\nCurrency to be confirmed.\n\n**Left out:** social post scheduling and captions, opening-day plans, and any vendor contact details, since none were provided.",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T18:16:53.037Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Viktor",
+   "phase": "draft",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T18:16:53.038Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Viktor",
+   "usd": 0.0009343999999999999,
+   "totalUsd": 0.005353800000000001,
+   "at": "2026-12-11T18:17:00.455Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Viktor",
+   "phase": "draft",
+   "text": "# Morning Stems: Week-Before Checklist\n\nDay 1 is the day the florist approves the look. Nothing below Day 1 starts until that approval is in. Nothing reaches the shop's customers until the florist has approved it.\n\n## Before Day 1\n\n- [ ] Send the Morning Stems look and image brief to the florist for approval. Held as draft until Viktor signs off. Owner: Production.\n\n## Schedule\n\n| Day | Item | Owner |\n|---|---|---|\n| 1 | Florist approval in. | Florist |\n| 2 | Generate the illustration from the brief. Check it copies no real shop, brand or floral image. Social channels only. | Creative |\n| 3 | Florist reviews and approves the illustration. | Florist |\n| 4 | Order tulips, jug and kraft paper. Cut three paper stems at different heights. | Florist |\n| 5 | Cut sage and blush accents. Hand-letter \"Spring, by the stem.\" | Creative |\n| 6 | Clean the inside of the glass. Dry-fit the paper in the window. | Florist |\n| 7 | Fix the kraft sheet inside the glass. Place stems and tulips. | Florist |\n\n## Budget (estimates, currency to be confirmed)\n\n| Item | Estimate |\n|---|---|\n| Kraft paper, card and adhesive | 25 |\n| Tulips and jug | 40 |\n| Contingency (about 10%) | 7 |\n| **Total** | **72** |\n\nThese are estimates. The florist confirms prices with suppliers and pays for the window materials. Production does not commit any spend.\n\n## Notes\n\n- The illustration is for social channels only. It is not printed, and it is not placed in the window.\n- No photograph is supplied or shot by the florist.\n- Not covered here: social post scheduling and captions, opening-day plans, and vendor contact details. These need their own pieces once the florist has approved the look.\n\n## Needs approval\n\n- [send] Morning Stems look and image brief, with the proposed social-only use and the studio-generated illustration method, to the florist for approval before any image is generated or the window is dressed.",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T18:17:00.456Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Aiko",
+   "phase": "review",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T18:17:00.456Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Aiko",
+   "usd": 0.0010767,
+   "totalUsd": 0.0064305000000000005,
+   "at": "2026-12-11T18:17:09.105Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Aiko",
+   "phase": "review",
+   "text": "VERDICT: approve\n\nThe checklist matches the handoff. Nothing is generated, posted or dressed before the florist approves the look on Day 1, the illustration is checked for copied imagery and kept to social channels, and the spend is estimated with no commitment by Production. The budget arithmetic holds (25 + 40 + 7 = 72), and the draft uses none of the banned words or promises a result.",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T18:17:09.106Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Aiko",
+   "verdict": "approve",
+   "notes": "The checklist matches the handoff. Nothing is generated, posted or dressed before the florist approves the look on Day 1, the illustration is checked for copied imagery and kept to social channels, and the spend is estimated with no commitment by Production. The budget arithmetic holds (25 + 40 + 7 = 72), and the draft uses none of the banned words or promises a result.",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T18:17:09.106Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "grade",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-11T18:17:09.106Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.0007094,
+   "totalUsd": 0.0071399,
+   "at": "2026-12-11T18:17:14.256Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "grade",
+   "text": "GRADE: pass",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-11T18:17:14.256Z"
+  },
+  {
+   "type": "graded",
+   "step": 2,
+   "team": "operations",
+   "by": "Greta",
+   "verdict": "pass",
+   "notes": "",
+   "at": "2026-12-11T18:17:14.257Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 2,
+   "team": "operations",
+   "title": "Morning Stems: Week-Before Checklist",
+   "file": "work/operations/2026-12-11-morning-stems-week-before-checklist.md",
+   "status": "done",
+   "at": "2026-12-11T18:17:14.258Z"
+  },
+  {
+   "type": "approval-asked",
+   "step": 2,
+   "team": "operations",
+   "approval": {
+    "id": "A19",
+    "kind": "send",
+    "what": "Morning Stems look and image brief, with the proposed social-only use and the studio-generated illustration method, to the florist for approval before any image is generated or the window is dressed.",
+    "job": "20261211-131614-creative-describes-a-sim",
+    "team": "operations",
+    "status": "pending",
+    "askedAt": "2026-12-11T18:17:14.259Z"
+   },
+   "at": "2026-12-11T18:17:14.259Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "summary",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-11T18:17:14.260Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.0010182000000000001,
+   "totalUsd": 0.0081581,
+   "at": "2026-12-11T18:17:21.917Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "summary",
+   "text": "# Morning Stems: spring window look\n\n**The look and a week-by-week checklist are ready, but nothing starts until the florist approves the look.**\n\n## Why\n- The window is one kraft sheet with three paper stems and one line: \"Spring, by the stem.\" The palette is off-white, sage and blush. *(Creative)*\n- The studio generates an original illustration from the brief. It is for social channels only and is not placed in the window. *(Creative)*\n- The checklist begins on the day the florist approves. Window materials are estimated at 72, and the florist pays for them. *(Production)*\n\n## What is ready\n- **Creative:** look and image brief. Draft, not run.\n- **Production:** week-before checklist and budget estimate. Draft, not run.\n\n## What we do not know\n- The budget currency is not yet confirmed.\n- The prices are estimates. The florist confirms them with suppliers.\n- Social post scheduling and captions, opening-day plans and vendor contacts are not covered yet.\n\n## Waiting for you\n1. Approve sending the Morning Stems look and image brief to the florist, including the social-only use and the studio-generated illustration. The checklist holds this as a draft until Viktor signs off.",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-11T18:17:21.918Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 0,
+   "team": "front-desk",
+   "title": "Morning Stems: spring window look",
+   "file": "work/front-desk/2026-12-11-morning-stems-spring-window-look.md",
+   "status": "done",
+   "at": "2026-12-11T18:17:21.919Z"
+  },
+  {
+   "type": "job-finished",
+   "job": "20261211-131614-creative-describes-a-sim",
+   "status": "done",
+   "usd": 0.0081581,
+   "at": "2026-12-11T18:17:21.920Z"
+  }
+ ],
+ "work": [
+  {
+   "file": "work/design/2026-12-11-morning-stems-spring-window-look.md",
+   "team": "design",
+   "title": "Morning Stems: spring window look",
+   "status": "done",
+   "markdown": "---\ntitle: \"Morning Stems: spring window look\"\nteam: design\njob: 20261211-131614-creative-describes-a-sim\ndate: 2026-12-11\nlead: \"Saskia\"\nchecked_by: \"Marguerite\"\nstatus: done\n---\n\n# Morning Stems: spring window look\n\nStart from the pavement. Someone walking past at eight in the morning sees a pale sheet of paper in the glass, three paper stems climbing up it, and a jug of tulips they want to look at twice. That's the whole idea.\n\n## The look\n\n- **Palette:** warm off-white paper, soft sage green, one blush-pink accent. Nothing glossy.\n- **Window:** one sheet of kraft paper stuck to the glass from the inside. No photograph goes in the window.\n- **Stems:** three hand-cut paper stems rise from the bottom edge, each a different height, so the eye travels up the window the way a stem does.\n- **Type:** one line, low on the paper and left-aligned: \"Spring, by the stem.\" Hand-lettered or a plain serif.\n\n## Key image\n\n**Use:** The image appears on the shop's social channels and nowhere else. It also serves as the reference for the paper tulips in the window, so the two look like they belong together. It is not printed or placed in the glass.\n\n**How it is made:** The studio generates an original illustration from the brief below. The florist does not shoot or supply any photograph. Nothing is copied from a real shop, brand or existing floral image.\n\n**Brief:**\n- **Format:** 3:4 portrait.\n- **Subject:** One loose bunch of pale tulips in a single clear jug.\n- **Table:** A plain pale wooden table, surface only, no cloth and no other objects.\n- **Background:** A plain warm off-white wall. No people, no text in the frame.\n- **Light:** Soft morning light from a window on the left, falling across the jug and table. No light source is visible in the frame.\n- **Angle:** Slightly low, camera just below the height of the jug's rim.\n- **Palette:** Muted sage and blush tones, matching the window.\n\n## Next step\n\nThe look and the image brief go to the florist for approval. Nothing is generated and no window is dressed until they say yes. Once approved, the brief above is used as written.\n\n## Needs approval\n\n- [send] Morning Stems look and image brief, including the proposed use (social channels only) and the studio-generated illustration method, to the florist for approval before any image is generated or the window is dressed.\n"
+  },
+  {
+   "file": "work/operations/2026-12-11-morning-stems-week-before-checklist.md",
+   "team": "operations",
+   "title": "Morning Stems: Week-Before Checklist",
+   "status": "done",
+   "markdown": "---\ntitle: \"Morning Stems: Week-Before Checklist\"\nteam: operations\njob: 20261211-131614-creative-describes-a-sim\ndate: 2026-12-11\nlead: \"Viktor\"\nchecked_by: \"Aiko\"\nstatus: done\n---\n\n# Morning Stems: Week-Before Checklist\n\nDay 1 is the day the florist approves the look. Nothing below Day 1 starts until that approval is in. Nothing reaches the shop's customers until the florist has approved it.\n\n## Before Day 1\n\n- [ ] Send the Morning Stems look and image brief to the florist for approval. Held as draft until Viktor signs off. Owner: Production.\n\n## Schedule\n\n| Day | Item | Owner |\n|---|---|---|\n| 1 | Florist approval in. | Florist |\n| 2 | Generate the illustration from the brief. Check it copies no real shop, brand or floral image. Social channels only. | Creative |\n| 3 | Florist reviews and approves the illustration. | Florist |\n| 4 | Order tulips, jug and kraft paper. Cut three paper stems at different heights. | Florist |\n| 5 | Cut sage and blush accents. Hand-letter \"Spring, by the stem.\" | Creative |\n| 6 | Clean the inside of the glass. Dry-fit the paper in the window. | Florist |\n| 7 | Fix the kraft sheet inside the glass. Place stems and tulips. | Florist |\n\n## Budget (estimates, currency to be confirmed)\n\n| Item | Estimate |\n|---|---|\n| Kraft paper, card and adhesive | 25 |\n| Tulips and jug | 40 |\n| Contingency (about 10%) | 7 |\n| **Total** | **72** |\n\nThese are estimates. The florist confirms prices with suppliers and pays for the window materials. Production does not commit any spend.\n\n## Notes\n\n- The illustration is for social channels only. It is not printed, and it is not placed in the window.\n- No photograph is supplied or shot by the florist.\n- Not covered here: social post scheduling and captions, opening-day plans, and vendor contact details. These need their own pieces once the florist has approved the look.\n\n## Needs approval\n\n- [send] Morning Stems look and image brief, with the proposed social-only use and the studio-generated illustration method, to the florist for approval before any image is generated or the window is dressed.\n"
+  },
+  {
+   "file": "work/front-desk/2026-12-11-morning-stems-spring-window-look.md",
+   "team": "front-desk",
+   "title": "Morning Stems: spring window look",
+   "status": "done",
+   "markdown": "---\ntitle: \"Morning Stems: spring window look\"\nteam: front-desk\njob: 20261211-131614-creative-describes-a-sim\ndate: 2026-12-11\nlead: \"Greta\"\nchecked_by: \"Greta\"\nstatus: done\n---\n\n# Morning Stems: spring window look\n\n**The look and a week-by-week checklist are ready, but nothing starts until the florist approves the look.**\n\n## Why\n- The window is one kraft sheet with three paper stems and one line: \"Spring, by the stem.\" The palette is off-white, sage and blush. *(Creative)*\n- The studio generates an original illustration from the brief. It is for social channels only and is not placed in the window. *(Creative)*\n- The checklist begins on the day the florist approves. Window materials are estimated at 72, and the florist pays for them. *(Production)*\n\n## What is ready\n- **Creative:** look and image brief. Draft, not run.\n- **Production:** week-before checklist and budget estimate. Draft, not run.\n\n## What we do not know\n- The budget currency is not yet confirmed.\n- The prices are estimates. The florist confirms them with suppliers.\n- Social post scheduling and captions, opening-day plans and vendor contacts are not covered yet.\n\n## Waiting for you\n1. Approve sending the Morning Stems look and image brief to the florist, including the social-only use and the studio-generated illustration. The checklist holds this as a draft until Viktor signs off.\n"
+  }
+ ],
+ "assets": [],
+ "costs": [
+  {
+   "at": "2026-12-11T18:16:15.474Z",
+   "job": "20261211-131614-creative-describes-a-sim",
+   "team": "design",
+   "member": "Saskia",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 591,
+   "outputTokens": 40,
+   "usd": 0.0000791,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:16:18.282Z",
+   "job": "20261211-131614-creative-describes-a-sim",
+   "team": "design",
+   "member": "Deniz",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 618,
+   "outputTokens": 357,
+   "usd": 0.0002403,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:16:24.860Z",
+   "job": "20261211-131614-creative-describes-a-sim",
+   "team": "design",
+   "member": "Saskia",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1121,
+   "outputTokens": 1501,
+   "usd": 0.0008626,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:16:31.796Z",
+   "job": "20261211-131614-creative-describes-a-sim",
+   "team": "design",
+   "member": "Marguerite",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1110,
+   "outputTokens": 1264,
+   "usd": 0.000743,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:16:38.639Z",
+   "job": "20261211-131614-creative-describes-a-sim",
+   "team": "design",
+   "member": "Saskia",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1366,
+   "outputTokens": 1360,
+   "usd": 0.0008166,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:16:43.269Z",
+   "job": "20261211-131614-creative-describes-a-sim",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "grade",
+   "about": "design",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1397,
+   "outputTokens": 754,
+   "usd": 0.0005167,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:16:45.947Z",
+   "job": "20261211-131614-creative-describes-a-sim",
+   "team": "operations",
+   "member": "Viktor",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1314,
+   "outputTokens": 401,
+   "usd": 0.0003319,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:16:53.034Z",
+   "job": "20261211-131614-creative-describes-a-sim",
+   "team": "operations",
+   "member": "Nell",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1392,
+   "outputTokens": 1380,
+   "usd": 0.0008292000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:17:00.454Z",
+   "job": "20261211-131614-creative-describes-a-sim",
+   "team": "operations",
+   "member": "Viktor",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1909,
+   "outputTokens": 1487,
+   "usd": 0.0009343999999999999,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:17:09.104Z",
+   "job": "20261211-131614-creative-describes-a-sim",
+   "team": "operations",
+   "member": "Aiko",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2042,
+   "outputTokens": 1745,
+   "usd": 0.0010767,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:17:14.254Z",
+   "job": "20261211-131614-creative-describes-a-sim",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "grade",
+   "about": "operations",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2124,
+   "outputTokens": 994,
+   "usd": 0.0007094,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:17:21.916Z",
+   "job": "20261211-131614-creative-describes-a-sim",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "summary",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2337,
+   "outputTokens": 1569,
+   "usd": 0.0010182000000000001,
+   "billing": "real"
+  }
+ ],
+ "approvals": [
+  {
+   "id": "A17",
+   "kind": "run",
+   "job": "20261211-131614-creative-describes-a-sim",
+   "what": "Creative describes a simple, original look for a florist's spring window, with one key image, then production turns it into a checklist for the week before.",
+   "usd": 0.25,
+   "status": "approved",
+   "askedAt": "2026-12-11T18:16:14.811Z",
+   "decidedAt": "2026-12-11T18:16:14.813Z",
+   "decidedBy": "command line (record --real --yes)"
+  },
+  {
+   "id": "A18",
+   "kind": "send",
+   "what": "Morning Stems look and image brief, including the proposed use (social channels only) and the studio-generated illustration method, to the florist for approval before any image is generated or the window is dressed.",
+   "job": "20261211-131614-creative-describes-a-sim",
+   "team": "design",
+   "status": "pending",
+   "askedAt": "2026-12-11T18:16:43.275Z"
+  },
+  {
+   "id": "A19",
+   "kind": "send",
+   "what": "Morning Stems look and image brief, with the proposed social-only use and the studio-generated illustration method, to the florist for approval before any image is generated or the window is dressed.",
+   "job": "20261211-131614-creative-describes-a-sim",
+   "team": "operations",
+   "status": "pending",
+   "askedAt": "2026-12-11T18:17:14.259Z"
+  }
+ ]
+}

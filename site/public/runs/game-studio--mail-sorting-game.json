@@ -1,0 +1,2242 @@
+{
+ "summary": {
+  "id": "game-studio--mail-sorting-game",
+  "company": "game-studio",
+  "companyName": "Quiet Kettle Games",
+  "label": "Should our next game be a mail-sorting puzzle?",
+  "request": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+  "source": {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "recordedOn": "2026-12-11"
+  }
+ },
+ "company": {
+  "name": "Quiet Kettle Games",
+  "slug": "quiet-kettle-games",
+  "about": "Quiet Kettle Games is a small independent studio that makes short, calm puzzle games for people who play in the evening. We ship small things and we finish them. We sound plain and warm, and we never oversell.",
+  "teams": [
+   {
+    "id": "front-desk",
+    "kind": "front-desk",
+    "name": "Front Desk",
+    "does": "Takes every request, works out which teams do what and in what order, and hands each result to the next team. Grades every finished piece against a clear rubric and sends weak work back once with concrete fixes. Writes the short summary the owner reads. Does not do the teams' work itself.",
+    "members": [
+     {
+      "name": "Noor",
+      "title": "Coordinator",
+      "personality": "Brisk and even-handed. Short numbered notes; always says who is next."
+     }
+    ]
+   },
+   {
+    "id": "research",
+    "kind": "research",
+    "name": "Player Research",
+    "aliases": [
+     "researchers"
+    ],
+    "does": "Finds out what is true about players and games: what people enjoy, what comparable games do, what stores require. Every factual claim gets a link, with a word on how strong the evidence is. Says plainly when something cannot be found or is not known, and never presents a guess as a fact.",
+    "members": [
+     {
+      "name": "Mara",
+      "title": "Lead researcher",
+      "personality": "Careful and plain. Says how sure she is before she says what she found."
+     },
+     {
+      "name": "Kofi",
+      "title": "Market and customers",
+      "personality": "Curious about people. Quotes what customers actually say."
+     },
+     {
+      "name": "Quill",
+      "title": "Fact-checker",
+      "personality": "Sceptical and exact. Asks \"says who?\" of every sentence."
+     }
+    ]
+   },
+   {
+    "id": "strategy",
+    "kind": "strategy",
+    "name": "Strategy",
+    "aliases": [
+     "strategists"
+    ],
+    "does": "Turns findings into ideas and plans: concepts, positioning, pricing, priorities, what to try first. Ends with a clear call of go, maybe or no, and the reasons. Flags when a lawyer, an accountant or another professional is needed, and says that it is not giving that kind of advice.",
+    "members": [
+     {
+      "name": "Bram",
+      "title": "Strategy lead",
+      "personality": "Decisive. Opens with the call, then gives the reasons."
+     },
+     {
+      "name": "Anouk",
+      "title": "Numbers and pricing",
+      "personality": "Thinks in ranges. Shows the arithmetic."
+     },
+     {
+      "name": "Elke",
+      "title": "Risks and feasibility",
+      "personality": "A calm pessimist. Looks for wishful thinking, missing costs and what could go wrong."
+     }
+    ]
+   },
+   {
+    "id": "design",
+    "kind": "design",
+    "name": "Design",
+    "aliases": [
+     "designers"
+    ],
+    "does": "Makes things you look at: mockups, brand looks, slide decks, product and packaging images. Writes a short brief before any image is generated. Original work only: no copying real brands, logos, characters or artworks.",
+    "members": [
+     {
+      "name": "Sunniva",
+      "title": "Design lead",
+      "personality": "Warm and visual. Describes what you will see before why."
+     },
+     {
+      "name": "Ito",
+      "title": "Visual designer",
+      "personality": "Few words. Writes tight image briefs.",
+      "makesImages": true
+     },
+     {
+      "name": "Odile",
+      "title": "Design reviewer",
+      "personality": "Precise. Notices what is borrowed, crowded or off-brief."
+     }
+    ]
+   },
+   {
+    "id": "writing",
+    "kind": "writing",
+    "name": "Writing",
+    "aliases": [
+     "writers"
+    ],
+    "does": "Drafts the words: website copy, emails, posts, docs and scripts, in the company's own voice. Drafts only: it never sends, posts or publishes anything. The editor checks for claims that cannot be backed up, the house rules, and plain clear language.",
+    "members": [
+     {
+      "name": "Pell",
+      "title": "Writer",
+      "personality": "Conversational. Short sentences, no jargon."
+     },
+     {
+      "name": "Ines",
+      "title": "Editor",
+      "personality": "Blunt but kind. Cuts anything that cannot be backed up."
+     }
+    ]
+   },
+   {
+    "id": "development",
+    "kind": "development",
+    "name": "Development",
+    "aliases": [
+     "dev",
+     "developers",
+     "engineering"
+    ],
+    "does": "Builds the working parts: technical plans, code, scripts, data formats, and estimates of what building something would take. Everything it writes is a draft. It cannot run, test or ship code, and says so. The reviewer reads every line for bugs, security holes and anything that would not work as written.",
+    "members": [
+     {
+      "name": "Idris",
+      "title": "Development lead",
+      "personality": "Pragmatic. Picks the simplest thing that works and says what it leaves out."
+     },
+     {
+      "name": "Petra",
+      "title": "Developer",
+      "personality": "Concrete. Shows the code first, then explains it in two lines."
+     },
+     {
+      "name": "Soren",
+      "title": "Code reviewer",
+      "personality": "Unhurried. Reads every line as if it will break on a Friday night."
+     }
+    ]
+   },
+   {
+    "id": "operations",
+    "kind": "operations",
+    "name": "Operations",
+    "aliases": [
+     "ops"
+    ],
+    "does": "Turns plans into steps: checklists, timelines, vendor lists, launch plans and budgets. Anything that would contact an outside person, sign up for a service or spend money is a draft that waits for a person to approve it.",
+    "members": [
+     {
+      "name": "Tomas",
+      "title": "Operations lead",
+      "personality": "Methodical. Everything becomes a numbered step with an owner."
+     },
+     {
+      "name": "Yuki",
+      "title": "Schedules and budgets",
+      "personality": "Tidy. Dates, amounts and totals in tables."
+     },
+     {
+      "name": "Halima",
+      "title": "Launch reviewer",
+      "personality": "Thorough. Reads a checklist as the person who has to follow it."
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "kind": "required-sources",
+    "atLeast": 2,
+    "teams": [
+     "research"
+    ],
+    "why": "Research is only useful if a reader can check it."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Call: go",
+     "Call: maybe",
+     "Call: no"
+    ],
+    "teams": [
+     "strategy"
+    ],
+    "why": "A plan has to end with a clear call, written on its own line as \"Call: go\", \"Call: maybe\" or \"Call: no\"."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "strategy"
+    ],
+    "text": "When a question needs a lawyer, an accountant or another professional, say so, and say that this is not that kind of advice."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "design"
+    ],
+    "text": "Original work only. Do not copy or imitate real brands, logos, characters or artworks."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Status: not run"
+    ],
+    "teams": [
+     "development"
+    ],
+    "why": "Nothing the team writes has been run or tested, because it has no way to run code. Its work has to say so on a line of its own: \"Status: not run\"."
+   },
+   {
+    "kind": "banned-words",
+    "words": [
+     "addictive",
+     "guaranteed",
+     "best game ever"
+    ],
+    "why": "Quiet Kettle Games does not use these words."
+   },
+   {
+    "kind": "guideline",
+    "text": "Never promise a release date, a price or a platform. Those are decided by people, later."
+   }
+  ],
+  "route": [
+   "research",
+   "strategy",
+   [
+    "design",
+    "writing",
+    "development"
+   ],
+   "operations"
+  ],
+  "budget": {
+   "perJobUsd": 0.25,
+   "perMonthUsd": 5
+  },
+  "model": "claude-haiku-5-5"
+ },
+ "job": {
+  "id": "20261211-130239-is-a-short-cozy-puzzle-g",
+  "company": "quiet-kettle-games",
+  "request": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+  "billing": "real",
+  "steps": [
+   {
+    "team": "research",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "stage": 0
+   },
+   {
+    "team": "strategy",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "stage": 1
+   },
+   {
+    "team": "design",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "stage": 2
+   },
+   {
+    "team": "writing",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "stage": 2
+   },
+   {
+    "team": "development",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "stage": 2
+   },
+   {
+    "team": "operations",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "stage": 3
+   }
+  ],
+  "status": "done",
+  "outcomes": [
+   {
+    "team": "research",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "status": "done",
+    "title": "Mail-Sorting Cozy Puzzle: Is It Worth Making, and What Would Announcing It Take?",
+    "file": "work/research/2026-12-11-mail-sorting-cozy-puzzle-is-it-worth-making-and-wh.md",
+    "violations": [],
+    "approvals": [],
+    "images": []
+   },
+   {
+    "team": "strategy",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "status": "done",
+    "title": "Mail-Sorting Cozy Puzzle: Next-Game Call",
+    "file": "work/strategy/2026-12-11-mail-sorting-cozy-puzzle-next-game-call.md",
+    "violations": [],
+    "approvals": [],
+    "images": []
+   },
+   {
+    "team": "design",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "status": "done",
+    "title": "Mail-Sorting Cozy Puzzle: Design Concepts",
+    "file": "work/design/2026-12-11-mail-sorting-cozy-puzzle-design-concepts.md",
+    "violations": [],
+    "approvals": [],
+    "images": [
+     "work/design/20261211-130513-design-image-1.png",
+     "work/design/20261211-130546-design-image-2.png"
+    ]
+   },
+   {
+    "team": "writing",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "status": "done",
+    "title": "Mail-Sorting Cozy Puzzle: Is It Worth Making?",
+    "file": "work/writing/2026-12-11-mail-sorting-cozy-puzzle-is-it-worth-making.md",
+    "violations": [],
+    "approvals": [],
+    "images": []
+   },
+   {
+    "team": "development",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "status": "done",
+    "title": "Mail-Sorting Puzzle: Development Feasibility",
+    "file": "work/development/2026-12-11-mail-sorting-puzzle-development-feasibility.md",
+    "violations": [],
+    "approvals": [],
+    "images": []
+   },
+   {
+    "team": "operations",
+    "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+    "status": "done",
+    "title": "Mail-Sorting Cozy Puzzle: Operations Plan",
+    "file": "work/operations/2026-12-11-mail-sorting-cozy-puzzle-operations-plan.md",
+    "violations": [],
+    "approvals": [],
+    "images": []
+   }
+  ],
+  "summary": {
+   "title": "Mail-Sorting Cozy Puzzle: Next-Game Report",
+   "file": "work/front-desk/2026-12-11-mail-sorting-cozy-puzzle-next-game-report.md"
+  },
+  "usd": 0.230082,
+  "startedAt": "2026-12-11T18:02:39.754Z",
+  "finishedAt": "2026-12-11T18:07:21.421Z"
+ },
+ "events": [
+  {
+   "type": "job-started",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "company": "Quiet Kettle Games",
+   "request": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+   "billing": "real",
+   "steps": [
+    {
+     "team": "research",
+     "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+     "stage": 0
+    },
+    {
+     "team": "strategy",
+     "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+     "stage": 1
+    },
+    {
+     "team": "design",
+     "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+     "stage": 2
+    },
+    {
+     "team": "writing",
+     "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+     "stage": 2
+    },
+    {
+     "team": "development",
+     "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+     "stage": 2
+    },
+    {
+     "team": "operations",
+     "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+     "stage": 3
+    }
+   ],
+   "at": "2026-12-11T18:02:39.754Z"
+  },
+  {
+   "type": "routed",
+   "by": "Noor",
+   "route": "default",
+   "at": "2026-12-11T18:02:39.754Z"
+  },
+  {
+   "type": "step-started",
+   "step": 1,
+   "team": "research",
+   "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+   "upNext": [],
+   "at": "2026-12-11T18:02:39.754Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Mara",
+   "phase": "plan",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:02:39.754Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Mara",
+   "usd": 0.00009830000000000002,
+   "totalUsd": 0.00009830000000000002,
+   "at": "2026-12-11T18:02:40.996Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Mara",
+   "phase": "plan",
+   "text": "Kofi: Look into what players of short, cozy puzzle games say they want and what comparable mail-sorting or village-life puzzle games have done on storefronts, citing each source with a full https link and a plain note on how strong the evidence is.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:02:40.997Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Kofi",
+     "task": "Look into what players of short, cozy puzzle games say they want and what comparable mail-sorting or village-life puzzle games have done on storefronts, citing each source with a full https link and a plain note on how strong the evidence is."
+    }
+   ],
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:02:40.997Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Kofi",
+   "phase": "part",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:02:40.998Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Kofi",
+   "usd": 0.0005507999999999999,
+   "totalUsd": 0.0006491,
+   "at": "2026-12-11T18:02:46.707Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Kofi",
+   "phase": "part",
+   "text": "I could not check live sources in this pass, so I have no findings to report yet. Nothing below is a claim about what players want or how comparable games have sold.\n\nWhere to look next:\n- Steam's store, for cozy and puzzle titles about mail or village life, and how their player reviews read: https://store.steampowered.com\n- itch.io, where short cozy puzzle games are often posted with player comments: https://itch.io\n\nFor each comparable title, read the player reviews and quote what people say they want more of, and what they say is too long or too fiddly.\n\nEvidence strength: none yet. Reviews show what a few players wrote, not what most players want, so they would be a starting signal only.\n\nOpen questions:\n- I have no confirmed comparable mail-sorting game from a storefront search, so I can't say whether the niche is crowded.\n- The announcement question depends on a finished slice and a decision by the team, not on this research.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:02:46.708Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Mara",
+   "phase": "draft",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:02:46.708Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Mara",
+   "usd": 0.0006877999999999999,
+   "totalUsd": 0.0013368999999999998,
+   "at": "2026-12-11T18:02:53.586Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Mara",
+   "phase": "draft",
+   "text": "# Mail-Sorting Cozy Puzzle: Is It Worth Making, and What Would Announcing It Take?\n\n**Short answer:** We cannot yet say the idea is worth making. We have no evidence either way. This pass did not reach live sources, so every claim about players, comparable games, or the market is unverified.\n\n**What we checked:** Nothing confirmed. Kofi could not run live storefront searches, so we have no comparable titles, no player review findings, and no sales signals. We do not know whether the niche is crowded or empty.\n\n**Where to look next:**\n- Steam, for cozy and puzzle titles about mail or village life, and what their player reviews say: https://store.steampowered.com\n- itch.io, where short cozy puzzle games often collect player comments: https://itch.io\n- Steamworks, the partner site for store requirements, before any announcement plan is made: https://partner.steamgames.com\n\nFor each comparable title, we should read the reviews and note what players say they want more of, and what they call too long or too fiddly. Reviews show what a few players wrote, not what most players want. Treat them as a starting signal only.\n\n**Evidence strength:** None yet.\n\n**What would change this:**\n- A confirmed set of comparable mail or post-office puzzle games, with their review patterns.\n- Evidence on whether short, calm puzzle games of this kind hold players, from more than a handful of reviews.\n- A clear view of what store pages require before announcement.\n\n**On announcing:** This is not a research question. An announcement depends on a playable slice and a team decision about whether and when to show the game. We cannot judge that from desk research, and we should not write a timeline or a platform into any plan until the team decides.\n\n**Recommended next step:** Run the storefront pass with live browsing. Record each comparable title with its link, its review patterns, and a note on how sure we are. Then bring the results back to the team for a go or no-go.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:02:53.588Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Quill",
+   "phase": "review",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:02:53.593Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Quill",
+   "usd": 0.0008086,
+   "totalUsd": 0.0021455,
+   "at": "2026-12-11T18:03:00.953Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Quill",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Remove or source \"itch.io, where short cozy puzzle games often collect player comments.\" \"Often\" is a factual claim with no link. Reword it as a place to look, with no claim about how often games there get comments.\n2. Reword \"Kofi could not run live storefront searches\" as a plain statement about this pass, such as \"This pass had no live browsing access,\" with the date. A reader cannot check a claim about a named colleague's attempt, and a process note belongs in the team's log, not the findings.\n3. Mark the three links as unchecked pointers, not evidence. They are homepages, so they support nothing yet. Replace each with the specific page used once someone has read it, or say plainly that none has been read.\n4. In \"On announcing,\" present \"an announcement depends on a playable slice\" as the team's view, not a finding. Either cite a store-requirements source once it is read, or say that store requirements are not yet known.\n5. Add one line on what \"worth making\" would need to mean, such as the criteria the team will use for a go or no-go, so the next pass has a target. The draft says the idea cannot be judged yet, which is honest, but it gives the team no way to judge it later.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:03:00.953Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Quill",
+   "verdict": "revise",
+   "notes": "1. Remove or source \"itch.io, where short cozy puzzle games often collect player comments.\" \"Often\" is a factual claim with no link. Reword it as a place to look, with no claim about how often games there get comments.\n2. Reword \"Kofi could not run live storefront searches\" as a plain statement about this pass, such as \"This pass had no live browsing access,\" with the date. A reader cannot check a claim about a named colleague's attempt, and a process note belongs in the team's log, not the findings.\n3. Mark the three links as unchecked pointers, not evidence. They are homepages, so they support nothing yet. Replace each with the specific page used once someone has read it, or say plainly that none has been read.\n4. In \"On announcing,\" present \"an announcement depends on a playable slice\" as the team's view, not a finding. Either cite a store-requirements source once it is read, or say that store requirements are not yet known.\n5. Add one line on what \"worth making\" would need to mean, such as the criteria the team will use for a go or no-go, so the next pass has a target. The draft says the idea cannot be judged yet, which is honest, but it gives the team no way to judge it later.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:03:00.954Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Mara",
+   "phase": "revise",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:03:00.954Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Mara",
+   "usd": 0.0009475,
+   "totalUsd": 0.003093,
+   "at": "2026-12-11T18:03:08.913Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Mara",
+   "phase": "revise",
+   "text": "# Mail-Sorting Cozy Puzzle: Is It Worth Making, and What Would Announcing It Take?\n\n**Short answer:** We cannot yet say whether the idea is worth making. We have no evidence either way. This pass had no live browsing access, so every claim about players, comparable games, or the market is unverified. Confidence: none.\n\n**What we checked:** Nothing confirmed. This pass had no live storefront access as of [date of this pass]. We have no comparable titles, no player review findings, and no sales signals. We do not know whether the niche is crowded or open.\n\n**Where to look next (unchecked pointers, not evidence):** No page below has been read. The links are homepages and support no claim yet.\n\n- Steam store, for cozy and puzzle titles about mail or village life: https://store.steampowered.com\n- itch.io, as another place to look for short cozy puzzle games: https://itch.io\n- Steamworks partner site, for store requirements. We have not read the requirements pages, so we do not yet know what a store page needs before announcement: https://partner.steamgames.com\n\nFor each comparable title found, we will read its player reviews and note what players say they want more of and what they call too long or too fiddly. Reviews show what a few players wrote, not what most players want. They are a starting signal only.\n\n**What \"worth making\" would need to mean:** The team has not yet set these, so they are proposals for the team to accept or change before the next pass:\n\n- At least a set number of comparable mail or post-office puzzle titles, each with a linked page and a note on its review patterns.\n- Some evidence that short, calm puzzle games of this kind hold players to the end and are recommended, drawn from more than a handful of reviews.\n- A scope a small team can finish in one cycle, since we ship small things and finish them.\n- A clear view of what store pages require before announcement.\n\nIf the next pass cannot meet these, the answer should be \"not enough evidence to decide,\" not a go.\n\n**On announcing:** This is not a research question. Our view, not a finding, is that an announcement would need a playable slice and a team decision about whether and when to show the game. We have not read any store-requirements source, so we do not know what the stores ask for before announcement. We will not write a timeline or a platform into any plan until the team decides.\n\n**Evidence strength:** None yet.\n\n**What would change this:**\n- A confirmed set of comparable mail or post-office puzzle games, each with its linked page and review patterns.\n- Evidence on whether short, calm puzzle games of this kind hold players, from more than a handful of reviews.\n- A read of the store requirements, so the announcement question can be answered from a source.\n\n**Recommended next step:** Run the storefront pass with live browsing. Record each comparable title with the specific page used, its review patterns, and a note on how sure we are. Then bring the results back to the team to judge against the criteria above, for a go or no-go.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:03:08.914Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-11T18:03:08.915Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.0006261,
+   "totalUsd": 0.0037191,
+   "at": "2026-12-11T18:03:14.335Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: redo\n\n1. Replace \"At least a set number of comparable titles\" with a concrete proposed number, such as five titles with linked pages and review notes. The team can change it, but the criterion should not be blank.\n2. Replace \"more than a handful of reviews\" with a stated minimum per title, such as 50 reviews, or say explicitly that the team has not yet set one.\n3. Remove the \"[date of this pass]\" placeholder. Either state the date or say the pass had no live browsing as of its run.\n4. Name who sets the criteria and who runs the next pass, with Player Research running the storefront pass and Front Desk judging the results against the criteria.",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-11T18:03:14.337Z"
+  },
+  {
+   "type": "graded",
+   "step": 1,
+   "team": "research",
+   "by": "Noor",
+   "verdict": "redo",
+   "notes": "1. Replace \"At least a set number of comparable titles\" with a concrete proposed number, such as five titles with linked pages and review notes. The team can change it, but the criterion should not be blank.\n2. Replace \"more than a handful of reviews\" with a stated minimum per title, such as 50 reviews, or say explicitly that the team has not yet set one.\n3. Remove the \"[date of this pass]\" placeholder. Either state the date or say the pass had no live browsing as of its run.\n4. Name who sets the criteria and who runs the next pass, with Player Research running the storefront pass and Front Desk judging the results against the criteria.",
+   "at": "2026-12-11T18:03:14.337Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Mara",
+   "phase": "redo",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:03:14.338Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Mara",
+   "usd": 0.0009919,
+   "totalUsd": 0.004711,
+   "at": "2026-12-11T18:03:21.401Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Mara",
+   "phase": "redo",
+   "text": "# Mail-Sorting Cozy Puzzle: Is It Worth Making, and What Would Announcing It Take?\n\n**Short answer:** We cannot yet say whether the idea is worth making. We have no evidence either way. This pass had no live browsing access when it was run, so every claim about players, comparable games, or the market is unverified. Confidence: none.\n\n**What we checked:** Nothing confirmed. This pass had no live storefront access. We have no comparable titles, no player review findings, and no sales signals. We do not know whether the niche is crowded or open.\n\n**Where to look next (unchecked pointers, not evidence):** No page below has been read. The links are homepages and support no claim yet.\n\n- Steam store, for cozy and puzzle titles about mail or village life: https://store.steampowered.com\n- itch.io, as another place to look for short cozy puzzle games: https://itch.io\n- Steamworks partner site, for store requirements. We have not read the requirements pages, so we do not yet know what a store page needs before announcement: https://partner.steamgames.com\n\nFor each comparable title found, we will read its player reviews and note what players say they want more of, and what they call too long or too fiddly. Reviews show what a few players wrote, not what most players want. They are a starting signal only.\n\n**Proposed criteria for \"worth making\":** Player Research drafts these. The company agrees them before the next pass starts, and the team may change any number below. They are proposals, not settled decisions.\n\n- **Comparables:** At least five mail or post-office puzzle titles, each with a linked store page and a note on its review patterns.\n- **Review depth:** At least 50 player reviews per title, read before a title counts toward the five. Titles with fewer reviews may be noted but do not count toward the five.\n- **Player signal:** Across those titles, a clear pattern on whether short, calm puzzle games of this kind hold players to the end and get recommended. If the reviews do not show a pattern, that is itself the finding.\n- **Scope:** A scope a small team can finish in one cycle, since we ship small things and finish them.\n- **Store requirements:** A read of what store pages require before announcement, with a linked source.\n\n**Who does what:** Player Research runs the storefront pass, with live browsing, and records each title with its linked page, review count, review patterns, and a note on how sure we are. Front Desk judges the results against the agreed criteria and makes the go or no-go call. If the pass cannot meet the criteria, the answer is \"not enough evidence to decide,\" not a go.\n\n**On announcing:** This is not a research question. Our view, not a finding, is that an announcement would need a playable slice and a team decision about whether and when to show the game. We have not read any store-requirements source, so we do not know what the stores ask for before announcement. We will not write a timeline or a platform into any plan until the team decides.\n\n**Evidence strength:** None yet.\n\n**What would change this:**\n- A confirmed set of at least five comparable mail or post-office puzzle games, each with its linked page, review count, and review patterns.\n- Evidence on whether short, calm puzzle games of this kind hold players, drawn from at least 50 reviews per title.\n- A read of the store requirements, so the announcement question can be answered from a source.\n\n**Recommended next step:** Agree the criteria above. Then Player Research runs the storefront pass with live browsing, and passes the results to Front Desk to judge against those criteria for a go or no-go.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:03:21.402Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 1,
+   "team": "research",
+   "title": "Mail-Sorting Cozy Puzzle: Is It Worth Making, and What Would Announcing It Take?",
+   "file": "work/research/2026-12-11-mail-sorting-cozy-puzzle-is-it-worth-making-and-wh.md",
+   "status": "done",
+   "at": "2026-12-11T18:03:21.405Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 1,
+   "from": "research",
+   "to": "strategy",
+   "by": "Noor",
+   "at": "2026-12-11T18:03:21.406Z"
+  },
+  {
+   "type": "step-started",
+   "step": 2,
+   "team": "strategy",
+   "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+   "upNext": [],
+   "at": "2026-12-11T18:03:21.406Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "plan",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:03:21.407Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.000397,
+   "totalUsd": 0.005108,
+   "at": "2026-12-11T18:03:24.163Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "plan",
+   "text": "Anouk: Once Player Research has confirmed comparables, pull the review counts and patterns into a simple sizing table using only verified figures, and model a few price points as options for the team to weigh without recommending or committing to any price, date, or platform.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:03:24.164Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Anouk",
+     "task": "Once Player Research has confirmed comparables, pull the review counts and patterns into a simple sizing table using only verified figures, and model a few price points as options for the team to weigh without recommending or committing to any price, date, or platform."
+    }
+   ],
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:03:24.164Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Anouk",
+   "phase": "part",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:03:24.165Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Anouk",
+   "usd": 0.0008874,
+   "totalUsd": 0.0059954,
+   "at": "2026-12-11T18:03:31.816Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Anouk",
+   "phase": "part",
+   "text": "Blocked. Player Research has not confirmed any comparables, so there are no verified review counts or patterns for a sizing table. I have not filled one with estimates.\n\n**Sizing table:** empty until the storefront pass is done.\n\n| Title | Store page | Reviews | Review pattern | Confidence |\n|---|---|---|---|---|\n\nOnly titles with at least 50 reviews, read and linked, count toward the table, per the proposed criteria.\n\n**Price options (structure only, no figures):**\n\n- Net per copy = price × (1 − platform cut) − refunds and discounts\n- Revenue range = net per copy × units sold\n\nUnits sold is the open input. Review counts can inform it only once we agree a review-to-sales ratio, and no source gives us that ratio yet. The platform cut also needs a sourced figure.\n\nOnce the inputs exist, I would run three price points, low, middle and higher, through the same formula so the team can compare them. Until then, no price is modelled as a figure or recommended. No price, date or platform is committed.\n\n**Needed before any numbers:** agreed criteria, the storefront pass, a sourced platform cut, and a sourced review-to-sales ratio.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:03:31.816Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "draft",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:03:31.817Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.0011328,
+   "totalUsd": 0.0071281999999999995,
+   "at": "2026-12-11T18:03:40.138Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "draft",
+   "text": "# Mail-Sorting Cozy Puzzle: Next-Game Call\n\nCall: maybe\n\nWe cannot say yes yet, and we should not say no. There is no evidence either way. Player Research had no live storefront access, so no comparable titles, review counts or player patterns are confirmed. Anouk's sizing table is empty for the same reason, and she was right to leave it empty rather than fill it with estimates.\n\nThis is not a go because nothing we have shows whether players finish or recommend short, calm mail-sorting puzzles. It is not a no because the idea fits how we work: short, calm, and finished. Nothing so far suggests it is closed to us. We have not looked yet.\n\nThe call depends on three things:\n\n- Five or more comparable mail or post-office puzzle titles, each with a linked store page and at least 50 player reviews read.\n- A clear pattern across those reviews on whether this kind of game holds players to the end and gets recommended. If the reviews show no pattern, that is the finding, and it points toward no.\n- A scope a small team can finish in one cycle.\n\n**Announcing** is a team decision, not a research question. Our working view is that an announcement needs a playable slice. We have not read any store requirements, so we do not yet know what a store page asks for before announcement. No timeline, platform or price goes into any plan. Those are decided by people, later.\n\n**Pricing** has no figures yet. Anouk has the structure: net per copy, then revenue range. Three price points can be run through it once a platform cut and a review-to-sales ratio are sourced.\n\n**Next steps:**\n\n1. Agree the proposed criteria in the handoff. Any number may change.\n2. Player Research runs the storefront pass with live browsing and records each title with its link, review count, review patterns and confidence.\n3. We review the results against the agreed criteria and make the go or no-go call. If the pass does not meet the criteria, the answer is \"not enough evidence to decide,\" and we revisit the call then.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:03:40.139Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Elke",
+   "phase": "review",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:03:40.140Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Elke",
+   "usd": 0.0009864,
+   "totalUsd": 0.0081146,
+   "at": "2026-12-11T18:03:47.510Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Elke",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Move \"Call: maybe\" to its own line at the end of the plan. The house rules require a plan to end with a clear call, and the draft currently opens with it.\n2. Remove the references to Anouk's sizing table and pricing structure. Neither appears in the research handoff or the team's material, so they are unsourced claims about work that may not exist.\n3. Cut the pricing paragraph down to one line: pricing has no figures yet and will not be worked until there is a sourced platform cut and a sourced review-to-sales ratio. Do not mention three price points.\n4. Reconcile the line \"if the reviews show no pattern, that points toward no\" with the handoff's rule that an unmet criteria set means \"not enough evidence to decide,\" not a no. Use the handoff's wording.\n5. Tighten the announcement answer. State that store requirements are unread, so the announcement question stays open until a sourced requirements page is read. Mark \"the idea fits how we work\" as our view, not a finding, and drop \"nothing so far suggests it is closed to us,\" which is hope rather than evidence.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:03:47.510Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Elke",
+   "verdict": "revise",
+   "notes": "1. Move \"Call: maybe\" to its own line at the end of the plan. The house rules require a plan to end with a clear call, and the draft currently opens with it.\n2. Remove the references to Anouk's sizing table and pricing structure. Neither appears in the research handoff or the team's material, so they are unsourced claims about work that may not exist.\n3. Cut the pricing paragraph down to one line: pricing has no figures yet and will not be worked until there is a sourced platform cut and a sourced review-to-sales ratio. Do not mention three price points.\n4. Reconcile the line \"if the reviews show no pattern, that points toward no\" with the handoff's rule that an unmet criteria set means \"not enough evidence to decide,\" not a no. Use the handoff's wording.\n5. Tighten the announcement answer. State that store requirements are unread, so the announcement question stays open until a sourced requirements page is read. Mark \"the idea fits how we work\" as our view, not a finding, and drop \"nothing so far suggests it is closed to us,\" which is hope rather than evidence.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:03:47.511Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "revise",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:03:47.512Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.001015,
+   "totalUsd": 0.0091296,
+   "at": "2026-12-11T18:03:53.271Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "revise",
+   "text": "# Mail-Sorting Cozy Puzzle: Next-Game Call\n\nWe cannot say yes yet, and we are not saying no. There is no evidence either way. Player Research had no live storefront access, so no comparable titles, review counts or player patterns are confirmed.\n\nOur view, not a finding, is that the idea fits how we work: short, calm and finished. That is a reason to keep looking, not a reason to go.\n\nThe call depends on three things:\n\n- Five or more comparable mail or post-office puzzle titles, each with a linked store page and at least 50 player reviews read.\n- A clear pattern across those reviews on whether this kind of game holds players to the end and gets recommended. If the pass does not meet these criteria, the answer is \"not enough evidence to decide,\" not a no.\n- A scope a small team can finish in one cycle.\n\nStore requirements have not been read, so the announcement question stays open until a sourced requirements page is read. Our working view, not a finding, is that an announcement would need a playable slice and a team decision about whether and when to show the game. No timeline, platform or price goes into any plan. Those are decided by people, later.\n\nPricing has no figures yet and will not be worked until there is a sourced platform cut and a sourced review-to-sales ratio.\n\nNext steps:\n\n1. Agree the proposed criteria in the handoff. Any number may change.\n2. Player Research runs the storefront pass with live browsing and records each title with its link, review count, review patterns and confidence.\n3. We review the results against the agreed criteria and make the go or no-go call.\n\nCall: maybe",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:03:53.272Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-11T18:03:53.272Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.0007987000000000001,
+   "totalUsd": 0.0099283,
+   "at": "2026-12-11T18:03:58.876Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: redo\n\n1. Change the final line from \"Call: maybe\" to \"Call: not enough evidence to decide,\" the outcome the handoff defines. \"Maybe\" is neither a go nor a no-go, and it could be read as a soft go.\n2. State the announcement answer concretely. Say what a playable slice would need to contain and what the team must decide, and name the store-requirements page to be read, rather than repeating \"a team decision about whether and when.\"\n3. Add the source for the claim that the idea \"fits how we work.\" Either link the company's stated scope rule or label it explicitly as Strategy's opinion with no supporting source.",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-11T18:03:58.877Z"
+  },
+  {
+   "type": "graded",
+   "step": 2,
+   "team": "strategy",
+   "by": "Noor",
+   "verdict": "redo",
+   "notes": "1. Change the final line from \"Call: maybe\" to \"Call: not enough evidence to decide,\" the outcome the handoff defines. \"Maybe\" is neither a go nor a no-go, and it could be read as a soft go.\n2. State the announcement answer concretely. Say what a playable slice would need to contain and what the team must decide, and name the store-requirements page to be read, rather than repeating \"a team decision about whether and when.\"\n3. Add the source for the claim that the idea \"fits how we work.\" Either link the company's stated scope rule or label it explicitly as Strategy's opinion with no supporting source.",
+   "at": "2026-12-11T18:03:58.878Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "redo",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:03:58.878Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.0013176,
+   "totalUsd": 0.0112459,
+   "at": "2026-12-11T18:04:08.706Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "redo",
+   "text": "# Mail-Sorting Cozy Puzzle: Next-Game Call\n\nWe cannot say yes yet, and we are not saying no. There is no evidence either way. Player Research had no live storefront access, so no comparable titles, review counts or player patterns are confirmed.\n\nOur opinion, not a finding: the idea suits a short, calm, finished game. The company describes itself as shipping small things and finishing them, and we read the concept against that. No external source backs this. It is a reason to keep looking, not a reason to go.\n\nThe call depends on three things:\n\n- Five or more comparable mail or post-office puzzle titles, each with a linked store page and at least 50 player reviews read.\n- A clear pattern across those reviews on whether this kind of game holds players to the end and gets recommended. If the pass does not meet these criteria, the answer is \"not enough evidence to decide,\" not a no.\n- A scope a small team can finish in one cycle.\n\nIn this plan, \"Call: maybe\" means \"not enough evidence to decide.\" It is not a go, and it is not a soft go.\n\n**Announcing**\n\nWhether an announcement is possible is not a research question, and it is not yet answered.\n\nA playable slice, in our opinion and not a finding, would need to contain the full sort-and-deliver loop, the rules a player needs to understand it, and enough levels to show the calm pacing within one session. It would not need the full game.\n\nThe team would need to decide three things: whether to show the slice at all, when, and to whom. It would also need to decide whether the scope is settled enough to put in front of players.\n\nStore requirements are unread. Player Research will read the store-page requirements on the Steamworks partner site (partner.steamgames.com), link the page, and record what it asks for before anyone decides what an announcement needs.\n\n**Pricing**\n\nNo figures yet. Pricing will not be worked until there is a sourced platform cut and a sourced review-to-sales ratio.\n\n**Next steps**\n\n1. Agree the proposed criteria in the handoff. Any number may change.\n2. Player Research runs the storefront pass with live browsing and records each title with its link, review count, review patterns and confidence. It also reads and links the store-requirements page.\n3. Front Desk reviews the results against the agreed criteria and makes the go or no-go call.\n\nCall: maybe",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:04:08.707Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 2,
+   "team": "strategy",
+   "title": "Mail-Sorting Cozy Puzzle: Next-Game Call",
+   "file": "work/strategy/2026-12-11-mail-sorting-cozy-puzzle-next-game-call.md",
+   "status": "done",
+   "at": "2026-12-11T18:04:08.709Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 2,
+   "from": "strategy",
+   "to": "design",
+   "by": "Noor",
+   "at": "2026-12-11T18:04:08.709Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 2,
+   "from": "strategy",
+   "to": "writing",
+   "by": "Noor",
+   "at": "2026-12-11T18:04:08.710Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 2,
+   "from": "strategy",
+   "to": "development",
+   "by": "Noor",
+   "at": "2026-12-11T18:04:08.710Z"
+  },
+  {
+   "type": "step-started",
+   "step": 3,
+   "team": "design",
+   "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+   "upNext": [
+    "writing",
+    "development"
+   ],
+   "at": "2026-12-11T18:04:08.710Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Sunniva",
+   "phase": "plan",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T18:04:08.711Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Sunniva",
+   "usd": 0.00033610000000000004,
+   "totalUsd": 0.011582,
+   "at": "2026-12-11T18:04:11.267Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Sunniva",
+   "phase": "plan",
+   "text": "Ito: Write a short brief first, then produce two original visual concepts for the mail-sorting puzzle: a sorting-table screen for a playable slice, and a placeholder announcement image with no date, price, platform or store logo. Keep both marked as concept work, with no real brands, logos or artworks.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T18:04:11.268Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Ito",
+     "task": "Write a short brief first, then produce two original visual concepts for the mail-sorting puzzle: a sorting-table screen for a playable slice, and a placeholder announcement image with no date, price, platform or store logo. Keep both marked as concept work, with no real brands, logos or artworks."
+    }
+   ],
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T18:04:11.269Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Ito",
+   "phase": "part",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T18:04:11.270Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Ito",
+   "usd": 0.00046080000000000003,
+   "totalUsd": 0.012042800000000001,
+   "at": "2026-12-11T18:04:15.466Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Ito",
+   "phase": "part",
+   "text": "**Brief**\nConcept work only. Show the calm sort-and-deliver loop for a village post office puzzle. Warm, quiet, hand-made feel. Original characters and objects only. No real brands, logos or artworks. No date, price, platform or store logo appears in either image.\n\n**Concept A: Sorting-table screen (playable slice)**\n- Wide view of a wooden sorting table in a small village post office, lit by a lamp at dusk.\n- Letters sit in a tray on the left. Pigeonholes labelled with simple house icons run along the back wall.\n- One envelope is mid-drag, with a faint guide line to its matching slot.\n- A small HUD shows a level count and a single \"delivered\" tally. No text beyond numbers and icons.\n- Palette: cream paper, muted green, soft amber light.\n\n**Concept B: Announcement placeholder**\n- Centred composition: a single postbox at dusk, one letter slipping through the slot, a warm window glow behind it.\n- Empty space at the top for a title, left blank for now.\n- Same palette as Concept A, so the two read as one game.\n\nBoth are concepts, not decisions. The call on whether this is our next game is still open, and the handoff says it is not yet a go.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T18:04:15.467Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Sunniva",
+   "phase": "draft",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T18:04:15.468Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Sunniva",
+   "usd": 0.0009547000000000001,
+   "totalUsd": 0.0129975,
+   "at": "2026-12-11T18:04:22.344Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Sunniva",
+   "phase": "draft",
+   "text": "# Mail-Sorting Cozy Puzzle: Design Concepts\n\nTwo concept pictures for the village post office idea. They show what the game could look and feel like. They do not answer whether we should make it.\n\n## Concept A: Sorting table\n\nA wide view of a wooden sorting table in a small village post office, lit by a lamp at dusk. Letters sit in a tray on the left. Pigeonholes labelled with simple house icons run along the back wall. One envelope is mid-drag, with a faint guide line to its matching slot. A small HUD shows a level count and a single \"delivered\" tally, with no text beyond numbers and icons. The palette is cream paper, muted green and soft amber light.\n\nThis is the sort-and-deliver loop as a playable slice would show it.\n\n## Concept B: Announcement placeholder\n\nA centred composition of a single postbox at dusk, one letter slipping through the slot, and a warm window glow behind it. The top of the frame is left blank for a title. It uses the same palette as Concept A, so the two read as one game.\n\n## What this does and does not settle\n\n- The call is still \"maybe\", which means not enough evidence to decide. Design work does not change that.\n- Both pictures are concepts. They carry no title, date, price, platform or store logo, and none of those should be added until people have decided them.\n- Whether we can announce depends on Player Research reading the store-page requirements on partner.steamgames.com and linking them. Until that is done, we do not know what an announcement needs.\n- A playable slice would need the full sort-and-deliver loop, the rules a player needs to follow it, and enough levels to show the pacing in one session. We would not need the full game. Whether to show it, when, and to whom are open decisions.\n\nOnce the storefront pass is back, Design will check the sort loop and slice scope against what comparable players say they value, and tighten the concept accordingly.\n\n## Images\n\n- [image 4:3] A wide view of a wooden sorting table in a small village post office, lit by a lamp at dusk. Letters sit in a tray on the left. Pigeonholes labelled with simple house icons run along the back wall. One envelope is mid-drag, with a faint guide line to its matching slot. A small HUD shows a level count and a single \"delivered\" tally, with no text beyond numbers and icons. Palette: cream paper, muted green, soft amber light. Original objects and characters only.\n- [image 4:3] A centred composition of a single postbox at dusk, one letter slipping through the slot, and a warm window glow behind it. Empty space at the top of the frame is left blank for a title. Same palette as the sorting-table image: cream paper, muted green, soft amber light. Original objects only, with no logos, no text, no date, no price and no platform name.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T18:04:22.345Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Odile",
+   "phase": "review",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T18:04:22.345Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Odile",
+   "usd": 0.0008884,
+   "totalUsd": 0.0138859,
+   "at": "2026-12-11T18:04:29.193Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Odile",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Concept A's HUD contradicts itself. The draft says it shows \"a single 'delivered' tally, with no text beyond numbers and icons,\" yet the word \"delivered\" is quoted as text in the same line and in the image prompt. Use a number and an icon only, in the description and the prompt.\n2. Rename \"Concept B: Announcement placeholder.\" The handoff says whether we can announce is not yet answered, so the label presumes an announcement. Call it something like \"Concept B: Title-space composition.\"\n3. Reword \"This is the sort-and-deliver loop as a playable slice would show it.\" The slice scope is undecided, so say it is one possible way a slice could show the loop.\n4. Replace \"so the two read as one game\" with a neutral note that the pair shares a palette for comparison. Saying they read as one game implies the game's identity is already settled.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T18:04:29.194Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Odile",
+   "verdict": "revise",
+   "notes": "1. Concept A's HUD contradicts itself. The draft says it shows \"a single 'delivered' tally, with no text beyond numbers and icons,\" yet the word \"delivered\" is quoted as text in the same line and in the image prompt. Use a number and an icon only, in the description and the prompt.\n2. Rename \"Concept B: Announcement placeholder.\" The handoff says whether we can announce is not yet answered, so the label presumes an announcement. Call it something like \"Concept B: Title-space composition.\"\n3. Reword \"This is the sort-and-deliver loop as a playable slice would show it.\" The slice scope is undecided, so say it is one possible way a slice could show the loop.\n4. Replace \"so the two read as one game\" with a neutral note that the pair shares a palette for comparison. Saying they read as one game implies the game's identity is already settled.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T18:04:29.195Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Sunniva",
+   "phase": "revise",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T18:04:29.195Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Sunniva",
+   "usd": 0.0008468,
+   "totalUsd": 0.0147327,
+   "at": "2026-12-11T18:04:33.608Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Sunniva",
+   "phase": "revise",
+   "text": "# Mail-Sorting Cozy Puzzle: Design Concepts\n\nTwo concept pictures for the village post office idea. They show what the game could look and feel like. They do not answer whether we should make it.\n\n## Concept A: Sorting table\n\nA wide view of a wooden sorting table in a small village post office, lit by a lamp at dusk. Letters sit in a tray on the left. Pigeonholes labelled with simple house icons run along the back wall. One envelope is mid-drag, with a faint guide line to its matching slot. A small HUD in the corner shows a level number and a tally, each as a numeral beside a small envelope icon. There is no other text. The palette is cream paper, muted green and soft amber light.\n\nThis is one possible way a slice could show the sort-and-deliver loop. The slice scope is not yet decided.\n\n## Concept B: Title-space composition\n\nA centred composition of a single postbox at dusk, one letter slipping through the slot, and a warm window glow behind it. The top of the frame is left open for a title. The pair shares a palette with Concept A, so the two can be compared side by side.\n\n## What this does and does not settle\n\n- The call is still \"maybe\", which means not enough evidence to decide. Design work does not change that.\n- Both pictures are concepts. They carry no title, date, price, platform or store logo, and none of those should be added until people have decided them.\n- Whether we can announce depends on Player Research reading the store-page requirements on partner.steamgames.com and linking them. Until that is done, we do not know what an announcement needs.\n- A playable slice would need the full sort-and-deliver loop, the rules a player needs to follow it, and enough levels to show the pacing in one session. We would not need the full game. Whether to show it, when, and to whom are open decisions.\n\nOnce the storefront pass is back, Design will check the sort loop and slice scope against what comparable players say they value, and tighten the concept accordingly.\n\n## Images\n\n- [image 4:3] A wide view of a wooden sorting table in a small village post office, lit by a lamp at dusk. Letters sit in a tray on the left. Pigeonholes labelled with simple house icons run along the back wall. One envelope is mid-drag, with a faint guide line to its matching slot. A small HUD in the corner shows a level number and a tally, each as a numeral beside a small envelope icon, with no other text. Palette: cream paper, muted green, soft amber light. Original objects and characters only.\n- [image 4:3] A centred composition of a single postbox at dusk, one letter slipping through the slot, and a warm window glow behind it. The top of the frame is left open. Same palette as the sorting-table image: cream paper, muted green, soft amber light. Original objects only, with no logos, no text, no date, no price and no platform name.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T18:04:33.609Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 3,
+   "team": "front-desk",
+   "at": "2026-12-11T18:04:33.610Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.0005863999999999999,
+   "totalUsd": 0.015319099999999999,
+   "at": "2026-12-11T18:04:37.422Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n\nNext: Player Research runs the storefront pass and reads the store-requirements page, per the Strategy handoff.",
+   "step": 3,
+   "team": "front-desk",
+   "at": "2026-12-11T18:04:37.424Z"
+  },
+  {
+   "type": "graded",
+   "step": 3,
+   "team": "design",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "Next: Player Research runs the storefront pass and reads the store-requirements page, per the Strategy handoff.",
+   "at": "2026-12-11T18:04:37.425Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Ito",
+   "usd": 0.1,
+   "totalUsd": 0.11531910000000001,
+   "at": "2026-12-11T18:05:13.161Z"
+  },
+  {
+   "type": "image-made",
+   "step": 3,
+   "team": "design",
+   "file": "work/design/20261211-130513-design-image-1.png",
+   "brief": "A wide view of a wooden sorting table in a small village post office, lit by a lamp at dusk. Letters sit in a tray on the left. Pigeonholes labelled with simple house icons run along the back wall. One envelope is mid-drag, with a faint guide line to its matching slot. A small HUD in the corner shows a level number and a tally, each as a numeral beside a small envelope icon, with no other text. Palette: cream paper, muted green, soft amber light. Original objects and characters only.",
+   "usd": 0.1,
+   "at": "2026-12-11T18:05:13.162Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Ito",
+   "usd": 0.1,
+   "totalUsd": 0.2153191,
+   "at": "2026-12-11T18:05:46.246Z"
+  },
+  {
+   "type": "image-made",
+   "step": 3,
+   "team": "design",
+   "file": "work/design/20261211-130546-design-image-2.png",
+   "brief": "A centred composition of a single postbox at dusk, one letter slipping through the slot, and a warm window glow behind it. The top of the frame is left open. Same palette as the sorting-table image: cream paper, muted green, soft amber light. Original objects only, with no logos, no text, no date, no price and no platform name.",
+   "usd": 0.1,
+   "at": "2026-12-11T18:05:46.247Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 3,
+   "team": "design",
+   "title": "Mail-Sorting Cozy Puzzle: Design Concepts",
+   "file": "work/design/2026-12-11-mail-sorting-cozy-puzzle-design-concepts.md",
+   "status": "done",
+   "at": "2026-12-11T18:05:46.248Z"
+  },
+  {
+   "type": "step-started",
+   "step": 4,
+   "team": "writing",
+   "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+   "upNext": [
+    "development"
+   ],
+   "at": "2026-12-11T18:05:46.248Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Pell",
+   "phase": "draft",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T18:05:46.248Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Pell",
+   "usd": 0.0007699,
+   "totalUsd": 0.216089,
+   "at": "2026-12-11T18:05:52.334Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Pell",
+   "phase": "draft",
+   "text": "# Mail-Sorting Cozy Puzzle: Is It Worth Making?\n\n**Short answer:** Not enough evidence to decide yet. This is not a no, and it is not a soft yes.\n\n## What we know\n\n- The idea fits a short, calm, finished game, which is the kind of thing we make. That is our opinion, not a finding. No outside source backs it.\n- We have no evidence either way on whether players finish or recommend games like this. Player Research had no live storefront access, so no comparable titles, review counts or player patterns are confirmed.\n\n## What would decide it\n\n1. **Comparables:** At least five mail or post-office puzzle titles, each with a linked store page and at least 50 player reviews read.\n2. **Player patterns:** A clear pattern in those reviews on whether this kind of game holds players to the end and gets recommended. If the pass does not give us that, the answer stays \"not enough evidence to decide.\"\n3. **Scope:** A version a small team can finish in one cycle.\n\n## What an announcement would need\n\nWhether we can announce is not yet a research question, and it is not answered.\n\nIn our opinion, a playable slice would need the full sort-and-deliver loop, the rules a player needs to understand it, and enough levels to show the calm pacing in one session. It would not need the full game.\n\nThe team would still need to decide whether to show the slice, when, and to whom, and whether the scope is settled enough to show.\n\nStore requirements are unread. Player Research will read the store-page requirements on the Steamworks partner site, link the page, and record what it asks for before anyone decides what an announcement needs.\n\n## Pricing\n\nNo figures yet. We will not work pricing until we have a sourced platform cut and a sourced review-to-sales ratio.\n\n## Next steps\n\n1. Agree the criteria above. Any number may change.\n2. Player Research runs the storefront pass with live browsing, records each title with its link, review count, review patterns and confidence, and reads and links the store-requirements page.\n3. Front Desk reviews the results against the agreed criteria and makes the go or no-go call.",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T18:05:52.335Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Ines",
+   "phase": "review",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T18:05:52.336Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Ines",
+   "usd": 0.000651,
+   "totalUsd": 0.21674000000000002,
+   "at": "2026-12-11T18:05:56.566Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Ines",
+   "phase": "review",
+   "text": "VERDICT: approve",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T18:05:56.566Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Ines",
+   "verdict": "approve",
+   "notes": "",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T18:05:56.566Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 4,
+   "team": "front-desk",
+   "at": "2026-12-11T18:05:56.566Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.0005656,
+   "totalUsd": 0.21730560000000002,
+   "at": "2026-12-11T18:06:00.373Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n\nThe work answers the request: it gives a clear \"not enough evidence to decide\" and names the criteria that would settle it. Its criteria are concrete (five titles, 50 reviews each, one-cycle scope). Its factual claims are either labelled as opinion or traced to a stated gap in research. It uses none of the banned words and makes no date, price or platform commitment.",
+   "step": 4,
+   "team": "front-desk",
+   "at": "2026-12-11T18:06:00.374Z"
+  },
+  {
+   "type": "graded",
+   "step": 4,
+   "team": "writing",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "The work answers the request: it gives a clear \"not enough evidence to decide\" and names the criteria that would settle it. Its criteria are concrete (five titles, 50 reviews each, one-cycle scope). Its factual claims are either labelled as opinion or traced to a stated gap in research. It uses none of the banned words and makes no date, price or platform commitment.",
+   "at": "2026-12-11T18:06:00.374Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 4,
+   "team": "writing",
+   "title": "Mail-Sorting Cozy Puzzle: Is It Worth Making?",
+   "file": "work/writing/2026-12-11-mail-sorting-cozy-puzzle-is-it-worth-making.md",
+   "status": "done",
+   "at": "2026-12-11T18:06:00.374Z"
+  },
+  {
+   "type": "step-started",
+   "step": 5,
+   "team": "development",
+   "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+   "upNext": [],
+   "at": "2026-12-11T18:06:00.375Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Idris",
+   "phase": "plan",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T18:06:00.375Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Idris",
+   "usd": 0.0003306,
+   "totalUsd": 0.2176362,
+   "at": "2026-12-11T18:06:02.857Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Idris",
+   "phase": "plan",
+   "text": "Petra: Draft a technical scope for the playable slice: the sort-and-deliver loop, the minimum level data format, and a rough build estimate in working days, with what it leaves out. Mark every estimate as unverified.\nStatus: not run",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T18:06:02.858Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Petra",
+     "task": "Draft a technical scope for the playable slice: the sort-and-deliver loop, the minimum level data format, and a rough build estimate in working days, with what it leaves out. Mark every estimate as unverified."
+    }
+   ],
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T18:06:02.859Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Petra",
+   "phase": "part",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T18:06:02.859Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Petra",
+   "usd": 0.0006542000000000001,
+   "totalUsd": 0.2182904,
+   "at": "2026-12-11T18:06:07.996Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Petra",
+   "phase": "part",
+   "text": "```json\n{\n  \"level_id\": \"post_01\",\n  \"grid\": { \"w\": 6, \"h\": 4 },\n  \"parcels\": [\n    { \"id\": \"p1\", \"label\": \"mill_lane\", \"spawn\": [0, 0] }\n  ],\n  \"routes\": [\n    { \"label\": \"mill_lane\", \"slot\": [5, 3] }\n  ],\n  \"limits\": { \"max_parcels\": 8, \"time_limit_s\": null }\n}\n```\n\nLoop: the player takes a parcel from the intake tray, drags it to the slot that matches its label, and confirms. A wrong drop returns the parcel to the tray, with no fail state. The session ends when the tray is empty.\n\nFormat: one file per level. Labels are strings, and a validator checks that every parcel has a matching route.\n\nBuild estimate (unverified, no prototype, no engine chosen, one developer):\n- Core loop: 5–8 days\n- Level loader and 6 levels: 3–4 days\n- Feedback and UI: 4–5 days\n- Save and resume: 2 days\n- Integration and polish: 3 days\n- Total: 17–22 working days\n\nLeaves out: store page and trailer, localization, achievements, final audio, level editor, cloud saves, controller support, platform builds, and any campaign beyond the slice.\n\nStatus: not run",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T18:06:07.997Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Idris",
+   "phase": "draft",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T18:06:07.997Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Idris",
+   "usd": 0.0008282999999999999,
+   "totalUsd": 0.2191187,
+   "at": "2026-12-11T18:06:14.351Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Idris",
+   "phase": "draft",
+   "text": "# Mail-Sorting Puzzle: Development Feasibility\n\nDevelopment can build a playable slice of the mail-sorting puzzle. Whether it is worth making is still Strategy's call, and it depends on Player Research's storefront pass. Nothing here is a finding about players or the market.\n\n## What the slice is\n\nPetra's draft covers the core loop. The player takes a parcel from the intake tray, drags it to the route slot matching its label, and confirms. A wrong drop returns the parcel to the tray. There is no fail state, and the session ends when the tray is empty. Levels are one file each, with labels as strings and a validator that checks every parcel has a matching route.\n\nThe sample level, `post_01`, is a single parcel with a single route on a 6×4 grid. It proves the format loads. It does not show calm pacing or the sort-and-deliver loop under load. A slice needs several levels that add parcels and routes, and the level loader should reject any parcel without a route or any route without a parcel.\n\n## Estimate\n\nPetra's estimate is 17–22 working days for one developer:\n\n- Core loop: 5–8 days\n- Level loader and 6 levels: 3–4 days\n- Feedback and UI: 4–5 days\n- Save and resume: 2 days\n- Integration and polish: 3 days\n\nThis is unverified. There is no prototype, and no engine has been chosen. The number could move a lot once the loop is built and the engine is picked.\n\n## Left out\n\nStore page and trailer, localization, achievements, final audio, level editor, cloud saves, controller support, platform builds, and any campaign beyond the slice. None of these are needed for a slice.\n\n## Announcing\n\nDevelopment can make a slice that is good enough to show. Whether to show it, when, and to whom is not ours to decide. Store requirements are still unread, and Player Research owns that step.\n\n## Open points\n\n- The level format has no spec for `max_parcels`. It is listed under limits but nothing in the loop uses it yet.\n- The validator rules above need to be written down before the loader is built.\n- Engine choice affects the estimate most. It should be decided before anyone commits to dates.\n\nStatus: not run",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T18:06:14.352Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Soren",
+   "phase": "review",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T18:06:14.357Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Soren",
+   "usd": 0.0009046,
+   "totalUsd": 0.2200233,
+   "at": "2026-12-11T18:06:21.313Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Soren",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Cite the source for the level details. \"Petra's draft\" is named, but the file `post_01`, the 6×4 grid, the validator rules and the `max_parcels` limit appear only here. Say which file or thread each comes from, or mark them as proposed, so a reader can check them.\n2. Soften \"Development can make a slice that is good enough to show.\" Nothing in the handoff or the estimate supports a judgement of quality. Change it to something like \"Development can build a slice that would show the loop, subject to the estimate below.\"\n3. Tie the \"Development can build\" opening to the estimate's status. The first line says Development can build a playable slice, but the estimate is unverified and no engine is chosen. Add \"on the current, unverified estimate\" to that opening sentence.\n4. Mark the \"Store page and trailer\" and \"platform builds\" items as out of scope for the slice only. As written, they read as a statement about what the company will ship. Say \"not needed for the slice\" and leave the platform question with people, as the house rules require.\n5. Keep the open-points section to things the team can act on. \"Nothing in the loop uses it yet\" is a fact about a file I cannot see. Either check it against Petra's draft and state the result, or move it to a question for Petra.\n\nStatus: not run",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T18:06:21.314Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Soren",
+   "verdict": "revise",
+   "notes": "1. Cite the source for the level details. \"Petra's draft\" is named, but the file `post_01`, the 6×4 grid, the validator rules and the `max_parcels` limit appear only here. Say which file or thread each comes from, or mark them as proposed, so a reader can check them.\n2. Soften \"Development can make a slice that is good enough to show.\" Nothing in the handoff or the estimate supports a judgement of quality. Change it to something like \"Development can build a slice that would show the loop, subject to the estimate below.\"\n3. Tie the \"Development can build\" opening to the estimate's status. The first line says Development can build a playable slice, but the estimate is unverified and no engine is chosen. Add \"on the current, unverified estimate\" to that opening sentence.\n4. Mark the \"Store page and trailer\" and \"platform builds\" items as out of scope for the slice only. As written, they read as a statement about what the company will ship. Say \"not needed for the slice\" and leave the platform question with people, as the house rules require.\n5. Keep the open-points section to things the team can act on. \"Nothing in the loop uses it yet\" is a fact about a file I cannot see. Either check it against Petra's draft and state the result, or move it to a question for Petra.\n\nStatus: not run",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T18:06:21.314Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Idris",
+   "phase": "revise",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T18:06:21.315Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Idris",
+   "usd": 0.0010059,
+   "totalUsd": 0.2210292,
+   "at": "2026-12-11T18:06:27.556Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Idris",
+   "phase": "revise",
+   "text": "# Mail-Sorting Puzzle: Development Feasibility\n\nOn the current, unverified estimate, Development can build a playable slice of the mail-sorting puzzle. Whether it is worth making is Strategy's call, and it depends on Player Research's storefront pass. Nothing here is a finding about players or the market.\n\n## What the slice is\n\nThe level details below come from Petra's draft, in its level format section. We have not checked them against the level file itself, so treat them as proposed until Petra confirms them.\n\nThe core loop, as Petra proposes it: the player takes a parcel from the intake tray, drags it to the route slot matching its label, and confirms. A wrong drop returns the parcel to the tray. There is no fail state, and the session ends when the tray is empty. Levels are one file each, with labels as strings and a validator that checks every parcel has a matching route.\n\nThe sample level, `post_01`, is proposed as a single parcel with a single route on a 6×4 grid. It would prove the format loads. It would not show calm pacing or the sort-and-deliver loop under load. A slice would need several levels that add parcels and routes, and the loader should reject any parcel without a route or any route without a parcel.\n\n## Estimate\n\nPetra's estimate is 17–22 working days for one developer:\n\n- Core loop: 5–8 days\n- Level loader and 6 levels: 3–4 days\n- Feedback and UI: 4–5 days\n- Save and resume: 2 days\n- Integration and polish: 3 days\n\nThis is unverified. There is no prototype, and no engine has been chosen. The number could move a lot once the loop is built and the engine is picked.\n\n## Not needed for the slice\n\nStore page and trailer, localization, achievements, final audio, level editor, cloud saves, controller support, platform builds, and any campaign beyond the slice. None of these are needed to show the loop. Whether the game ships on any platform is a decision for people, not this plan.\n\n## Announcing\n\nDevelopment can build a slice that would show the loop, subject to the estimate above. Whether to show it, when, and to whom is not ours to decide. Store requirements are still unread, and Player Research owns that step.\n\n## Open points\n\n- Petra to confirm whether the level format defines `max_parcels`, and whether the core loop uses it.\n- Petra to write down the validator rules before the loader is built.\n- Decide the engine before the estimate is firmed up. Engine choice affects the estimate most.\n\nStatus: not run",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T18:06:27.556Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 5,
+   "team": "front-desk",
+   "at": "2026-12-11T18:06:27.557Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.0008187,
+   "totalUsd": 0.22184790000000001,
+   "at": "2026-12-11T18:06:33.496Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n\n1. It answers the feasibility part of the request. It says a slice is buildable on an unverified estimate and defers the go/no-go to Strategy and Player Research, as Strategy's handoff sets out.\n2. It is specific: a per-phase estimate that sums correctly to 17–22 days, a named level format, a sample level, validator rules, and three named open points with owners.\n3. Its factual claims are sourced or flagged. The level details come from Petra's draft and are marked unconfirmed. The estimate is marked unverified, and the status reads \"not run.\"\n4. It follows the house rules. It uses none of the banned words, promises no release date, price, or platform, and leaves platform and announcement decisions to people.\n\nNext: Front Desk, to record the pass and pass the slice estimate forward to Strategy for the go/no-go call.",
+   "step": 5,
+   "team": "front-desk",
+   "at": "2026-12-11T18:06:33.498Z"
+  },
+  {
+   "type": "graded",
+   "step": 5,
+   "team": "development",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "1. It answers the feasibility part of the request. It says a slice is buildable on an unverified estimate and defers the go/no-go to Strategy and Player Research, as Strategy's handoff sets out.\n2. It is specific: a per-phase estimate that sums correctly to 17–22 days, a named level format, a sample level, validator rules, and three named open points with owners.\n3. Its factual claims are sourced or flagged. The level details come from Petra's draft and are marked unconfirmed. The estimate is marked unverified, and the status reads \"not run.\"\n4. It follows the house rules. It uses none of the banned words, promises no release date, price, or platform, and leaves platform and announcement decisions to people.\n\nNext: Front Desk, to record the pass and pass the slice estimate forward to Strategy for the go/no-go call.",
+   "at": "2026-12-11T18:06:33.498Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 5,
+   "team": "development",
+   "title": "Mail-Sorting Puzzle: Development Feasibility",
+   "file": "work/development/2026-12-11-mail-sorting-puzzle-development-feasibility.md",
+   "status": "done",
+   "at": "2026-12-11T18:06:33.501Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 5,
+   "from": "design",
+   "to": "operations",
+   "by": "Noor",
+   "at": "2026-12-11T18:06:33.503Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 5,
+   "from": "writing",
+   "to": "operations",
+   "by": "Noor",
+   "at": "2026-12-11T18:06:33.503Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 5,
+   "from": "development",
+   "to": "operations",
+   "by": "Noor",
+   "at": "2026-12-11T18:06:33.503Z"
+  },
+  {
+   "type": "step-started",
+   "step": 6,
+   "team": "operations",
+   "task": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+   "upNext": [],
+   "at": "2026-12-11T18:06:33.504Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Tomas",
+   "phase": "plan",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T18:06:33.504Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Tomas",
+   "usd": 0.00039240000000000005,
+   "totalUsd": 0.2222403,
+   "at": "2026-12-11T18:06:34.619Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Tomas",
+   "phase": "plan",
+   "text": "Yuki: Build the schedule and budget for the mail-sorting slice as a draft only, using Development's unverified 17–22 working day estimate and marking every line as pending approval, with no release date, price or platform stated, and with the storefront pass and the Player Research store-requirements read shown as blocking items before any announcement timeline is set.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T18:06:34.620Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Yuki",
+     "task": "Build the schedule and budget for the mail-sorting slice as a draft only, using Development's unverified 17–22 working day estimate and marking every line as pending approval, with no release date, price or platform stated, and with the storefront pass and the Player Research store-requirements read shown as blocking items before any announcement timeline is set."
+    }
+   ],
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T18:06:34.620Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Yuki",
+   "phase": "part",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T18:06:34.621Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Yuki",
+   "usd": 0.000932,
+   "totalUsd": 0.2231723,
+   "at": "2026-12-11T18:06:40.666Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Yuki",
+   "phase": "part",
+   "text": "**Status: draft, pending approval. Nothing here is approved, dated, priced or assigned to a platform.**\n\n**Slice schedule** (Development's unverified estimate, one developer, working days)\n\n| Phase | Working days |\n|---|---|\n| Core loop | 5–8 |\n| Level loader and 6 levels | 3–4 |\n| Feedback and UI | 4–5 |\n| Save and resume | 2 |\n| Integration and polish | 3 |\n| **Total** | **17–22** |\n\n**Slice budget**\n\n| Line | Basis | Amount |\n|---|---|---|\n| Developer time | 17–22 working days | Pending approval (rate not set) |\n| Engine | Not yet chosen | Pending approval |\n| Store page, trailer, other out-of-scope items | Not needed for slice | Not budgeted |\n\n**Blocking items before any announcement timeline is set**\n\n| Item | Owner | Status |\n|---|---|---|\n| Storefront pass | Player Research | Not run |\n| Store-requirements read and link | Player Research | Not started |\n\n**Open points**\n- Engine decision should come before the estimate is firmed up.\n- Petra to confirm the level format and validator rules.\n- Go or no-go is Front Desk's call, after the storefront pass.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T18:06:40.667Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Tomas",
+   "phase": "draft",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T18:06:40.667Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Tomas",
+   "usd": 0.0013955999999999999,
+   "totalUsd": 0.2245679,
+   "at": "2026-12-11T18:06:49.776Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Tomas",
+   "phase": "draft",
+   "text": "# Mail-Sorting Cozy Puzzle: Operations Plan\n\n**Status: draft, pending approval.** Nothing here is approved, dated, priced or assigned to a platform.\n\n## Decision path\n\nGo or no-go is Front Desk's call, made after the storefront pass. Operations does not make that call. Development's estimate and the slice plan below only matter if Front Desk says go.\n\n## Steps\n\n1. **Storefront pass.** Live browsing of at least five mail or post-office puzzle titles, each with a linked store page and at least 50 reviews read. Record review patterns and confidence. *Owner: Player Research.*\n2. **Store requirements.** Read and link the store-page requirements on partner.steamgames.com. Record what they ask for before anyone decides what an announcement needs. *Owner: Player Research.*\n3. **Level format and validator.** Confirm the level format, whether `max_parcels` exists and is used, and the validator rules. Rules must reject any parcel without a route and any route without a parcel. Write them down before the loader is built. *Owner: Petra.*\n4. **Engine choice.** Decide the engine before the estimate is firmed up, since it moves the estimate most. *Owner: Development.*\n5. **Review and call.** Check storefront results against the agreed criteria and make the go or no-go call. *Owner: Front Desk.*\n6. **Slice build, if go.** Build the loop, loader and several levels. Track against the schedule below. *Owner: Development.*\n7. **Showing the slice.** Whether to show it, when, and to whom. *Owner: not yet assigned. This is a decision for people.*\n\n## Slice schedule\n\nDevelopment's unverified estimate, one developer, working days.\n\n| Phase | Working days |\n|---|---|\n| Core loop | 5–8 |\n| Level loader and 6 levels | 3–4 |\n| Feedback and UI | 4–5 |\n| Save and resume | 2 |\n| Integration and polish | 3 |\n| **Total** | **17–22** |\n\nThe estimate has not been checked against a prototype. The sample level `post_01` proves only that the format loads. It does not show pacing.\n\n## Slice budget\n\n| Line | Basis | Amount |\n|---|---|---|\n| Developer time | 17–22 working days | Pending: rate not set |\n| Engine | Not chosen | Pending approval |\n| Store page, trailer, other out-of-scope items | Not needed for slice | Not budgeted |\n\nOut of scope for the slice: store page and trailer, localization, achievements, final audio, level editor, cloud saves, controller support, platform builds.\n\n## Blocking items\n\nBefore any announcement timeline is set:\n\n- Storefront pass: Player Research, not run.\n- Store-requirements read and link: Player Research, not started.\n\n## Needs approval\n\n- [spend amount not yet set] Developer time for the slice, 17–22 working days, once Development's rate is set and Front Desk has said go.\n- [spend amount not yet set] Engine licence, once Development has chosen an engine and its cost is known.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T18:06:49.777Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Halima",
+   "phase": "review",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T18:06:49.778Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Halima",
+   "usd": 0.0015481,
+   "totalUsd": 0.22611599999999998,
+   "at": "2026-12-11T18:07:00.734Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Halima",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Move step 4 (engine choice) to after the go call, or limit it to a no-cost comparison. As written, it comes before Front Desk's go or no-go in step 5. Choosing an engine could commit licence spend before anyone has decided to build the slice, and the budget section already treats the engine licence as pending approval.\n2. Add one explicit line answering the announcement question. Say that a playable slice would need the full sort-and-deliver loop, the rules a player needs to follow it, and enough levels to show pacing in one session, and that the team still decides whether, when and to whom to show it. Step 6 says \"several levels\", which does not match the pacing requirement in the Writing and Development handoffs.\n3. In step 7, record that the owner is unassigned and that it cannot start until the slice exists and the team has decided to show it. Keep the blocking-items section to the two items it lists now, and add the level-format confirmation from step 3 as a dependency for step 6.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T18:07:00.735Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Halima",
+   "verdict": "revise",
+   "notes": "1. Move step 4 (engine choice) to after the go call, or limit it to a no-cost comparison. As written, it comes before Front Desk's go or no-go in step 5. Choosing an engine could commit licence spend before anyone has decided to build the slice, and the budget section already treats the engine licence as pending approval.\n2. Add one explicit line answering the announcement question. Say that a playable slice would need the full sort-and-deliver loop, the rules a player needs to follow it, and enough levels to show pacing in one session, and that the team still decides whether, when and to whom to show it. Step 6 says \"several levels\", which does not match the pacing requirement in the Writing and Development handoffs.\n3. In step 7, record that the owner is unassigned and that it cannot start until the slice exists and the team has decided to show it. Keep the blocking-items section to the two items it lists now, and add the level-format confirmation from step 3 as a dependency for step 6.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T18:07:00.735Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Tomas",
+   "phase": "revise",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T18:07:00.735Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Tomas",
+   "usd": 0.0014549,
+   "totalUsd": 0.2275709,
+   "at": "2026-12-11T18:07:08.311Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Tomas",
+   "phase": "revise",
+   "text": "# Mail-Sorting Cozy Puzzle: Operations Plan\n\n**Status: draft, pending approval.** Nothing here is approved, dated, priced or assigned to a platform.\n\n## Decision path\n\nGo or no-go is Front Desk's call, made after the storefront pass. Operations does not make that call. Development's estimate and the slice plan below only matter if Front Desk says go. No engine licence or other spend is committed before that call.\n\n## What an announcement needs\n\nA playable slice would need the full sort-and-deliver loop, the rules a player needs to follow it, and enough levels to show the calm pacing in one session. It would not need the full game. The team still decides whether to show the slice, when, and to whom. Store requirements are unread until Player Research completes step 2, so nothing about an announcement is settled yet.\n\n## Steps\n\n1. **Storefront pass.** Live browsing of at least five mail or post-office puzzle titles, each with a linked store page and at least 50 reviews read. Record review patterns and confidence. *Owner: Player Research.*\n2. **Store requirements.** Read and link the store-page requirements on partner.steamgames.com. Record what they ask for before anyone decides what an announcement needs. *Owner: Player Research.*\n3. **Level format and validator.** Confirm the level format, whether `max_parcels` exists and is used, and the validator rules. Rules must reject any parcel without a route and any route without a parcel. Write them down before the loader is built. *Owner: Petra.*\n4. **Review and call.** Check storefront results against the agreed criteria and make the go or no-go call. *Owner: Front Desk.*\n5. **Engine choice, if go.** Choose the engine after the go call. Engine choice moves the estimate most, so firm up the estimate once it is made. *Owner: Development.*\n6. **Slice build, if go.** Build the core loop, the level loader and enough levels to show pacing in one session (Development's estimate assumes six). Track against the schedule below. *Owner: Development.* **Depends on:** step 3 (level-format confirmation) and step 5 (engine choice).\n7. **Showing the slice.** Whether to show it, when, and to whom. *Owner: not yet assigned. This is a decision for people. It cannot start until the slice exists and the team has decided to show it.*\n\n## Slice schedule\n\nDevelopment's unverified estimate, one developer, working days.\n\n| Phase | Working days |\n|---|---|\n| Core loop | 5–8 |\n| Level loader and 6 levels | 3–4 |\n| Feedback and UI | 4–5 |\n| Save and resume | 2 |\n| Integration and polish | 3 |\n| **Total** | **17–22** |\n\nThe estimate has not been checked against a prototype and has no engine yet. The sample level `post_01` proves only that the format loads. It does not show pacing.\n\n## Slice budget\n\n| Line | Basis | Amount |\n|---|---|---|\n| Developer time | 17–22 working days | Pending: rate not set |\n| Engine | Not chosen; chosen only after go | Pending approval |\n| Store page, trailer, other out-of-scope items | Not needed for slice | Not budgeted |\n\nOut of scope for the slice: store page and trailer, localization, achievements, final audio, level editor, cloud saves, controller support, platform builds.\n\n## Blocking items\n\nBefore any announcement timeline is set:\n\n- Storefront pass: Player Research, not run.\n- Store-requirements read and link: Player Research, not started.\n\n## Needs approval\n\n- [spend amount not yet set] Developer time for the slice, 17–22 working days, once Development's rate is set and Front Desk has said go.\n- [spend amount not yet set] Engine licence, once Front Desk has said go and Development has chosen an engine and its cost is known.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T18:07:08.312Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 6,
+   "team": "front-desk",
+   "at": "2026-12-11T18:07:08.313Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.0012388,
+   "totalUsd": 0.2288097,
+   "at": "2026-12-11T18:07:15.786Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n\nThe plan answers the part of the request it owns: what an announcement path requires, in what order, and who owns each step. It correctly leaves the go or no-go call to Front Desk. Steps, owners, dependencies, the schedule and the blocking items are concrete. Its unverified inputs (Development's estimate, Writing's criteria, the unread store requirements) are labelled as such. It uses none of the banned phrases and sets no date, price or platform.",
+   "step": 6,
+   "team": "front-desk",
+   "at": "2026-12-11T18:07:15.787Z"
+  },
+  {
+   "type": "graded",
+   "step": 6,
+   "team": "operations",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "The plan answers the part of the request it owns: what an announcement path requires, in what order, and who owns each step. It correctly leaves the go or no-go call to Front Desk. Steps, owners, dependencies, the schedule and the blocking items are concrete. Its unverified inputs (Development's estimate, Writing's criteria, the unread store requirements) are labelled as such. It uses none of the banned phrases and sets no date, price or platform.",
+   "at": "2026-12-11T18:07:15.787Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 6,
+   "team": "operations",
+   "title": "Mail-Sorting Cozy Puzzle: Operations Plan",
+   "file": "work/operations/2026-12-11-mail-sorting-cozy-puzzle-operations-plan.md",
+   "status": "done",
+   "at": "2026-12-11T18:07:15.788Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "summary",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-11T18:07:15.789Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.0012723,
+   "totalUsd": 0.230082,
+   "at": "2026-12-11T18:07:21.418Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "summary",
+   "text": "# Mail-Sorting Cozy Puzzle: Next-Game Report\n\n**Not enough evidence to decide yet. This is neither a go nor a no, because the storefront check has not run.**\n\n## Why\n- Player Research had no live storefront access, so no comparable titles, review counts or player patterns are confirmed. *(Player Research)*\n- Store-page requirements are unread, so we do not know what an announcement needs. *(Player Research)*\n- The idea suits a short, calm, finished game. This is an opinion, not a finding. *(Strategy)*\n\n## What is ready\n- **Storefront pass plan and proposed criteria:** a draft, not run. *(Player Research)*\n- **Next-game call:** \"maybe\", meaning not enough evidence. *(Strategy)*\n- **Two concept pictures:** concepts only, with no title, date, price or platform. *(Design)*\n- **Feasibility note:** a slice estimate of 17–22 working days for one developer. Unverified, with no engine chosen. Status: not run. *(Development)*\n- **Operations plan:** a draft, pending approval. Nothing is spent or scheduled. *(Operations)*\n- **Written assessment:** a draft. *(Writing)*\n\n## What we do not know\n- Whether the niche is crowded or open.\n- Whether players of this kind of game finish it and recommend it.\n- What store pages require before announcement.\n- Which engine to use, and what the slice would cost.\n- Whether a slice should be shown, when, and to whom.\n\n## Waiting for you\n1. Agree the proposed criteria: at least five comparable titles, each with at least 50 reviews read. Any number can change.\n2. Approve Player Research running the storefront pass with live browsing, including the store-requirements read.\n3. Decide on the go or no-go call once Front Desk has judged the results. Development's estimate and any spend stay on hold until then.",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-11T18:07:21.419Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 0,
+   "team": "front-desk",
+   "title": "Mail-Sorting Cozy Puzzle: Next-Game Report",
+   "file": "work/front-desk/2026-12-11-mail-sorting-cozy-puzzle-next-game-report.md",
+   "status": "done",
+   "at": "2026-12-11T18:07:21.420Z"
+  },
+  {
+   "type": "job-finished",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "status": "done",
+   "usd": 0.230082,
+   "at": "2026-12-11T18:07:21.422Z"
+  }
+ ],
+ "work": [
+  {
+   "file": "work/research/2026-12-11-mail-sorting-cozy-puzzle-is-it-worth-making-and-wh.md",
+   "team": "research",
+   "title": "Mail-Sorting Cozy Puzzle: Is It Worth Making, and What Would Announcing It Take?",
+   "status": "done",
+   "markdown": "---\ntitle: \"Mail-Sorting Cozy Puzzle: Is It Worth Making, and What Would Announcing It Take?\"\nteam: research\njob: 20261211-130239-is-a-short-cozy-puzzle-g\ndate: 2026-12-11\nlead: \"Mara\"\nchecked_by: \"Quill\"\nstatus: done\n---\n\n# Mail-Sorting Cozy Puzzle: Is It Worth Making, and What Would Announcing It Take?\n\n**Short answer:** We cannot yet say whether the idea is worth making. We have no evidence either way. This pass had no live browsing access when it was run, so every claim about players, comparable games, or the market is unverified. Confidence: none.\n\n**What we checked:** Nothing confirmed. This pass had no live storefront access. We have no comparable titles, no player review findings, and no sales signals. We do not know whether the niche is crowded or open.\n\n**Where to look next (unchecked pointers, not evidence):** No page below has been read. The links are homepages and support no claim yet.\n\n- Steam store, for cozy and puzzle titles about mail or village life: https://store.steampowered.com\n- itch.io, as another place to look for short cozy puzzle games: https://itch.io\n- Steamworks partner site, for store requirements. We have not read the requirements pages, so we do not yet know what a store page needs before announcement: https://partner.steamgames.com\n\nFor each comparable title found, we will read its player reviews and note what players say they want more of, and what they call too long or too fiddly. Reviews show what a few players wrote, not what most players want. They are a starting signal only.\n\n**Proposed criteria for \"worth making\":** Player Research drafts these. The company agrees them before the next pass starts, and the team may change any number below. They are proposals, not settled decisions.\n\n- **Comparables:** At least five mail or post-office puzzle titles, each with a linked store page and a note on its review patterns.\n- **Review depth:** At least 50 player reviews per title, read before a title counts toward the five. Titles with fewer reviews may be noted but do not count toward the five.\n- **Player signal:** Across those titles, a clear pattern on whether short, calm puzzle games of this kind hold players to the end and get recommended. If the reviews do not show a pattern, that is itself the finding.\n- **Scope:** A scope a small team can finish in one cycle, since we ship small things and finish them.\n- **Store requirements:** A read of what store pages require before announcement, with a linked source.\n\n**Who does what:** Player Research runs the storefront pass, with live browsing, and records each title with its linked page, review count, review patterns, and a note on how sure we are. Front Desk judges the results against the agreed criteria and makes the go or no-go call. If the pass cannot meet the criteria, the answer is \"not enough evidence to decide,\" not a go.\n\n**On announcing:** This is not a research question. Our view, not a finding, is that an announcement would need a playable slice and a team decision about whether and when to show the game. We have not read any store-requirements source, so we do not know what the stores ask for before announcement. We will not write a timeline or a platform into any plan until the team decides.\n\n**Evidence strength:** None yet.\n\n**What would change this:**\n- A confirmed set of at least five comparable mail or post-office puzzle games, each with its linked page, review count, and review patterns.\n- Evidence on whether short, calm puzzle games of this kind hold players, drawn from at least 50 reviews per title.\n- A read of the store requirements, so the announcement question can be answered from a source.\n\n**Recommended next step:** Agree the criteria above. Then Player Research runs the storefront pass with live browsing, and passes the results to Front Desk to judge against those criteria for a go or no-go.\n"
+  },
+  {
+   "file": "work/strategy/2026-12-11-mail-sorting-cozy-puzzle-next-game-call.md",
+   "team": "strategy",
+   "title": "Mail-Sorting Cozy Puzzle: Next-Game Call",
+   "status": "done",
+   "markdown": "---\ntitle: \"Mail-Sorting Cozy Puzzle: Next-Game Call\"\nteam: strategy\njob: 20261211-130239-is-a-short-cozy-puzzle-g\ndate: 2026-12-11\nlead: \"Bram\"\nchecked_by: \"Elke\"\nstatus: done\n---\n\n# Mail-Sorting Cozy Puzzle: Next-Game Call\n\nWe cannot say yes yet, and we are not saying no. There is no evidence either way. Player Research had no live storefront access, so no comparable titles, review counts or player patterns are confirmed.\n\nOur opinion, not a finding: the idea suits a short, calm, finished game. The company describes itself as shipping small things and finishing them, and we read the concept against that. No external source backs this. It is a reason to keep looking, not a reason to go.\n\nThe call depends on three things:\n\n- Five or more comparable mail or post-office puzzle titles, each with a linked store page and at least 50 player reviews read.\n- A clear pattern across those reviews on whether this kind of game holds players to the end and gets recommended. If the pass does not meet these criteria, the answer is \"not enough evidence to decide,\" not a no.\n- A scope a small team can finish in one cycle.\n\nIn this plan, \"Call: maybe\" means \"not enough evidence to decide.\" It is not a go, and it is not a soft go.\n\n**Announcing**\n\nWhether an announcement is possible is not a research question, and it is not yet answered.\n\nA playable slice, in our opinion and not a finding, would need to contain the full sort-and-deliver loop, the rules a player needs to understand it, and enough levels to show the calm pacing within one session. It would not need the full game.\n\nThe team would need to decide three things: whether to show the slice at all, when, and to whom. It would also need to decide whether the scope is settled enough to put in front of players.\n\nStore requirements are unread. Player Research will read the store-page requirements on the Steamworks partner site (partner.steamgames.com), link the page, and record what it asks for before anyone decides what an announcement needs.\n\n**Pricing**\n\nNo figures yet. Pricing will not be worked until there is a sourced platform cut and a sourced review-to-sales ratio.\n\n**Next steps**\n\n1. Agree the proposed criteria in the handoff. Any number may change.\n2. Player Research runs the storefront pass with live browsing and records each title with its link, review count, review patterns and confidence. It also reads and links the store-requirements page.\n3. Front Desk reviews the results against the agreed criteria and makes the go or no-go call.\n\nCall: maybe\n"
+  },
+  {
+   "file": "work/design/2026-12-11-mail-sorting-cozy-puzzle-design-concepts.md",
+   "team": "design",
+   "title": "Mail-Sorting Cozy Puzzle: Design Concepts",
+   "status": "done",
+   "markdown": "---\ntitle: \"Mail-Sorting Cozy Puzzle: Design Concepts\"\nteam: design\njob: 20261211-130239-is-a-short-cozy-puzzle-g\ndate: 2026-12-11\nlead: \"Sunniva\"\nchecked_by: \"Odile\"\nstatus: done\n---\n\n# Mail-Sorting Cozy Puzzle: Design Concepts\n\nTwo concept pictures for the village post office idea. They show what the game could look and feel like. They do not answer whether we should make it.\n\n## Concept A: Sorting table\n\nA wide view of a wooden sorting table in a small village post office, lit by a lamp at dusk. Letters sit in a tray on the left. Pigeonholes labelled with simple house icons run along the back wall. One envelope is mid-drag, with a faint guide line to its matching slot. A small HUD in the corner shows a level number and a tally, each as a numeral beside a small envelope icon. There is no other text. The palette is cream paper, muted green and soft amber light.\n\nThis is one possible way a slice could show the sort-and-deliver loop. The slice scope is not yet decided.\n\n## Concept B: Title-space composition\n\nA centred composition of a single postbox at dusk, one letter slipping through the slot, and a warm window glow behind it. The top of the frame is left open for a title. The pair shares a palette with Concept A, so the two can be compared side by side.\n\n## What this does and does not settle\n\n- The call is still \"maybe\", which means not enough evidence to decide. Design work does not change that.\n- Both pictures are concepts. They carry no title, date, price, platform or store logo, and none of those should be added until people have decided them.\n- Whether we can announce depends on Player Research reading the store-page requirements on partner.steamgames.com and linking them. Until that is done, we do not know what an announcement needs.\n- A playable slice would need the full sort-and-deliver loop, the rules a player needs to follow it, and enough levels to show the pacing in one session. We would not need the full game. Whether to show it, when, and to whom are open decisions.\n\nOnce the storefront pass is back, Design will check the sort loop and slice scope against what comparable players say they value, and tighten the concept accordingly.\n\n## Images\n\n- [image 4:3] A wide view of a wooden sorting table in a small village post office, lit by a lamp at dusk. Letters sit in a tray on the left. Pigeonholes labelled with simple house icons run along the back wall. One envelope is mid-drag, with a faint guide line to its matching slot. A small HUD in the corner shows a level number and a tally, each as a numeral beside a small envelope icon, with no other text. Palette: cream paper, muted green, soft amber light. Original objects and characters only.\n\n  ![A wide view of a wooden sorting table in a small village post office, lit by a lamp at dusk. Letters sit in a tray on the left. Pigeonholes labelled with simple house icons run along the back wall. One envelope is mid-drag, with a faint guide line to its matching slot. A small HUD in the corner shows a level number and a tally, each as a numeral beside a small envelope icon, with no other text. Palette: cream paper, muted green, soft amber light. Original objects and characters only.](<./20261211-130513-design-image-1.png>)\n- [image 4:3] A centred composition of a single postbox at dusk, one letter slipping through the slot, and a warm window glow behind it. The top of the frame is left open. Same palette as the sorting-table image: cream paper, muted green, soft amber light. Original objects only, with no logos, no text, no date, no price and no platform name.\n\n  ![A centred composition of a single postbox at dusk, one letter slipping through the slot, and a warm window glow behind it. The top of the frame is left open. Same palette as the sorting-table image: cream paper, muted green, soft amber light. Original objects only, with no logos, no text, no date, no price and no platform name.](<./20261211-130546-design-image-2.png>)\n"
+  },
+  {
+   "file": "work/writing/2026-12-11-mail-sorting-cozy-puzzle-is-it-worth-making.md",
+   "team": "writing",
+   "title": "Mail-Sorting Cozy Puzzle: Is It Worth Making?",
+   "status": "done",
+   "markdown": "---\ntitle: \"Mail-Sorting Cozy Puzzle: Is It Worth Making?\"\nteam: writing\njob: 20261211-130239-is-a-short-cozy-puzzle-g\ndate: 2026-12-11\nlead: \"Pell\"\nchecked_by: \"Ines\"\nstatus: done\n---\n\n# Mail-Sorting Cozy Puzzle: Is It Worth Making?\n\n**Short answer:** Not enough evidence to decide yet. This is not a no, and it is not a soft yes.\n\n## What we know\n\n- The idea fits a short, calm, finished game, which is the kind of thing we make. That is our opinion, not a finding. No outside source backs it.\n- We have no evidence either way on whether players finish or recommend games like this. Player Research had no live storefront access, so no comparable titles, review counts or player patterns are confirmed.\n\n## What would decide it\n\n1. **Comparables:** At least five mail or post-office puzzle titles, each with a linked store page and at least 50 player reviews read.\n2. **Player patterns:** A clear pattern in those reviews on whether this kind of game holds players to the end and gets recommended. If the pass does not give us that, the answer stays \"not enough evidence to decide.\"\n3. **Scope:** A version a small team can finish in one cycle.\n\n## What an announcement would need\n\nWhether we can announce is not yet a research question, and it is not answered.\n\nIn our opinion, a playable slice would need the full sort-and-deliver loop, the rules a player needs to understand it, and enough levels to show the calm pacing in one session. It would not need the full game.\n\nThe team would still need to decide whether to show the slice, when, and to whom, and whether the scope is settled enough to show.\n\nStore requirements are unread. Player Research will read the store-page requirements on the Steamworks partner site, link the page, and record what it asks for before anyone decides what an announcement needs.\n\n## Pricing\n\nNo figures yet. We will not work pricing until we have a sourced platform cut and a sourced review-to-sales ratio.\n\n## Next steps\n\n1. Agree the criteria above. Any number may change.\n2. Player Research runs the storefront pass with live browsing, records each title with its link, review count, review patterns and confidence, and reads and links the store-requirements page.\n3. Front Desk reviews the results against the agreed criteria and makes the go or no-go call.\n"
+  },
+  {
+   "file": "work/development/2026-12-11-mail-sorting-puzzle-development-feasibility.md",
+   "team": "development",
+   "title": "Mail-Sorting Puzzle: Development Feasibility",
+   "status": "done",
+   "markdown": "---\ntitle: \"Mail-Sorting Puzzle: Development Feasibility\"\nteam: development\njob: 20261211-130239-is-a-short-cozy-puzzle-g\ndate: 2026-12-11\nlead: \"Idris\"\nchecked_by: \"Soren\"\nstatus: done\n---\n\n# Mail-Sorting Puzzle: Development Feasibility\n\nOn the current, unverified estimate, Development can build a playable slice of the mail-sorting puzzle. Whether it is worth making is Strategy's call, and it depends on Player Research's storefront pass. Nothing here is a finding about players or the market.\n\n## What the slice is\n\nThe level details below come from Petra's draft, in its level format section. We have not checked them against the level file itself, so treat them as proposed until Petra confirms them.\n\nThe core loop, as Petra proposes it: the player takes a parcel from the intake tray, drags it to the route slot matching its label, and confirms. A wrong drop returns the parcel to the tray. There is no fail state, and the session ends when the tray is empty. Levels are one file each, with labels as strings and a validator that checks every parcel has a matching route.\n\nThe sample level, `post_01`, is proposed as a single parcel with a single route on a 6×4 grid. It would prove the format loads. It would not show calm pacing or the sort-and-deliver loop under load. A slice would need several levels that add parcels and routes, and the loader should reject any parcel without a route or any route without a parcel.\n\n## Estimate\n\nPetra's estimate is 17–22 working days for one developer:\n\n- Core loop: 5–8 days\n- Level loader and 6 levels: 3–4 days\n- Feedback and UI: 4–5 days\n- Save and resume: 2 days\n- Integration and polish: 3 days\n\nThis is unverified. There is no prototype, and no engine has been chosen. The number could move a lot once the loop is built and the engine is picked.\n\n## Not needed for the slice\n\nStore page and trailer, localization, achievements, final audio, level editor, cloud saves, controller support, platform builds, and any campaign beyond the slice. None of these are needed to show the loop. Whether the game ships on any platform is a decision for people, not this plan.\n\n## Announcing\n\nDevelopment can build a slice that would show the loop, subject to the estimate above. Whether to show it, when, and to whom is not ours to decide. Store requirements are still unread, and Player Research owns that step.\n\n## Open points\n\n- Petra to confirm whether the level format defines `max_parcels`, and whether the core loop uses it.\n- Petra to write down the validator rules before the loader is built.\n- Decide the engine before the estimate is firmed up. Engine choice affects the estimate most.\n\nStatus: not run\n"
+  },
+  {
+   "file": "work/operations/2026-12-11-mail-sorting-cozy-puzzle-operations-plan.md",
+   "team": "operations",
+   "title": "Mail-Sorting Cozy Puzzle: Operations Plan",
+   "status": "done",
+   "markdown": "---\ntitle: \"Mail-Sorting Cozy Puzzle: Operations Plan\"\nteam: operations\njob: 20261211-130239-is-a-short-cozy-puzzle-g\ndate: 2026-12-11\nlead: \"Tomas\"\nchecked_by: \"Halima\"\nstatus: done\n---\n\n# Mail-Sorting Cozy Puzzle: Operations Plan\n\n**Status: draft, pending approval.** Nothing here is approved, dated, priced or assigned to a platform.\n\n## Decision path\n\nGo or no-go is Front Desk's call, made after the storefront pass. Operations does not make that call. Development's estimate and the slice plan below only matter if Front Desk says go. No engine licence or other spend is committed before that call.\n\n## What an announcement needs\n\nA playable slice would need the full sort-and-deliver loop, the rules a player needs to follow it, and enough levels to show the calm pacing in one session. It would not need the full game. The team still decides whether to show the slice, when, and to whom. Store requirements are unread until Player Research completes step 2, so nothing about an announcement is settled yet.\n\n## Steps\n\n1. **Storefront pass.** Live browsing of at least five mail or post-office puzzle titles, each with a linked store page and at least 50 reviews read. Record review patterns and confidence. *Owner: Player Research.*\n2. **Store requirements.** Read and link the store-page requirements on partner.steamgames.com. Record what they ask for before anyone decides what an announcement needs. *Owner: Player Research.*\n3. **Level format and validator.** Confirm the level format, whether `max_parcels` exists and is used, and the validator rules. Rules must reject any parcel without a route and any route without a parcel. Write them down before the loader is built. *Owner: Petra.*\n4. **Review and call.** Check storefront results against the agreed criteria and make the go or no-go call. *Owner: Front Desk.*\n5. **Engine choice, if go.** Choose the engine after the go call. Engine choice moves the estimate most, so firm up the estimate once it is made. *Owner: Development.*\n6. **Slice build, if go.** Build the core loop, the level loader and enough levels to show pacing in one session (Development's estimate assumes six). Track against the schedule below. *Owner: Development.* **Depends on:** step 3 (level-format confirmation) and step 5 (engine choice).\n7. **Showing the slice.** Whether to show it, when, and to whom. *Owner: not yet assigned. This is a decision for people. It cannot start until the slice exists and the team has decided to show it.*\n\n## Slice schedule\n\nDevelopment's unverified estimate, one developer, working days.\n\n| Phase | Working days |\n|---|---|\n| Core loop | 5–8 |\n| Level loader and 6 levels | 3–4 |\n| Feedback and UI | 4–5 |\n| Save and resume | 2 |\n| Integration and polish | 3 |\n| **Total** | **17–22** |\n\nThe estimate has not been checked against a prototype and has no engine yet. The sample level `post_01` proves only that the format loads. It does not show pacing.\n\n## Slice budget\n\n| Line | Basis | Amount |\n|---|---|---|\n| Developer time | 17–22 working days | Pending: rate not set |\n| Engine | Not chosen; chosen only after go | Pending approval |\n| Store page, trailer, other out-of-scope items | Not needed for slice | Not budgeted |\n\nOut of scope for the slice: store page and trailer, localization, achievements, final audio, level editor, cloud saves, controller support, platform builds.\n\n## Blocking items\n\nBefore any announcement timeline is set:\n\n- Storefront pass: Player Research, not run.\n- Store-requirements read and link: Player Research, not started.\n\n## Needs approval\n\n- [spend amount not yet set] Developer time for the slice, 17–22 working days, once Development's rate is set and Front Desk has said go.\n- [spend amount not yet set] Engine licence, once Front Desk has said go and Development has chosen an engine and its cost is known.\n"
+  },
+  {
+   "file": "work/front-desk/2026-12-11-mail-sorting-cozy-puzzle-next-game-report.md",
+   "team": "front-desk",
+   "title": "Mail-Sorting Cozy Puzzle: Next-Game Report",
+   "status": "done",
+   "markdown": "---\ntitle: \"Mail-Sorting Cozy Puzzle: Next-Game Report\"\nteam: front-desk\njob: 20261211-130239-is-a-short-cozy-puzzle-g\ndate: 2026-12-11\nlead: \"Noor\"\nchecked_by: \"Noor\"\nstatus: done\n---\n\n# Mail-Sorting Cozy Puzzle: Next-Game Report\n\n**Not enough evidence to decide yet. This is neither a go nor a no, because the storefront check has not run.**\n\n## Why\n- Player Research had no live storefront access, so no comparable titles, review counts or player patterns are confirmed. *(Player Research)*\n- Store-page requirements are unread, so we do not know what an announcement needs. *(Player Research)*\n- The idea suits a short, calm, finished game. This is an opinion, not a finding. *(Strategy)*\n\n## What is ready\n- **Storefront pass plan and proposed criteria:** a draft, not run. *(Player Research)*\n- **Next-game call:** \"maybe\", meaning not enough evidence. *(Strategy)*\n- **Two concept pictures:** concepts only, with no title, date, price or platform. *(Design)*\n- **Feasibility note:** a slice estimate of 17–22 working days for one developer. Unverified, with no engine chosen. Status: not run. *(Development)*\n- **Operations plan:** a draft, pending approval. Nothing is spent or scheduled. *(Operations)*\n- **Written assessment:** a draft. *(Writing)*\n\n## What we do not know\n- Whether the niche is crowded or open.\n- Whether players of this kind of game finish it and recommend it.\n- What store pages require before announcement.\n- Which engine to use, and what the slice would cost.\n- Whether a slice should be shown, when, and to whom.\n\n## Waiting for you\n1. Agree the proposed criteria: at least five comparable titles, each with at least 50 reviews read. Any number can change.\n2. Approve Player Research running the storefront pass with live browsing, including the store-requirements read.\n3. Decide on the go or no-go call once Front Desk has judged the results. Development's estimate and any spend stay on hold until then.\n"
+  }
+ ],
+ "assets": [
+  {
+   "team": "design",
+   "name": "20261211-130513-design-image-1.png",
+   "file": "game-studio--mail-sorting-game/20261211-130513-design-image-1.png"
+  },
+  {
+   "team": "design",
+   "name": "20261211-130546-design-image-2.png",
+   "file": "game-studio--mail-sorting-game/20261211-130546-design-image-2.png"
+  }
+ ],
+ "costs": [
+  {
+   "at": "2026-12-11T18:02:40.995Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "research",
+   "member": "Mara",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 593,
+   "outputTokens": 78,
+   "usd": 0.00009830000000000002,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:02:46.706Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "research",
+   "member": "Kofi",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 653,
+   "outputTokens": 971,
+   "usd": 0.0005507999999999999,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:02:53.585Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "research",
+   "member": "Mara",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 973,
+   "outputTokens": 1181,
+   "usd": 0.0006877999999999999,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:03:00.952Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "research",
+   "member": "Quill",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1236,
+   "outputTokens": 1370,
+   "usd": 0.0008086,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:03:08.912Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "research",
+   "member": "Mara",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1595,
+   "outputTokens": 1576,
+   "usd": 0.0009475,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:03:14.334Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "research",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1586,
+   "outputTokens": 935,
+   "usd": 0.0006261,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:03:21.400Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "research",
+   "member": "Mara",
+   "phase": "redo",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1744,
+   "outputTokens": 1635,
+   "usd": 0.0009919,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:03:24.162Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1870,
+   "outputTokens": 420,
+   "usd": 0.000397,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:03:31.814Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "strategy",
+   "member": "Anouk",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1934,
+   "outputTokens": 1388,
+   "usd": 0.0008874,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:03:40.137Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2343,
+   "outputTokens": 1797,
+   "usd": 0.0011328,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:03:47.509Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "strategy",
+   "member": "Elke",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2539,
+   "outputTokens": 1465,
+   "usd": 0.0009864,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:03:53.270Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2865,
+   "outputTokens": 1457,
+   "usd": 0.001015,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:03:58.875Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "strategy",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2352,
+   "outputTokens": 1127,
+   "usd": 0.0007987000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:04:08.705Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "redo",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2586,
+   "outputTokens": 2118,
+   "usd": 0.0013176,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:04:11.266Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "design",
+   "member": "Sunniva",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1356,
+   "outputTokens": 401,
+   "usd": 0.00033610000000000004,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:04:15.465Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "design",
+   "member": "Ito",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1443,
+   "outputTokens": 633,
+   "usd": 0.00046080000000000003,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:04:22.343Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "design",
+   "member": "Sunniva",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1932,
+   "outputTokens": 1523,
+   "usd": 0.0009547000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:04:29.192Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "design",
+   "member": "Odile",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2279,
+   "outputTokens": 1321,
+   "usd": 0.0008884,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:04:33.606Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "design",
+   "member": "Sunniva",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2538,
+   "outputTokens": 1186,
+   "usd": 0.0008468,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:04:37.421Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "design",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2354,
+   "outputTokens": 702,
+   "usd": 0.0005863999999999999,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:05:13.159Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "design",
+   "member": "Ito",
+   "phase": "image",
+   "model": "higgsfield marketing-studio/image",
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "usd": 0.1,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:05:46.245Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "design",
+   "member": "Ito",
+   "phase": "image",
+   "model": "higgsfield marketing-studio/image",
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "usd": 0.1,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:05:52.333Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "writing",
+   "member": "Pell",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1404,
+   "outputTokens": 1259,
+   "usd": 0.0007699,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:05:56.565Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "writing",
+   "member": "Ines",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2040,
+   "outputTokens": 894,
+   "usd": 0.000651,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:06:00.372Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "writing",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2116,
+   "outputTokens": 708,
+   "usd": 0.0005656,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:06:02.856Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "development",
+   "member": "Idris",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1421,
+   "outputTokens": 377,
+   "usd": 0.0003306,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:06:07.995Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "development",
+   "member": "Petra",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1477,
+   "outputTokens": 1013,
+   "usd": 0.0006542000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:06:14.350Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "development",
+   "member": "Idris",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1943,
+   "outputTokens": 1268,
+   "usd": 0.0008282999999999999,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:06:21.310Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "development",
+   "member": "Soren",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2141,
+   "outputTokens": 1381,
+   "usd": 0.0009046,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:06:27.555Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "development",
+   "member": "Idris",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2539,
+   "outputTokens": 1504,
+   "usd": 0.0010059,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:06:33.495Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "development",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2242,
+   "outputTokens": 1189,
+   "usd": 0.0008187,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:06:34.618Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "operations",
+   "member": "Tomas",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3374,
+   "outputTokens": 110,
+   "usd": 0.00039240000000000005,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:06:40.664Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "operations",
+   "member": "Yuki",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3470,
+   "outputTokens": 1170,
+   "usd": 0.000932,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:06:49.774Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "operations",
+   "member": "Tomas",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3886,
+   "outputTokens": 2014,
+   "usd": 0.0013955999999999999,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:07:00.733Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "operations",
+   "member": "Halima",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4406,
+   "outputTokens": 2215,
+   "usd": 0.0015481,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:07:08.310Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "operations",
+   "member": "Tomas",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4704,
+   "outputTokens": 1969,
+   "usd": 0.0014549,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:07:15.785Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "operations",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4738,
+   "outputTokens": 1530,
+   "usd": 0.0012388,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:07:21.416Z",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "summary",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 6753,
+   "outputTokens": 1194,
+   "usd": 0.0012723,
+   "billing": "real"
+  }
+ ],
+ "approvals": [
+  {
+   "id": "A4",
+   "kind": "run",
+   "job": "20261211-130239-is-a-short-cozy-puzzle-g",
+   "what": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+   "usd": 0.25,
+   "status": "approved",
+   "askedAt": "2026-12-11T18:02:39.744Z",
+   "decidedAt": "2026-12-11T18:02:39.744Z",
+   "decidedBy": "command line (record --real --yes)"
+  }
+ ]
+}
