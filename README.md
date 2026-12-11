@@ -8,7 +8,7 @@ A small company of AI teams. You describe a company in one file and cubby runs i
 
 The website replays recorded runs in a 3D office built from the company file. It is a static site: visitors never trigger a model call, and it needs no server and no key.
 
-> **Status.** The engine, a terminal demo and the office are here. The two runs on the site are scripted demos and say so; recordings of real model runs, with generated images, are the next step. Real runs and the images add-on are covered by tests that use stand-ins for the model and the network. Neither has been run against the live APIs yet.
+> **Status.** The site replays six runs written by a real model (Claude Haiku 5.5, recorded on 11 December 2026), two of them with generated pictures, beside two scripted demos that say so. Nothing in a real run was edited afterwards: one was stopped by a house rule and is shown that way. The model could not browse the web, so its research says what it was unable to check where a person might expect sources. The first attempt at recording found a fault that tests with stand-ins had missed (a reply that spent its whole allowance thinking), which is fixed.
 
 ## Try it
 

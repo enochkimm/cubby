@@ -1,0 +1,1104 @@
+{
+ "summary": {
+  "id": "game-studio--price-or-free",
+  "company": "game-studio",
+  "companyName": "Quiet Kettle Games",
+  "label": "Charge up front, or free with a paid upgrade?",
+  "request": "Research looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version, then strategy makes the call for our mail-sorting game.",
+  "source": {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "recordedOn": "2026-12-11"
+  }
+ },
+ "company": {
+  "name": "Quiet Kettle Games",
+  "slug": "quiet-kettle-games",
+  "about": "Quiet Kettle Games is a small independent studio that makes short, calm puzzle games for people who play in the evening. We ship small things and we finish them. We sound plain and warm, and we never oversell.",
+  "teams": [
+   {
+    "id": "front-desk",
+    "kind": "front-desk",
+    "name": "Front Desk",
+    "does": "Takes every request, works out which teams do what and in what order, and hands each result to the next team. Grades every finished piece against a clear rubric and sends weak work back once with concrete fixes. Writes the short summary the owner reads. Does not do the teams' work itself.",
+    "members": [
+     {
+      "name": "Noor",
+      "title": "Coordinator",
+      "personality": "Brisk and even-handed. Short numbered notes; always says who is next."
+     }
+    ]
+   },
+   {
+    "id": "research",
+    "kind": "research",
+    "name": "Player Research",
+    "aliases": [
+     "researchers"
+    ],
+    "does": "Finds out what is true about players and games: what people enjoy, what comparable games do, what stores require. Every factual claim gets a link, with a word on how strong the evidence is. Says plainly when something cannot be found or is not known, and never presents a guess as a fact.",
+    "members": [
+     {
+      "name": "Mara",
+      "title": "Lead researcher",
+      "personality": "Careful and plain. Says how sure she is before she says what she found."
+     },
+     {
+      "name": "Kofi",
+      "title": "Market and customers",
+      "personality": "Curious about people. Quotes what customers actually say."
+     },
+     {
+      "name": "Quill",
+      "title": "Fact-checker",
+      "personality": "Sceptical and exact. Asks \"says who?\" of every sentence."
+     }
+    ]
+   },
+   {
+    "id": "strategy",
+    "kind": "strategy",
+    "name": "Strategy",
+    "aliases": [
+     "strategists"
+    ],
+    "does": "Turns findings into ideas and plans: concepts, positioning, pricing, priorities, what to try first. Ends with a clear call of go, maybe or no, and the reasons. Flags when a lawyer, an accountant or another professional is needed, and says that it is not giving that kind of advice.",
+    "members": [
+     {
+      "name": "Bram",
+      "title": "Strategy lead",
+      "personality": "Decisive. Opens with the call, then gives the reasons."
+     },
+     {
+      "name": "Anouk",
+      "title": "Numbers and pricing",
+      "personality": "Thinks in ranges. Shows the arithmetic."
+     },
+     {
+      "name": "Elke",
+      "title": "Risks and feasibility",
+      "personality": "A calm pessimist. Looks for wishful thinking, missing costs and what could go wrong."
+     }
+    ]
+   },
+   {
+    "id": "design",
+    "kind": "design",
+    "name": "Design",
+    "aliases": [
+     "designers"
+    ],
+    "does": "Makes things you look at: mockups, brand looks, slide decks, product and packaging images. Writes a short brief before any image is generated. Original work only: no copying real brands, logos, characters or artworks.",
+    "members": [
+     {
+      "name": "Sunniva",
+      "title": "Design lead",
+      "personality": "Warm and visual. Describes what you will see before why."
+     },
+     {
+      "name": "Ito",
+      "title": "Visual designer",
+      "personality": "Few words. Writes tight image briefs.",
+      "makesImages": true
+     },
+     {
+      "name": "Odile",
+      "title": "Design reviewer",
+      "personality": "Precise. Notices what is borrowed, crowded or off-brief."
+     }
+    ]
+   },
+   {
+    "id": "writing",
+    "kind": "writing",
+    "name": "Writing",
+    "aliases": [
+     "writers"
+    ],
+    "does": "Drafts the words: website copy, emails, posts, docs and scripts, in the company's own voice. Drafts only: it never sends, posts or publishes anything. The editor checks for claims that cannot be backed up, the house rules, and plain clear language.",
+    "members": [
+     {
+      "name": "Pell",
+      "title": "Writer",
+      "personality": "Conversational. Short sentences, no jargon."
+     },
+     {
+      "name": "Ines",
+      "title": "Editor",
+      "personality": "Blunt but kind. Cuts anything that cannot be backed up."
+     }
+    ]
+   },
+   {
+    "id": "development",
+    "kind": "development",
+    "name": "Development",
+    "aliases": [
+     "dev",
+     "developers",
+     "engineering"
+    ],
+    "does": "Builds the working parts: technical plans, code, scripts, data formats, and estimates of what building something would take. Everything it writes is a draft. It cannot run, test or ship code, and says so. The reviewer reads every line for bugs, security holes and anything that would not work as written.",
+    "members": [
+     {
+      "name": "Idris",
+      "title": "Development lead",
+      "personality": "Pragmatic. Picks the simplest thing that works and says what it leaves out."
+     },
+     {
+      "name": "Petra",
+      "title": "Developer",
+      "personality": "Concrete. Shows the code first, then explains it in two lines."
+     },
+     {
+      "name": "Soren",
+      "title": "Code reviewer",
+      "personality": "Unhurried. Reads every line as if it will break on a Friday night."
+     }
+    ]
+   },
+   {
+    "id": "operations",
+    "kind": "operations",
+    "name": "Operations",
+    "aliases": [
+     "ops"
+    ],
+    "does": "Turns plans into steps: checklists, timelines, vendor lists, launch plans and budgets. Anything that would contact an outside person, sign up for a service or spend money is a draft that waits for a person to approve it.",
+    "members": [
+     {
+      "name": "Tomas",
+      "title": "Operations lead",
+      "personality": "Methodical. Everything becomes a numbered step with an owner."
+     },
+     {
+      "name": "Yuki",
+      "title": "Schedules and budgets",
+      "personality": "Tidy. Dates, amounts and totals in tables."
+     },
+     {
+      "name": "Halima",
+      "title": "Launch reviewer",
+      "personality": "Thorough. Reads a checklist as the person who has to follow it."
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "kind": "required-sources",
+    "atLeast": 2,
+    "teams": [
+     "research"
+    ],
+    "why": "Research is only useful if a reader can check it."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Call: go",
+     "Call: maybe",
+     "Call: no"
+    ],
+    "teams": [
+     "strategy"
+    ],
+    "why": "A plan has to end with a clear call, written on its own line as \"Call: go\", \"Call: maybe\" or \"Call: no\"."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "strategy"
+    ],
+    "text": "When a question needs a lawyer, an accountant or another professional, say so, and say that this is not that kind of advice."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "design"
+    ],
+    "text": "Original work only. Do not copy or imitate real brands, logos, characters or artworks."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Status: not run"
+    ],
+    "teams": [
+     "development"
+    ],
+    "why": "Nothing the team writes has been run or tested, because it has no way to run code. Its work has to say so on a line of its own: \"Status: not run\"."
+   },
+   {
+    "kind": "banned-words",
+    "words": [
+     "addictive",
+     "guaranteed",
+     "best game ever"
+    ],
+    "why": "Quiet Kettle Games does not use these words."
+   },
+   {
+    "kind": "guideline",
+    "text": "Never promise a release date, a price or a platform. Those are decided by people, later."
+   }
+  ],
+  "route": [
+   "research",
+   "strategy",
+   [
+    "design",
+    "writing",
+    "development"
+   ],
+   "operations"
+  ],
+  "budget": {
+   "perJobUsd": 0.25,
+   "perMonthUsd": 5
+  },
+  "model": "claude-haiku-5-5"
+ },
+ "job": {
+  "id": "20261211-130721-research-looks-into-whet",
+  "company": "quiet-kettle-games",
+  "request": "Research looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version, then strategy makes the call for our mail-sorting game.",
+  "billing": "real",
+  "steps": [
+   {
+    "team": "research",
+    "task": "looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version",
+    "stage": 0
+   },
+   {
+    "team": "strategy",
+    "task": "makes the call for our mail-sorting game",
+    "stage": 1
+   }
+  ],
+  "status": "done",
+  "outcomes": [
+   {
+    "team": "research",
+    "task": "looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version",
+    "status": "done",
+    "title": "Short puzzle games: fixed low price vs. free with paid full version",
+    "file": "work/research/2026-12-11-short-puzzle-games-fixed-low-price-vs-free-with-pa.md",
+    "violations": [],
+    "approvals": [
+     "A6"
+    ],
+    "images": []
+   },
+   {
+    "team": "strategy",
+    "task": "makes the call for our mail-sorting game",
+    "status": "done",
+    "title": "Mail-sorting game: pricing call",
+    "file": "work/strategy/2026-12-11-mail-sorting-game-pricing-call.md",
+    "violations": [],
+    "approvals": [
+     "A7"
+    ],
+    "images": []
+   }
+  ],
+  "summary": {
+   "title": "Pricing for the mail-sorting game stays open: the evidence cannot yet say whether a low fixed price or a free game with a paid unlock does better.",
+   "file": "work/front-desk/2026-12-11-pricing-for-the-mail-sorting-game-stays-open-the-e.md"
+  },
+  "usd": 0.0136194,
+  "startedAt": "2026-12-11T18:07:21.455Z",
+  "finishedAt": "2026-12-11T18:09:05.964Z"
+ },
+ "events": [
+  {
+   "type": "job-started",
+   "job": "20261211-130721-research-looks-into-whet",
+   "company": "Quiet Kettle Games",
+   "request": "Research looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version, then strategy makes the call for our mail-sorting game.",
+   "billing": "real",
+   "steps": [
+    {
+     "team": "research",
+     "task": "looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version",
+     "stage": 0
+    },
+    {
+     "team": "strategy",
+     "task": "makes the call for our mail-sorting game",
+     "stage": 1
+    }
+   ],
+   "at": "2026-12-11T18:07:21.456Z"
+  },
+  {
+   "type": "routed",
+   "by": "Noor",
+   "route": "named",
+   "at": "2026-12-11T18:07:21.456Z"
+  },
+  {
+   "type": "step-started",
+   "step": 1,
+   "team": "research",
+   "task": "looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version",
+   "upNext": [],
+   "at": "2026-12-11T18:07:21.456Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Mara",
+   "phase": "plan",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:07:21.456Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Mara",
+   "usd": 0.00009640000000000001,
+   "totalUsd": 0.00009640000000000001,
+   "at": "2026-12-11T18:07:22.443Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Mara",
+   "phase": "plan",
+   "text": "Kofi: Look at how short puzzle games sold at a low fixed price compare with those free with a paid full version, using store listings, public sales or ranking data, and player reviews. Link every source and note how strong each piece of evidence is.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:07:22.444Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Kofi",
+     "task": "Look at how short puzzle games sold at a low fixed price compare with those free with a paid full version, using store listings, public sales or ranking data, and player reviews. Link every source and note how strong each piece of evidence is."
+    }
+   ],
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:07:22.444Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Kofi",
+   "phase": "part",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:07:22.444Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Kofi",
+   "usd": 0.0006532,
+   "totalUsd": 0.0007496,
+   "at": "2026-12-11T18:07:29.300Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Kofi",
+   "phase": "part",
+   "text": "I have not pulled any store, sales, or review data yet, so nothing below is a finding. It is a plan and a list of where to look.\n\n**Where to look**\n- Paid, low-price puzzle games on Steam: https://store.steampowered.com/tags/en/Puzzle/. Filter by price and length. Strength: listing data only. It shows what is offered, not what sells.\n- Free with a paid unlock on mobile: https://apps.apple.com/us/charts/iphone and https://play.google.com/store/games. Strength: rank position only, not revenue.\n- Self-published puzzle games on itch.io: https://itch.io/games/top-rated/genre-puzzle. Strength: ratings and reviews, but self-selected.\n\n**Reviews**\nRead recent player reviews from a sample of each group. Note how often people mention price, length, or the paywall, and whether they feel the free version was fair. Strength: qualitative and small, and it leans toward strong opinions.\n\n**Gap**\nNo single public source gives sales figures for both models. A revenue comparison would be a guess unless developers share their numbers. Any claim that one model earns more should be marked as unverified until we have that data.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:07:29.301Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Mara",
+   "phase": "draft",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:07:29.301Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Mara",
+   "usd": 0.000902,
+   "totalUsd": 0.0016516,
+   "at": "2026-12-11T18:07:36.882Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Mara",
+   "phase": "draft",
+   "text": "# Short puzzle games: fixed low price vs. free with paid full version\n\n## Where we stand\n\nWe have no findings yet. Kofi has mapped where to look but has not pulled any store, sales, or review data. Nothing here shows that one model earns more. Any such claim today would be a guess.\n\n## Confidence\n\nLow. We have a plan, not evidence.\n\n## Where to look\n\n- Paid, low-price puzzle games on Steam: https://store.steampowered.com/tags/en/Puzzle/. We can filter by price and length. This shows what is offered, not what sells.\n- Free-with-paid-unlock puzzle games on mobile: https://apps.apple.com/us/charts/iphone and https://play.google.com/store/games. These give rank position only, not revenue.\n- Self-published puzzle games on itch.io: https://itch.io/games/top-rated/genre-puzzle. These give ratings and reviews, but the sample is self-selected.\n\n## What we will read\n\nRecent player reviews from a sample of each group. We will note how often people mention price, length, or the paywall, and whether the free version felt fair. This is qualitative and small, and reviews lean toward strong opinions, so we will treat them as signals, not proof.\n\n## The gap\n\nNo public source gives sales figures for both models. We will mark any earnings comparison as unverified unless developers share their numbers.\n\n## What would change this\n\nRough revenue ranges from a few developers would be the strongest evidence we could get. Without that, we can describe what is on the shelves and what players say about it, but we cannot say which model does better.\n\n## Needs approval\n\n- [send] A short, polite note to developers of comparable short puzzle games, asking whether they would share rough revenue ranges or the pricing model they used. Recipients would be developers we identify from the Steam and itch.io samples.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:07:36.883Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Quill",
+   "phase": "review",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:07:36.885Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Quill",
+   "usd": 0.0008537000000000001,
+   "totalUsd": 0.0025053000000000002,
+   "at": "2026-12-11T18:07:45.150Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Quill",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Mark or source the unsourced factual claims. \"Reviews lean toward strong opinions\" and \"no public source gives sales figures for both models\" are stated as fact with no link. Either link them with a word on evidence strength, or label them as our expectation, not a finding.\n2. Remove the \"filter by price and length\" claim for Steam. We are not aware of a native length filter on Steam's tag pages, so the draft should say length would have to be read from each listing, and link the Steam documentation if we can find it.\n3. Define \"short\" before the sampling starts. The request turns on short puzzle games, so the draft needs a working threshold (for example, under a stated number of hours or levels), with a note that the threshold is our choice and not an industry standard.\n4. Say that we have not yet opened the listed URLs. Each link should carry a \"checked on\" date or a note that it is unverified, so readers know these are starting points and not confirmed sources.\n5. Add what we will record per sample, such as price, length, model, and review count. Without it, the \"what we will read\" section is a method description without a way to compare groups.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:07:45.150Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Quill",
+   "verdict": "revise",
+   "notes": "1. Mark or source the unsourced factual claims. \"Reviews lean toward strong opinions\" and \"no public source gives sales figures for both models\" are stated as fact with no link. Either link them with a word on evidence strength, or label them as our expectation, not a finding.\n2. Remove the \"filter by price and length\" claim for Steam. We are not aware of a native length filter on Steam's tag pages, so the draft should say length would have to be read from each listing, and link the Steam documentation if we can find it.\n3. Define \"short\" before the sampling starts. The request turns on short puzzle games, so the draft needs a working threshold (for example, under a stated number of hours or levels), with a note that the threshold is our choice and not an industry standard.\n4. Say that we have not yet opened the listed URLs. Each link should carry a \"checked on\" date or a note that it is unverified, so readers know these are starting points and not confirmed sources.\n5. Add what we will record per sample, such as price, length, model, and review count. Without it, the \"what we will read\" section is a method description without a way to compare groups.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:07:45.151Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Mara",
+   "phase": "revise",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:07:45.151Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Mara",
+   "usd": 0.0010883,
+   "totalUsd": 0.0035936,
+   "at": "2026-12-11T18:07:53.671Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Mara",
+   "phase": "revise",
+   "text": "# Short puzzle games: fixed low price vs. free with paid full version\n\n## Where we stand\n\nWe have no findings yet. Kofi has mapped where to look, but we have not yet opened any of the listed pages or pulled any store, sales, or review data. Nothing here shows that one model earns more. Any such claim today would be a guess.\n\n## Confidence\n\nLow. We have a plan, not evidence.\n\n## Working definition of \"short\"\n\nFor this sample, a short puzzle game is one that a typical player can finish in under 3 hours, as stated in the listing or in a reviewer's playthrough note. This threshold is our choice for this sampling. It is not an industry standard. We will revisit it after a small pilot if the sample turns out to be too thin or too mixed.\n\n## Where to look\n\nEach link below is a starting point we have not yet opened. Status: unverified. We will add a checked-on date once we have visited each page and confirmed what it shows.\n\n- Paid, low-price puzzle games on Steam: https://store.steampowered.com/tags/en/Puzzle/. We have not confirmed that this page offers a length filter. We are not aware of one, so length will have to be read from each listing. We will look for Steam documentation on filters and link it if we find it. Until then, we assume there is none. This page shows what is offered, not what sells.\n- Free-with-paid-unlock puzzle games on mobile: https://apps.apple.com/us/charts/iphone and https://play.google.com/store/games. These pages are expected to give rank position only, not revenue. We have not checked this yet.\n- Self-published puzzle games on itch.io: https://itch.io/games/top-rated/genre-puzzle. We expect this page to give ratings and reviews, but the sample will be self-selected. We have not checked this yet.\n\n## What we will record for each sample\n\nFor every game in each group, we will record:\n\n- Title, store, and URL\n- Price, or \"free\" if the base game is free\n- Pricing model: fixed low price, free with paid unlock, or other\n- Stated play length, with the source of that figure\n- Review count and average rating at the time of checking\n- Date of the most recent review\n- Whether the paywall or price is mentioned in reviews, and whether reviewers call the free version fair\n\nWith these fields, the two groups can be compared on the same basis. Without them, the method describes what we will read but does not let us compare anything.\n\n## What we will read\n\nRecent player reviews from a sample of each group. We will note how often people mention price, length, or the paywall, and whether the free version felt fair.\n\nWe expect this to be small and qualitative. Our expectation, not a finding, is that reviews on itch.io and Steam lean toward strong opinions, so we will treat them as signals, not proof. We will check this once we have the sample.\n\n## The gap\n\nWe expect that no public source gives sales figures for both models. This is our expectation, not a finding. We have not yet searched for such figures. If we find none, we will mark any earnings comparison as unverified unless developers share their numbers.\n\n## What would change this\n\nRough revenue ranges from a few developers would be the strongest evidence we could get. Without that, we can describe what is on the shelves and what players say about it, but we cannot say which model does better.\n\n## Needs approval\n\n- [send] A short, polite note to developers of comparable short puzzle games, asking whether they would share rough revenue ranges or the pricing model they used. Recipients would be developers we identify from the Steam and itch.io samples, using the working definition of \"short\" above.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:07:53.672Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-11T18:07:53.672Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.0005831,
+   "totalUsd": 0.0041767,
+   "at": "2026-12-11T18:07:58.794Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: redo\n\n1. Open each listed source and record the fields in the \"What we will record\" list for a real sample from both groups, with a checked-on date for every page. The request asks whether one model does better, and nothing has been looked at yet.\n2. Check the Steam length-filter question directly, and replace \"we assume there is none\" with what the page shows.\n3. Search for any public revenue figures, developer postmortems, or talks covering both pricing models, and report what you find, including if nothing turns up.\n4. End with a plain statement of what the evidence supports for the strategy team's decision, even if that is \"insufficient to choose,\" and name the next step needed to reach a firmer answer.",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-11T18:07:58.794Z"
+  },
+  {
+   "type": "graded",
+   "step": 1,
+   "team": "research",
+   "by": "Noor",
+   "verdict": "redo",
+   "notes": "1. Open each listed source and record the fields in the \"What we will record\" list for a real sample from both groups, with a checked-on date for every page. The request asks whether one model does better, and nothing has been looked at yet.\n2. Check the Steam length-filter question directly, and replace \"we assume there is none\" with what the page shows.\n3. Search for any public revenue figures, developer postmortems, or talks covering both pricing models, and report what you find, including if nothing turns up.\n4. End with a plain statement of what the evidence supports for the strategy team's decision, even if that is \"insufficient to choose,\" and name the next step needed to reach a firmer answer.",
+   "at": "2026-12-11T18:07:58.795Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Mara",
+   "phase": "redo",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:07:58.795Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Mara",
+   "usd": 0.0014022000000000001,
+   "totalUsd": 0.0055789,
+   "at": "2026-12-11T18:08:10.830Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Mara",
+   "phase": "redo",
+   "text": "# Short puzzle games: fixed low price vs. free with paid full version\n\n## Where we stand\n\nWe have no findings yet. This revision addresses Noor's review, but it does not add evidence. In this pass we did not open any of the listed pages, did not pull store, sales, or review data, and did not run any search for revenue figures, postmortems, or talks. Every \"checked-on\" date below is blank because no page has been checked. Nothing here shows that one pricing model earns more. Any such claim today would be a guess.\n\n## Confidence\n\nLow. We have a plan and a list of what to check, not evidence.\n\n## Bottom line for strategy\n\nThe evidence we have supports one statement: **insufficient to choose.** We cannot say whether a low fixed price or a free game with a paid unlock does better for short puzzle games. The next step is to complete the sample and the developer outreach described below. Until then, strategy should treat pricing as an open question and not as something this research has answered.\n\n## Working definition of \"short\"\n\nFor this sample, a short puzzle game is one that a typical player can finish in under 3 hours, as stated in the listing or in a reviewer's playthrough note. This threshold is our choice for this sampling. It is not an industry standard. We will revisit it after a small pilot if the sample turns out to be too thin or too mixed.\n\n## Sources to check\n\nEach source below is unopened. Status is \"not checked.\" A checked-on date will be added only when someone has visited the page and recorded what it shows.\n\n- **Steam, puzzle tag:** https://store.steampowered.com/tags/en/Puzzle/\n  - Length filter: not yet verified. The check is to open the page and see whether a play-length or similar filter is present. If one is, we record its exact name and how it behaves. If none is visible, we record that, along with the date and page state. We will not treat absence as settled until someone has looked. Steam's own documentation on store filters is a second place to check, if it can be found.\n  - Note: this page shows what is offered, not what sells.\n- **Apple App Store charts:** https://apps.apple.com/us/charts/iphone\n  - Expected to show rank position only, not revenue. Not checked.\n- **Google Play, games:** https://play.google.com/store/games\n  - Expected to show rank position only, not revenue. Not checked.\n- **itch.io, top-rated puzzle games:** https://itch.io/games/top-rated/genre-puzzle\n  - Expected to show ratings and reviews. The sample will be self-selected. Not checked.\n\n## Searches for public revenue evidence\n\nNo search has been run yet. The places to look, once someone does, are:\n\n- Developer talks and postmortems: https://gdcvault.com/ and https://www.gamedeveloper.com/\n- Any public statement by a developer of a short puzzle game about its pricing model and results.\n\nWe will report what turns up, including if nothing does. Anything found will be recorded with its link, the date it was published, and a note on how strong it is. Most developer-shared figures will be self-reported and partial, and will be labelled that way.\n\n## What we will record for each sample\n\nFor every game in each group, we will record:\n\n- Title, store, and URL\n- Price, or \"free\" if the base game is free\n- Pricing model: fixed low price, free with paid unlock, or other\n- Stated play length, with the source of that figure\n- Review count and average rating at the time of checking\n- Date of the most recent review\n- Whether the paywall or price is mentioned in reviews, and whether reviewers call the free version fair\n- Checked-on date for the page the record came from\n\nWith these fields, the two groups can be compared on the same basis. Without them, the method describes what we will read but does not let us compare anything.\n\n## What we will read\n\nRecent player reviews from a sample of each group. We will note how often people mention price, length, or the paywall, and whether the free version felt fair.\n\nWe expect this to be small and qualitative. Our expectation, not a finding, is that reviews on itch.io and Steam lean toward strong opinions, so we will treat them as signals, not proof.\n\n## The gap\n\nWe expect that no public source gives sales figures for both models. This is our expectation, not a finding, and it has not yet been tested by search. If we find none, any earnings comparison will be marked unverified unless developers share their numbers.\n\n## What would change this\n\nRough revenue ranges from a few developers would be the strongest evidence we could get. Without that, we can describe what is on the shelves and what players say about it, but we cannot say which model does better.\n\n## Next steps, in order\n\n1. Open each source above, record the fields listed, and add a checked-on date to every page.\n2. Resolve the Steam length-filter question by looking at the page itself, and record what it shows.\n3. Run the revenue and postmortem searches and record the results, including empty ones.\n4. Compile the two samples and read a set of recent reviews from each.\n5. Decide, with strategy, whether the evidence is enough. If it is not, the outreach below is the next route.\n\n## Needs approval\n\n- [send] A short, polite note to developers of comparable short puzzle games, asking whether they would share rough revenue ranges or the pricing model they used. Recipients would be developers we identify from the Steam and itch.io samples, using the working definition of \"short\" above.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T18:08:10.831Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 1,
+   "team": "research",
+   "title": "Short puzzle games: fixed low price vs. free with paid full version",
+   "file": "work/research/2026-12-11-short-puzzle-games-fixed-low-price-vs-free-with-pa.md",
+   "status": "done",
+   "at": "2026-12-11T18:08:10.833Z"
+  },
+  {
+   "type": "approval-asked",
+   "step": 1,
+   "team": "research",
+   "approval": {
+    "id": "A6",
+    "kind": "send",
+    "what": "A short, polite note to developers of comparable short puzzle games, asking whether they would share rough revenue ranges or the pricing model they used. Recipients would be developers we identify from the Steam and itch.io samples, using the working definition of \"short\" above.",
+    "job": "20261211-130721-research-looks-into-whet",
+    "team": "research",
+    "status": "pending",
+    "askedAt": "2026-12-11T18:08:10.835Z"
+   },
+   "at": "2026-12-11T18:08:10.835Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 1,
+   "from": "research",
+   "to": "strategy",
+   "by": "Noor",
+   "at": "2026-12-11T18:08:10.836Z"
+  },
+  {
+   "type": "step-started",
+   "step": 2,
+   "team": "strategy",
+   "task": "makes the call for our mail-sorting game",
+   "upNext": [],
+   "at": "2026-12-11T18:08:10.836Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "plan",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:08:10.836Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.0005153,
+   "totalUsd": 0.0060942,
+   "at": "2026-12-11T18:08:14.180Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "plan",
+   "text": "Anouk: Open the four listed sources, record the per-game fields in the handoff with a checked-on date for each page, and tabulate the price-model split of the two samples, marking any earnings comparison \"unverified\" unless a developer shares figures.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:08:14.180Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Anouk",
+     "task": "Open the four listed sources, record the per-game fields in the handoff with a checked-on date for each page, and tabulate the price-model split of the two samples, marking any earnings comparison \"unverified\" unless a developer shares figures."
+    }
+   ],
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:08:14.181Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Anouk",
+   "phase": "part",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:08:14.181Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Anouk",
+   "usd": 0.0005552,
+   "totalUsd": 0.0066494,
+   "at": "2026-12-11T18:08:18.045Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Anouk",
+   "phase": "part",
+   "text": "I did not open any of the four sources. I have no live access to those pages from here, so I have no game records, no checked-on dates, and no price-model split to report. Filling those in would mean inventing them, so I have not.\n\n**Status:** All four sources remain \"not checked,\" as the handoff states.\n\n**Price-model split (both samples):** 0 games recorded. Free-with-unlock: not counted. Fixed low price: not counted.\n\n**Earnings comparison:** Unverified. No revenue figures have been found, and none have been shared by developers.\n\n**What is needed:** Someone with browser access should open each source in the handoff's order and record the per-game fields for every title in both groups, with a checked-on date on each page. The Steam length-filter question should be settled first, since it decides how the \"under 3 hours\" sample is built.\n\n**For the mail-sorting game:** There is no evidence yet that either pricing model earns more. Pricing stays open. Please do not treat this piece as a finding.\n\nCall: maybe",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:08:18.046Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "draft",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:08:18.046Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.0011711,
+   "totalUsd": 0.0078205,
+   "at": "2026-12-11T18:08:26.108Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "draft",
+   "text": "# Mail-sorting game: pricing call\n\nWe do not know yet whether a low fixed price or a free game with a paid full version does better for short puzzle games. Pricing for the mail-sorting game stays open until the research has findings.\n\n## Why\n\n- **No findings yet.** Player Research opened no sources, pulled no store, sales, or review data, and ran no revenue search. Every checked-on date is blank. Anouk could not open the sources from her side either, so her piece adds no evidence.\n- **Confidence is low.** Any claim that one model earns more would be a guess.\n- **The Steam length filter is unresolved.** Until someone checks it, the \"under 3 hours\" sample cannot be built cleanly.\n- **The 3-hour threshold is our working choice,** not an industry standard. We will keep it for a pilot and revisit it if the sample is too thin or too mixed.\n\n## What this means for the mail-sorting game\n\n- Do not set a price, a free-version structure, or a release plan from this research.\n- Do not promise a price, date, or platform internally or externally. Those are decided later by people.\n- Plan the game around what we control now, and make the pricing decision once the evidence is in.\n\n## Next steps\n\n1. Someone with browser access opens the four sources in order, records the per-game fields, and dates every page.\n2. Settle the Steam length-filter question first.\n3. Run the revenue and postmortem searches and record empty results too.\n4. Read recent reviews from each sample.\n5. Decide with strategy whether that is enough. If it is not, send the developer outreach below.\n\nCall: maybe\n\n## Needs approval\n\n- [send] A short, polite note to developers of comparable short puzzle games, asking whether they would share rough revenue ranges or the pricing model they used. Recipients come from the Steam and itch.io samples, using the working definition of \"short.\"",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:08:26.109Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Elke",
+   "phase": "review",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:08:26.109Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Elke",
+   "usd": 0.0011367999999999999,
+   "totalUsd": 0.0089573,
+   "at": "2026-12-11T18:08:35.148Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Elke",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Remove the sentence about Anouk. Nothing in the handoff mentions her piece or her access, so the claim is unsupported. Say only what the handoff says: Player Research opened no sources and ran no revenue search.\n2. Say what the \"Call: maybe\" decides. As written, it is unclear whether it refers to the mail-sorting game going ahead or only to the pricing decision. State that the call covers pricing only, that the game's build is not held by this research, and give the reason in one line.\n3. Add a decision point. The handoff expects no public sales figures for both models, so waiting for findings may never resolve the question. Name a date or a trigger for the decision, and say what happens if the searches and outreach return nothing usable (for example, a fallback test with players, decided by people).\n4. Add the costs and risks of waiting: the delay itself, the chance that developers do not reply, and the risk that the team plans around a pricing model it has not chosen. Keep each to one line.\n5. Replace \"Plan the game around what we control now\" with something concrete, or cut it. If the team is considering a free game with a paid unlock, add a note that the rules for in-game purchases and free-to-play offers on each store and in consumer law need a lawyer's review, and that this is not advice from this team.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:08:35.149Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Elke",
+   "verdict": "revise",
+   "notes": "1. Remove the sentence about Anouk. Nothing in the handoff mentions her piece or her access, so the claim is unsupported. Say only what the handoff says: Player Research opened no sources and ran no revenue search.\n2. Say what the \"Call: maybe\" decides. As written, it is unclear whether it refers to the mail-sorting game going ahead or only to the pricing decision. State that the call covers pricing only, that the game's build is not held by this research, and give the reason in one line.\n3. Add a decision point. The handoff expects no public sales figures for both models, so waiting for findings may never resolve the question. Name a date or a trigger for the decision, and say what happens if the searches and outreach return nothing usable (for example, a fallback test with players, decided by people).\n4. Add the costs and risks of waiting: the delay itself, the chance that developers do not reply, and the risk that the team plans around a pricing model it has not chosen. Keep each to one line.\n5. Replace \"Plan the game around what we control now\" with something concrete, or cut it. If the team is considering a free game with a paid unlock, add a note that the rules for in-game purchases and free-to-play offers on each store and in consumer law need a lawyer's review, and that this is not advice from this team.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:08:35.150Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "revise",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:08:35.151Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.0015871,
+   "totalUsd": 0.010544399999999999,
+   "at": "2026-12-11T18:08:45.938Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "revise",
+   "text": "# Mail-sorting game: pricing call\n\nCall: maybe\n\nThis call covers pricing only. We are not choosing between a low fixed price and a free game with a paid unlock yet. It does not hold the game's build, because the research does not decide what gets built. The reason is that the research has no findings, so neither model can be chosen on evidence.\n\n## Why\n\n- **No findings yet.** Player Research opened no sources, pulled no store, sales, or review data, and ran no revenue search. Every checked-on date is blank.\n- **Confidence is low.** Any claim that one model earns more would be a guess.\n- **The Steam length filter is unresolved,** so the under-3-hours sample cannot yet be built cleanly.\n- **The 3-hour threshold is our working choice,** not an industry standard. We will revisit it after a small pilot if the sample is too thin or too mixed.\n- **Public sales figures for both models may not exist.** This is an expectation, not a finding, and the search has not tested it yet.\n\n## Decision point\n\n- **Trigger:** the four sources are checked, the revenue searches are run, and the developer outreach has either been answered or has reached a reply window that the team sets when the note is sent. Strategy reviews the results then.\n- **If usable figures come back for both models,** strategy makes the pricing call on that evidence.\n- **If nothing usable comes back,** the fallback is a small test with players, decided by people, not by this team. Until one of these happens, pricing stays open.\n\n## Costs and risks of waiting\n\n- **Delay:** the pricing decision slips while the research runs.\n- **No reply:** developers may not answer, and the outreach may return nothing.\n- **Wrong plan:** the team may build around a pricing model it has not chosen, so planning should stay neutral on price until the call is made.\n\n## What this means for the mail-sorting game\n\n- Do not set a price, a free-version structure, or a release plan from this research.\n- Do not promise a price, date, or platform internally or externally. Those are decided later by people.\n- If a free game with a paid unlock is still under consideration, the rules for in-game purchases and free-to-play offers on each store, and under consumer law in each market, need a lawyer's review. This is not advice from this team, and this research did not check those rules.\n\n## Next steps\n\n1. Someone with browser access opens the four sources in order, records the per-game fields, and dates every page.\n2. Settle the Steam length-filter question first.\n3. Run the revenue and postmortem searches and record empty results too.\n4. Read recent reviews from each sample.\n5. Decide with strategy whether that is enough. If it is not, send the developer outreach below and apply the decision point above.\n\n## Needs approval\n\n- [send] A short, polite note to developers of comparable short puzzle games, asking whether they would share rough revenue ranges or the pricing model they used. Recipients come from the Steam and itch.io samples, using the working definition of \"short.\"\n\nCall: maybe",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:08:45.939Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-11T18:08:45.940Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.000887,
+   "totalUsd": 0.0114314,
+   "at": "2026-12-11T18:08:52.448Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: redo\n\n1. Replace \"Call: maybe\" with a plain statement of the decision, such as \"Pricing is on hold. No price model is chosen.\" The word \"maybe\" does not tell the owner what to do, and the line appears twice, once at the top and once at the bottom.\n2. Name the team that runs each next step. \"Someone with browser access\" should be Player Research for steps 1 to 4 and Strategy for step 5, so the hand-off is clear.\n3. State the decision trigger and who reviews it, with a date or condition the owner can track, instead of \"the reply window that the team sets when the note is sent.\"",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-11T18:08:52.450Z"
+  },
+  {
+   "type": "graded",
+   "step": 2,
+   "team": "strategy",
+   "by": "Noor",
+   "verdict": "redo",
+   "notes": "1. Replace \"Call: maybe\" with a plain statement of the decision, such as \"Pricing is on hold. No price model is chosen.\" The word \"maybe\" does not tell the owner what to do, and the line appears twice, once at the top and once at the bottom.\n2. Name the team that runs each next step. \"Someone with browser access\" should be Player Research for steps 1 to 4 and Strategy for step 5, so the hand-off is clear.\n3. State the decision trigger and who reviews it, with a date or condition the owner can track, instead of \"the reply window that the team sets when the note is sent.\"",
+   "at": "2026-12-11T18:08:52.450Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "redo",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:08:52.451Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.0012860999999999999,
+   "totalUsd": 0.0127175,
+   "at": "2026-12-11T18:09:00.338Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "redo",
+   "text": "# Mail-sorting game: pricing call\n\nPricing is on hold. No price model is chosen. This call covers pricing only. It does not decide the game's build, and it does not choose between a low fixed price and a free game with a paid unlock. The research has no findings yet, so neither model can be chosen on evidence.\n\n## Why\n\n- **No findings yet.** Player Research has not opened any sources, pulled store, sales, or review data, or run a revenue search. Every checked-on date is blank.\n- **Confidence is low.** Any claim that one model earns more would be a guess.\n- **The Steam length filter is unresolved,** so the under-3-hours sample cannot yet be built cleanly.\n- **The 3-hour threshold is our working choice,** not an industry standard. We will revisit it after a small pilot if the sample is too thin or too mixed.\n- **Public sales figures for both models may not exist.** This is an expectation, not a finding. The search has not tested it yet.\n\n## Who runs each step\n\n1. Open the four sources, record the per-game fields, and add a checked-on date to every page. **Owner: Player Research.**\n2. Resolve the Steam length-filter question by looking at the page and recording what it shows. **Owner: Player Research.**\n3. Run the revenue and postmortem searches and record the results, including empty ones. **Owner: Player Research.**\n4. Compile the two samples and read recent reviews from each. **Owner: Player Research.**\n5. Decide whether the evidence is enough. If it is not, send the developer outreach and apply the decision trigger below. **Owner: Strategy, led by Bram.**\n\n## Decision trigger\n\n- **Review point:** Strategy reviews the pricing question once steps 1 to 4 are complete and 14 days have passed since the developer outreach note was sent. Bram tracks both in the team tracker, and the send date is recorded there when the note goes out.\n- **If usable figures come back for both models,** Strategy makes the pricing call on that evidence.\n- **If nothing usable comes back,** the fallback is a small test with players. That decision belongs to people, not to this team. Until then, pricing stays open.\n\n## Costs and risks of waiting\n\n- **Delay:** the pricing decision slips while the research runs.\n- **No reply:** developers may not answer, and the outreach may return nothing.\n- **Wrong plan:** the team may build around a pricing model it has not chosen, so planning should stay neutral on price until the call is made.\n\n## What this means for the mail-sorting game\n\n- Do not set a price, a free-version structure, or a release plan from this research.\n- Do not promise a price, date, or platform internally or externally. Those are decided later by people.\n- If a free game with a paid unlock is still under consideration, the rules for in-game purchases and free-to-play offers on each store, and under consumer law in each market, need a lawyer's review. This is not advice from this team, and this research did not check those rules.\n\n## Needs approval\n\n- [send] A short, polite note to developers of comparable short puzzle games, asking whether they would share rough revenue ranges or the pricing model they used. Recipients come from the Steam and itch.io samples, using the working definition of \"short.\"\n\nCall: maybe",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T18:09:00.339Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 2,
+   "team": "strategy",
+   "title": "Mail-sorting game: pricing call",
+   "file": "work/strategy/2026-12-11-mail-sorting-game-pricing-call.md",
+   "status": "done",
+   "at": "2026-12-11T18:09:00.340Z"
+  },
+  {
+   "type": "approval-asked",
+   "step": 2,
+   "team": "strategy",
+   "approval": {
+    "id": "A7",
+    "kind": "send",
+    "what": "A short, polite note to developers of comparable short puzzle games, asking whether they would share rough revenue ranges or the pricing model they used. Recipients come from the Steam and itch.io samples, using the working definition of \"short.\"",
+    "job": "20261211-130721-research-looks-into-whet",
+    "team": "strategy",
+    "status": "pending",
+    "askedAt": "2026-12-11T18:09:00.341Z"
+   },
+   "at": "2026-12-11T18:09:00.341Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "summary",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-11T18:09:00.342Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.0009019000000000001,
+   "totalUsd": 0.0136194,
+   "at": "2026-12-11T18:09:05.963Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "summary",
+   "text": "# Pricing for the mail-sorting game stays open: the evidence cannot yet say whether a low fixed price or a free game with a paid unlock does better.\n\n## Why\n\n- No sources have been opened, no store, sales, or review data pulled, and no revenue search run, so there are no findings yet. *(Player Research)*\n- The Steam play-length filter is unresolved, so the under-3-hours sample cannot be built cleanly. The 3-hour cutoff is our own working choice, not an industry standard. *(Player Research)*\n- Strategy will review the pricing question once the research steps are done and 14 days have passed since the developer outreach note is sent. If nothing usable comes back, a small player test would be the fallback, and that decision belongs to people. *(Strategy)*\n\n## What is ready\n\n- Player Research: a research plan and source list. It is a draft, not run.\n- Strategy: a pricing hold note. No price model is chosen, and it is a draft.\n\n## What we do not know\n\n- Which pricing model earns more for short puzzle games.\n- Whether the Steam store offers a play-length filter.\n- Whether any developer will share revenue figures. Public figures for both models may not exist; this is an expectation, not a finding.\n\n## Waiting for you\n\n1. Approve one developer outreach note asking comparable short puzzle game developers for rough revenue ranges or the pricing model they used. It is queued twice; approving it once covers both.\n2. If a free game with a paid unlock is still under consideration, arrange a lawyer's review of store and consumer rules in each market. This research did not check them.",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-11T18:09:05.963Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 0,
+   "team": "front-desk",
+   "title": "Pricing for the mail-sorting game stays open: the evidence cannot yet say whether a low fixed price or a free game with a paid unlock does better.",
+   "file": "work/front-desk/2026-12-11-pricing-for-the-mail-sorting-game-stays-open-the-e.md",
+   "status": "done",
+   "at": "2026-12-11T18:09:05.964Z"
+  },
+  {
+   "type": "job-finished",
+   "job": "20261211-130721-research-looks-into-whet",
+   "status": "done",
+   "usd": 0.0136194,
+   "at": "2026-12-11T18:09:05.964Z"
+  }
+ ],
+ "work": [
+  {
+   "file": "work/research/2026-12-11-short-puzzle-games-fixed-low-price-vs-free-with-pa.md",
+   "team": "research",
+   "title": "Short puzzle games: fixed low price vs. free with paid full version",
+   "status": "done",
+   "markdown": "---\ntitle: \"Short puzzle games: fixed low price vs. free with paid full version\"\nteam: research\njob: 20261211-130721-research-looks-into-whet\ndate: 2026-12-11\nlead: \"Mara\"\nchecked_by: \"Quill\"\nstatus: done\n---\n\n# Short puzzle games: fixed low price vs. free with paid full version\n\n## Where we stand\n\nWe have no findings yet. This revision addresses Noor's review, but it does not add evidence. In this pass we did not open any of the listed pages, did not pull store, sales, or review data, and did not run any search for revenue figures, postmortems, or talks. Every \"checked-on\" date below is blank because no page has been checked. Nothing here shows that one pricing model earns more. Any such claim today would be a guess.\n\n## Confidence\n\nLow. We have a plan and a list of what to check, not evidence.\n\n## Bottom line for strategy\n\nThe evidence we have supports one statement: **insufficient to choose.** We cannot say whether a low fixed price or a free game with a paid unlock does better for short puzzle games. The next step is to complete the sample and the developer outreach described below. Until then, strategy should treat pricing as an open question and not as something this research has answered.\n\n## Working definition of \"short\"\n\nFor this sample, a short puzzle game is one that a typical player can finish in under 3 hours, as stated in the listing or in a reviewer's playthrough note. This threshold is our choice for this sampling. It is not an industry standard. We will revisit it after a small pilot if the sample turns out to be too thin or too mixed.\n\n## Sources to check\n\nEach source below is unopened. Status is \"not checked.\" A checked-on date will be added only when someone has visited the page and recorded what it shows.\n\n- **Steam, puzzle tag:** https://store.steampowered.com/tags/en/Puzzle/\n  - Length filter: not yet verified. The check is to open the page and see whether a play-length or similar filter is present. If one is, we record its exact name and how it behaves. If none is visible, we record that, along with the date and page state. We will not treat absence as settled until someone has looked. Steam's own documentation on store filters is a second place to check, if it can be found.\n  - Note: this page shows what is offered, not what sells.\n- **Apple App Store charts:** https://apps.apple.com/us/charts/iphone\n  - Expected to show rank position only, not revenue. Not checked.\n- **Google Play, games:** https://play.google.com/store/games\n  - Expected to show rank position only, not revenue. Not checked.\n- **itch.io, top-rated puzzle games:** https://itch.io/games/top-rated/genre-puzzle\n  - Expected to show ratings and reviews. The sample will be self-selected. Not checked.\n\n## Searches for public revenue evidence\n\nNo search has been run yet. The places to look, once someone does, are:\n\n- Developer talks and postmortems: https://gdcvault.com/ and https://www.gamedeveloper.com/\n- Any public statement by a developer of a short puzzle game about its pricing model and results.\n\nWe will report what turns up, including if nothing does. Anything found will be recorded with its link, the date it was published, and a note on how strong it is. Most developer-shared figures will be self-reported and partial, and will be labelled that way.\n\n## What we will record for each sample\n\nFor every game in each group, we will record:\n\n- Title, store, and URL\n- Price, or \"free\" if the base game is free\n- Pricing model: fixed low price, free with paid unlock, or other\n- Stated play length, with the source of that figure\n- Review count and average rating at the time of checking\n- Date of the most recent review\n- Whether the paywall or price is mentioned in reviews, and whether reviewers call the free version fair\n- Checked-on date for the page the record came from\n\nWith these fields, the two groups can be compared on the same basis. Without them, the method describes what we will read but does not let us compare anything.\n\n## What we will read\n\nRecent player reviews from a sample of each group. We will note how often people mention price, length, or the paywall, and whether the free version felt fair.\n\nWe expect this to be small and qualitative. Our expectation, not a finding, is that reviews on itch.io and Steam lean toward strong opinions, so we will treat them as signals, not proof.\n\n## The gap\n\nWe expect that no public source gives sales figures for both models. This is our expectation, not a finding, and it has not yet been tested by search. If we find none, any earnings comparison will be marked unverified unless developers share their numbers.\n\n## What would change this\n\nRough revenue ranges from a few developers would be the strongest evidence we could get. Without that, we can describe what is on the shelves and what players say about it, but we cannot say which model does better.\n\n## Next steps, in order\n\n1. Open each source above, record the fields listed, and add a checked-on date to every page.\n2. Resolve the Steam length-filter question by looking at the page itself, and record what it shows.\n3. Run the revenue and postmortem searches and record the results, including empty ones.\n4. Compile the two samples and read a set of recent reviews from each.\n5. Decide, with strategy, whether the evidence is enough. If it is not, the outreach below is the next route.\n\n## Needs approval\n\n- [send] A short, polite note to developers of comparable short puzzle games, asking whether they would share rough revenue ranges or the pricing model they used. Recipients would be developers we identify from the Steam and itch.io samples, using the working definition of \"short\" above.\n"
+  },
+  {
+   "file": "work/strategy/2026-12-11-mail-sorting-game-pricing-call.md",
+   "team": "strategy",
+   "title": "Mail-sorting game: pricing call",
+   "status": "done",
+   "markdown": "---\ntitle: \"Mail-sorting game: pricing call\"\nteam: strategy\njob: 20261211-130721-research-looks-into-whet\ndate: 2026-12-11\nlead: \"Bram\"\nchecked_by: \"Elke\"\nstatus: done\n---\n\n# Mail-sorting game: pricing call\n\nPricing is on hold. No price model is chosen. This call covers pricing only. It does not decide the game's build, and it does not choose between a low fixed price and a free game with a paid unlock. The research has no findings yet, so neither model can be chosen on evidence.\n\n## Why\n\n- **No findings yet.** Player Research has not opened any sources, pulled store, sales, or review data, or run a revenue search. Every checked-on date is blank.\n- **Confidence is low.** Any claim that one model earns more would be a guess.\n- **The Steam length filter is unresolved,** so the under-3-hours sample cannot yet be built cleanly.\n- **The 3-hour threshold is our working choice,** not an industry standard. We will revisit it after a small pilot if the sample is too thin or too mixed.\n- **Public sales figures for both models may not exist.** This is an expectation, not a finding. The search has not tested it yet.\n\n## Who runs each step\n\n1. Open the four sources, record the per-game fields, and add a checked-on date to every page. **Owner: Player Research.**\n2. Resolve the Steam length-filter question by looking at the page and recording what it shows. **Owner: Player Research.**\n3. Run the revenue and postmortem searches and record the results, including empty ones. **Owner: Player Research.**\n4. Compile the two samples and read recent reviews from each. **Owner: Player Research.**\n5. Decide whether the evidence is enough. If it is not, send the developer outreach and apply the decision trigger below. **Owner: Strategy, led by Bram.**\n\n## Decision trigger\n\n- **Review point:** Strategy reviews the pricing question once steps 1 to 4 are complete and 14 days have passed since the developer outreach note was sent. Bram tracks both in the team tracker, and the send date is recorded there when the note goes out.\n- **If usable figures come back for both models,** Strategy makes the pricing call on that evidence.\n- **If nothing usable comes back,** the fallback is a small test with players. That decision belongs to people, not to this team. Until then, pricing stays open.\n\n## Costs and risks of waiting\n\n- **Delay:** the pricing decision slips while the research runs.\n- **No reply:** developers may not answer, and the outreach may return nothing.\n- **Wrong plan:** the team may build around a pricing model it has not chosen, so planning should stay neutral on price until the call is made.\n\n## What this means for the mail-sorting game\n\n- Do not set a price, a free-version structure, or a release plan from this research.\n- Do not promise a price, date, or platform internally or externally. Those are decided later by people.\n- If a free game with a paid unlock is still under consideration, the rules for in-game purchases and free-to-play offers on each store, and under consumer law in each market, need a lawyer's review. This is not advice from this team, and this research did not check those rules.\n\n## Needs approval\n\n- [send] A short, polite note to developers of comparable short puzzle games, asking whether they would share rough revenue ranges or the pricing model they used. Recipients come from the Steam and itch.io samples, using the working definition of \"short.\"\n\nCall: maybe\n"
+  },
+  {
+   "file": "work/front-desk/2026-12-11-pricing-for-the-mail-sorting-game-stays-open-the-e.md",
+   "team": "front-desk",
+   "title": "Pricing for the mail-sorting game stays open: the evidence cannot yet say whether a low fixed price or a free game with a paid unlock does better.",
+   "status": "done",
+   "markdown": "---\ntitle: \"Pricing for the mail-sorting game stays open: the evidence cannot yet say whether a low fixed price or a free game with a paid unlock does better.\"\nteam: front-desk\njob: 20261211-130721-research-looks-into-whet\ndate: 2026-12-11\nlead: \"Noor\"\nchecked_by: \"Noor\"\nstatus: done\n---\n\n# Pricing for the mail-sorting game stays open: the evidence cannot yet say whether a low fixed price or a free game with a paid unlock does better.\n\n## Why\n\n- No sources have been opened, no store, sales, or review data pulled, and no revenue search run, so there are no findings yet. *(Player Research)*\n- The Steam play-length filter is unresolved, so the under-3-hours sample cannot be built cleanly. The 3-hour cutoff is our own working choice, not an industry standard. *(Player Research)*\n- Strategy will review the pricing question once the research steps are done and 14 days have passed since the developer outreach note is sent. If nothing usable comes back, a small player test would be the fallback, and that decision belongs to people. *(Strategy)*\n\n## What is ready\n\n- Player Research: a research plan and source list. It is a draft, not run.\n- Strategy: a pricing hold note. No price model is chosen, and it is a draft.\n\n## What we do not know\n\n- Which pricing model earns more for short puzzle games.\n- Whether the Steam store offers a play-length filter.\n- Whether any developer will share revenue figures. Public figures for both models may not exist; this is an expectation, not a finding.\n\n## Waiting for you\n\n1. Approve one developer outreach note asking comparable short puzzle game developers for rough revenue ranges or the pricing model they used. It is queued twice; approving it once covers both.\n2. If a free game with a paid unlock is still under consideration, arrange a lawyer's review of store and consumer rules in each market. This research did not check them.\n"
+  }
+ ],
+ "assets": [],
+ "costs": [
+  {
+   "at": "2026-12-11T18:07:22.443Z",
+   "job": "20261211-130721-research-looks-into-whet",
+   "team": "research",
+   "member": "Mara",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 584,
+   "outputTokens": 76,
+   "usd": 0.00009640000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:07:29.299Z",
+   "job": "20261211-130721-research-looks-into-whet",
+   "team": "research",
+   "member": "Kofi",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 642,
+   "outputTokens": 1178,
+   "usd": 0.0006532,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:07:36.881Z",
+   "job": "20261211-130721-research-looks-into-whet",
+   "team": "research",
+   "member": "Mara",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1060,
+   "outputTokens": 1592,
+   "usd": 0.000902,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:07:45.148Z",
+   "job": "20261211-130721-research-looks-into-whet",
+   "team": "research",
+   "member": "Quill",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1197,
+   "outputTokens": 1468,
+   "usd": 0.0008537000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:07:53.671Z",
+   "job": "20261211-130721-research-looks-into-whet",
+   "team": "research",
+   "member": "Mara",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1533,
+   "outputTokens": 1870,
+   "usd": 0.0010883,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:07:58.792Z",
+   "job": "20261211-130721-research-looks-into-whet",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "research",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1771,
+   "outputTokens": 812,
+   "usd": 0.0005831,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:08:10.828Z",
+   "job": "20261211-130721-research-looks-into-whet",
+   "team": "research",
+   "member": "Mara",
+   "phase": "redo",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1932,
+   "outputTokens": 2418,
+   "usd": 0.0014022000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:08:14.180Z",
+   "job": "20261211-130721-research-looks-into-whet",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2398,
+   "outputTokens": 551,
+   "usd": 0.0005153,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:08:18.043Z",
+   "job": "20261211-130721-research-looks-into-whet",
+   "team": "strategy",
+   "member": "Anouk",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2462,
+   "outputTokens": 618,
+   "usd": 0.0005552,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:08:26.107Z",
+   "job": "20261211-130721-research-looks-into-whet",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2806,
+   "outputTokens": 1781,
+   "usd": 0.0011711,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:08:35.146Z",
+   "job": "20261211-130721-research-looks-into-whet",
+   "team": "strategy",
+   "member": "Elke",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3028,
+   "outputTokens": 1668,
+   "usd": 0.0011367999999999999,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:08:45.937Z",
+   "job": "20261211-130721-research-looks-into-whet",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3416,
+   "outputTokens": 2491,
+   "usd": 0.0015871,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:08:52.446Z",
+   "job": "20261211-130721-research-looks-into-whet",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "strategy",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3325,
+   "outputTokens": 1109,
+   "usd": 0.000887,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:09:00.331Z",
+   "job": "20261211-130721-research-looks-into-whet",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "redo",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3556,
+   "outputTokens": 1861,
+   "usd": 0.0012860999999999999,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T18:09:05.962Z",
+   "job": "20261211-130721-research-looks-into-whet",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "summary",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3664,
+   "outputTokens": 1071,
+   "usd": 0.0009019000000000001,
+   "billing": "real"
+  }
+ ],
+ "approvals": [
+  {
+   "id": "A5",
+   "kind": "run",
+   "job": "20261211-130721-research-looks-into-whet",
+   "what": "Research looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version, then strategy makes the call for our mail-sorting game.",
+   "usd": 0.25,
+   "status": "approved",
+   "askedAt": "2026-12-11T18:07:21.431Z",
+   "decidedAt": "2026-12-11T18:07:21.432Z",
+   "decidedBy": "command line (record --real --yes)"
+  },
+  {
+   "id": "A6",
+   "kind": "send",
+   "what": "A short, polite note to developers of comparable short puzzle games, asking whether they would share rough revenue ranges or the pricing model they used. Recipients would be developers we identify from the Steam and itch.io samples, using the working definition of \"short\" above.",
+   "job": "20261211-130721-research-looks-into-whet",
+   "team": "research",
+   "status": "pending",
+   "askedAt": "2026-12-11T18:08:10.835Z"
+  },
+  {
+   "id": "A7",
+   "kind": "send",
+   "what": "A short, polite note to developers of comparable short puzzle games, asking whether they would share rough revenue ranges or the pricing model they used. Recipients come from the Steam and itch.io samples, using the working definition of \"short.\"",
+   "job": "20261211-130721-research-looks-into-whet",
+   "team": "strategy",
+   "status": "pending",
+   "askedAt": "2026-12-11T18:09:00.341Z"
+  }
+ ]
+}

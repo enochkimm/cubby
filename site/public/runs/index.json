@@ -1,5 +1,89 @@
 [
  {
+  "id": "game-studio--mail-sorting-game",
+  "company": "game-studio",
+  "companyName": "Quiet Kettle Games",
+  "label": "Should our next game be a mail-sorting puzzle?",
+  "request": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+  "source": {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "recordedOn": "2026-12-11"
+  },
+  "status": "done",
+  "pictures": 2
+ },
+ {
+  "id": "game-studio--price-or-free",
+  "company": "game-studio",
+  "companyName": "Quiet Kettle Games",
+  "label": "Charge up front, or free with a paid upgrade?",
+  "request": "Research looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version, then strategy makes the call for our mail-sorting game.",
+  "source": {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "recordedOn": "2026-12-11"
+  },
+  "status": "done",
+  "pictures": 0
+ },
+ {
+  "id": "game-studio--store-page",
+  "company": "game-studio",
+  "companyName": "Quiet Kettle Games",
+  "label": "What should the store page say?",
+  "request": "Design describes the look of the store page for our mail-sorting puzzle game, with one key image, then writing turns it into store page copy and a one-line pitch.",
+  "source": {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "recordedOn": "2026-12-11"
+  },
+  "status": "done",
+  "pictures": 1
+ },
+ {
+  "id": "marketing-studio--bakery-newsletter",
+  "company": "marketing-studio",
+  "companyName": "Slow Tuesday Studio",
+  "label": "What should a bakery's first newsletter say?",
+  "request": "Insight looks into what brings people back to a neighbourhood bakery, then copy drafts three subject lines and an opening paragraph for the bakery's first newsletter.",
+  "source": {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "recordedOn": "2026-12-11"
+  },
+  "status": "blocked",
+  "pictures": 0
+ },
+ {
+  "id": "marketing-studio--bookshop-afternoons",
+  "company": "marketing-studio",
+  "companyName": "Slow Tuesday Studio",
+  "label": "Is a story hour worth it for a quiet bookshop?",
+  "request": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+  "source": {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "recordedOn": "2026-12-11"
+  },
+  "status": "done",
+  "pictures": 0
+ },
+ {
+  "id": "marketing-studio--florist-window",
+  "company": "marketing-studio",
+  "companyName": "Slow Tuesday Studio",
+  "label": "How should a florist's spring window look?",
+  "request": "Creative describes a simple, original look for a florist's spring window, with one key image, then production turns it into a checklist for the week before.",
+  "source": {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "recordedOn": "2026-12-11"
+  },
+  "status": "done",
+  "pictures": 0
+ },
+ {
   "id": "game-studio--demo",
   "company": "game-studio",
   "companyName": "Quiet Kettle Games",
@@ -7,7 +91,9 @@
   "request": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
   "source": {
    "kind": "scripted"
-  }
+  },
+  "status": "done",
+  "pictures": 0
  },
  {
   "id": "marketing-studio--demo",
@@ -17,6 +103,8 @@
   "request": "Insight looks into what brings people back to a neighbourhood bakery, then copy drafts three subject lines and an opening paragraph for the bakery's first newsletter.",
   "source": {
    "kind": "scripted"
-  }
+  },
+  "status": "done",
+  "pictures": 0
  }
 ]
