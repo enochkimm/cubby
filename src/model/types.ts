@@ -28,6 +28,12 @@ export interface ModelReply {
   text: string;
   inputTokens: number;
   outputTokens: number;
+  /**
+   * The reply stopped because its allowance ran out, not because it was finished. The text
+   * may end mid-sentence, or be empty if the model was still thinking. It was paid for all
+   * the same, so it is returned, not thrown, and the meter counts it like any other.
+   */
+  cutShort?: boolean;
 }
 
 export interface Model {

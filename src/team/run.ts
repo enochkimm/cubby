@@ -10,19 +10,21 @@ import { draftPrompt, partPrompt, planPrompt, reviewPrompt, revisePrompt, system
 import type { Brief } from './prompts.ts';
 
 /**
- * Output allowance per phase, in tokens. Current models think before they write and that
- * thinking counts against the same allowance, so each figure is roughly twice what the
- * requested word count needs. The budget check prices every call at its full allowance.
+ * Output allowance per phase, in tokens. Current models think before they write, and that
+ * thinking is spent from the same allowance. On Claude Haiku 5.5 at its default effort it can
+ * come to more than the reply, which is why each figure is about three times what the
+ * requested word count needs. The budget check prices every call at its full allowance, and
+ * a reply that still runs out gets one more try at twice the figure (model/room.ts).
  */
 export const OUTPUT_ALLOWANCE: Record<Phase, number> = {
-  plan: 1000,
-  part: 1500,
-  draft: 2500,
-  review: 1200,
-  revise: 2500,
-  grade: 1200,
-  redo: 2500,
-  summary: 1200,
+  plan: 2000,
+  part: 3000,
+  draft: 4000,
+  review: 2500,
+  revise: 4000,
+  grade: 2500,
+  redo: 4000,
+  summary: 2500,
 };
 
 export interface TeamRunOptions {

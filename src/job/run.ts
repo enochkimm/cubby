@@ -5,6 +5,7 @@ import { coordinatorOf } from '../company/roles.ts';
 import type { Company, Team } from '../company/types.ts';
 import { CostLog } from '../cost/log.ts';
 import { BudgetStop, meter } from '../cost/meter.ts';
+import { withSecondTry } from '../model/room.ts';
 import type { JobEvent, JobStatus, Stamped } from '../events.ts';
 import { findImageBriefs, placeImage } from '../images/briefs.ts';
 import type { ImageMaker } from '../images/types.ts';
@@ -122,14 +123,16 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
   };
 
   const log = new CostLog(store);
-  const call = meter({
-    model,
-    budget: company.budget,
-    log,
-    job: id,
-    now,
-    onCost: (who, usd, totalUsd) => emit({ type: 'cost', team: who.team, member: who.member, usd, totalUsd }),
-  });
+  const call = withSecondTry(
+    meter({
+      model,
+      budget: company.budget,
+      log,
+      job: id,
+      now,
+      onCost: (who, usd, totalUsd) => emit({ type: 'cost', team: who.team, member: who.member, usd, totalUsd }),
+    }),
+  );
 
   const front = coordinatorOf(company);
   // Everything the coordinator says is reported under its own team, against whichever step it concerns.
