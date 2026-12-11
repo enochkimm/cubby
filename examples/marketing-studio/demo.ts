@@ -111,10 +111,25 @@ Three lines and an opening, as asked, in the bakery's voice. Nothing promised th
 
   'front-desk/Greta/summary': `# Summary: the bakery's first newsletter
 
-1. **Insight** found general reasons people return to a shop, each with a link, and said plainly that nothing is known yet about this bakery's own regulars.
-2. **Copy** drafted three subject lines and an opening paragraph. A first draft broke a house rule and was corrected before it was saved.
+**The answer: the first issue is drafted, and nothing has been sent.** Our pick for the subject line is "Tuesday's loaf, and when it comes out".
 
-**Waiting for you:** one request to send the first issue. Nothing has been sent.
+## Why
 
-**Next:** ask ten regulars at the till what they come for, before the second issue.`,
+- **A newsletter is a regular message people asked for.** So the opening promises one thing a week: what is baking, and when it comes out of the oven. *Insight, Copy*
+- **It should sound like the person behind the counter.** That is Insight's guess, not a finding, and the opening is written that way. *Insight, Copy*
+
+## What is ready
+
+- **Insight:** three general findings, each with a link, and two guesses marked as guesses.
+- **Copy:** three subject lines and an opening paragraph, with a slot for your name. The first draft broke a house rule and was corrected before it was saved.
+
+## What we do not know
+
+What this bakery's own regulars come for. Nothing found was specific to bakeries.
+
+## Waiting for you
+
+1. Put your name in the opening.
+2. Approve sending the first issue to the mailing list.
+3. Ask ten regulars at the till what they come for, before the second issue.`,
 };

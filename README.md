@@ -2,7 +2,7 @@
 
 **[See it running: hellocubby.vercel.app](https://hellocubby.vercel.app)**
 
-![The cubby office during a run. The view is close on the Strategy team at its round table, each agent under a name tag, while its checker reads the draft and the coordinator comes in to grade it. Then it pulls back over six rooms, each laid out differently, as she carries the finished work down the corridor](docs/office.gif)
+![The cubby office during a run. The view is close on the research team in its library while the coordinator comes in to grade their work. It pulls back over six rooms, each laid out differently, as she carries the work down the corridor, then closes in on the Strategy team gathering and starting work round its table](docs/office.gif)
 
 A small company of AI teams. You describe a company in one file and cubby runs it: a front desk takes a request written in plain words and sends it round the teams, each team splits the work and checks its own, the front desk grades what comes back, and the result is handed to the next team.
 
@@ -122,7 +122,7 @@ A team can be any size from one person up. A mistake in the file is reported in 
 
 **Teams.** The lead splits the work, each teammate does a piece, the lead writes the draft, the checker reviews it, and the lead revises. A team of two skips the split, and a team of one works alone. The order is fixed in code, so a team cannot loop.
 
-**The front desk.** After a team's checker is done, the coordinator grades the work against the same four questions every time: does it answer the request, is it specific, are its claims sourced, does it follow the house rules. Weak work goes back to the lead once, with the fixes wanted. When the job ends the coordinator writes a short summary for the owner. Routing itself is done in code, not by a model.
+**The front desk.** After a team's checker is done, the coordinator grades the work against the same four questions every time: does it answer the request, is it specific, are its claims sourced, does it follow the house rules. Weak work goes back to the lead once, with the fixes wanted. When the job ends the coordinator writes the owner a report of at most 250 words: the answer in one sentence, the findings it rests on and which team each came from, what is ready and in what state, what is not known, and what is waiting for the owner. Routing itself is done in code, not by a model.
 
 **House rules.** Banned words, required sources and required phrases are checked in code, not just mentioned in a prompt. A draft that breaks one goes back to the lead whatever the checker said. If the revision still breaks it, the work is saved, marked blocked, and not handed to the next team. Out of the box, Research must give at least two links, Strategy must end with a line that starts `Call:`, and Development must mark its work `Status: not run`. Required sources proves that links were given, not that they are true. A `guideline` is told to the team and the checker but cannot be verified by code.
 
@@ -168,6 +168,10 @@ The site replays files in `site/public/runs/`.
 - **A look of its own.** cubby is named for the cubbies that work is filed in, and the page borrows from what goes in them: cards with a folder tab, the steps of a job as a routing slip with a box ticked at each stop, a memo's heading on every piece of work, and a small square in a team's colour wherever that team is pointed at. Headings are set in Zilla Slab and the rest in Hanken Grotesk, both bundled with the site under the Open Font License.
 - **The finished work is one click away.** When a job ends, the first button on the card is "Read the finished work". It opens the summary, with every team's piece listed beside it to read through in order.
 - **The tour does the talking.** Its card is the largest thing on the page while it runs. The panel beside it only says who is in the room, and the room buttons are put away.
+- **Work shows.** While someone is working, small squares in their team's colour rise from them, and something in the room moves: the globe turns, text runs down the screens, paper feeds through the typewriter. Nobody walks through furniture. Each walk is worked out on the room's floor plan, round whatever is in the way.
+- **Rooms answer the pointer.** The room under the pointer brightens and its edge swells a little, to show it can be opened.
+- **On a phone** the office sits above the words. Swiping up or down scrolls the page, even from on top of the office; swiping sideways turns it. Every room button is named, since a finger cannot hover, and the tour's buttons stay within reach of a thumb. A tablet gets two columns under the office.
+- **Sized to the screen.** Controls that sit on the office shrink with it, and buttons that start something are larger than those that only change the view. Name tags never drop below a size that can be read, and where two would cover each other one is lifted clear.
 - **Names.** Everyone in the room being looked at wears a name tag, and so does whoever is working. Tags are the same size on screen however far away their owner is.
 - **The rest.** A run can be paused. Each kind of team has a room laid out for it and unlike the others: a library with a wall of books, a meeting room round one table, a studio with an easel and no desk, a study with a typewriter, a two-screen desk beside a row of racks, a packing room with a bench and a pallet. Each member has a face of their own. "How it works" explains the engine in six steps. A visitor can also run a request on their own Anthropic key: that happens in their browser, the key goes only to Anthropic's API, and it is never stored.
 

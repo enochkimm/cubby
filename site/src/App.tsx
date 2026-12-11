@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Recording, RecordedWork, RunSummary } from '../../src/recording.ts';
 import { HowItWorks, REPOSITORY } from './HowItWorks.tsx';
 import { Requests } from './Requests.tsx';
@@ -123,6 +123,33 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
   const [follow, setFollow] = useState(true);
   const following = follow && state.status === 'running';
   const shown = stop ? stop.team : following ? roomToWatch(state) : team;
+
+  // Where the row of rooms is wider than the screen, keep the room on show in sight. Only the
+  // row itself is scrolled: the page stays where the visitor left it.
+  const roomsBar = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const bar = roomsBar.current;
+    const chosen = bar?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!bar || !chosen || bar.scrollWidth <= bar.clientWidth) return;
+    const offset = chosen.getBoundingClientRect().left - bar.getBoundingClientRect().left;
+    const left = bar.scrollLeft + offset - (bar.clientWidth - chosen.offsetWidth) / 2;
+    bar.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }, [shown]);
+
+  // The row fades at whichever edge has more rooms past it, so it has to know where it stands.
+  const markEdges = (bar: HTMLElement) => {
+    bar.toggleAttribute('data-more-left', bar.scrollLeft > 4);
+    bar.toggleAttribute('data-more-right', bar.scrollLeft < bar.scrollWidth - bar.clientWidth - 4);
+  };
+  useEffect(() => {
+    const bar = roomsBar.current;
+    if (!bar) return;
+    markEdges(bar);
+    const watcher = new ResizeObserver(() => markEdges(bar));
+    watcher.observe(bar);
+    return () => watcher.disconnect();
+    // The row is taken away during the tour and put back after it.
+  }, [stop]);
   const choose = (id: string | null) => {
     setTour(null);
     setFollow(false);
@@ -220,7 +247,10 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
           <button type="button" onClick={() => setExplaining(true)}>
             How it works
           </button>
-          <a href={REPOSITORY}>Code on GitHub</a>
+          <a href={REPOSITORY}>
+            {/* The first two words give way on a phone, where the header has one line to itself. */}
+            <span className="wide">Code on </span>GitHub
+          </a>
         </nav>
       </header>
 
@@ -266,7 +296,8 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
             <p className="cost">
               <b>${state.costUsd.toFixed(4)}</b> of ${capUsd.toFixed(2)} for this job{simulated}
             </p>
-            <div className="actions">
+            {/* When a job is over there are three things to do next, and on a phone the first of them gets a line to itself. */}
+            <div className={state.status === 'finished' ? 'actions after' : 'actions'}>
               {!isLive && replay.playing ? (
                 <>
                   <button type="button" className="primary" onClick={replay.paused ? replay.resume : replay.pause}>
@@ -326,9 +357,9 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
           </aside>
         )}
 
-        {/* One dot for each room. Only the room on show is named in full, which keeps the bar short; the rest are named on hover and to a screen reader. */}
+        {/* One button for each room. On a wide screen only the room on show is named, which keeps the bar short, and the rest are named on hover. A phone has no hover, so there every room is named and the row scrolls sideways. */}
         {!stop && (
-          <nav className="rooms" aria-label="Rooms">
+          <nav ref={roomsBar} className="rooms" aria-label="Rooms" onScroll={(event) => markEdges(event.currentTarget)}>
             <button type="button" className="whole" aria-pressed={shown === null} onClick={() => choose(null)}>
               Whole office
             </button>
@@ -337,7 +368,7 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
               return (
                 <button key={t.id} type="button" aria-label={next ? `${t.name}, up next` : t.name} data-name={t.name} aria-pressed={shown === t.id} onClick={() => choose(t.id)}>
                   <i className={state.busyTeam === t.id ? 'busy' : next ? 'next' : undefined} style={{ background: colourOf(t.id), color: colourOf(t.id) }} />
-                  {shown === t.id && <span>{t.name}</span>}
+                  <span>{t.name}</span>
                 </button>
               );
             })}

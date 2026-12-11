@@ -13,7 +13,7 @@ export const requests = [
     id: 'mail-sorting-game',
     label: 'Should our next game be a mail-sorting puzzle?',
     request:
-      'Is a short, cosy puzzle game about sorting mail in a village post office worth making as our next game? ' +
+      'Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? ' +
       'If it is, what would it take to announce it?',
   },
   {

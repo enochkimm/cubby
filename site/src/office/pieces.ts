@@ -4,9 +4,23 @@ import { box, cylinder, dark, paper, plant, wood } from './props.ts';
 import type { PieceName } from './scenes.ts';
 import { armchair, chartBoard, deskTopper, easel, globe, kanban, paperStacks, sampleTable } from './team-decor.ts';
 
+/**
+ * A part of a piece of furniture that moves while its room is at work: the globe turns, the
+ * page climbs out of the typewriter, a line of code is typed across a screen.
+ */
+export interface Mover {
+  part: THREE.Object3D;
+  kind: 'spin' | 'roll' | 'feed' | 'type' | 'hop' | 'shuffle';
+  /** Where in its cycle it starts, so that things in one room do not move in step. */
+  phase: number;
+  /** Its place or turn when the room is quiet. */
+  rest: number;
+}
+
 /** A built piece of furniture. It stands on y = 0 at the origin and faces +z. */
 export interface Built {
   group: THREE.Group;
+  movers?: Mover[];
   /** A lamp on the piece, which lights while the lead works. */
   light?: THREE.MeshStandardMaterial;
   /** A shade that brightens while the room is busy. */
@@ -33,8 +47,13 @@ export function buildPiece(what: PieceName, colour: string): Built {
       return table(1.8, 0.7, (top) => {
         top.add(at(openBook(), -0.35, 0.02), at(scaled(deskTopper('research', colour), 1.7), 0.25, -0.05));
       });
-    case 'globe':
-      return floor(globe(), 1.5);
+    case 'globe': {
+      const group = globe();
+      // The ball and its ring are the one group inside. Turned in this order, it spins on its own tilted axis.
+      const ball = group.children.find((child) => child.type === 'Group');
+      if (ball) ball.rotation.order = 'ZYX';
+      return { ...floor(group, 1.5), movers: ball ? [{ part: ball, kind: 'spin', phase: 0, rest: 0 }] : [] };
+    }
     case 'cabinet':
       return floor(filingCabinet(colour), 1.15);
     case 'round-table':
@@ -51,29 +70,45 @@ export function buildPiece(what: PieceName, colour: string): Built {
       return floor(easel(colour), 1.45);
     case 'plinth':
       return floor(sampleTable(colour), 1.3);
-    case 'paint-cart':
-      return floor(paintCart(), 1.2);
+    case 'paint-cart': {
+      const group = paintCart();
+      // The pots are the four things on the top tray. They jump a little, one after another.
+      const pots = group.children.filter((child) => child.position.y === 0.5);
+      return { ...floor(group, 1.2), movers: pots.map((part, i) => ({ part, kind: 'hop', phase: i * 1.6, rest: part.position.y })) };
+    }
     case 'plant':
       return floor(plant(true), 1.2);
-    case 'writing-desk':
-      return table(1.6, 0.6, (top) => {
-        top.add(at(typewriter(), -0.1, 0), at(scaled(deskTopper('writing', colour), 1.5), -0.55, 0.05));
+    case 'writing-desk': {
+      const machine = typewriter();
+      const sheet = machine.getObjectByName('sheet');
+      const built = table(1.6, 0.6, (top) => {
+        top.add(at(machine, -0.1, 0), at(scaled(deskTopper('writing', colour), 1.5), -0.55, 0.05));
       });
+      return { ...built, movers: sheet ? [{ part: sheet, kind: 'feed', phase: 0, rest: sheet.position.y }] : [] };
+    }
     case 'low-shelf':
       return wall(lowShelf(colour));
     case 'armchair':
       return floor(armchair(colour), 1.3);
     case 'paper-stacks':
       return floor(paperStacks(colour), 1.4);
-    case 'screen-desk':
-      return table(1.8, 0.65, (top) => {
-        for (const [x, turn] of [[-0.42, 0.18], [0.3, -0.18]] as const) {
+    case 'screen-desk': {
+      const movers: Mover[] = [];
+      const built = table(1.8, 0.65, (top) => {
+        ([[-0.42, 0.18], [0.3, -0.18]] as const).forEach(([x, turn], i) => {
           const screen = scaled(deskTopper('development', colour), 1.55);
           screen.rotation.y = turn;
+          // A bright line under the others on the side that faces the room, typed out again and again.
+          const line = box(0.3, 0.014, 0.004, new THREE.MeshBasicMaterial({ color: '#ffffff' }));
+          line.position.set(-0.04, 0.12, 0.016);
+          screen.add(line);
+          movers.push({ part: line, kind: 'type', phase: i * 0.45, rest: line.position.x });
           top.add(at(screen, x, 0.14));
           top.add(at(box(0.34, 0.02, 0.12, dark), x, -0.14));
-        }
+        });
       });
+      return { ...built, movers };
+    }
     case 'racks': {
       const group = new THREE.Group();
       group.add(at(equipmentRack(colour), -0.31, 0), at(equipmentRack(colour), 0.31, 0));
@@ -83,10 +118,14 @@ export function buildPiece(what: PieceName, colour: string): Built {
       return wall(standingBoard(colour));
     case 'beanbag':
       return floor(beanbag(colour), 1.2);
-    case 'packing-table':
-      return table(1.8, 0.8, (top) => {
-        top.add(at(openBox(), -0.3, 0), at(scaled(deskTopper('operations', colour), 1.6), 0.3, 0.15), at(tapeRoll(colour), 0.15, -0.2));
+    case 'packing-table': {
+      const tape = tapeRoll(colour);
+      const carton = openBox();
+      const built = table(1.8, 0.8, (top) => {
+        top.add(at(carton, -0.3, 0), at(scaled(deskTopper('operations', colour), 1.6), 0.3, 0.15), at(tape, 0.15, -0.2));
       });
+      return { ...built, movers: [{ part: tape, kind: 'roll', phase: 0, rest: 0 }, { part: carton, kind: 'hop', phase: 0, rest: carton.position.y }] };
+    }
     case 'card-board':
       return wall(kanban(colour));
     case 'boxes':
@@ -203,6 +242,7 @@ function openBook(): THREE.Group {
 /** A round meeting table on one thick leg. The disc in its middle is the lamp. */
 function roundTable(colour: string): Built {
   const group = new THREE.Group();
+  const movers: Mover[] = [];
   const top = cylinder(0.78, 0.78, 0.09, wood, 40);
   top.position.y = 0.46;
   const leg = cylinder(0.16, 0.24, 0.42, wood, 20);
@@ -220,11 +260,12 @@ function roundTable(colour: string): Built {
     const sheet = box(0.24, 0.012, 0.32, paper);
     sheet.position.set(Math.cos(angle) * 0.5, 0.512, Math.sin(angle) * 0.5);
     sheet.rotation.y = -angle + 0.3 * i;
+    movers.push({ part: sheet, kind: 'shuffle', phase: i * 2.1, rest: sheet.rotation.y });
     const cup = cylinder(0.045, 0.04, 0.08, i === 1 ? tinted(colour) : paper, 12);
     cup.position.set(Math.cos(angle + 0.6) * 0.52, 0.545, Math.sin(angle + 0.6) * 0.52);
     group.add(sheet, cup);
   });
-  return { group, light, against: 'middle', grow: 1.05 };
+  return { group, light, movers, against: 'middle', grow: 1.05 };
 }
 
 /** A typewriter with a sheet of paper in it. */
@@ -236,6 +277,7 @@ function typewriter(): THREE.Group {
   roller.rotation.z = Math.PI / 2;
   roller.position.set(0, 0.14, -0.1);
   const sheet = box(0.3, 0.3, 0.01, paper);
+  sheet.name = 'sheet';
   sheet.position.set(0, 0.28, -0.12);
   sheet.rotation.x = -0.15;
   const keys = box(0.34, 0.03, 0.14, cream);

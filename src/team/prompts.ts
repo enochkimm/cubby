@@ -133,8 +133,14 @@ export function summaryPrompt(request: string, results: { team: string; title: s
     `The request, as the company received it:\n<request>\n${request}\n</request>`,
     `What the teams produced:\n${results.map((r) => `<work team="${r.team}" status="${r.status}" title="${r.title}">\n${r.text}\n</work>`).join('\n')}`,
     waiting.length > 0 ? `Waiting for the owner's approval:\n${waiting.map((w) => `- ${w}`).join('\n')}` : '',
-    'Write the summary the owner will read, in Markdown, in at most 150 words. Start with a `# ` title line. ' +
-      'Say what was asked, what each team concluded in a sentence, and what now needs the owner. Add nothing the teams did not say.',
+    'Write the report the owner will read, in Markdown, in at most 250 words. It is read by someone deciding what to do, so the answer comes first. ' +
+      'Start with a `# ` title line, then one bold sentence that answers the request. ' +
+      'Then these sections, each a short list, leaving out any that would be empty: ' +
+      '`## Why`, the two or three findings the answer rests on, each ending with the team it came from in italics; ' +
+      '`## What is ready`, one line for each team that made something, saying what it is and what state it is in (a draft, not run, not published); ' +
+      '`## What we do not know`, what the teams said they could not find or did not guess; ' +
+      '`## Waiting for you`, a numbered list of what needs the owner. ' +
+      'Add nothing the teams did not say, and no number they did not give.',
   ]
     .filter(Boolean)
     .join('\n\n');

@@ -53,12 +53,11 @@ export interface Piece {
   lit?: boolean;
 }
 
-/** Somewhere a member stands. `way` is how to walk there from the open floor, when a straight line would cross furniture. */
+/** Somewhere a member stands, and which way they face there. How they walk to it is worked out in walk.ts. */
 export interface Spot {
   u: number;
   v: number;
   facing: number;
-  way?: [number, number][];
 }
 
 export interface Scene {
@@ -90,14 +89,14 @@ const research: Scene = {
     { what: 'globe', at: [0.15, 1.05, 2.45, 3.35], round: true },
     { what: 'cabinet', at: [4.5, 5.1, 0.12, 0.72] },
   ],
-  lead: { u: 3.2, v: 1.2, facing: 0, way: [[1.8, 2.9], [1.8, 1.25]] },
+  lead: { u: 3.2, v: 1.2, facing: 0 },
   teammates: [
     { u: 1.65, v: 1.15, facing: 0.3 },
     { u: 1.5, v: 2.25, facing: 0.6 },
     { u: 0.55, v: 1.75, facing: 0.5 },
   ],
   checker: { u: 4.35, v: 3.55, facing: -0.5 },
-  visit: { u: 4.15, v: 1.2, facing: -Math.PI / 2, way: [[4.6, 3.0], [4.6, 1.5]] },
+  visit: { u: 4.15, v: 1.2, facing: -Math.PI / 2 },
   rug: { u: 2.75, v: 3.5, r: 1.05 },
   ring: { u: 2.75, v: 3.6, across: 0.9, deep: 0.6 },
   stroll: [2.2, 3.3, 3.2, 3.6],
@@ -121,7 +120,7 @@ const strategy: Scene = {
     { u: 1.3, v: 1.1, facing: 0.5 },
   ],
   checker: { u: 4.05, v: 2.6, facing: -1.0 },
-  visit: { u: 3.55, v: 1.2, facing: -Math.PI / 2, way: [[4.2, 1.7]] },
+  visit: { u: 3.55, v: 1.2, facing: -Math.PI / 2 },
   rug: { u: 2.6, v: 2.5, r: 1.5 },
   ring: { u: 2.6, v: 2.5, across: 1.3, deep: 1.3 },
   stroll: [4.25, 4.7, 1.2, 1.8],
@@ -159,11 +158,11 @@ const writing: Scene = {
   pieces: [
     { what: 'writing-desk', at: [1.5, 3.1, 1.75, 2.35], lit: true },
     { what: 'low-shelf', at: [3.3, 4.9, 0.06, 0.5] },
-    { what: 'armchair', at: [3.6, 4.7, 3.0, 3.9], turn: -0.5 },
+    { what: 'armchair', at: [3.75, 4.85, 3.15, 4.05], turn: -0.5 },
     { what: 'floor-lamp', at: [4.7, 5.1, 2.5, 2.9], round: true },
     { what: 'paper-stacks', at: [0.2, 0.9, 2.6, 3.4] },
   ],
-  lead: { u: 2.3, v: 1.15, facing: 0, way: [[3.6, 2.5], [3.6, 1.3]] },
+  lead: { u: 2.3, v: 1.15, facing: 0 },
   teammates: [
     { u: 0.6, v: 2.0, facing: 0.6 },
     { u: 1.45, v: 2.9, facing: 0.4 },
@@ -187,14 +186,14 @@ const development: Scene = {
     { what: 'whiteboard', at: [1.0, 2.6, 0.06, 0.5] },
     { what: 'beanbag', at: [0.25, 0.95, 3.1, 3.8], round: true },
   ],
-  lead: { u: 2.1, v: 1.2, facing: 0, way: [[1.2, 2.9], [1.2, 1.3]] },
+  lead: { u: 2.1, v: 1.2, facing: 0 },
   teammates: [
-    { u: 3.1, v: 1.2, facing: 0, way: [[4.0, 2.95], [4.0, 1.3]] },
+    { u: 3.1, v: 1.2, facing: 0 },
     { u: 0.6, v: 2.3, facing: 0.6 },
     { u: 4.5, v: 2.2, facing: -0.6 },
   ],
   checker: { u: 4.3, v: 3.3, facing: -0.5 },
-  visit: { u: 1.15, v: 1.25, facing: Math.PI / 2, way: [[1.2, 2.9]] },
+  visit: { u: 1.15, v: 1.25, facing: Math.PI / 2 },
   rug: { u: 2.7, v: 3.55, r: 1.05 },
   ring: { u: 2.7, v: 3.6, across: 0.85, deep: 0.6 },
   stroll: [2.3, 3.1, 3.3, 3.7],
@@ -212,14 +211,14 @@ const operations: Scene = {
     { what: 'pallet', at: [3.9, 4.9, 3.2, 4.0] },
     { what: 'cabinet', at: [0.15, 0.7, 1.4, 2.0], turn: Math.PI / 2 },
   ],
-  lead: { u: 2.1, v: 1.05, facing: 0, way: [[3.5, 2.9], [3.5, 1.2]] },
+  lead: { u: 2.1, v: 1.05, facing: 0 },
   teammates: [
     { u: 4.35, v: 1.75, facing: -0.3 },
     { u: 0.7, v: 2.65, facing: 0.7 },
     { u: 0.65, v: 3.6, facing: 0.6 },
   ],
   checker: { u: 4.45, v: 2.7, facing: -0.7 },
-  visit: { u: 3.1, v: 1.05, facing: -Math.PI / 2, way: [[3.5, 2.9], [3.5, 1.15]] },
+  visit: { u: 3.1, v: 1.05, facing: -Math.PI / 2 },
   rug: { u: 2.4, v: 3.5, r: 1.0 },
   ring: { u: 2.4, v: 3.55, across: 0.85, deep: 0.6 },
   stroll: [2.0, 2.8, 3.3, 3.7],
@@ -235,14 +234,14 @@ const plain: Scene = {
     { what: 'bookcase', at: [1.2, 2.7, 0.06, 0.5] },
     { what: 'plant', at: [4.5, 5.05, 0.2, 0.75], round: true },
   ],
-  lead: { u: 3.2, v: 1.2, facing: 0, way: [[1.9, 2.9], [1.9, 1.25]] },
+  lead: { u: 3.2, v: 1.2, facing: 0 },
   teammates: [
     { u: 1.4, v: 1.25, facing: 0.3 },
     { u: 0.7, v: 2.6, facing: 0.6 },
     { u: 4.55, v: 2.0, facing: -0.5 },
   ],
   checker: { u: 4.35, v: 3.55, facing: -0.5 },
-  visit: { u: 4.2, v: 1.25, facing: -Math.PI / 2, way: [[4.6, 3.0], [4.6, 1.6]] },
+  visit: { u: 4.2, v: 1.25, facing: -Math.PI / 2 },
   rug: { u: 2.5, v: 3.5, r: 1.05 },
   ring: { u: 2.5, v: 3.6, across: 0.85, deep: 0.6 },
   stroll: [2.0, 3.0, 3.3, 3.7],

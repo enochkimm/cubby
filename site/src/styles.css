@@ -516,6 +516,7 @@ button:focus-visible {
 }
 
 .more summary {
+  padding: 0.35rem 0;
   color: var(--ink);
   font-weight: 600;
   cursor: pointer;
@@ -603,7 +604,8 @@ button:focus-visible {
   line-height: 1.5;
 }
 
-.steps {
+/* How far through the tour: a short bar for each stop. */
+.progress {
   display: flex;
   gap: 0.3rem;
   margin: 1.1rem 0 0.9rem;
@@ -611,14 +613,14 @@ button:focus-visible {
   list-style: none;
 }
 
-.steps li {
+.progress li {
   flex: 1;
   height: 3px;
   border-radius: 2px;
   background: var(--line);
 }
 
-.steps li.seen {
+.progress li.seen {
   background: var(--ink);
 }
 
@@ -753,6 +755,12 @@ a:focus-visible,
 
 .how .steps p {
   margin: 0.15rem 0 0;
+}
+
+/* A link standing on a line of its own is given the height of a button to press. */
+.how .onward-link a {
+  display: inline-block;
+  padding: 0.2rem 0;
 }
 
 /* The reader: the finished work of a job. A list of every piece, and one of them set like a page. */
@@ -904,6 +912,11 @@ a:focus-visible,
 .reader header {
   position: relative;
   margin-bottom: 1.2rem;
+}
+
+/* The title leaves room for the Close button beside it. What is under the title does not. */
+.reader header .by,
+.reader header h1 {
   padding-right: 4.5rem;
 }
 
@@ -1060,6 +1073,11 @@ a:focus-visible,
 .rooms i.next {
   outline: 2px dashed currentcolor;
   outline-offset: 2px;
+}
+
+/* Only the room on show says its name in the bar. */
+.rooms button:not([aria-pressed='true']) span {
+  display: none;
 }
 
 /* The other rooms say their names when pointed at or reached by keyboard. */
@@ -1245,10 +1263,19 @@ button:hover:not(:disabled) {
     overflow: visible;
   }
 
+  /* Measured from the smallest the screen gets (svh), so the office does not change size as a
+     phone's address bar slides away during a scroll. The first line is for browsers without it. */
   .office {
     order: 1;
     position: relative;
-    height: min(52dvh, 34rem);
+    height: min(52vh, 34rem);
+    height: min(52svh, 34rem);
+  }
+
+  /* The page scrolls here, so a swipe up or down on the office scrolls it, as it would anywhere
+     else. A swipe sideways turns the office, and two fingers zoom. */
+  .office canvas {
+    touch-action: pan-y;
   }
 
   .rooms {
@@ -1320,6 +1347,202 @@ button:hover:not(:disabled) {
 
   .view p {
     display: none;
+  }
+}
+
+/*
+ * Tablets and small windows have room for two columns under the office: what is happening on
+ * the left and the detail beside it, as they sit on a wide screen. One column stretched across
+ * a tablet leaves each line of text three times the width it reads well at.
+ */
+@media (min-width: 761px) and (max-width: 1240px) {
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .office,
+  .rooms {
+    grid-column: 1 / -1;
+  }
+
+  .rooms {
+    align-self: start;
+    justify-self: center;
+    margin-top: 0.8rem;
+  }
+
+  .intro {
+    grid-column: 1;
+    margin-right: 0.6rem;
+  }
+
+  .panel {
+    grid-column: 2;
+    margin-left: 0.6rem;
+  }
+
+  /* With nothing beside it, a card sits in the middle at the width of a page. */
+  .stage:not(:has(.panel)) .intro {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(38rem, calc(100% - 1.6rem));
+    margin-inline: 0;
+  }
+}
+
+/*
+ * Phones. What a visitor needs first has to fit on a small screen with the browser's own bars
+ * showing: the office, then the words under it and the button that moves things on.
+ */
+@media (max-width: 760px) {
+  /* The office takes what the header and the words under it can spare: most of half the
+     screen on a tall phone, less on a short one, and never so little that the rooms cannot be
+     made out. */
+  .office {
+    height: clamp(11rem, 100vh - 22rem, 44vh);
+    height: clamp(11rem, 100svh - 22rem, 44svh);
+  }
+
+  /* A finger cannot hover, so every room is named, and the row scrolls sideways. */
+  .rooms {
+    align-self: stretch;
+    gap: 0.35rem;
+    max-width: none;
+    margin: 0;
+    padding: 0.5rem 0.8rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    scrollbar-width: none;
+  }
+
+  /* The row fades out at an edge that has more rooms past it, which says there is more to pull
+     into view. */
+  .rooms[data-more-right] {
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.2rem), transparent);
+  }
+
+  .rooms[data-more-left] {
+    mask-image: linear-gradient(to left, #000 calc(100% - 2.2rem), transparent);
+  }
+
+  .rooms[data-more-left][data-more-right] {
+    mask-image: linear-gradient(to right, transparent, #000 2.2rem, #000 calc(100% - 2.2rem), transparent);
+  }
+
+  .rooms::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rooms button,
+  .rooms .whole,
+  .rooms button[aria-pressed='true'] {
+    flex: none;
+    /* Smaller than the buttons that start something, which they sit just above. */
+    height: 2.125rem;
+    margin: 0;
+    padding: 0 0.7rem;
+    font-size: 0.875rem;
+  }
+
+  .rooms button:not([aria-pressed='true']) {
+    border-color: var(--line);
+  }
+
+  .rooms button:not([aria-pressed='true']) span {
+    display: inline;
+  }
+
+  .rooms button[data-name]:not([aria-pressed='true']):hover::after,
+  .rooms button[data-name]:not([aria-pressed='true']):focus-visible::after {
+    content: none;
+  }
+
+  .intro,
+  .panel {
+    margin-top: 0.4rem;
+  }
+
+  /* The tour's card, in smaller type. */
+  .intro.guide {
+    margin-top: 0.8rem;
+    padding: 0.9rem 1rem 0;
+  }
+
+  .intro.guide h1 {
+    margin-bottom: 0.5rem;
+    font-size: 1.45rem;
+  }
+
+  .intro.guide .lede {
+    margin-bottom: 0.9rem;
+    font-size: 1rem;
+  }
+
+  .guide .foot {
+    margin: 0 -1rem;
+    padding: 0 1rem 0.9rem;
+    border-radius: 0 0 8px 8px;
+    background: #fff;
+  }
+
+  .guide .progress {
+    margin: 0 0 0.7rem;
+  }
+
+  /* The view's controls are small here: they sit on top of an office a third the size. */
+  .view {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .view-buttons button,
+  .motion {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.8rem;
+  }
+
+  /* The two arrows keep the width of a fingertip. */
+  .view-buttons button {
+    min-width: 2rem;
+  }
+
+  .motion {
+    margin-left: 0.25rem;
+  }
+
+  .reader h1 {
+    font-size: 1.4rem;
+  }
+
+  /* A run's sentence takes the lines it needs. Holding room for a second line, as the card on
+     a wide screen does, leaves a hole under every short one. */
+  .run h1 {
+    min-height: 0;
+  }
+}
+
+/* Held upright, the tour's buttons stay at the bottom of the screen where its card runs past
+   it, and the words fade out above them to show there is more to scroll to. Held sideways there
+   is too little height to pin anything, so the card scrolls like the rest of the page. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .guide .foot {
+    position: sticky;
+    bottom: 0;
+  }
+
+  .guide .foot::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: 0.9rem;
+    background: linear-gradient(rgb(255 255 255 / 0%), #fff);
+    pointer-events: none;
   }
 }
 
@@ -1459,19 +1682,55 @@ button:disabled {
   margin-top: 0.6rem;
 }
 
-/* On a phone the header's three links share one line where they can. */
-@media (max-width: 420px) {
+/* On a phone the header is one line: the name and the three links. The company's name gives
+   way, since it would cost a second line and is said again in the tour and beside each request,
+   and "Code on GitHub" is cut to its last word. */
+@media (max-width: 480px) {
   .bar {
-    padding-inline: 0.8rem;
+    align-items: center;
+    gap: 0.2rem 0.3rem;
+    padding: 0.55rem 0.8rem;
+  }
+
+  .brand {
+    font-size: 1.3rem;
+  }
+
+  .company,
+  .links .wide {
+    display: none;
   }
 
   .links {
-    gap: 0.2rem 0.1rem;
+    gap: 0.2rem 0.15rem;
+    /* The last link's text, not its padding, lines up with the edge of the page below. */
+    margin-right: -0.35rem;
   }
 
   .links button,
   .links a {
-    padding: 0.3rem 0.45rem;
+    padding: 0.4rem 0.35rem;
     font-size: 0.9rem;
+  }
+
+  /* Buttons side by side share the width of the screen, so a row of them ends where the text
+     above it does. The tour's own row is left as it is, with Skip pushed to the far side. */
+  .intro:not(.guide) .actions button {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .intro:not(.guide) .actions.after .primary {
+    flex-basis: 100%;
+  }
+}
+
+/* A text box set smaller than 16px makes Safari on a phone zoom the page when it is tapped,
+   and leaves the visitor to zoom back out. */
+@media (max-width: 760px) {
+  .own-key input,
+  .own-key textarea,
+  .runs select {
+    font-size: 1rem;
   }
 }

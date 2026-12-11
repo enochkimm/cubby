@@ -7,6 +7,12 @@ import type { Look } from './character.ts';
 const FIGURE_SCALE = 1.2;
 /** How tall a name tag is drawn, in the units of a sprite that ignores distance: about 29 pixels in a view 900 high. */
 const TAG_HEIGHT = 0.0175;
+/**
+ * The least and most a tag's height may come to on screen, in CSS pixels. A share of the view's
+ * height alone leaves names too small to read in the short view a phone gets, and needlessly
+ * large on a tall monitor.
+ */
+const TAG_PIXELS = { least: 17, most: 30 };
 /** The height of the floor everyone stands on. */
 export const FLOOR = 0.05;
 
@@ -84,16 +90,6 @@ export function makeActor(scene: THREE.Scene, options: { key: string; team: stri
   };
 }
 
-/** Sets an actor walking to a station, leaving the one they are at by the way they came in. */
-export function send(actor: Actor, station: Station): void {
-  if (station.id === actor.station.id) return;
-  // If caught part-way, set off from here.
-  const out = actor.arrived ? [...actor.station.approach].reverse() : [];
-  actor.route = [...out, ...station.approach, station.point].map((p) => p.clone());
-  actor.station = station;
-  actor.arrived = false;
-}
-
 /** Moves an actor along their route. Returns false once they are standing still. */
 export function walk(actor: Actor, speed: number, dt: number, time: number): boolean {
   const next = actor.route[0];
@@ -153,8 +149,37 @@ export function rest(actor: Actor, working: boolean, dt: number, time: number): 
   figure.rotation.y = turnTowards(figure.rotation.y, facing, dt * 6);
 }
 
-export function blink(actor: Actor, dt: number): void {
+/**
+ * How tall to draw name tags in a view of this height in CSS pixels, seen through a camera with
+ * this field of view in degrees. The answer is in the units of a sprite that ignores distance.
+ */
+export function tagHeightFor(viewHeight: number, fov: number): number {
+  return tagPixelsFor(viewHeight, fov) * unitsPerPixel(viewHeight, fov);
+}
+
+/** The same height in CSS pixels. */
+export function tagPixelsFor(viewHeight: number, fov: number): number {
+  return Math.min(TAG_PIXELS.most, Math.max(TAG_PIXELS.least, TAG_HEIGHT / unitsPerPixel(viewHeight, fov)));
+}
+
+function unitsPerPixel(viewHeight: number, fov: number): number {
+  return (2 * Math.tan(THREE.MathUtils.degToRad(fov) / 2)) / Math.max(viewHeight, 1);
+}
+
+/** Draws an actor's name tag at a height from `tagHeightFor`. */
+export function sizeTag(actor: Actor, height: number): void {
+  const { aspect } = actor.tag.userData as { aspect: number };
+  // Figures differ in height and girth, and a tag would be stretched along with its owner.
+  actor.tag.scale.set((aspect * height) / actor.figure.scale.x, height / actor.figure.scale.y, 1);
+}
+
+/** Blinks now and then. With motion stopped the eyes stay open. */
+export function blink(actor: Actor, dt: number, still: boolean): void {
   if (!actor.eyes) return;
+  if (still) {
+    actor.eyes.scale.y = 1;
+    return;
+  }
   actor.blink -= dt;
   // Closed for the last tenth of a second of each cycle.
   actor.eyes.scale.y = actor.blink < 0.11 ? 0.12 : 1;
@@ -198,6 +223,7 @@ function nameTag(name: string): THREE.Sprite {
   // Tags are drawn the same size on screen however far away their owner is, so every name is
   // as easy to read as every other. The height is a share of the view's height.
   const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true, depthTest: false, sizeAttenuation: false }));
+  tag.userData = { aspect: canvas.width / height };
   tag.scale.set((canvas.width / height) * TAG_HEIGHT, TAG_HEIGHT, 1);
   // Held by its bottom edge, so a tag sits on its owner's head and never over their face.
   tag.center.set(0.5, 0);

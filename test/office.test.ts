@@ -7,6 +7,8 @@ import { faceOf, lookFor, teamLooks } from '../site/src/office/character.ts';
 import { lengthOf, tripTo } from '../site/src/office/paths.ts';
 import { FIGURE_RADIUS, clearance, layoutOffice } from '../site/src/office/layout.ts';
 import type { Point, Room } from '../site/src/office/layout.ts';
+import { stack } from '../site/src/office/tags.ts';
+import { WALK_CLEAR, routeIn } from '../site/src/office/walk.ts';
 import { applyEvent, initialState, memberKey } from '../site/src/replay/state.ts';
 import type { OfficeState } from '../site/src/replay/state.ts';
 import type { Stamped } from '../src/events.ts';
@@ -138,7 +140,7 @@ describe('where people stand', () => {
       if (!r.scene) throw new Error('unreachable');
       const spots: [string, Point][] = [...r.desks.map((d): [string, Point] => [d.role, d]), ...r.stops.map((s): [string, Point] => ['way in', s.inside]), ...r.scene.gather.map((p): [string, Point] => ['gather', p]), ['visit', r.scene.visit]];
       const { stroll } = r.scene;
-      for (const x of [stroll.x0, stroll.x1]) for (const z of [stroll.z0, stroll.z1]) spots.push(['stroll', { x, z }]);
+      for (let i = 0; i <= 8; i++) for (let j = 0; j <= 4; j++) spots.push(['stroll', { x: stroll.x0 + ((stroll.x1 - stroll.x0) * i) / 8, z: stroll.z0 + ((stroll.z1 - stroll.z0) * j) / 4 }]);
       for (const [what, spot] of spots) expect(clearOf(r, spot), where(r, what, spot)).toBeGreaterThanOrEqual(elbow);
     }
     for (const floor of offices) {
@@ -158,12 +160,29 @@ describe('where people stand', () => {
     }
   });
 
-  it('never walks anyone through a piece of furniture on the way to or from their place', () => {
+  it('walks everyone round the furniture, wherever in the room they are going', () => {
     for (const r of rooms) {
       if (!r.scene) throw new Error('unreachable');
-      for (const desk of [...r.desks, r.scene.visit]) {
-        if (desk.way.length === 0) continue;
-        expect(walkClearOf(r, [...desk.way, desk]), where(r, `way for ${desk.role}`, desk)).toBeGreaterThanOrEqual(elbow);
+      const { gather, visit, stroll } = r.scene;
+      const wander = [stroll.x0, (stroll.x0 + stroll.x1) / 2, stroll.x1].flatMap((x) => [stroll.z0, stroll.z1].map((z) => ({ x, z })));
+      // Every walk a member makes: to the ring and back, out for a stroll and back, the
+      // checker to the lead and back, and from any of those straight to another.
+      const walks: [Point, Point][] = [];
+      r.desks.forEach((desk, i) => {
+        const ring = gather[i];
+        if (!ring) throw new Error('unreachable');
+        const places = [desk, ring, ...wander, ...(desk.role === 'checker' ? [visit] : [])];
+        for (const a of places) for (const b of places) if (a !== b) walks.push([a, b]);
+      });
+      for (const [a, b] of walks) {
+        const way = routeIn(r, a, b);
+        expect(way.at(-1), where(r, 'walk to', b)).toEqual(b);
+        expect(walkClearOf(r, [a, ...way]), `${where(r, 'walk from', a)} to ${b.x.toFixed(2)}, ${b.z.toFixed(2)}`).toBeGreaterThanOrEqual(WALK_CLEAR - 0.01);
+        // Inside the walls at the back and on the left.
+        for (const p of way) {
+          expect(p.x).toBeGreaterThan(r.x - r.width / 2 + 0.3);
+          expect(p.z).toBeGreaterThan(r.z - r.depth / 2 + 0.3);
+        }
       }
     }
     for (const floor of offices) {
@@ -172,6 +191,17 @@ describe('where people stand', () => {
       if (!floor.reception || !way || !seat) throw new Error('no reception');
       expect(walkClearOf(floor.reception, [seat, way.inside, way.outside])).toBeGreaterThanOrEqual(elbow);
     }
+  });
+
+  it('walks straight where nothing is in the way, and not straight where something is', () => {
+    const research = layoutOffice(company).rooms.find((r) => r.team.id === 'research');
+    const lead = research?.desks.find((d) => d.role === 'lead');
+    const ring = research?.scene?.gather[0];
+    const checker = research?.desks.find((d) => d.role === 'checker');
+    if (!research || !lead || !ring || !checker) throw new Error('unreachable');
+    // The reading table stands between the lead and the rug.
+    expect(routeIn(research, lead, ring).length).toBeGreaterThan(1);
+    expect(routeIn(research, checker, ring)).toEqual([ring]);
   });
 
   it('keeps people who can be standing at the same time from overlapping', () => {
@@ -299,9 +329,9 @@ describe('the line under a room\'s name', () => {
   });
 
   it('shortens a title that would not fit', () => {
-    const caption = captionFor(['What players want from a short cosy puzzle game about sorting mail']);
+    const caption = captionFor(['What players want from a short cozy puzzle game about sorting mail']);
     expect(caption.length).toBeLessThanOrEqual(42);
-    expect(caption).toMatch(/^“What players want from a short cosy.*…”$/);
+    expect(caption).toMatch(/^“What players want from a short cozy.*…”$/);
   });
 });
 
@@ -420,5 +450,25 @@ describe('the office state during a job', () => {
     const finished = applyEvent(initialState, { type: 'job-finished', job: 'j', status: 'stopped', reason: 'Stopped at the per-job cost cap.', usd: 0.1, at: '' });
     expect(finished.result).toEqual({ status: 'stopped', reason: 'Stopped at the per-job cost cap.' });
     expect(applyEvent(initialState, { type: 'job-finished', job: 'j', status: 'done', usd: 0.1, at: '' }).result).toEqual({ status: 'done' });
+  });
+});
+
+describe('name tags that would cover each other', () => {
+  const tag = (x: number, y: number) => ({ x, y, width: 40, height: 16 });
+
+  it('leaves tags alone when they are clear of each other', () => {
+    expect(stack([tag(0, 100), tag(60, 100), tag(0, 60)])).toEqual([0, 0, 0]);
+  });
+
+  it('lifts the one further up the screen, and keeps the nearer one where it is', () => {
+    expect(stack([tag(100, 90), tag(110, 100)])).toEqual([1, 0]);
+  });
+
+  it('stacks a pile of three in three rows', () => {
+    expect(stack([tag(100, 100), tag(104, 98), tag(96, 96)])).toEqual([0, 1, 2]);
+  });
+
+  it('does not treat tags that only touch as overlapping', () => {
+    expect(stack([tag(100, 100), tag(140, 100)])).toEqual([0, 0]);
   });
 });

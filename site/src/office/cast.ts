@@ -2,10 +2,11 @@ import * as THREE from 'three';
 import type { Phase } from '../../../src/model/types.ts';
 import type { OfficeState } from '../replay/state.ts';
 import { memberKey } from '../replay/state.ts';
-import { FLOOR, blink, makeActor, rest, send, setLamp, walk } from './actor.ts';
+import { FLOOR, blink, makeActor, rest, setLamp, sizeTag, walk } from './actor.ts';
 import type { Actor, Station } from './actor.ts';
 import { teamLooks } from './character.ts';
 import type { Point, Room } from './layout.ts';
+import { routeIn } from './walk.ts';
 
 const STROLL = 1.15;
 const HURRY = 2.6;
@@ -29,11 +30,11 @@ interface Member extends Actor {
  *   the checker is reviewing  the checker walks over to the lead's desk
  *   the team saves its work   everyone jumps
  *
- * Where furniture is in the way, the floor plan gives the way round it, so nobody walks
- * through a table. The coordinator is not here: see courier.ts.
+ * Every walk goes round the furniture (walk.ts), so nobody walks through a table. The coordinator is not here: see courier.ts.
  */
 export class Cast {
   private readonly members: Member[] = [];
+  private atWork: { team: string; at: THREE.Vector3 }[] = [];
   private readonly rooms = new Map<string, Room>();
   private still: boolean;
   /** The team whose room is being looked at closely, if one is. */
@@ -51,14 +52,14 @@ export class Cast {
     const looks = teamLooks(names);
 
     room.desks.forEach((place, index) => {
-      const home: Station = { id: 'home', point: onFloor(place), approach: place.way.map(onFloor), facing: place.facing };
+      const home: Station = { id: 'home', point: onFloor(place), approach: [], facing: place.facing };
 
       // The team gathers in a ring, each facing the middle.
       const spot = onFloor(plan?.gather[index] ?? rug);
       const huddle: Station = { id: 'huddle', point: spot, approach: [], facing: Math.atan2(rug.x - spot.x, rug.z - spot.z) };
 
       const beside = plan?.visit;
-      const visit: Station | undefined = place.role === 'checker' && beside ? { id: 'visit', point: onFloor(beside), approach: beside.way.map(onFloor), facing: beside.facing } : undefined;
+      const visit: Station | undefined = place.role === 'checker' && beside ? { id: 'visit', point: onFloor(beside), approach: [], facing: beside.facing } : undefined;
 
       const actor = makeActor(scene, { key: memberKey(room.team.id, place.member), team: room.team.id, name: place.member, colour, ...optional(looks[names.indexOf(place.member)]), home, light: deskLights.get(place.member) });
       this.members.push({ ...actor, huddle, visit, restless: 2 + Math.random() * 20 });
@@ -67,6 +68,16 @@ export class Cast {
 
   setStill(still: boolean): void {
     this.still = still;
+  }
+
+  /** Everyone's name tag, shown or not. */
+  tags(): THREE.Sprite[] {
+    return this.members.map((member) => member.tag);
+  }
+
+  /** Sets how tall everyone's name tag is drawn. See `tagHeightFor`. */
+  setTagHeight(height: number): void {
+    for (const member of this.members) sizeTag(member, height);
   }
 
   /** Says which team's room is being looked at closely, so its members wear their names. */
@@ -80,6 +91,7 @@ export class Cast {
   }
 
   update(state: OfficeState | null, dt: number, time: number): void {
+    this.atWork = [];
     // What each busy team is in the middle of, if anything.
     const phases = new Map<string, Phase>();
     for (const member of this.members) {
@@ -96,6 +108,7 @@ export class Cast {
       if (this.still) {
         member.bubble.visible = working;
         if (member.light) member.light.emissiveIntensity = working ? 1.4 : 0;
+        blink(member, dt, true);
         continue;
       }
 
@@ -104,16 +117,32 @@ export class Cast {
       if (!moving) rest(member, working, dt, time);
 
       member.bubble.visible = working && !moving;
+      if (working && !moving) this.atWork.push({ team: member.team, at: member.figure.position });
       setLamp(member, working && !moving && member.station === member.home, dt);
-      blink(member, dt);
+      blink(member, dt, false);
     }
+  }
+
+  /** Sets a member walking to a station from wherever they are, round whatever furniture is in the way. */
+  private go(member: Member, station: Station): void {
+    if (station.id === member.station.id) return;
+    const room = this.rooms.get(member.team);
+    const here = member.figure.position;
+    member.route = room ? routeIn(room, { x: here.x, z: here.z }, { x: station.point.x, z: station.point.z }).map(onFloor) : [station.point.clone()];
+    member.station = station;
+    member.arrived = false;
+  }
+
+  /** Where everyone who is working at this moment is standing, and which team they are on. */
+  working(): { team: string; at: THREE.Vector3 }[] {
+    return this.atWork;
   }
 
   private chooseStation(member: Member, busy: boolean, phase: Phase | undefined, dt: number): void {
     if (busy) {
-      if (phase === 'plan') send(member, member.huddle);
-      else if (phase === 'review' && member.visit) send(member, member.visit);
-      else send(member, member.home);
+      if (phase === 'plan') this.go(member, member.huddle);
+      else if (phase === 'review' && member.visit) this.go(member, member.visit);
+      else this.go(member, member.home);
       return;
     }
 
@@ -124,7 +153,7 @@ export class Cast {
     if (member.restless > 0) return;
 
     if (member.station !== member.home) {
-      send(member, member.home);
+      this.go(member, member.home);
       member.restless = 8 + Math.random() * 16;
       return;
     }
@@ -140,7 +169,7 @@ export class Cast {
     for (let attempt = 0; attempt < 6; attempt++) {
       const point = onFloor({ x: area.x0 + Math.random() * (area.x1 - area.x0), z: area.z0 + Math.random() * (area.z1 - area.z0) });
       if (others.some((taken) => taken.distanceTo(point) < ELBOW_ROOM)) continue;
-      send(member, { id: `stroll-${Math.random()}`, point, approach: [], facing: (Math.random() - 0.5) * 1.2 });
+      this.go(member, { id: `stroll-${Math.random()}`, point, approach: [], facing: (Math.random() - 0.5) * 1.2 });
       break;
     }
     if (member.station === member.home) return;

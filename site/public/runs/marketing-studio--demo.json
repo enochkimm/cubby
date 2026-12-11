@@ -311,7 +311,7 @@
    "title": "Summary: the bakery's first newsletter",
    "file": "work/front-desk/2026-01-05-summary-the-bakery-s-first-newsletter.md"
   },
-  "usd": 0.0014024,
+  "usd": 0.0014877,
   "startedAt": "2026-01-05T12:00:02.000Z",
   "finishedAt": "2026-01-05T12:02:44.000Z"
  },
@@ -759,15 +759,15 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Greta",
-   "usd": 0.0001535,
-   "totalUsd": 0.0014024,
+   "usd": 0.0002388,
+   "totalUsd": 0.0014877,
    "at": "2026-01-05T12:02:36.000Z"
   },
   {
    "type": "spoke",
    "member": "Greta",
    "phase": "summary",
-   "text": "# Summary: the bakery's first newsletter\n\n1. **Insight** found general reasons people return to a shop, each with a link, and said plainly that nothing is known yet about this bakery's own regulars.\n2. **Copy** drafted three subject lines and an opening paragraph. A first draft broke a house rule and was corrected before it was saved.\n\n**Waiting for you:** one request to send the first issue. Nothing has been sent.\n\n**Next:** ask ten regulars at the till what they come for, before the second issue.",
+   "text": "# Summary: the bakery's first newsletter\n\n**The answer: the first issue is drafted, and nothing has been sent.** Our pick for the subject line is \"Tuesday's loaf, and when it comes out\".\n\n## Why\n\n- **A newsletter is a regular message people asked for.** So the opening promises one thing a week: what is baking, and when it comes out of the oven. *Insight, Copy*\n- **It should sound like the person behind the counter.** That is Insight's guess, not a finding, and the opening is written that way. *Insight, Copy*\n\n## What is ready\n\n- **Insight:** three general findings, each with a link, and two guesses marked as guesses.\n- **Copy:** three subject lines and an opening paragraph, with a slot for your name. The first draft broke a house rule and was corrected before it was saved.\n\n## What we do not know\n\nWhat this bakery's own regulars come for. Nothing found was specific to bakeries.\n\n## Waiting for you\n\n1. Put your name in the opening.\n2. Approve sending the first issue to the mailing list.\n3. Ask ten regulars at the till what they come for, before the second issue.",
    "step": 0,
    "team": "front-desk",
    "at": "2026-01-05T12:02:38.000Z"
@@ -785,7 +785,7 @@
    "type": "job-finished",
    "job": "demo-marketing-studio",
    "status": "done",
-   "usd": 0.0014024,
+   "usd": 0.0014877,
    "at": "2026-01-05T12:02:46.000Z"
   }
  ],
@@ -809,7 +809,7 @@
    "team": "front-desk",
    "title": "Summary: the bakery's first newsletter",
    "status": "done",
-   "markdown": "---\ntitle: \"Summary: the bakery's first newsletter\"\nteam: front-desk\njob: demo-marketing-studio\ndate: 2026-01-05\nlead: \"Greta\"\nchecked_by: \"Greta\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# Summary: the bakery's first newsletter\n\n1. **Insight** found general reasons people return to a shop, each with a link, and said plainly that nothing is known yet about this bakery's own regulars.\n2. **Copy** drafted three subject lines and an opening paragraph. A first draft broke a house rule and was corrected before it was saved.\n\n**Waiting for you:** one request to send the first issue. Nothing has been sent.\n\n**Next:** ask ten regulars at the till what they come for, before the second issue.\n"
+   "markdown": "---\ntitle: \"Summary: the bakery's first newsletter\"\nteam: front-desk\njob: demo-marketing-studio\ndate: 2026-01-05\nlead: \"Greta\"\nchecked_by: \"Greta\"\nstatus: done\ndemo: true\n---\n\n> Demo run. This text was scripted for the demo and was not written by a model.\n\n# Summary: the bakery's first newsletter\n\n**The answer: the first issue is drafted, and nothing has been sent.** Our pick for the subject line is \"Tuesday's loaf, and when it comes out\".\n\n## Why\n\n- **A newsletter is a regular message people asked for.** So the opening promises one thing a week: what is baking, and when it comes out of the oven. *Insight, Copy*\n- **It should sound like the person behind the counter.** That is Insight's guess, not a finding, and the opening is written that way. *Insight, Copy*\n\n## What is ready\n\n- **Insight:** three general findings, each with a link, and two guesses marked as guesses.\n- **Copy:** three subject lines and an opening paragraph, with a slot for your name. The first draft broke a house rule and was corrected before it was saved.\n\n## What we do not know\n\nWhat this bakery's own regulars come for. Nothing found was specific to bakeries.\n\n## Waiting for you\n\n1. Put your name in the opening.\n2. Approve sending the first issue to the mailing list.\n3. Ask ten regulars at the till what they come for, before the second issue.\n"
   }
  ],
  "assets": [],
@@ -955,9 +955,9 @@
    "member": "Greta",
    "phase": "summary",
    "model": "claude-haiku-5-5",
-   "inputTokens": 905,
-   "outputTokens": 126,
-   "usd": 0.0001535,
+   "inputTokens": 1038,
+   "outputTokens": 270,
+   "usd": 0.0002388,
    "billing": "simulated"
   }
  ],

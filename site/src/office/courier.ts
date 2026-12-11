@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { Handoff, OfficeState } from '../replay/state.ts';
 import { memberKey } from '../replay/state.ts';
-import { FLOOR, blink, makeActor, rest, setLamp, walk } from './actor.ts';
+import { FLOOR, blink, makeActor, rest, setLamp, sizeTag, walk } from './actor.ts';
 import type { Actor } from './actor.ts';
 import type { Floor, Room, Stop } from './layout.ts';
 import { tripTo } from './paths.ts';
@@ -105,6 +105,15 @@ export class Courier {
     this.still = still;
   }
 
+  get tag(): THREE.Sprite {
+    return this.actor.tag;
+  }
+
+  /** Sets how tall the name tag is drawn. See `tagHeightFor`. */
+  setTagHeight(height: number): void {
+    sizeTag(this.actor, height);
+  }
+
   /** Says whether a room is being looked at closely, in which case the coordinator wears their name. */
   watch(team: string | null): void {
     this.watching = team !== null;
@@ -148,7 +157,7 @@ export class Courier {
     }
     actor.bubble.visible = working && !moving;
     setLamp(actor, working && !moving && this.place === null, dt);
-    blink(actor, dt);
+    blink(actor, dt, this.still);
   }
 
   /** Turns hand-offs not yet seen into errands. Several from one team become one trip with several stops. */
