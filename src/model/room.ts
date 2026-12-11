@@ -33,6 +33,8 @@ export function withSecondTry(call: MeteredCall): MeteredCall {
     const second = await call({ ...request, maxOutputTokens: allowance });
     // Half a document saved as finished work would be worse than a job that says it failed.
     if (second.cutShort) throw new OutOfRoom(request.who.member, allowance);
-    return second;
+    if (!first.searches && !second.searches) return second;
+    // The first try's searches were paid for and their pages were real, so both are kept.
+    return { ...second, searches: [...(first.searches ?? []), ...(second.searches ?? [])], searchesCharged: (first.searchesCharged ?? 0) + (second.searchesCharged ?? 0) };
   };
 }

@@ -28,6 +28,8 @@ export type JobStatus = 'done' | 'blocked' | 'stopped' | 'failed';
 export type TeamEvent =
   | { type: 'speaking'; member: string; phase: Phase }
   | { type: 'spoke'; member: string; phase: Phase; text: string }
+  /** The searches one reply made, and how many pages they returned between them. */
+  | { type: 'searched'; member: string; queries: string[]; found: number }
   | { type: 'assigned'; assignments: Assignment[] }
   | { type: 'rule-broken'; stage: 'draft' | 'final'; violations: Violation[] }
   | { type: 'reviewed'; member: string; verdict: Verdict; notes: string };

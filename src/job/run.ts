@@ -6,6 +6,7 @@ import type { Company, Team } from '../company/types.ts';
 import { CostLog } from '../cost/log.ts';
 import { BudgetStop, meter } from '../cost/meter.ts';
 import { withSecondTry } from '../model/room.ts';
+import { SearchLedger } from '../search/ledger.ts';
 import type { JobEvent, JobStatus, Stamped } from '../events.ts';
 import { findImageBriefs, placeImage } from '../images/briefs.ts';
 import type { ImageMaker } from '../images/types.ts';
@@ -134,6 +135,10 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
     }),
   );
 
+  // One ledger for the whole job: the limit on searches is the job's, and a page one team
+  // found is a page the next may cite.
+  const search = model.searches ? new SearchLedger() : undefined;
+
   const front = coordinatorOf(company);
   // Everything the coordinator says is reported under its own team, against whichever step it concerns.
   const coordinatorAt = (step: number): Coordinator | undefined =>
@@ -157,7 +162,7 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
 
       const handoffs = finished.filter((f) => f.stage === step.stage - 1).map((f) => ({ from: f.team.name, title: f.title, text: f.text }));
       const brief: Brief = handoffs.length > 0 ? { request, task: step.task, handoffs } : { request, task: step.task };
-      const teamRun = { company, team, brief, call, notify: (event: Parameters<Coordinator['notify']>[0]) => emit({ ...event, step: stepNumber, team: team.id }) };
+      const teamRun = { company, team, brief, call, ...(search ? { search } : {}), notify: (event: Parameters<Coordinator['notify']>[0]) => emit({ ...event, step: stepNumber, team: team.id }) };
 
       let result: { title: string; text: string; violations: Violation[]; lead: string; checker: string } = await runTeam(teamRun);
 

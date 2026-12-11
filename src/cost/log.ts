@@ -13,6 +13,8 @@ export interface CostEntry {
   model: string;
   inputTokens: number;
   outputTokens: number;
+  /** Web searches the call was charged for, when it made any. Their fee is part of `usd`. */
+  searches?: number;
   usd: number;
   /** "simulated" entries come from demo runs: priced as a real call would be, but nothing was charged. */
   billing: 'real' | 'simulated';

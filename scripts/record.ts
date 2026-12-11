@@ -127,7 +127,9 @@ async function record({ company, summary, model, store, work, images, jobId, now
 function save(recording: Recording): void {
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, `${recording.summary.id}.json`), `${JSON.stringify(recording, null, 1)}\n`);
-  console.log(`  recorded ${recording.summary.id}: ${recording.events.length} events, ${recording.work.length} pieces of work, $${recording.job.usd.toFixed(4)}`);
+  const searches = recording.costs.reduce((n, cost) => n + (cost.searches ?? 0), 0);
+  const searched = searches > 0 ? `, ${searches} ${searches === 1 ? 'search' : 'searches'}` : '';
+  console.log(`  recorded ${recording.summary.id}: ${recording.events.length} events, ${recording.work.length} pieces of work${searched}, $${recording.job.usd.toFixed(4)}`);
 }
 
 async function recordScripted(name: string): Promise<void> {
