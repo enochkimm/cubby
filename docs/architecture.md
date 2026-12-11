@@ -57,6 +57,8 @@ flowchart TD
 
 **Calls are made one at a time.** `cost/meter.ts` counts a call's input tokens, adds its full output allowance, prices that at the model's list price, and refuses the call if the total could pass the per-job or monthly cap. That is only a hard cap because no two calls are in flight together. Running teams in parallel would make it a soft one. Teams that share a stage (Design, Writing and Development, by default) start from the same hand-off but still take turns.
 
+**A reply that runs out of room gets one more try.** A model that thinks before it writes spends the thinking from the same allowance as the reply, so a reply can be cut short, or never start. The model adapter returns such a reply marked as cut short, so the meter still counts what it cost, and `model/room.ts` asks once more with twice the allowance, through the meter again. If that is cut short too the job fails and says so, since half a document saved as finished work would be worse.
+
 **A rule that code can check is checked in code.** The prompt tells a team the house rules; `rules/check.ts` decides whether the work passes. Work that still breaks a rule after one revision is saved as blocked and not handed on, whatever the checker or the coordinator said about it.
 
 **Three seams keep the engine testable.** `Model`, `ImageMaker` and `Store` are interfaces. A real run uses the Anthropic API, optionally the Higgsfield API, and files on disk. The demo uses a scripted model and no images. Tests use stand-ins for all three, so they run without a network and assert on exactly what was asked of each.

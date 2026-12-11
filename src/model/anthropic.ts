@@ -30,13 +30,13 @@ export function anthropicModel(client: MessagesClient = new Anthropic()): Model 
 
       // A reply can open with thinking blocks. Only the text blocks are the answer.
       const text = message.content.map((block) => (block.type === 'text' ? block.text : '')).join('');
-      if (!text.trim() && message.stop_reason === 'max_tokens') {
-        throw new Error(`${call.who.member} used the whole output allowance before writing anything. Try a model that thinks less, or raise the allowance in team/run.ts.`);
-      }
 
       const usage = message.usage;
       return {
         text,
+        // Thinking is spent from the same allowance as the text, so a reply can run out before
+        // a word of it is written. See model/room.ts for what is done about it.
+        cutShort: message.stop_reason === 'max_tokens',
         // Cached input is billed at a different rate. Counting it at the full rate overstates
         // the cost slightly, which is the safe direction for a cap.
         inputTokens: usage.input_tokens + (usage.cache_creation_input_tokens ?? 0) + (usage.cache_read_input_tokens ?? 0),
