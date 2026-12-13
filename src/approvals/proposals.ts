@@ -5,8 +5,11 @@ export interface Proposal {
   usd?: number;
 }
 
-// A list item that starts with [spend $40] or [send].
-const PROPOSAL_LINE = /^\s*[-*]\s*\[(spend|send)(?:\s+\$?\s*([\d,]+(?:\.\d+)?))?\]\s*(.+?)\s*$/gimu;
+// A line that starts with [spend $40] or [send], after a list marker of any kind or none,
+// a tick box, or bold. What else is in the brackets is read for an amount. A Markdown link
+// whose text happens to start with one of the words is not a request.
+const PROPOSAL_LINE = /^[ \t]*(?:[-*•]|\d+[.)])?[ \t]*(?:\[[ xX]\][ \t]*)?(?:\*\*|__)?\[(spend|send)\b([^\]\n]*)\](?!\()(?:\*\*|__)?[ \t]*[:—–-]?[ \t]*(.+?)[ \t]*$/gimu;
+const AMOUNT = /\d[\d,]*(?:\.\d+)?/gu;
 
 /**
  * Finds the approval requests in a piece of work.
@@ -18,14 +21,18 @@ const PROPOSAL_LINE = /^\s*[-*]\s*\[(spend|send)(?:\s+\$?\s*([\d,]+(?:\.\d+)?))?
  *   - [send] Post the announcement on the studio's public devlog
  *
  * The lines stay in the saved work, so a reader sees what was asked for next to the reasons.
+ *
+ * The amount is read loosely, because a request that goes unread is one the owner never
+ * sees: "$40", "40 USD", "up to $40" and "$40-60" all count, and a range counts as its
+ * larger end, since that is what approving it could cost.
  */
 export function findProposals(text: string): Proposal[] {
   const proposals: Proposal[] = [];
   for (const match of text.matchAll(PROPOSAL_LINE)) {
     const kind = match[1]?.toLowerCase() === 'spend' ? 'spend' : 'send';
-    const what = match[3] ?? '';
-    const amount = match[2] ? Number(match[2].replaceAll(',', '')) : undefined;
-    proposals.push(amount !== undefined && Number.isFinite(amount) ? { kind, what, usd: amount } : { kind, what });
+    const what = (match[3] ?? '').replace(/\*\*|__/g, '').trim();
+    const amounts = kind === 'spend' ? [...(match[2] ?? '').matchAll(AMOUNT)].map((found) => Number(found[0].replaceAll(',', ''))).filter(Number.isFinite) : [];
+    proposals.push(amounts.length > 0 ? { kind, what, usd: Math.max(...amounts) } : { kind, what });
   }
   return proposals;
 }

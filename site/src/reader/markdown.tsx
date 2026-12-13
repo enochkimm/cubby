@@ -34,7 +34,9 @@ export function splitHeader(markdown: string): Document {
   return { meta, body: markdown.slice(match[0].length) };
 }
 
-const INLINE = /\*\*([^*\n]+)\*\*|\*([^*\n]+)\*|`([^`\n]+)`|\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>)\]]+)/g;
+// An address may hold a pair of round brackets, as a Wikipedia title such as "Unpacking_(video_game)" does.
+const ADDRESS = 'https?:\\/\\/(?:[^\\s<>()\\]]|\\([^\\s<>()\\]]*\\))+';
+const INLINE = new RegExp(`\\*\\*([^*\\n]+)\\*\\*|\\*([^*\\n]+)\\*|\`([^\`\\n]+)\`|\\[([^\\]\\n]+)\\]\\((${ADDRESS})\\)|(${ADDRESS})`, 'g');
 
 function link(href: string, text: string, key: number): ReactNode {
   return (

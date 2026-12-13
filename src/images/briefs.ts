@@ -1,8 +1,10 @@
 import type { ImageBrief } from './types.ts';
 
-// A list item that starts with [image] or [image 4:3]. Writers sometimes set the marker in
-// bold, so emphasis marks before it are allowed.
-const BRIEF_LINE = /^[ \t]*[-*][ \t]*(?:\*\*|__)?\[image(?:[ \t]+(\d{1,2}:\d{1,2}))?\][ \t]*(.+?)[ \t]*$/gimu;
+// A line that starts with [image] or [image 4:3], after a list marker of any kind or none,
+// a tick box, or bold. The shape may be written 4:3 or 4x3, with a colon or a comma before
+// it. A Markdown link whose text starts with the word is not a brief, and neither is a
+// picture, which starts with "!".
+const BRIEF_LINE = /^[ \t]*(?:[-*•]|\d+[.)])?[ \t]*(?:\[[ xX]\][ \t]*)?(?:\*\*|__)?\[image\b[ \t:,]*(?:(\d{1,2})[ \t]*[:x×][ \t]*(\d{1,2}))?[^\]\n]*\](?!\()[ \t]*(.+?)[ \t]*$/gimu;
 const EMPHASIS = /\*\*|__/gu;
 const DEFAULT_ASPECT = '4:3';
 
@@ -17,7 +19,14 @@ const DEFAULT_ASPECT = '4:3';
  * would read them as part of the picture.
  */
 export function findImageBriefs(text: string): (ImageBrief & { line: string })[] {
-  return [...text.matchAll(BRIEF_LINE)].map((match) => ({ line: match[0], aspect: match[1] ?? DEFAULT_ASPECT, prompt: (match[2] ?? '').replace(EMPHASIS, '').trim() }));
+  return [...text.matchAll(BRIEF_LINE)]
+    .map((match) => ({
+      line: match[0],
+      aspect: match[1] && match[2] ? `${match[1]}:${match[2]}` : DEFAULT_ASPECT,
+      // A colon or a dash between the marker and the description belongs to neither.
+      prompt: (match[3] ?? '').replace(EMPHASIS, '').replace(/^[\s:—–-]+/u, '').trim(),
+    }))
+    .filter((brief) => brief.prompt !== '');
 }
 
 /** Puts a finished picture into the work, directly under the brief it was made from. */
