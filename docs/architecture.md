@@ -77,7 +77,7 @@ flowchart TD
 
 | What | Where | What stops it |
 | --- | --- | --- |
-| A model call | `src/model/anthropic.ts` | The run approval, then the caps in `cost/meter.ts` before every call |
+| A model call | `src/model/anthropic.ts`, `src/model/openai.ts` | The run approval, then the caps in `cost/meter.ts` before every call |
 | An image | `src/images/higgsfield.ts` | Off without `HF_CREDENTIALS`; the same caps before every image; two per piece of work |
 | A recording for the site | `scripts/record.ts --real` | `--yes` for model calls, and `--images <how many>` separately for images |
 | A run from the local app | `src/local/runs.ts` | Only on the person's own computer and key; one at a time, started by the Start button, inside a limit they set for it (never above the monthly cap) and the monthly cap itself |
