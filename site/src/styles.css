@@ -17,6 +17,8 @@
   --tint: rgb(236 223 189 / 45%);
   /* One corner for everything that is pressed, and a rounder one for the cards they sit on. */
   --radius: 8px;
+  /* A white tick, drawn once and set in the middle of whatever box is ticked. */
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.3 5 8.7 9.4 3.5' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 
@@ -633,7 +635,6 @@ button:focus-visible {
 
 /* A setting that is on or off, so it is drawn as a tick box with its name beside it. */
 .follow {
-  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -652,22 +653,9 @@ button:focus-visible {
   background: #fff;
 }
 
+/* The same tick as on the steps of a job, centred in its box. */
 .follow[aria-pressed='true']::before {
-  background: var(--ink);
-}
-
-/* The tick, drawn the way the ticks on the steps of a job are. */
-.follow[aria-pressed='true']::after {
-  content: '';
-  position: absolute;
-  left: 0.5rem;
-  top: 50%;
-  width: 0.24rem;
-  height: 0.48rem;
-  border: solid #fff;
-  border-width: 0 2px 2px 0;
-  translate: 0 -62%;
-  rotate: 40deg;
+  background: var(--ink) var(--tick) center / 0.74rem no-repeat;
 }
 
 .more {
@@ -1510,16 +1498,12 @@ button:hover:not(:disabled) {
   border-radius: 2px;
 }
 
+/* The tick fills the box and is centred in it, so it sits right at any size of text. */
 .flow > li.done i::after {
   content: '';
   position: absolute;
-  left: 0.19rem;
-  top: 0.02rem;
-  width: 0.22rem;
-  height: 0.42rem;
-  border: solid #fff;
-  border-width: 0 2px 2px 0;
-  transform: rotate(40deg);
+  inset: -2px;
+  background: var(--tick) center / 0.74rem no-repeat;
 }
 
 /* Wherever a team is pointed at, it is a small square in its colour, like its cubby. */
