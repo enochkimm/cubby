@@ -29,6 +29,11 @@ export const MODELS = [
   { id: 'claude-fable-5-2', name: 'Claude Fable 5.2' },
 ] as const;
 
+/** A model's name as a person would say it, or its id when it is not one of the four above. */
+export function modelName(id: string): string {
+  return MODELS.find((model) => model.id === id)?.name ?? id;
+}
+
 /** The least a job's limit can be set to. Below this the first call that searches would not fit. */
 export const MIN_JOB_USD = 0.05;
 

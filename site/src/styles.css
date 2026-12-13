@@ -494,6 +494,32 @@ button:focus-visible {
   font-weight: 600;
 }
 
+/* Where the run stands on the left, and which model wrote it on the right. */
+.run .count {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+/* The name of the model that wrote a run, as a small label. */
+.model {
+  justify-self: start;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--manila);
+  color: var(--ink);
+  font: 600 0.72rem/1.5 var(--sans);
+  white-space: nowrap;
+}
+
+/* The way out of a run sits at the top of its card, where a visitor looks for one. */
+.run .back {
+  display: block;
+  margin: -0.2rem 0 0.6rem;
+}
+
 .run h1 {
   min-height: 2.4em;
 }

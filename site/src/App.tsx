@@ -5,6 +5,7 @@ import { Requests } from './Requests.tsx';
 import { RunPicker } from './RunPicker.tsx';
 import { localDay } from '../../src/time.ts';
 import { minutesAndSeconds } from '../../src/words.ts';
+import { modelName } from '../../src/cost/estimate.ts';
 import { CostSplit } from './CostSplit.tsx';
 import { RunClock } from './RunClock.tsx';
 import { StartDialog } from './live/StartDialog.tsx';
@@ -124,6 +125,14 @@ export function App() {
   };
   const { summary } = recording;
   const live = recording === following;
+  // Leaving a run that was just made puts the first example on the page, unplayed, which is
+  // where the page opens. The run itself stays in the list of runs kept on this computer.
+  const leave = () => {
+    const first = runs[0];
+    if (!first) return;
+    setWanted(null);
+    pick(first.id, 'with the site');
+  };
   return (
     <>
       {/* A different run may be a different company, so everything on the page starts again. */}
@@ -132,6 +141,7 @@ export function App() {
         runs={[...kept, ...runs]}
         recording={recording}
         watch={watch}
+        onLeave={leave}
         playAtOnce={!live && wanted === summary.id}
         onPlaying={() => setWanted(null)}
         local={local}
@@ -162,6 +172,8 @@ interface SiteProps {
   recording: Recording;
   /** Loads another recording and plays it. */
   watch: (id: string) => void;
+  /** Leaves a run that was just made, for the page as it first opens. */
+  onLeave: () => void;
   /** True when this recording was loaded because the visitor asked to watch it. */
   playAtOnce: boolean;
   onPlaying: () => void;
@@ -178,7 +190,7 @@ interface SiteProps {
  * a recorded run being replayed or a run the local app is making now, and both reach the
  * office the same way, as an OfficeState.
  */
-function Site({ runs, recording, watch, playAtOnce, onPlaying, local, live: liveId, onStart }: SiteProps) {
+function Site({ runs, recording, watch, onLeave, playAtOnce, onPlaying, local, live: liveId, onStart }: SiteProps) {
   const { company, summary } = recording;
   const replay = useReplay(recording.events);
   const live = useLiveRun(local, liveId, () => local?.refresh());
@@ -332,6 +344,22 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying, local, live: live
     else playRecording();
   };
 
+  // The way out of a run. A replay goes back to the list it was picked from. A run just made
+  // goes back to the start, once it is over: leaving one that is still going would lose sight of it.
+  const back = !isLive
+    ? {
+        label: runs.length > 1 ? 'Back to all runs' : 'Back to the start',
+        go: () => {
+          replay.reset();
+          setTeam(null);
+          setFollow(true);
+          setChoosing(runs.length > 1);
+        },
+      }
+    : live.running
+      ? undefined
+      : { label: 'Back to the start', go: onLeave };
+
   // Until something has been played, the card introduces the project to a first-time visitor.
   const welcome = !isLive && replay.state.status === 'waiting';
   const picker = <RunPicker runs={runs} current={isLive ? null : summary.id} disabled={live.running} onPick={playRequest} />;
@@ -438,7 +466,17 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying, local, live: live
             )}
           </section>
         ) : (
-          <RunCard company={company} state={state} tab={tab} paused={!isLive && replay.paused} problems={problems} colourOf={colourOf} onLook={choose}>
+          <RunCard
+            company={company}
+            state={state}
+            tab={tab}
+            {...(summary.source.kind === 'model' ? { model: modelName(summary.source.model) } : {})}
+            {...(back ? { back } : {})}
+            paused={!isLive && replay.paused}
+            problems={problems}
+            colourOf={colourOf}
+            onLook={choose}
+          >
             <p className="cost">
               <b>${state.costUsd.toFixed(4)}</b> of ${capUsd.toFixed(2)} for this job{simulated}
             </p>

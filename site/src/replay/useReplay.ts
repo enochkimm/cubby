@@ -53,6 +53,8 @@ export interface Replay {
   play: () => void;
   pause: () => void;
   resume: () => void;
+  /** Puts the run away unplayed, as it was before anything was watched. */
+  reset: () => void;
   /** Goes straight to the end of the run, for a visitor who wants what was made and not the making of it. */
   skip: () => void;
   speed: Speed;
@@ -104,6 +106,14 @@ export function useReplay(events: Stamped[] | null): Replay {
     step(next.current);
   }, [step]);
 
+  const reset = useCallback(() => {
+    window.clearTimeout(timer.current);
+    next.current = 0;
+    setState(initialState);
+    setPlaying(false);
+    setPaused(false);
+  }, []);
+
   const skip = useCallback(() => {
     if (!events) return;
     window.clearTimeout(timer.current);
@@ -124,5 +134,5 @@ export function useReplay(events: Stamped[] | null): Replay {
     return () => window.clearTimeout(timer.current);
   }, [events]);
 
-  return { state, playing, paused, play, pause: hold, resume, skip, speed, setSpeed };
+  return { state, playing, paused, play, pause: hold, resume, reset, skip, speed, setSpeed };
 }
