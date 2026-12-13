@@ -1,0 +1,864 @@
+{
+ "summary": {
+  "company": "game-studio",
+  "companyName": "Quiet Kettle Games",
+  "source": {
+   "kind": "model",
+   "model": "claude-sonnet-5-5",
+   "recordedOn": "2026-12-13"
+  },
+  "id": "game-studio--launch-week--sonnet-5-5",
+  "label": "Claude Sonnet 5.5",
+  "request": "Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.",
+  "series": {
+   "title": "One request, each model",
+   "about": "\"What should launch week lead with?\" asked of Quiet Kettle Games once with each model. It is one run each, so some of the difference is chance."
+  }
+ },
+ "company": {
+  "name": "Quiet Kettle Games",
+  "slug": "quiet-kettle-games",
+  "about": "Quiet Kettle Games is a small independent studio that makes short, calm puzzle games for people who play in the evening. We ship small things and we finish them. We sound plain and warm, and we never oversell.",
+  "tagline": "A small studio that makes short, calm puzzle games",
+  "teams": [
+   {
+    "id": "front-desk",
+    "kind": "front-desk",
+    "name": "Front Desk",
+    "does": "Takes every request, works out which teams do what and in what order, and hands each result to the next team. Grades every finished piece against a clear rubric and sends weak work back once with concrete fixes. Writes the short summary the owner reads. Does not do the teams' work itself.",
+    "members": [
+     {
+      "name": "Noor",
+      "title": "Coordinator",
+      "personality": "Brisk and even-handed. Short numbered notes; always says who is next."
+     }
+    ]
+   },
+   {
+    "id": "research",
+    "kind": "research",
+    "name": "Player Research",
+    "aliases": [
+     "researchers"
+    ],
+    "does": "Finds out what is true about players and games: what people enjoy, what comparable games do, what stores require. Every factual claim gets a link, with a word on how strong the evidence is. Says plainly when something cannot be found or is not known, and never presents a guess as a fact.",
+    "members": [
+     {
+      "name": "Mara",
+      "title": "Lead researcher",
+      "personality": "Careful and plain. Says how sure she is before she says what she found.",
+      "searchesWeb": true
+     },
+     {
+      "name": "Kofi",
+      "title": "Market and customers",
+      "personality": "Curious about people. Quotes what customers actually say.",
+      "searchesWeb": true
+     },
+     {
+      "name": "Quill",
+      "title": "Fact-checker",
+      "personality": "Sceptical and exact. Asks \"says who?\" of every sentence."
+     }
+    ]
+   },
+   {
+    "id": "strategy",
+    "kind": "strategy",
+    "name": "Strategy",
+    "aliases": [
+     "strategists"
+    ],
+    "does": "Turns findings into ideas and plans: concepts, positioning, pricing, priorities, what to try first. Ends with a clear call of go, maybe or no, and the reasons. Flags when a lawyer, an accountant or another professional is needed, and says that it is not giving that kind of advice.",
+    "members": [
+     {
+      "name": "Bram",
+      "title": "Strategy lead",
+      "personality": "Decisive. Opens with the call, then gives the reasons."
+     },
+     {
+      "name": "Anouk",
+      "title": "Numbers and pricing",
+      "personality": "Thinks in ranges. Shows the arithmetic."
+     },
+     {
+      "name": "Elke",
+      "title": "Risks and feasibility",
+      "personality": "A calm pessimist. Looks for wishful thinking, missing costs and what could go wrong."
+     }
+    ]
+   },
+   {
+    "id": "design",
+    "kind": "design",
+    "name": "Design",
+    "aliases": [
+     "designers"
+    ],
+    "does": "Makes things you look at: mockups, brand looks, slide decks, product and packaging images. Writes a short brief before any image is generated. Original work only: no copying real brands, logos, characters or artworks.",
+    "members": [
+     {
+      "name": "Sunniva",
+      "title": "Design lead",
+      "personality": "Warm and visual. Describes what you will see before why."
+     },
+     {
+      "name": "Ito",
+      "title": "Visual designer",
+      "personality": "Few words. Writes tight image briefs.",
+      "makesImages": true
+     },
+     {
+      "name": "Odile",
+      "title": "Design reviewer",
+      "personality": "Precise. Notices what is borrowed, crowded or off-brief."
+     }
+    ]
+   },
+   {
+    "id": "writing",
+    "kind": "writing",
+    "name": "Writing",
+    "aliases": [
+     "writers"
+    ],
+    "does": "Drafts the words: website copy, emails, posts, docs and scripts, in the company's own voice. Drafts only: it never sends, posts or publishes anything. The editor checks for claims that cannot be backed up, the house rules, and plain clear language.",
+    "members": [
+     {
+      "name": "Pell",
+      "title": "Writer",
+      "personality": "Conversational. Short sentences, no jargon."
+     },
+     {
+      "name": "Ines",
+      "title": "Editor",
+      "personality": "Blunt but kind. Cuts anything that cannot be backed up."
+     }
+    ]
+   },
+   {
+    "id": "development",
+    "kind": "development",
+    "name": "Development",
+    "aliases": [
+     "dev",
+     "developers",
+     "engineering"
+    ],
+    "does": "Builds the working parts: technical plans, code, scripts, data formats, and estimates of what building something would take. Everything it writes is a draft. It cannot run, test or ship code, and says so. The reviewer reads every line for bugs, security holes and anything that would not work as written.",
+    "members": [
+     {
+      "name": "Idris",
+      "title": "Development lead",
+      "personality": "Pragmatic. Picks the simplest thing that works and says what it leaves out."
+     },
+     {
+      "name": "Petra",
+      "title": "Developer",
+      "personality": "Concrete. Shows the code first, then explains it in two lines."
+     },
+     {
+      "name": "Soren",
+      "title": "Code reviewer",
+      "personality": "Unhurried. Reads every line as if it will break on a Friday night."
+     }
+    ]
+   },
+   {
+    "id": "operations",
+    "kind": "operations",
+    "name": "Operations",
+    "aliases": [
+     "ops"
+    ],
+    "does": "Turns plans into steps: checklists, timelines, vendor lists, launch plans and budgets. Anything that would contact an outside person, sign up for a service or spend money is a draft that waits for a person to approve it.",
+    "members": [
+     {
+      "name": "Tomas",
+      "title": "Operations lead",
+      "personality": "Methodical. Everything becomes a numbered step with an owner."
+     },
+     {
+      "name": "Yuki",
+      "title": "Schedules and budgets",
+      "personality": "Tidy. Dates, amounts and totals in tables."
+     },
+     {
+      "name": "Halima",
+      "title": "Launch reviewer",
+      "personality": "Thorough. Reads a checklist as the person who has to follow it."
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "kind": "required-sources",
+    "atLeast": 2,
+    "teams": [
+     "research"
+    ],
+    "why": "Research is only useful if a reader can check it."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Call: go",
+     "Call: maybe",
+     "Call: no"
+    ],
+    "teams": [
+     "strategy"
+    ],
+    "why": "A plan has to end with a clear call, written on its own line as \"Call: go\", \"Call: maybe\" or \"Call: no\"."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "strategy"
+    ],
+    "text": "When a question needs a lawyer, an accountant or another professional, say so, and say that this is not that kind of advice."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "design"
+    ],
+    "text": "Original work only. Do not copy or imitate real brands, logos, characters or artworks."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Status: not run"
+    ],
+    "teams": [
+     "development"
+    ],
+    "why": "Nothing the team writes has been run or tested, because it has no way to run code. Its work has to say so on a line of its own: \"Status: not run\"."
+   },
+   {
+    "kind": "banned-words",
+    "words": [
+     "addictive",
+     "guaranteed",
+     "best game ever"
+    ],
+    "why": "Quiet Kettle Games does not use these words."
+   },
+   {
+    "kind": "guideline",
+    "text": "Never promise a release date, a price or a platform. Those are decided by people, later."
+   }
+  ],
+  "route": [
+   "research",
+   "strategy",
+   [
+    "design",
+    "writing",
+    "development"
+   ],
+   "operations"
+  ],
+  "budget": {
+   "perJobUsd": 0.64,
+   "perMonthUsd": 5
+  },
+  "model": "claude-sonnet-5-5"
+ },
+ "job": {
+  "id": "20261213-113843-our-next-game-is-a-mail",
+  "company": "quiet-kettle-games",
+  "request": "Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.",
+  "billing": "real",
+  "steps": [
+   {
+    "team": "strategy",
+    "task": "picks the one thing launch week should lead with and says why",
+    "stage": 0
+   },
+   {
+    "team": "writing",
+    "task": "drafts the announcement post in about 100 words",
+    "stage": 1
+   }
+  ],
+  "status": "done",
+  "outcomes": [
+   {
+    "team": "strategy",
+    "task": "picks the one thing launch week should lead with and says why",
+    "status": "done",
+    "title": "Launch week lead: the calm",
+    "file": "work/strategy/2026-12-13-launch-week-lead-the-calm.md",
+    "violations": [],
+    "approvals": [],
+    "images": [],
+    "grade": "pass"
+   },
+   {
+    "team": "writing",
+    "task": "drafts the announcement post in about 100 words",
+    "status": "done",
+    "title": "A quiet post office, open for sorting",
+    "file": "work/writing/2026-12-13-a-quiet-post-office-open-for-sorting.md",
+    "violations": [],
+    "approvals": [],
+    "images": [],
+    "grade": "pass"
+   }
+  ],
+  "summary": {
+   "title": "Launch week should lead with the calm: no timer, no score",
+   "file": "work/front-desk/2026-12-13-launch-week-should-lead-with-the-calm-no-timer-no.md"
+  },
+  "usd": 0.11258399999999999,
+  "startedAt": "2026-12-13T16:38:43.317Z",
+  "finishedAt": "2026-12-13T16:39:51.277Z"
+ },
+ "events": [
+  {
+   "type": "job-started",
+   "job": "20261213-113843-our-next-game-is-a-mail",
+   "company": "Quiet Kettle Games",
+   "request": "Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.",
+   "billing": "real",
+   "steps": [
+    {
+     "team": "strategy",
+     "task": "picks the one thing launch week should lead with and says why",
+     "stage": 0
+    },
+    {
+     "team": "writing",
+     "task": "drafts the announcement post in about 100 words",
+     "stage": 1
+    }
+   ],
+   "at": "2026-12-13T16:38:43.317Z"
+  },
+  {
+   "type": "routed",
+   "by": "Noor",
+   "route": "named",
+   "at": "2026-12-13T16:38:43.317Z"
+  },
+  {
+   "type": "step-started",
+   "step": 1,
+   "team": "strategy",
+   "task": "picks the one thing launch week should lead with and says why",
+   "upNext": [],
+   "at": "2026-12-13T16:38:43.317Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "plan",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:38:43.317Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.006918,
+   "totalUsd": 0.006918,
+   "at": "2026-12-13T16:38:48.110Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "plan",
+   "text": "Anouk: Work out what the numbers can support for the launch-week lead, using only the confirmed facts (40 hand-made levels, no timer, no score, colour-blind mode). For example, estimate how many evenings 40 levels might cover at a few assumed session lengths, marking each assumption clearly. Say whether a launch-week offer is worth considering as an option, without naming a price, a date or a platform, since people decide those later. Flag anything that needs an accountant, and say that this is not that kind of advice.",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:38:48.111Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Anouk",
+     "task": "Work out what the numbers can support for the launch-week lead, using only the confirmed facts (40 hand-made levels, no timer, no score, colour-blind mode). For example, estimate how many evenings 40 levels might cover at a few assumed session lengths, marking each assumption clearly. Say whether a launch-week offer is worth considering as an option, without naming a price, a date or a platform, since people decide those later. Flag anything that needs an accountant, and say that this is not that kind of advice."
+    }
+   ],
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:38:48.112Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Anouk",
+   "phase": "part",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:38:48.112Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Anouk",
+   "usd": 0.0128,
+   "totalUsd": 0.019718,
+   "at": "2026-12-13T16:38:57.690Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Anouk",
+   "phase": "part",
+   "text": "**What the numbers support**\n\nOnly one fact is a count: 40 hand-made levels. Everything about play length is an assumption until someone times a playthrough.\n\n**Evenings covered (assumptions marked)**\n- Assumed minutes per level: 3, 5, 8.\n- Total play: 40 × 3 = 120 min (2 h); 40 × 5 = 200 min (about 3 h 20); 40 × 8 = 320 min (about 5 h 20).\n- Assumed evening session: 30 min.\n- Evenings: 120 ÷ 30 = 4; 200 ÷ 30 ≈ 7; 320 ÷ 30 ≈ 11.\n- Range: roughly 4 to 11 evenings. A 20-minute session would stretch that to 6 to 16.\n\n**Lead**\nLead with the calm: no timer, no score. It is confirmed and needs no estimate. Mention \"40 hand-made levels\" as the count. Don't claim hours or evenings in public until the playthrough is timed. The colour-blind mode fits best as a supporting line.\n\n**Launch-week offer**\nWorth considering as an option, because a short game with a modest evening count suits a gentle nudge. I have no sales data, so I can't size the effect. Whether to offer one, and its terms, is for people to decide later.\n\n**Professional flag**\nAnything about revenue, tax treatment or how an offer affects the accounts needs an accountant. This is not that kind of advice.\n\nCall: go",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:38:57.691Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "draft",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:38:57.692Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.01591,
+   "totalUsd": 0.035628,
+   "at": "2026-12-13T16:39:08.419Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "draft",
+   "text": "# Launch week lead: the calm\n\nLead with the calm: no timer, no score. Everything else in launch week supports that one line.\n\n## Why this one\n\n- **It is confirmed.** No timer and no score are facts about the game, so we can say them plainly without estimating anything.\n- **It answers the obvious question.** Sorting letters sounds like a rush job. Saying \"no timer, no score\" up front tells an evening player this is the opposite of that.\n- **It fits who we make games for.** Our players sit down in the evening to wind down. The calm is the reason to pick this game up.\n- **It is easy to say in one breath.** Players can pass it on without explanation.\n\n## What supports it\n\n- **The count:** \"40 hand-made levels.\" It is confirmed and gives the calm something solid to sit beside.\n- **The colour-blind mode:** a supporting line, not the headline. It is good to say, but it is not what most players will come for.\n\n## What not to say yet\n\n- No claims about hours of play or number of evenings. Only the level count is known. Play length is an assumption until someone times a full playthrough.\n- No release date, price or platform in the lead. People decide those later.\n\n## Note for Writing\n\nThe announcement post should open on the calm, give the 40 hand-made levels as the count, and mention the colour-blind mode in one supporting line. Keep it to the village post office, the pigeonholes and the three ways of sorting: street, stamp and size.\n\n## Launch-week offer\n\nAn offer might suit a short game, but we have no sales data to size it. Whether to offer one, and on what terms, is for people to decide. Anything about revenue, tax or how an offer affects the accounts needs an accountant. This is not that kind of advice.\n\nCall: go\n\n## Still to check\n\n- Time a full playthrough, so that any later mention of length rests on a real number.\n- A person decides whether launch week includes an offer at all.",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:39:08.420Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Elke",
+   "phase": "review",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:39:08.421Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Elke",
+   "usd": 0.014002,
+   "totalUsd": 0.04963,
+   "at": "2026-12-13T16:39:17.718Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Elke",
+   "phase": "review",
+   "text": "VERDICT: approve\n\nThe draft does what the task asks: it picks one lead, the calm, and gives reasons. Those reasons rest only on confirmed facts (no timer, no score, 40 hand-made levels, colour-blind mode). It keeps play length, release date, price and platform out of the lead, and it flags the accountant question with the \"not that kind of advice\" line. It ends on a clear \"Call: go\" on its own line, and it uses none of the banned words.\n\nTwo small things to keep in mind. Neither needs a rewrite:\n- \"Most players will come for\" something other than the colour-blind mode, and \"players can pass it on without explanation\", are judgements, not findings. Writing shouldn't present them as facts about players.\n- \"Might suit a short game\" sits a little awkwardly beside the draft's own point that play length is unknown. Writing should not repeat it in the post. The playthrough timing is already listed under \"Still to check\".",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:39:17.719Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Elke",
+   "verdict": "approve",
+   "notes": "The draft does what the task asks: it picks one lead, the calm, and gives reasons. Those reasons rest only on confirmed facts (no timer, no score, 40 hand-made levels, colour-blind mode). It keeps play length, release date, price and platform out of the lead, and it flags the accountant question with the \"not that kind of advice\" line. It ends on a clear \"Call: go\" on its own line, and it uses none of the banned words.\n\nTwo small things to keep in mind. Neither needs a rewrite:\n- \"Most players will come for\" something other than the colour-blind mode, and \"players can pass it on without explanation\", are judgements, not findings. Writing shouldn't present them as facts about players.\n- \"Might suit a short game\" sits a little awkwardly beside the draft's own point that play length is unknown. Writing should not repeat it in the post. The playthrough timing is already listed under \"Still to check\".",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:39:17.720Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-13T16:39:17.721Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.008538,
+   "totalUsd": 0.058168,
+   "at": "2026-12-13T16:39:22.187Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n\n1. It answers the request. It picks one lead, the calm (no timer, no score), and gives four reasons.\n2. It is specific. It names the supporting facts (40 hand-made levels, the colour-blind mode) and gives Writing clear direction: the village post office, the pigeonholes, and sorting by street, stamp and size.\n3. The factual claims rest on the confirmed facts. Play length is correctly left out and listed as still to check.\n4. It follows the house rules. It uses none of the barred words and promises no date, price or platform. The offer question is left to people.\n\nNext: Writing drafts the announcement post of about 100 words, opening on the calm.\n\nStill to check, carried forward: a timed full playthrough, and a person's decision on whether launch week includes an offer.",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-13T16:39:22.188Z"
+  },
+  {
+   "type": "graded",
+   "step": 1,
+   "team": "strategy",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "1. It answers the request. It picks one lead, the calm (no timer, no score), and gives four reasons.\n2. It is specific. It names the supporting facts (40 hand-made levels, the colour-blind mode) and gives Writing clear direction: the village post office, the pigeonholes, and sorting by street, stamp and size.\n3. The factual claims rest on the confirmed facts. Play length is correctly left out and listed as still to check.\n4. It follows the house rules. It uses none of the barred words and promises no date, price or platform. The offer question is left to people.\n\nNext: Writing drafts the announcement post of about 100 words, opening on the calm.\n\nStill to check, carried forward: a timed full playthrough, and a person's decision on whether launch week includes an offer.",
+   "at": "2026-12-13T16:39:22.189Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 1,
+   "team": "strategy",
+   "title": "Launch week lead: the calm",
+   "file": "work/strategy/2026-12-13-launch-week-lead-the-calm.md",
+   "status": "done",
+   "at": "2026-12-13T16:39:22.191Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 1,
+   "from": "strategy",
+   "to": "writing",
+   "by": "Noor",
+   "at": "2026-12-13T16:39:22.191Z"
+  },
+  {
+   "type": "step-started",
+   "step": 2,
+   "team": "writing",
+   "task": "drafts the announcement post in about 100 words",
+   "upNext": [],
+   "at": "2026-12-13T16:39:22.192Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Pell",
+   "phase": "draft",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-13T16:39:22.192Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Pell",
+   "usd": 0.006546,
+   "totalUsd": 0.064714,
+   "at": "2026-12-13T16:39:25.954Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Pell",
+   "phase": "draft",
+   "text": "# A quiet post office, open for sorting\n\nNo timer. No score. Just a pile of letters and a little time.\n\nOur next game is set in a village post office. You sort letters into pigeonholes by street, stamp and size. That's the whole job. Nobody's waiting, and nothing is counting.\n\nThere are 40 hand-made levels, each one built by a person, not a machine.\n\nThere's also a colour-blind mode, so the stamps and streets are easy to tell apart.\n\nIt's a small, calm game for the end of the day. Put the kettle on and start sorting.\n\n## Still to check\n\n- Release date, price and platforms are left out on purpose. People decide those later.\n- Whether launch week includes an offer is for a person to decide. Nothing about one is in the post.\n- No play length is mentioned. A full playthrough still needs timing before we say anything about it.\n- \"Built by a person, not a machine\" is my reading of \"hand-made\". Confirm that is what the team means before it goes out.\n- The line about the colour-blind mode making stamps and streets easy to tell apart goes a little past the confirmed fact. Confirm what the mode changes, or cut that clause.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-13T16:39:25.955Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Ines",
+   "phase": "review",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-13T16:39:25.956Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Ines",
+   "usd": 0.016812,
+   "totalUsd": 0.08152599999999999,
+   "at": "2026-12-13T16:39:36.638Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Ines",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Cut \"each one built by a person, not a machine.\" The confirmed fact is \"40 hand-made levels\", and the draft's own note admits this is a reading of it. End the sentence at \"There are 40 hand-made levels.\" Keep the point under still to check: whether \"hand-made\" means built by people rather than generated.\n\n2. Cut \", so the stamps and streets are easy to tell apart\" from the colour-blind line. All we know is that a colour-blind mode exists. End the line at \"There's also a colour-blind mode.\" Keep the point under still to check: what the mode actually changes.\n\n3. Once 1 and 2 are made, rewrite the \"Still to check\" notes. The two items on those claims should say the claims are left out of the post, not that they are in it awaiting confirmation. The other three notes (release date, price and platforms; offer; play length) are correct and stay.\n\nThe rest holds up. It opens on the calm, gives the 40 levels, and keeps the colour-blind mode to one supporting line. It stays on the village post office and sorting by street, stamp and size. It uses no banned words and makes no promise of date, price or platform. After the cuts it will be a little under 100 words, which is fine for \"about 100\".",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-13T16:39:36.639Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Ines",
+   "verdict": "revise",
+   "notes": "1. Cut \"each one built by a person, not a machine.\" The confirmed fact is \"40 hand-made levels\", and the draft's own note admits this is a reading of it. End the sentence at \"There are 40 hand-made levels.\" Keep the point under still to check: whether \"hand-made\" means built by people rather than generated.\n\n2. Cut \", so the stamps and streets are easy to tell apart\" from the colour-blind line. All we know is that a colour-blind mode exists. End the line at \"There's also a colour-blind mode.\" Keep the point under still to check: what the mode actually changes.\n\n3. Once 1 and 2 are made, rewrite the \"Still to check\" notes. The two items on those claims should say the claims are left out of the post, not that they are in it awaiting confirmation. The other three notes (release date, price and platforms; offer; play length) are correct and stay.\n\nThe rest holds up. It opens on the calm, gives the 40 levels, and keeps the colour-blind mode to one supporting line. It stays on the village post office and sorting by street, stamp and size. It uses no banned words and makes no promise of date, price or platform. After the cuts it will be a little under 100 words, which is fine for \"about 100\".",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-13T16:39:36.640Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Pell",
+   "phase": "revise",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-13T16:39:36.640Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Pell",
+   "usd": 0.007728,
+   "totalUsd": 0.08925399999999999,
+   "at": "2026-12-13T16:39:39.062Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Pell",
+   "phase": "revise",
+   "text": "# A quiet post office, open for sorting\n\nNo timer. No score. Just a pile of letters and a little time.\n\nOur next game is set in a village post office. You sort letters into pigeonholes by street, stamp and size. That's the whole job. Nobody's waiting, and nothing is counting.\n\nThere are 40 hand-made levels.\n\nThere's also a colour-blind mode.\n\nIt's a small, calm game for the end of the day. Put the kettle on and start sorting.\n\n## Still to check\n\n- Release date, price and platforms are left out on purpose. People decide those later.\n- Whether launch week includes an offer is for a person to decide. Nothing about one is in the post.\n- No play length is mentioned. A full playthrough still needs timing before we say anything about it.\n- The post does not say who or what built the levels. It says only \"hand-made\". Confirm whether that means built by people rather than generated before any wording goes further.\n- The post does not say what the colour-blind mode changes. It says only that the mode exists. Confirm what it does before any wording goes further.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-13T16:39:39.063Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-13T16:39:39.064Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.014282,
+   "totalUsd": 0.10353599999999999,
+   "at": "2026-12-13T16:39:47.448Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n\n1. **Answers the request:** It is an announcement post that opens on the calm, gives the 40 hand-made levels, and puts the colour-blind mode in one supporting line, as Strategy asked. It runs about 70 words of body text, a little under the \"about 100\" asked for. That is acceptable, since padding would mean adding claims nobody has confirmed.\n2. **Specific:** It names the village post office, the pigeonholes and the three sorting ways (street, stamp, size). It does not fall back on general talk about \"relaxing puzzles\".\n3. **Sourced:** Every factual claim (no timer, no score, 40 hand-made levels, colour-blind mode, the sorting setup) comes from the confirmed facts in the request. There are no invented claims about play length.\n4. **House rules:** No banned words, and no release date, price or platform. The post does not mention an offer.\n\nOne note on the \"Still to check\" list: the first item (whether \"hand-made\" means built by people) is already covered by the confirmed facts in the request, so it can be dropped. The rest are correctly left out of the post.\n\nNext: Front Desk writes the short summary for the owner.",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-13T16:39:47.449Z"
+  },
+  {
+   "type": "graded",
+   "step": 2,
+   "team": "writing",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "1. **Answers the request:** It is an announcement post that opens on the calm, gives the 40 hand-made levels, and puts the colour-blind mode in one supporting line, as Strategy asked. It runs about 70 words of body text, a little under the \"about 100\" asked for. That is acceptable, since padding would mean adding claims nobody has confirmed.\n2. **Specific:** It names the village post office, the pigeonholes and the three sorting ways (street, stamp, size). It does not fall back on general talk about \"relaxing puzzles\".\n3. **Sourced:** Every factual claim (no timer, no score, 40 hand-made levels, colour-blind mode, the sorting setup) comes from the confirmed facts in the request. There are no invented claims about play length.\n4. **House rules:** No banned words, and no release date, price or platform. The post does not mention an offer.\n\nOne note on the \"Still to check\" list: the first item (whether \"hand-made\" means built by people) is already covered by the confirmed facts in the request, so it can be dropped. The rest are correctly left out of the post.\n\nNext: Front Desk writes the short summary for the owner.",
+   "at": "2026-12-13T16:39:47.449Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 2,
+   "team": "writing",
+   "title": "A quiet post office, open for sorting",
+   "file": "work/writing/2026-12-13-a-quiet-post-office-open-for-sorting.md",
+   "status": "done",
+   "at": "2026-12-13T16:39:47.450Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "summary",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-13T16:39:47.450Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.009048,
+   "totalUsd": 0.11258399999999999,
+   "at": "2026-12-13T16:39:51.273Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "summary",
+   "text": "# Launch week should lead with the calm: no timer, no score\n\n**Strategy recommends leading launch week with \"no timer, no score\", and Writing has drafted a roughly 100-word announcement post that opens on it.**\n\n## Why\n\n- No timer and no score are confirmed facts, so they can be stated plainly with nothing estimated. *Strategy*\n- Sorting letters sounds like a rush job, and the calm answers that straight away for an evening player. *Strategy*\n- The 40 hand-made levels and the colour-blind mode sit beneath it as supporting lines. *Strategy*\n\n## What is ready\n\n- Strategy: a launch-week lead note, graded pass. Call: go.\n- Writing: a draft announcement post, \"A quiet post office, open for sorting\", graded pass. It is not published.\n\n## What we do not know\n\n- How long a full playthrough takes. No one has timed one, so the post says nothing about length.\n- Whether \"hand-made\" means the levels were built by people rather than generated.\n- What the colour-blind mode changes. The post says only that it exists.\n\n## Waiting for you\n\n1. Decide whether launch week includes an offer. Strategy had no sales data to size one, and any accounting questions need an accountant.\n2. Confirm what \"hand-made\" means for the levels before the wording goes further.\n3. Confirm what the colour-blind mode does before the wording goes further.\n4. Decide release date, price and platforms. They are left out of the post on purpose.\n\n*I sent the request only to the teams it named, Strategy and Writing. Player Research, Design, Development and Operations were not needed.*",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-13T16:39:51.274Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 0,
+   "team": "front-desk",
+   "title": "Launch week should lead with the calm: no timer, no score",
+   "file": "work/front-desk/2026-12-13-launch-week-should-lead-with-the-calm-no-timer-no.md",
+   "status": "done",
+   "at": "2026-12-13T16:39:51.275Z"
+  },
+  {
+   "type": "job-finished",
+   "job": "20261213-113843-our-next-game-is-a-mail",
+   "status": "done",
+   "usd": 0.11258399999999999,
+   "at": "2026-12-13T16:39:51.278Z"
+  }
+ ],
+ "work": [
+  {
+   "file": "work/strategy/2026-12-13-launch-week-lead-the-calm.md",
+   "team": "strategy",
+   "title": "Launch week lead: the calm",
+   "status": "done",
+   "markdown": "---\ntitle: \"Launch week lead: the calm\"\nteam: strategy\njob: 20261213-113843-our-next-game-is-a-mail\ndate: 2026-12-13\nlead: \"Bram\"\nchecked_by: \"Elke\"\nstatus: done\n---\n\n# Launch week lead: the calm\n\nLead with the calm: no timer, no score. Everything else in launch week supports that one line.\n\n## Why this one\n\n- **It is confirmed.** No timer and no score are facts about the game, so we can say them plainly without estimating anything.\n- **It answers the obvious question.** Sorting letters sounds like a rush job. Saying \"no timer, no score\" up front tells an evening player this is the opposite of that.\n- **It fits who we make games for.** Our players sit down in the evening to wind down. The calm is the reason to pick this game up.\n- **It is easy to say in one breath.** Players can pass it on without explanation.\n\n## What supports it\n\n- **The count:** \"40 hand-made levels.\" It is confirmed and gives the calm something solid to sit beside.\n- **The colour-blind mode:** a supporting line, not the headline. It is good to say, but it is not what most players will come for.\n\n## What not to say yet\n\n- No claims about hours of play or number of evenings. Only the level count is known. Play length is an assumption until someone times a full playthrough.\n- No release date, price or platform in the lead. People decide those later.\n\n## Note for Writing\n\nThe announcement post should open on the calm, give the 40 hand-made levels as the count, and mention the colour-blind mode in one supporting line. Keep it to the village post office, the pigeonholes and the three ways of sorting: street, stamp and size.\n\n## Launch-week offer\n\nAn offer might suit a short game, but we have no sales data to size it. Whether to offer one, and on what terms, is for people to decide. Anything about revenue, tax or how an offer affects the accounts needs an accountant. This is not that kind of advice.\n\nCall: go\n\n## Still to check\n\n- Time a full playthrough, so that any later mention of length rests on a real number.\n- A person decides whether launch week includes an offer at all.\n"
+  },
+  {
+   "file": "work/writing/2026-12-13-a-quiet-post-office-open-for-sorting.md",
+   "team": "writing",
+   "title": "A quiet post office, open for sorting",
+   "status": "done",
+   "markdown": "---\ntitle: \"A quiet post office, open for sorting\"\nteam: writing\njob: 20261213-113843-our-next-game-is-a-mail\ndate: 2026-12-13\nlead: \"Pell\"\nchecked_by: \"Ines\"\nstatus: done\n---\n\n# A quiet post office, open for sorting\n\nNo timer. No score. Just a pile of letters and a little time.\n\nOur next game is set in a village post office. You sort letters into pigeonholes by street, stamp and size. That's the whole job. Nobody's waiting, and nothing is counting.\n\nThere are 40 hand-made levels.\n\nThere's also a colour-blind mode.\n\nIt's a small, calm game for the end of the day. Put the kettle on and start sorting.\n\n## Still to check\n\n- Release date, price and platforms are left out on purpose. People decide those later.\n- Whether launch week includes an offer is for a person to decide. Nothing about one is in the post.\n- No play length is mentioned. A full playthrough still needs timing before we say anything about it.\n- The post does not say who or what built the levels. It says only \"hand-made\". Confirm whether that means built by people rather than generated before any wording goes further.\n- The post does not say what the colour-blind mode changes. It says only that the mode exists. Confirm what it does before any wording goes further.\n"
+  },
+  {
+   "file": "work/front-desk/2026-12-13-launch-week-should-lead-with-the-calm-no-timer-no.md",
+   "team": "front-desk",
+   "title": "Launch week should lead with the calm: no timer, no score",
+   "status": "done",
+   "markdown": "---\ntitle: \"Launch week should lead with the calm: no timer, no score\"\nteam: front-desk\njob: 20261213-113843-our-next-game-is-a-mail\ndate: 2026-12-13\nlead: \"Noor\"\nchecked_by: \"Noor\"\nstatus: done\n---\n\n# Launch week should lead with the calm: no timer, no score\n\n**Strategy recommends leading launch week with \"no timer, no score\", and Writing has drafted a roughly 100-word announcement post that opens on it.**\n\n## Why\n\n- No timer and no score are confirmed facts, so they can be stated plainly with nothing estimated. *Strategy*\n- Sorting letters sounds like a rush job, and the calm answers that straight away for an evening player. *Strategy*\n- The 40 hand-made levels and the colour-blind mode sit beneath it as supporting lines. *Strategy*\n\n## What is ready\n\n- Strategy: a launch-week lead note, graded pass. Call: go.\n- Writing: a draft announcement post, \"A quiet post office, open for sorting\", graded pass. It is not published.\n\n## What we do not know\n\n- How long a full playthrough takes. No one has timed one, so the post says nothing about length.\n- Whether \"hand-made\" means the levels were built by people rather than generated.\n- What the colour-blind mode changes. The post says only that it exists.\n\n## Waiting for you\n\n1. Decide whether launch week includes an offer. Strategy had no sales data to size one, and any accounting questions need an accountant.\n2. Confirm what \"hand-made\" means for the levels before the wording goes further.\n3. Confirm what the colour-blind mode does before the wording goes further.\n4. Decide release date, price and platforms. They are left out of the post on purpose.\n\n*I sent the request only to the teams it named, Strategy and Writing. Player Research, Design, Development and Operations were not needed.*\n"
+  }
+ ],
+ "assets": [],
+ "costs": [
+  {
+   "at": "2026-12-13T16:38:48.109Z",
+   "job": "20261213-113843-our-next-game-is-a-mail",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "plan",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 729,
+   "outputTokens": 546,
+   "usd": 0.006918,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:38:57.689Z",
+   "job": "20261213-113843-our-next-game-is-a-mail",
+   "team": "strategy",
+   "member": "Anouk",
+   "phase": "part",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 880,
+   "outputTokens": 1104,
+   "usd": 0.0128,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:39:08.416Z",
+   "job": "20261213-113843-our-next-game-is-a-mail",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "draft",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1435,
+   "outputTokens": 1304,
+   "usd": 0.01591,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:39:17.716Z",
+   "job": "20261213-113843-our-next-game-is-a-mail",
+   "team": "strategy",
+   "member": "Elke",
+   "phase": "review",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1451,
+   "outputTokens": 1110,
+   "usd": 0.014002,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:39:22.185Z",
+   "job": "20261213-113843-our-next-game-is-a-mail",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "strategy",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1389,
+   "outputTokens": 576,
+   "usd": 0.008538,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:39:25.952Z",
+   "job": "20261213-113843-our-next-game-is-a-mail",
+   "team": "writing",
+   "member": "Pell",
+   "phase": "draft",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1423,
+   "outputTokens": 370,
+   "usd": 0.006546,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:39:36.637Z",
+   "job": "20261213-113843-our-next-game-is-a-mail",
+   "team": "writing",
+   "member": "Ines",
+   "phase": "review",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1716,
+   "outputTokens": 1338,
+   "usd": 0.016812,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:39:39.059Z",
+   "job": "20261213-113843-our-next-game-is-a-mail",
+   "team": "writing",
+   "member": "Pell",
+   "phase": "revise",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 2194,
+   "outputTokens": 334,
+   "usd": 0.007728,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:39:47.446Z",
+   "job": "20261213-113843-our-next-game-is-a-mail",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "writing",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1756,
+   "outputTokens": 1077,
+   "usd": 0.014282,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:39:51.271Z",
+   "job": "20261213-113843-our-next-game-is-a-mail",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "summary",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1914,
+   "outputTokens": 522,
+   "usd": 0.009048,
+   "billing": "real"
+  }
+ ],
+ "approvals": [
+  {
+   "id": "A42",
+   "kind": "run",
+   "job": "20261213-113843-our-next-game-is-a-mail",
+   "what": "Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.",
+   "usd": 0.64,
+   "status": "approved",
+   "askedAt": "2026-12-13T16:38:43.315Z",
+   "decidedAt": "2026-12-13T16:38:43.316Z",
+   "decidedBy": "command line (compare --yes --limit 1)"
+  }
+ ]
+}

@@ -39,7 +39,7 @@ const base = await loadCompany(path.join(EXAMPLES, EXAMPLE, 'company.ts'));
 const reading = readRequest(comparison.request, base);
 if (!reading.ok) throw new Error(reading.problem);
 const { steps } = reading;
-const SERIES = { title: 'One request, each model', about: `"${comparison.label}" asked of ${base.name} once with each model, to compare the work, the time and the cost.` };
+const SERIES = { title: 'One request, each model', about: `"${comparison.label}" asked of ${base.name} once with each model. It is one run each, so some of the difference is chance.` };
 
 const only = valuesAfter('--only');
 const models = MODELS.filter((model) => only.length === 0 || only.some((part) => model.id.includes(part)));

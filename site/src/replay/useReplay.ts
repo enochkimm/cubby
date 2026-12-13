@@ -53,6 +53,8 @@ export interface Replay {
   play: () => void;
   pause: () => void;
   resume: () => void;
+  /** Goes straight to the end of the run, for a visitor who wants what was made and not the making of it. */
+  skip: () => void;
   speed: Speed;
   setSpeed: (speed: Speed) => void;
 }
@@ -102,6 +104,17 @@ export function useReplay(events: Stamped[] | null): Replay {
     step(next.current);
   }, [step]);
 
+  const skip = useCallback(() => {
+    if (!events) return;
+    window.clearTimeout(timer.current);
+    // Every event still to come is applied at once, so the end is the same one playing would reach.
+    const rest = events.slice(next.current);
+    setState((current) => rest.reduce(applyEvent, current));
+    next.current = events.length;
+    setPlaying(false);
+    setPaused(false);
+  }, [events]);
+
   // A different recording starts from a quiet office; a half-played one must not carry over.
   useEffect(() => {
     window.clearTimeout(timer.current);
@@ -111,5 +124,5 @@ export function useReplay(events: Stamped[] | null): Replay {
     return () => window.clearTimeout(timer.current);
   }, [events]);
 
-  return { state, playing, paused, play, pause: hold, resume, speed, setSpeed };
+  return { state, playing, paused, play, pause: hold, resume, skip, speed, setSpeed };
 }

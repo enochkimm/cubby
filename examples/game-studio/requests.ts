@@ -37,9 +37,16 @@ export const requests = [
  * side: what each model wrote, how long it took and what it cost. `npm run compare` makes
  * the recordings. It names two teams that neither search nor make pictures, so the models
  * are the only thing that differs, and the dearest of them stays affordable.
+ *
+ * It says what the game is and which facts are settled. An earlier wording gave the teams
+ * nothing to go on, and the house rules, which forbid inventing facts, left them with a
+ * careful answer about very little.
  */
 export const comparison = {
   id: 'launch-week',
-  label: 'What should launch week focus on?',
-  request: 'Strategy decides what the launch week of our mail-sorting puzzle game should focus on, then writing drafts the announcement post.',
+  label: 'What should launch week lead with?',
+  request:
+    'Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. ' +
+    'These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. ' +
+    'Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.',
 };
