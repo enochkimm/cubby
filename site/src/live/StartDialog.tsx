@@ -224,7 +224,7 @@ function RequestForm({ local, draft, change, onStarted, onAskKey, onCancel, unco
   const model = draft.model ?? fitted;
   const expected = estimate(model);
   const over = expected && limitOk && expected.usd > limit;
-  // How long the wait is likely to be. Only Haiku has been timed, so the line says so.
+  // How long the wait is likely to be. The figures are Haiku's, so the line says what little is known of the others.
   const wait = steps ? aboutMinutes(estimateSeconds({ company, steps, pictures }, chooser !== null)) : null;
 
   const submit = (event: React.FormEvent) => {
@@ -380,8 +380,8 @@ function RequestForm({ local, draft, change, onStarted, onAskKey, onCancel, unco
 
       {wait && (
         <p className="wait">
-          {chooser ? `Takes up to ${wait} if ${chooser} sends it to every team, and less with fewer.` : `Takes ${wait}.`} That is what runs with Haiku have taken. The other models
-          have not been timed.
+          {chooser ? `Takes up to ${wait} if ${chooser} sends it to every team, and less with fewer.` : `Takes ${wait}.`} That is what runs with Haiku have taken. In
+          the one run of each that was timed, Sonnet took about as long, and Opus and Fable nearly twice as long.
         </p>
       )}
 

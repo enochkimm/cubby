@@ -144,5 +144,97 @@
   "searches": 0,
   "pictures": 0,
   "usd": 0.0015836000000000001
+ },
+ {
+  "company": "game-studio",
+  "companyName": "Quiet Kettle Games",
+  "source": {
+   "kind": "model",
+   "model": "claude-fable-5-2",
+   "recordedOn": "2026-12-13"
+  },
+  "id": "game-studio--launch-week--fable-5-2",
+  "label": "Claude Fable 5.2",
+  "request": "Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.",
+  "series": {
+   "title": "One request, each model",
+   "about": "\"What should launch week lead with?\" asked of Quiet Kettle Games once with each model. It is one run each, so some of the difference is chance."
+  },
+  "companyIs": "A small studio that makes short, calm puzzle games",
+  "status": "done",
+  "teams": 2,
+  "searches": 0,
+  "seconds": 98,
+  "pictures": 0,
+  "usd": 0.492
+ },
+ {
+  "company": "game-studio",
+  "companyName": "Quiet Kettle Games",
+  "source": {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "recordedOn": "2026-12-13"
+  },
+  "id": "game-studio--launch-week--haiku-5-5",
+  "label": "Claude Haiku 5.5",
+  "request": "Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.",
+  "series": {
+   "title": "One request, each model",
+   "about": "\"What should launch week lead with?\" asked of Quiet Kettle Games once with each model. It is one run each, so some of the difference is chance."
+  },
+  "companyIs": "A small studio that makes short, calm puzzle games",
+  "status": "done",
+  "teams": 2,
+  "searches": 0,
+  "seconds": 59,
+  "pictures": 0,
+  "usd": 0.007241200000000001
+ },
+ {
+  "company": "game-studio",
+  "companyName": "Quiet Kettle Games",
+  "source": {
+   "kind": "model",
+   "model": "claude-opus-5-5",
+   "recordedOn": "2026-12-13"
+  },
+  "id": "game-studio--launch-week--opus-5-5",
+  "label": "Claude Opus 5.5",
+  "request": "Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.",
+  "series": {
+   "title": "One request, each model",
+   "about": "\"What should launch week lead with?\" asked of Quiet Kettle Games once with each model. It is one run each, so some of the difference is chance."
+  },
+  "companyIs": "A small studio that makes short, calm puzzle games",
+  "status": "done",
+  "teams": 2,
+  "searches": 0,
+  "seconds": 115,
+  "pictures": 0,
+  "usd": 0.29613199999999995
+ },
+ {
+  "company": "game-studio",
+  "companyName": "Quiet Kettle Games",
+  "source": {
+   "kind": "model",
+   "model": "claude-sonnet-5-5",
+   "recordedOn": "2026-12-13"
+  },
+  "id": "game-studio--launch-week--sonnet-5-5",
+  "label": "Claude Sonnet 5.5",
+  "request": "Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.",
+  "series": {
+   "title": "One request, each model",
+   "about": "\"What should launch week lead with?\" asked of Quiet Kettle Games once with each model. It is one run each, so some of the difference is chance."
+  },
+  "companyIs": "A small studio that makes short, calm puzzle games",
+  "status": "done",
+  "teams": 2,
+  "searches": 0,
+  "seconds": 68,
+  "pictures": 0,
+  "usd": 0.11258399999999999
  }
 ]

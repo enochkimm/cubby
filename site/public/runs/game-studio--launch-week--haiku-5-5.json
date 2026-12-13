@@ -1,0 +1,901 @@
+{
+ "summary": {
+  "company": "game-studio",
+  "companyName": "Quiet Kettle Games",
+  "source": {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "recordedOn": "2026-12-13"
+  },
+  "id": "game-studio--launch-week--haiku-5-5",
+  "label": "Claude Haiku 5.5",
+  "request": "Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.",
+  "series": {
+   "title": "One request, each model",
+   "about": "\"What should launch week lead with?\" asked of Quiet Kettle Games once with each model. It is one run each, so some of the difference is chance."
+  }
+ },
+ "company": {
+  "name": "Quiet Kettle Games",
+  "slug": "quiet-kettle-games",
+  "about": "Quiet Kettle Games is a small independent studio that makes short, calm puzzle games for people who play in the evening. We ship small things and we finish them. We sound plain and warm, and we never oversell.",
+  "tagline": "A small studio that makes short, calm puzzle games",
+  "teams": [
+   {
+    "id": "front-desk",
+    "kind": "front-desk",
+    "name": "Front Desk",
+    "does": "Takes every request, works out which teams do what and in what order, and hands each result to the next team. Grades every finished piece against a clear rubric and sends weak work back once with concrete fixes. Writes the short summary the owner reads. Does not do the teams' work itself.",
+    "members": [
+     {
+      "name": "Noor",
+      "title": "Coordinator",
+      "personality": "Brisk and even-handed. Short numbered notes; always says who is next."
+     }
+    ]
+   },
+   {
+    "id": "research",
+    "kind": "research",
+    "name": "Player Research",
+    "aliases": [
+     "researchers"
+    ],
+    "does": "Finds out what is true about players and games: what people enjoy, what comparable games do, what stores require. Every factual claim gets a link, with a word on how strong the evidence is. Says plainly when something cannot be found or is not known, and never presents a guess as a fact.",
+    "members": [
+     {
+      "name": "Mara",
+      "title": "Lead researcher",
+      "personality": "Careful and plain. Says how sure she is before she says what she found.",
+      "searchesWeb": true
+     },
+     {
+      "name": "Kofi",
+      "title": "Market and customers",
+      "personality": "Curious about people. Quotes what customers actually say.",
+      "searchesWeb": true
+     },
+     {
+      "name": "Quill",
+      "title": "Fact-checker",
+      "personality": "Sceptical and exact. Asks \"says who?\" of every sentence."
+     }
+    ]
+   },
+   {
+    "id": "strategy",
+    "kind": "strategy",
+    "name": "Strategy",
+    "aliases": [
+     "strategists"
+    ],
+    "does": "Turns findings into ideas and plans: concepts, positioning, pricing, priorities, what to try first. Ends with a clear call of go, maybe or no, and the reasons. Flags when a lawyer, an accountant or another professional is needed, and says that it is not giving that kind of advice.",
+    "members": [
+     {
+      "name": "Bram",
+      "title": "Strategy lead",
+      "personality": "Decisive. Opens with the call, then gives the reasons."
+     },
+     {
+      "name": "Anouk",
+      "title": "Numbers and pricing",
+      "personality": "Thinks in ranges. Shows the arithmetic."
+     },
+     {
+      "name": "Elke",
+      "title": "Risks and feasibility",
+      "personality": "A calm pessimist. Looks for wishful thinking, missing costs and what could go wrong."
+     }
+    ]
+   },
+   {
+    "id": "design",
+    "kind": "design",
+    "name": "Design",
+    "aliases": [
+     "designers"
+    ],
+    "does": "Makes things you look at: mockups, brand looks, slide decks, product and packaging images. Writes a short brief before any image is generated. Original work only: no copying real brands, logos, characters or artworks.",
+    "members": [
+     {
+      "name": "Sunniva",
+      "title": "Design lead",
+      "personality": "Warm and visual. Describes what you will see before why."
+     },
+     {
+      "name": "Ito",
+      "title": "Visual designer",
+      "personality": "Few words. Writes tight image briefs.",
+      "makesImages": true
+     },
+     {
+      "name": "Odile",
+      "title": "Design reviewer",
+      "personality": "Precise. Notices what is borrowed, crowded or off-brief."
+     }
+    ]
+   },
+   {
+    "id": "writing",
+    "kind": "writing",
+    "name": "Writing",
+    "aliases": [
+     "writers"
+    ],
+    "does": "Drafts the words: website copy, emails, posts, docs and scripts, in the company's own voice. Drafts only: it never sends, posts or publishes anything. The editor checks for claims that cannot be backed up, the house rules, and plain clear language.",
+    "members": [
+     {
+      "name": "Pell",
+      "title": "Writer",
+      "personality": "Conversational. Short sentences, no jargon."
+     },
+     {
+      "name": "Ines",
+      "title": "Editor",
+      "personality": "Blunt but kind. Cuts anything that cannot be backed up."
+     }
+    ]
+   },
+   {
+    "id": "development",
+    "kind": "development",
+    "name": "Development",
+    "aliases": [
+     "dev",
+     "developers",
+     "engineering"
+    ],
+    "does": "Builds the working parts: technical plans, code, scripts, data formats, and estimates of what building something would take. Everything it writes is a draft. It cannot run, test or ship code, and says so. The reviewer reads every line for bugs, security holes and anything that would not work as written.",
+    "members": [
+     {
+      "name": "Idris",
+      "title": "Development lead",
+      "personality": "Pragmatic. Picks the simplest thing that works and says what it leaves out."
+     },
+     {
+      "name": "Petra",
+      "title": "Developer",
+      "personality": "Concrete. Shows the code first, then explains it in two lines."
+     },
+     {
+      "name": "Soren",
+      "title": "Code reviewer",
+      "personality": "Unhurried. Reads every line as if it will break on a Friday night."
+     }
+    ]
+   },
+   {
+    "id": "operations",
+    "kind": "operations",
+    "name": "Operations",
+    "aliases": [
+     "ops"
+    ],
+    "does": "Turns plans into steps: checklists, timelines, vendor lists, launch plans and budgets. Anything that would contact an outside person, sign up for a service or spend money is a draft that waits for a person to approve it.",
+    "members": [
+     {
+      "name": "Tomas",
+      "title": "Operations lead",
+      "personality": "Methodical. Everything becomes a numbered step with an owner."
+     },
+     {
+      "name": "Yuki",
+      "title": "Schedules and budgets",
+      "personality": "Tidy. Dates, amounts and totals in tables."
+     },
+     {
+      "name": "Halima",
+      "title": "Launch reviewer",
+      "personality": "Thorough. Reads a checklist as the person who has to follow it."
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "kind": "required-sources",
+    "atLeast": 2,
+    "teams": [
+     "research"
+    ],
+    "why": "Research is only useful if a reader can check it."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Call: go",
+     "Call: maybe",
+     "Call: no"
+    ],
+    "teams": [
+     "strategy"
+    ],
+    "why": "A plan has to end with a clear call, written on its own line as \"Call: go\", \"Call: maybe\" or \"Call: no\"."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "strategy"
+    ],
+    "text": "When a question needs a lawyer, an accountant or another professional, say so, and say that this is not that kind of advice."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "design"
+    ],
+    "text": "Original work only. Do not copy or imitate real brands, logos, characters or artworks."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Status: not run"
+    ],
+    "teams": [
+     "development"
+    ],
+    "why": "Nothing the team writes has been run or tested, because it has no way to run code. Its work has to say so on a line of its own: \"Status: not run\"."
+   },
+   {
+    "kind": "banned-words",
+    "words": [
+     "addictive",
+     "guaranteed",
+     "best game ever"
+    ],
+    "why": "Quiet Kettle Games does not use these words."
+   },
+   {
+    "kind": "guideline",
+    "text": "Never promise a release date, a price or a platform. Those are decided by people, later."
+   }
+  ],
+  "route": [
+   "research",
+   "strategy",
+   [
+    "design",
+    "writing",
+    "development"
+   ],
+   "operations"
+  ],
+  "budget": {
+   "perJobUsd": 0.05,
+   "perMonthUsd": 5
+  },
+  "model": "claude-haiku-5-5"
+ },
+ "job": {
+  "id": "20261213-113744-our-next-game-is-a-mail",
+  "company": "quiet-kettle-games",
+  "request": "Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.",
+  "billing": "real",
+  "steps": [
+   {
+    "team": "strategy",
+    "task": "picks the one thing launch week should lead with and says why",
+    "stage": 0
+   },
+   {
+    "team": "writing",
+    "task": "drafts the announcement post in about 100 words",
+    "stage": 1
+   }
+  ],
+  "status": "done",
+  "outcomes": [
+   {
+    "team": "strategy",
+    "task": "picks the one thing launch week should lead with and says why",
+    "status": "done",
+    "title": "Launch week leads with no clock and no score",
+    "file": "work/strategy/2026-12-13-launch-week-leads-with-no-clock-and-no-score.md",
+    "violations": [],
+    "approvals": [],
+    "images": [],
+    "grade": "pass"
+   },
+   {
+    "team": "writing",
+    "task": "drafts the announcement post in about 100 words",
+    "status": "done",
+    "title": "Take your time with the post office",
+    "file": "work/writing/2026-12-13-take-your-time-with-the-post-office.md",
+    "violations": [],
+    "approvals": [],
+    "images": [],
+    "grade": "pass"
+   }
+  ],
+  "summary": {
+   "title": "Launch week leads on no timer and no score, with a draft post built on that",
+   "file": "work/front-desk/2026-12-13-launch-week-leads-on-no-timer-and-no-score-with-a.md"
+  },
+  "usd": 0.007241200000000001,
+  "startedAt": "2026-12-13T16:37:44.426Z",
+  "finishedAt": "2026-12-13T16:38:43.308Z"
+ },
+ "events": [
+  {
+   "type": "job-started",
+   "job": "20261213-113744-our-next-game-is-a-mail",
+   "company": "Quiet Kettle Games",
+   "request": "Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.",
+   "billing": "real",
+   "steps": [
+    {
+     "team": "strategy",
+     "task": "picks the one thing launch week should lead with and says why",
+     "stage": 0
+    },
+    {
+     "team": "writing",
+     "task": "drafts the announcement post in about 100 words",
+     "stage": 1
+    }
+   ],
+   "at": "2026-12-13T16:37:44.426Z"
+  },
+  {
+   "type": "routed",
+   "by": "Noor",
+   "route": "named",
+   "at": "2026-12-13T16:37:44.427Z"
+  },
+  {
+   "type": "step-started",
+   "step": 1,
+   "team": "strategy",
+   "task": "picks the one thing launch week should lead with and says why",
+   "upNext": [],
+   "at": "2026-12-13T16:37:44.427Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "plan",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:37:44.427Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.00011140000000000001,
+   "totalUsd": 0.00011140000000000001,
+   "at": "2026-12-13T16:37:45.916Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "plan",
+   "text": "Anouk: Pull the numbers that back the lead choice (level count, average session length from playtests, and how many players reached level 20 or so in tests) and say which of the confirmed facts can carry the launch-week message without a price or date attached.",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:37:45.917Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Anouk",
+     "task": "Pull the numbers that back the lead choice (level count, average session length from playtests, and how many players reached level 20 or so in tests) and say which of the confirmed facts can carry the launch-week message without a price or date attached."
+    }
+   ],
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:37:45.918Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Anouk",
+   "phase": "part",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:37:45.919Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Anouk",
+   "usd": 0.0005071,
+   "totalUsd": 0.0006185,
+   "at": "2026-12-13T16:37:51.545Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Anouk",
+   "phase": "part",
+   "text": "**Missing inputs.** The playtest figures Bram asked for are not in the material I was given. I have no average session length and no count of players who reached level 20. I have not estimated either, so the lead choice below rests only on confirmed facts.\n\n**Confirmed facts I can use without a price or date:**\n- 40 hand-made levels\n- No timer\n- No score\n- Colour-blind mode\n\n**Recommended lead: no timer, no score.** This is the game's core promise and the thing that sets it apart for evening players. It also fits how we describe ourselves. The 40 levels make a good second line, because they tell people the game is finished and sized for a sitting. Colour-blind mode should be named in launch week too, but it works better as a supporting point than as the headline. It is a specific feature that deserves its own line, and leading with it would make the whole launch read as an accessibility announcement.\n\n**Why this is a maybe:** the lead is sound on the facts we have, but I cannot show that the session length or level-20 completion supports the \"calm, finish it\" message. If playtests show most players stop well before level 20, the 40-level line needs care. Before Writing commits, someone should pull those two numbers from the playtest logs.\n\nCall: maybe",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:37:51.546Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "draft",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:37:51.547Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.0009897999999999999,
+   "totalUsd": 0.0016083,
+   "at": "2026-12-13T16:37:59.621Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "draft",
+   "text": "# Launch week leads with no timer, no score\n\nLaunch week should lead with no timer and no score. The 40 hand-made levels and colour-blind mode come after it.\n\n- **It is the core promise.** Sorting letters into pigeonholes is a calm task, and the lack of a clock or a score is what makes it feel like an evening game rather than a test. It is the clearest thing that sets us apart, and it matches how we describe ourselves.\n- **It rests only on confirmed facts.** Both are settled. The lead does not depend on price, date or platform, which are decided later.\n- **Colour-blind mode gets its own line, not the headline.** It is a specific feature and deserves to be named in launch week. Leading with it would turn the launch into an accessibility announcement and bury the game.\n- **The 40 levels are a good second line, with a condition.** They tell people the game is finished and sized for a sitting. But that only holds if players actually get through a good share of them in a sitting, and we have not yet seen those numbers.\n\nThe caveat sits on the 40-level line, not the lead. We do not yet have average session length or the share of players who reach level 20. If most players stop well before level 20, \"40 levels\" can read as a promise the game does not keep in one sitting. In that case the line should describe the levels as hand-made and unhurried, not as a count to finish. The lead itself does not change either way.\n\nWriting can start on the announcement with the lead as set. The 40-level sentence should wait for the two numbers.\n\nCall: go\n\n## Still to check\n\n- Average session length, from the playtest logs.\n- Share of players who reached level 20, from the playtest logs.\n- If the level-20 share is low, reword the 40-level line so it does not imply a full run in one sitting.",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:37:59.622Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Elke",
+   "phase": "review",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:37:59.629Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Elke",
+   "usd": 0.0010991,
+   "totalUsd": 0.0027074,
+   "at": "2026-12-13T16:38:09.310Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Elke",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Say in one sentence that the lead is a single idea, no clock or score pressure, and name the two confirmed facts that express it. As written, \"no timer, no score\" reads as two leads, and the team was asked for one thing.\n2. Cut \"It is the clearest thing that sets us apart.\" Nothing in the material compares us with other games, so the claim has no support.\n3. Remove the 40-level bullet and its caveat from the brief to Writing. The 40 levels are confirmed, so they can appear in the game facts, but not as a line in the launch lead. Writing should start from the lead alone.\n4. Remove the reference to \"playtest logs.\" We have not been given session-length or level-20 data, and the draft should not assume it exists. Under \"Still to check,\" name average session length and the share of players who reach level 20 as open, with the 40-level line held back until they are known.\n5. State that \"Call: go\" covers the lead only, since the lead rests on confirmed facts and the 40-level line does not yet have its evidence.",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:38:09.310Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Elke",
+   "verdict": "revise",
+   "notes": "1. Say in one sentence that the lead is a single idea, no clock or score pressure, and name the two confirmed facts that express it. As written, \"no timer, no score\" reads as two leads, and the team was asked for one thing.\n2. Cut \"It is the clearest thing that sets us apart.\" Nothing in the material compares us with other games, so the claim has no support.\n3. Remove the 40-level bullet and its caveat from the brief to Writing. The 40 levels are confirmed, so they can appear in the game facts, but not as a line in the launch lead. Writing should start from the lead alone.\n4. Remove the reference to \"playtest logs.\" We have not been given session-length or level-20 data, and the draft should not assume it exists. Under \"Still to check,\" name average session length and the share of players who reach level 20 as open, with the 40-level line held back until they are known.\n5. State that \"Call: go\" covers the lead only, since the lead rests on confirmed facts and the 40-level line does not yet have its evidence.",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:38:09.311Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "revise",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:38:09.312Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.0008732000000000001,
+   "totalUsd": 0.0035806,
+   "at": "2026-12-13T16:38:15.617Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "revise",
+   "text": "# Launch week leads with no clock and no score\n\nLaunch week should lead on one idea: nothing in the game pushes the player to hurry or to beat a number. Two confirmed facts express it: there is no timer and there is no score.\n\nSorting letters into pigeonholes by street, stamp and size is meant to be a calm task. The absence of a clock or a score is what makes it feel like an evening game rather than a test. Both facts are settled, so the lead does not depend on price, date or platform, which are decided later.\n\nColour-blind mode gets its own line in launch week, not the headline. It is a specific feature and should be named plainly, without turning the launch into an accessibility announcement.\n\nWe have not yet measured how far players get in a sitting, so the 40-level count is not part of the launch lead. The 40 hand-made levels are confirmed and can appear in the game facts.\n\nCall: go\n\nThis call covers the lead only: no timer and no score. It does not cover the 40-level line.\n\n## Still to check\n\n- Average session length in a sitting. Open.\n- Share of players who reach level 20. Open.\n- The 40-level line stays out of the launch lead until both are known. If the level-20 share is low, describe the levels as hand-made and unhurried rather than as a count to finish.",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-13T16:38:15.618Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-13T16:38:15.620Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.0003494,
+   "totalUsd": 0.00393,
+   "at": "2026-12-13T16:38:18.249Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n\nNext: Writing.",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-13T16:38:18.251Z"
+  },
+  {
+   "type": "graded",
+   "step": 1,
+   "team": "strategy",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "Next: Writing.",
+   "at": "2026-12-13T16:38:18.252Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 1,
+   "team": "strategy",
+   "title": "Launch week leads with no clock and no score",
+   "file": "work/strategy/2026-12-13-launch-week-leads-with-no-clock-and-no-score.md",
+   "status": "done",
+   "at": "2026-12-13T16:38:18.256Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 1,
+   "from": "strategy",
+   "to": "writing",
+   "by": "Noor",
+   "at": "2026-12-13T16:38:18.258Z"
+  },
+  {
+   "type": "step-started",
+   "step": 2,
+   "team": "writing",
+   "task": "drafts the announcement post in about 100 words",
+   "upNext": [],
+   "at": "2026-12-13T16:38:18.258Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Pell",
+   "phase": "draft",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-13T16:38:18.259Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Pell",
+   "usd": 0.0006141,
+   "totalUsd": 0.004544100000000001,
+   "at": "2026-12-13T16:38:23.285Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Pell",
+   "phase": "draft",
+   "text": "# Take your time with the post office\n\nOur next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size, one letter at a time.\n\nThere is no timer. There is no score. Nothing counts down, and nothing asks you to beat your last try. You work at your own pace and stop when you like.\n\nThe levels are hand-made, and each one is meant to be unhurried.\n\nColour-blind mode is included, so the sorting stays clear for players who see colour differently.\n\nWe will share more as it gets closer.\n\n## Still to check\n\n- Average session length in a sitting, before any level count goes in the launch post.\n- Share of players who reach level 20, which decides whether the levels can be described as a count to finish.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-13T16:38:23.286Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Ines",
+   "phase": "review",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-13T16:38:23.287Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Ines",
+   "usd": 0.0008726000000000001,
+   "totalUsd": 0.005416700000000001,
+   "at": "2026-12-13T16:38:29.891Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Ines",
+   "phase": "review",
+   "text": "VERDICT: revise\n1. Cut \"so the sorting stays clear for players who see colour differently.\" Nothing given to the team says how well the mode works, so it cannot back that outcome. Use something like: \"Colour-blind mode is included for players who see colour differently.\"\n2. Keep the lead on no timer and no score as it is. It matches the Strategy call and the request, and colour-blind mode stays out of the headline.\n3. Leave the 40-level count out of the post, as the draft does. Keep \"hand-made\" and \"unhurried\" for the levels. Keep the \"Still to check\" section after the post text, as the draft has it.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-13T16:38:29.892Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Ines",
+   "verdict": "revise",
+   "notes": "1. Cut \"so the sorting stays clear for players who see colour differently.\" Nothing given to the team says how well the mode works, so it cannot back that outcome. Use something like: \"Colour-blind mode is included for players who see colour differently.\"\n2. Keep the lead on no timer and no score as it is. It matches the Strategy call and the request, and colour-blind mode stays out of the headline.\n3. Leave the 40-level count out of the post, as the draft does. Keep \"hand-made\" and \"unhurried\" for the levels. Keep the \"Still to check\" section after the post text, as the draft has it.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-13T16:38:29.894Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Pell",
+   "phase": "revise",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-13T16:38:29.895Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Pell",
+   "usd": 0.00043170000000000003,
+   "totalUsd": 0.005848400000000001,
+   "at": "2026-12-13T16:38:32.516Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Pell",
+   "phase": "revise",
+   "text": "# Take your time with the post office\n\nOur next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size, one letter at a time.\n\nThere is no timer. There is no score. Nothing counts down, and nothing asks you to beat your last try. You work at your own pace and stop when you like.\n\nThe levels are hand-made, and each one is meant to be unhurried.\n\nColour-blind mode is included for players who see colour differently.\n\nWe will share more as it gets closer.\n\n## Still to check\n\n- Average session length in a sitting, before any level count goes in the launch post.\n- Share of players who reach level 20, which decides whether the levels can be described as a count to finish.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-13T16:38:32.518Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-13T16:38:32.518Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.0005562000000000001,
+   "totalUsd": 0.006404600000000001,
+   "at": "2026-12-13T16:38:36.634Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n\n1. The post is about 90 words and answers the request. It leads with no timer and no score, as Strategy set, and it keeps the 40-level count out, as the hand-off required.\n2. The claims are concrete: the sorting rule (street, stamp, size), the absence of a timer and score, and colour-blind mode named as a feature.\n3. The claims match the confirmed facts and the hand-off. The \"unhurried\" wording for levels follows the hand-off's fallback, since the level-20 share is still open.\n4. No banned words appear. No date, price or platform is given.\n\nNext: Front Desk, for the owner summary.",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-13T16:38:36.636Z"
+  },
+  {
+   "type": "graded",
+   "step": 2,
+   "team": "writing",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "1. The post is about 90 words and answers the request. It leads with no timer and no score, as Strategy set, and it keeps the 40-level count out, as the hand-off required.\n2. The claims are concrete: the sorting rule (street, stamp, size), the absence of a timer and score, and colour-blind mode named as a feature.\n3. The claims match the confirmed facts and the hand-off. The \"unhurried\" wording for levels follows the hand-off's fallback, since the level-20 share is still open.\n4. No banned words appear. No date, price or platform is given.\n\nNext: Front Desk, for the owner summary.",
+   "at": "2026-12-13T16:38:36.637Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 2,
+   "team": "writing",
+   "title": "Take your time with the post office",
+   "file": "work/writing/2026-12-13-take-your-time-with-the-post-office.md",
+   "status": "done",
+   "at": "2026-12-13T16:38:36.639Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "summary",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-13T16:38:36.642Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.0008366000000000001,
+   "totalUsd": 0.007241200000000001,
+   "at": "2026-12-13T16:38:43.303Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "summary",
+   "text": "# Launch week leads on no timer and no score, with a draft post built on that\n\n**Lead launch week on the fact that nothing in the game hurries the player or counts a score, and use the Writing draft as the announcement.**\n\n## Why\n- Sorting letters by street, stamp and size is meant to be calm, and the absence of a clock or score is what makes it feel like an evening game. *(Strategy)*\n- Both facts are confirmed, so the lead does not depend on price, date or platform, which are decided later. *(Strategy)*\n- The 40 hand-made levels can appear in the game facts, but stay out of the launch lead until session length and the share reaching level 20 are known. *(Strategy)*\n\n## What is ready\n- Strategy: launch-lead call, \"go\", covering the no-timer, no-score lead only. Graded pass.\n- Writing: announcement post \"Take your time with the post office\", about 100 words. Draft, not published.\n\n## What we do not know\n- Average session length in a sitting. Not yet measured.\n- Share of players who reach level 20. Not yet measured.\n\n## Waiting for you\n1. Decide whether the draft post goes forward for publication.\n2. Decide who measures session length and the level-20 share, since those decide whether the 40-level count can join the launch post.\n\n*Sent only to the teams the request named, Strategy and Writing. Player Research, Design, Development and Operations were not needed.*",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-13T16:38:43.304Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 0,
+   "team": "front-desk",
+   "title": "Launch week leads on no timer and no score, with a draft post built on that",
+   "file": "work/front-desk/2026-12-13-launch-week-leads-on-no-timer-and-no-score-with-a.md",
+   "status": "done",
+   "at": "2026-12-13T16:38:43.305Z"
+  },
+  {
+   "type": "job-finished",
+   "job": "20261213-113744-our-next-game-is-a-mail",
+   "status": "done",
+   "usd": 0.007241200000000001,
+   "at": "2026-12-13T16:38:43.309Z"
+  }
+ ],
+ "work": [
+  {
+   "file": "work/strategy/2026-12-13-launch-week-leads-with-no-clock-and-no-score.md",
+   "team": "strategy",
+   "title": "Launch week leads with no clock and no score",
+   "status": "done",
+   "markdown": "---\ntitle: \"Launch week leads with no clock and no score\"\nteam: strategy\njob: 20261213-113744-our-next-game-is-a-mail\ndate: 2026-12-13\nlead: \"Bram\"\nchecked_by: \"Elke\"\nstatus: done\n---\n\n# Launch week leads with no clock and no score\n\nLaunch week should lead on one idea: nothing in the game pushes the player to hurry or to beat a number. Two confirmed facts express it: there is no timer and there is no score.\n\nSorting letters into pigeonholes by street, stamp and size is meant to be a calm task. The absence of a clock or a score is what makes it feel like an evening game rather than a test. Both facts are settled, so the lead does not depend on price, date or platform, which are decided later.\n\nColour-blind mode gets its own line in launch week, not the headline. It is a specific feature and should be named plainly, without turning the launch into an accessibility announcement.\n\nWe have not yet measured how far players get in a sitting, so the 40-level count is not part of the launch lead. The 40 hand-made levels are confirmed and can appear in the game facts.\n\nCall: go\n\nThis call covers the lead only: no timer and no score. It does not cover the 40-level line.\n\n## Still to check\n\n- Average session length in a sitting. Open.\n- Share of players who reach level 20. Open.\n- The 40-level line stays out of the launch lead until both are known. If the level-20 share is low, describe the levels as hand-made and unhurried rather than as a count to finish.\n"
+  },
+  {
+   "file": "work/writing/2026-12-13-take-your-time-with-the-post-office.md",
+   "team": "writing",
+   "title": "Take your time with the post office",
+   "status": "done",
+   "markdown": "---\ntitle: \"Take your time with the post office\"\nteam: writing\njob: 20261213-113744-our-next-game-is-a-mail\ndate: 2026-12-13\nlead: \"Pell\"\nchecked_by: \"Ines\"\nstatus: done\n---\n\n# Take your time with the post office\n\nOur next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size, one letter at a time.\n\nThere is no timer. There is no score. Nothing counts down, and nothing asks you to beat your last try. You work at your own pace and stop when you like.\n\nThe levels are hand-made, and each one is meant to be unhurried.\n\nColour-blind mode is included for players who see colour differently.\n\nWe will share more as it gets closer.\n\n## Still to check\n\n- Average session length in a sitting, before any level count goes in the launch post.\n- Share of players who reach level 20, which decides whether the levels can be described as a count to finish.\n"
+  },
+  {
+   "file": "work/front-desk/2026-12-13-launch-week-leads-on-no-timer-and-no-score-with-a.md",
+   "team": "front-desk",
+   "title": "Launch week leads on no timer and no score, with a draft post built on that",
+   "status": "done",
+   "markdown": "---\ntitle: \"Launch week leads on no timer and no score, with a draft post built on that\"\nteam: front-desk\njob: 20261213-113744-our-next-game-is-a-mail\ndate: 2026-12-13\nlead: \"Noor\"\nchecked_by: \"Noor\"\nstatus: done\n---\n\n# Launch week leads on no timer and no score, with a draft post built on that\n\n**Lead launch week on the fact that nothing in the game hurries the player or counts a score, and use the Writing draft as the announcement.**\n\n## Why\n- Sorting letters by street, stamp and size is meant to be calm, and the absence of a clock or score is what makes it feel like an evening game. *(Strategy)*\n- Both facts are confirmed, so the lead does not depend on price, date or platform, which are decided later. *(Strategy)*\n- The 40 hand-made levels can appear in the game facts, but stay out of the launch lead until session length and the share reaching level 20 are known. *(Strategy)*\n\n## What is ready\n- Strategy: launch-lead call, \"go\", covering the no-timer, no-score lead only. Graded pass.\n- Writing: announcement post \"Take your time with the post office\", about 100 words. Draft, not published.\n\n## What we do not know\n- Average session length in a sitting. Not yet measured.\n- Share of players who reach level 20. Not yet measured.\n\n## Waiting for you\n1. Decide whether the draft post goes forward for publication.\n2. Decide who measures session length and the level-20 share, since those decide whether the 40-level count can join the launch post.\n\n*Sent only to the teams the request named, Strategy and Writing. Player Research, Design, Development and Operations were not needed.*\n"
+  }
+ ],
+ "assets": [],
+ "costs": [
+  {
+   "at": "2026-12-13T16:37:45.911Z",
+   "job": "20261213-113744-our-next-game-is-a-mail",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 729,
+   "outputTokens": 77,
+   "usd": 0.00011140000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:37:51.543Z",
+   "job": "20261213-113744-our-next-game-is-a-mail",
+   "team": "strategy",
+   "member": "Anouk",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 791,
+   "outputTokens": 856,
+   "usd": 0.0005071,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:37:59.619Z",
+   "job": "20261213-113744-our-next-game-is-a-mail",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1338,
+   "outputTokens": 1712,
+   "usd": 0.0009897999999999999,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:38:09.309Z",
+   "job": "20261213-113744-our-next-game-is-a-mail",
+   "team": "strategy",
+   "member": "Elke",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1406,
+   "outputTokens": 1917,
+   "usd": 0.0010991,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:38:15.615Z",
+   "job": "20261213-113744-our-next-game-is-a-mail",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1812,
+   "outputTokens": 1384,
+   "usd": 0.0008732000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:38:18.247Z",
+   "job": "20261213-113744-our-next-game-is-a-mail",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "strategy",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1189,
+   "outputTokens": 461,
+   "usd": 0.0003494,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:38:23.283Z",
+   "job": "20261213-113744-our-next-game-is-a-mail",
+   "team": "writing",
+   "member": "Pell",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1226,
+   "outputTokens": 983,
+   "usd": 0.0006141,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:38:29.889Z",
+   "job": "20261213-113744-our-next-game-is-a-mail",
+   "team": "writing",
+   "member": "Ines",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1386,
+   "outputTokens": 1468,
+   "usd": 0.0008726000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:38:32.513Z",
+   "job": "20261213-113744-our-next-game-is-a-mail",
+   "team": "writing",
+   "member": "Pell",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1667,
+   "outputTokens": 530,
+   "usd": 0.00043170000000000003,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:38:36.632Z",
+   "job": "20261213-113744-our-next-game-is-a-mail",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "writing",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1452,
+   "outputTokens": 822,
+   "usd": 0.0005562000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T16:38:43.300Z",
+   "job": "20261213-113744-our-next-game-is-a-mail",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "summary",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1606,
+   "outputTokens": 1352,
+   "usd": 0.0008366000000000001,
+   "billing": "real"
+  }
+ ],
+ "approvals": [
+  {
+   "id": "A41",
+   "kind": "run",
+   "job": "20261213-113744-our-next-game-is-a-mail",
+   "what": "Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.",
+   "usd": 0.05,
+   "status": "approved",
+   "askedAt": "2026-12-13T16:37:44.415Z",
+   "decidedAt": "2026-12-13T16:37:44.415Z",
+   "decidedBy": "command line (compare --yes --limit 1)"
+  }
+ ]
+}

@@ -80,6 +80,9 @@ export function estimateJob({ company, steps, model = company.model, pictures = 
  * request, about 65 when six did, because a request that needs every team asks more of each
  * and hands each more to read. `team` is the turn in a job of one team, and `perTeamOnJob`
  * is what each further team on the job adds to it.
+ *
+ * The other models have been timed once each, on one two-team request: Haiku took 59
+ * seconds, Sonnet 68, Opus 115 and Fable 98. That is too little to give each its own figures.
  */
 export const TYPICAL_SECONDS = { team: 40, perTeamOnJob: 5, searchingTeam: 85, summary: 7, choosing: 2, picture: 30 };
 

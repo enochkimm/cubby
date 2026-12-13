@@ -9,6 +9,8 @@ A small company of AI teams. You describe a company in one file and cubby runs i
 The website replays recorded runs in a 3D office built from the company file. It is a static site: visitors never trigger a model call, and it needs no server and no key.
 
 > **Status.** The site replays six runs written by a real model (Claude Haiku 5.5, recorded on 11 and 12 December 2026), beside two scripted demos that say so. In four of the six the research teams searched the web, and a house rule held the links in their work to pages those searches returned. Four have a generated picture. The words and pictures are as the runs made them. Recording found faults that tests with stand-ins had missed, and three of the six were recorded again after those were fixed: a reply that spent its whole allowance thinking, a source read as two pages because it was cited as both `http` and `https`, and a picture request that was missed because it was written in bold.
+>
+> The site also sets one small request side by side as four models wrote it (Claude Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2, recorded on 13 December 2026), with what each took and cost. Each model was run once, so some of the difference between them is chance. The request was reworded twice before these runs, after trial runs on Haiku came back thin, and the teams' instructions were changed once, after a trial handed back a post full of blanks. Those trials are not on the site.
 
 ## Try it
 
