@@ -7,6 +7,15 @@ export interface Offer {
   id: string;
   company: Company;
   presets: { label: string; request: string }[];
+  /** What the company has spent on real runs this month, which counts against its monthly cap. */
+  monthUsd: number;
+}
+
+/** What a person may set for one run, beside the request. */
+export interface Choices {
+  limitUsd: number;
+  model: string;
+  pictures: number;
 }
 
 /** What the local app tells its page when the page opens. */
@@ -15,8 +24,10 @@ export interface Session {
   token: string;
   /** Which keys the app has. It says only whether each is there. */
   keys: { anthropic: boolean; higgsfield: boolean };
-  running: { id: string; company: string; request: string } | null;
+  running: { id: string; company: string; request: string; model: string; limitUsd: number } | null;
   companies: Offer[];
+  /** What one picture is expected to cost. */
+  pictureUsd: number;
 }
 
 /** Where the local app's API is, beside the page. On the public site nothing answers there. */
@@ -35,9 +46,10 @@ export interface Local {
    */
   saveKey(name: 'anthropic' | 'higgsfield', value: string): Promise<boolean>;
   /** Starts a run and returns its id. Throws with the reason if it cannot start. */
-  start(company: string, request: string): Promise<string>;
+  start(company: string, request: string, choices: Choices): Promise<string>;
   /** Every run kept on this computer, newest first. */
   runs: RunSummary[];
+  /** Asks again for the runs and for the session, whose spending figures move when a run ends. */
   refresh(): void;
   read(id: string): Promise<Recording>;
   /** Calls `tell` with each line of a run as it happens. Resolves when the run is over. */
@@ -86,6 +98,11 @@ export function useLocal(): Local | null | undefined {
       .then((response) => answer<RunSummary[]>(response))
       .then(setRuns)
       .catch(() => undefined);
+    void fetch(`${API}session`)
+      .then((response) => answer<Session>(response))
+      // The code is the same for as long as the app runs, so only the figures are taken.
+      .then((fresh) => setSession((current) => current && { ...current, companies: fresh.companies, keys: fresh.keys }))
+      .catch(() => undefined);
   }, [ask, token]);
   useEffect(refresh, [refresh]);
 
@@ -99,8 +116,8 @@ export function useLocal(): Local | null | undefined {
       setSession((current) => current && { ...current, keys });
       return checked === true;
     },
-    async start(company, request) {
-      return (await answer<{ id: string }>(await ask('runs', { company, request }))).id;
+    async start(company, request, choices) {
+      return (await answer<{ id: string }>(await ask('runs', { company, request, ...choices }))).id;
     },
     async read(id) {
       return answer<Recording>(await ask(`runs/${encodeURIComponent(id)}`));

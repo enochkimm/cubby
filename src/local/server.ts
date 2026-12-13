@@ -81,7 +81,9 @@ export function startApp(options: AppOptions): Promise<RunningApp> {
       token,
       keys: keysFound(),
       running: runs.running(),
-      companies: runs.offers().map((offer) => ({ id: offer.id, company: offer.company, presets: offer.presets })),
+      // What the page needs to show a cost before a run: this month's spending, and a picture's price.
+      companies: runs.offers().map((offer) => ({ id: offer.id, company: offer.company, presets: offer.presets, monthUsd: runs.spentThisMonth(offer.id) })),
+      pictureUsd: runs.pictureUsd(),
     });
 
     if (!url.pathname.startsWith('/api/')) return method === 'GET' ? serveFile(options.site, url.pathname, response) : send(405, { problem: 'Not allowed.' });
@@ -114,10 +116,15 @@ export function startApp(options: AppOptions): Promise<RunningApp> {
     if (route === 'POST runs') {
       return void readJson(request)
         .then((body) => {
-          const { company, request: text, pictures } = body as { company?: unknown; request?: unknown; pictures?: unknown };
+          const { company, request: text, pictures, limitUsd, model } = body as { company?: unknown; request?: unknown; pictures?: unknown; limitUsd?: unknown; model?: unknown };
           if (typeof company !== 'string' || typeof text !== 'string') return send(400, { problem: 'Say which company, and what to ask it.' });
-          const most = typeof pictures === 'number' && Number.isInteger(pictures) && pictures > 0 ? Math.min(pictures, 8) : 0;
-          send(201, { id: runs.start(company, text, most) });
+          // Each choice is passed on only when it is the kind of thing it should be. The run checks its range.
+          const choices = {
+            ...(typeof pictures === 'number' ? { pictures } : {}),
+            ...(typeof limitUsd === 'number' ? { limitUsd } : {}),
+            ...(typeof model === 'string' ? { model } : {}),
+          };
+          send(201, { id: runs.start(company, text, choices) });
         })
         .catch((error: unknown) => (error instanceof Refused ? send(error.status, { problem: error.message }) : send(400, { problem: 'That could not be read.' })));
     }

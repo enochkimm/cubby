@@ -108,7 +108,8 @@ export function App() {
   const going = local?.session.running;
   useEffect(() => {
     const offer = going && local?.session.companies.find((o) => o.id === going.company);
-    if (going && offer) follow(offer, going.id, going.request);
+    // It is shown with the model and the limit it was started with, which may not be the company's own.
+    if (going && offer) follow({ ...offer, company: { ...offer.company, model: going.model, budget: { ...offer.company.budget, perJobUsd: going.limitUsd } } }, going.id, going.request);
     // Once, when the session opens.
   }, [going?.id]);
 

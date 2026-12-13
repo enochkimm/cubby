@@ -80,6 +80,8 @@ flowchart TD
 | A model call | `src/model/anthropic.ts` | The run approval, then the caps in `cost/meter.ts` before every call |
 | An image | `src/images/higgsfield.ts` | Off without `HF_CREDENTIALS`; the same caps before every image; two per piece of work |
 | A recording for the site | `scripts/record.ts --real` | `--yes` for model calls, and `--images <how many>` separately for images |
-| A run from the local app | `src/local/runs.ts` | Only on the person's own computer and key; one at a time, started by the Start button, inside the same caps |
+| A run from the local app | `src/local/runs.ts` | Only on the person's own computer and key; one at a time, started by the Start button, inside a limit they set for it (never above the monthly cap) and the monthly cap itself |
+
+**An estimate is not a cap.** `cost/estimate.ts` guesses what a job will cost with each model, from the tokens six recorded runs used, so a person can choose a limit and a model before starting. Nothing is held to it. What holds is `cost/meter.ts`, which checks every call against the limit before it is made.
 
 Anything else a team wants to spend or send is a line of text in its work, turned into a pending approval. cubby has no code that carries one out.

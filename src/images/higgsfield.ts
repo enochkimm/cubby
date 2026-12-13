@@ -20,6 +20,15 @@ export interface HiggsfieldOptions {
   timeoutMs?: number;
 }
 
+/** What one image is taken to cost when nobody has said. The API does not report a price. */
+const ASSUMED_IMAGE_USD = 0.1;
+
+/** What one image is expected to cost: CUBBY_IMAGE_USD when it is set to a price, otherwise the assumed one. */
+export function imageUsdFromEnv(env: Record<string, string | undefined> = process.env): number {
+  const set = Number(env['CUBBY_IMAGE_USD']);
+  return set > 0 ? set : ASSUMED_IMAGE_USD;
+}
+
 /**
  * Why Higgsfield turned a request down, in words that say what to do. A key it does not
  * accept and a request it is limiting are the two a person can fix; anything else is
@@ -54,7 +63,7 @@ export function higgsfieldImages(options: HiggsfieldOptions): ImageMaker {
   return {
     billing: 'real',
     model: `higgsfield ${MODEL}`,
-    usdEach: options.usdEach ?? 0.1,
+    usdEach: options.usdEach ?? ASSUMED_IMAGE_USD,
 
     async make(brief: ImageBrief): Promise<MadeImage> {
       const started = await json(
@@ -99,6 +108,5 @@ export function higgsfieldFromEnv(env: Record<string, string | undefined> = proc
   const credentials = env['HF_CREDENTIALS']?.trim();
   if (!credentials) return undefined;
   if (!credentials.includes(':')) throw new Error('HF_CREDENTIALS should look like key-id:key-secret.');
-  const usdEach = Number(env['CUBBY_IMAGE_USD']);
-  return higgsfieldImages({ credentials, ...(usdEach > 0 ? { usdEach } : {}) });
+  return higgsfieldImages({ credentials, usdEach: imageUsdFromEnv(env) });
 }

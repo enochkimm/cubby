@@ -42,8 +42,11 @@ npm install && npm start
 `npm start` builds the site and opens it in your browser, served from your own machine at `http://127.0.0.1:4321`. It is the same office as the public site, with one more button: **Start a request**.
 
 1. The first time, it asks for an Anthropic API key. The key is checked with Anthropic, which costs nothing, and one that is refused is not saved. A good one is saved in `.env` in the cubby folder, a file git ignores, and is never shown again. Putting it in `.env` by hand works too.
-2. Pick a company, type a request or choose one of the suggestions, and press Start. The form says which teams will take the request and the most the job can spend before anything runs.
-3. The office plays the run as it happens. When it ends, the finished work opens from the same card, and the card shows what the job cost and what that was made of: the model and its web searches.
+2. Pick a company, type a request or choose one of the suggestions, and press Start. Before anything runs, the form says which teams will take the request and lets you set three things:
+   - **A spending limit** for this job, $0.25 unless you change it, from $0.05 up to the company's limit for a month. The job is stopped before it could pass it.
+   - **A model.** Each is listed with a guess at what this request would cost with it, and the form picks the most capable one that fits your limit until you pick one yourself. Choosing one that is over the limit is allowed, and the form says the job will probably stop part-way.
+   - **Pictures**, none unless you ask. Asking for some needs a [Higgsfield](https://higgsfield.ai) key, which the form takes and saves the same way as the first key.
+3. The office plays the run as it happens. When it ends, the finished work opens from the same card, and the card shows what the job cost and what that was made of: the model, its web searches, and any pictures.
 4. Every run is kept in `workspace/` on your computer and listed under "Your runs" the next time you open the page. Nothing you run is sent to the public site.
 
 When a run fails for a reason outside it, the page and the terminal say what happened and what to do in plain words: the key was not accepted, the account has no credit, Anthropic is busy, the connection is down. What the provider actually said is kept underneath for a bug report. [`src/trouble/plain.ts`](src/trouble/plain.ts) is the whole list.
