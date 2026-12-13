@@ -79,8 +79,13 @@ describe('the marketing studio example', () => {
   it('offers preset requests this company can read, one of which names no team', () => {
     const readings = presets.map((preset) => readRequest(preset.request, company));
     expect(readings.every((r) => r.ok)).toBe(true);
-    expect(readings.map((r) => (r.ok ? r.route : ''))).toEqual(['named', 'default', 'named']);
-    const window = readings[2];
-    if (window?.ok) expect(window.steps.map((s) => s.team)).toEqual(['design', 'operations']);
+    expect(readings.map((r) => (r.ok ? r.route : ''))).toEqual(['default', 'named', 'named', 'named']);
+    const teams = (at: number) => {
+      const reading = readings[at];
+      return reading?.ok ? reading.steps.map((s) => s.team) : [];
+    };
+    expect(teams(1)).toEqual(['research', 'writing']);
+    expect(teams(2)).toEqual(['design', 'operations']);
+    expect(teams(3)).toEqual(['strategy', 'writing']);
   });
 });
