@@ -296,6 +296,19 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying, local, live: live
     setTeam(null);
     replay.play();
   };
+  // Skipping takes away the button that was pressed, so the keyboard is handed the first of
+  // the buttons that replace it; otherwise the next Tab would start from the top of the page.
+  const actions = useRef<HTMLDivElement>(null);
+  const [skipped, setSkipped] = useState(false);
+  const skipToEnd = () => {
+    replay.skip();
+    setSkipped(true);
+  };
+  useEffect(() => {
+    if (!skipped || replay.playing) return;
+    setSkipped(false);
+    actions.current?.querySelector('button')?.focus();
+  }, [skipped, replay.playing]);
   // Plays the request a visitor picked. One from another company has to be loaded first,
   // which starts the page again, and it plays when it arrives.
   const [choosing, setChoosing] = useState(false);
@@ -438,7 +451,7 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying, local, live: live
               </details>
             )}
             {/* When a job is over there are three things to do next, and on a phone the first of them gets a line to itself. */}
-            <div className={state.status === 'finished' ? 'actions after' : 'actions'}>
+            <div ref={actions} className={state.status === 'finished' ? 'actions after' : 'actions'}>
               {!isLive && replay.playing ? (
                 <>
                   <button type="button" className="primary" onClick={replay.paused ? replay.resume : replay.pause}>
@@ -447,6 +460,12 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying, local, live: live
                   <button type="button" onClick={playRecording}>
                     Restart
                   </button>
+                  {/* For a visitor who wants what was made more than the making of it. */}
+                  {state.status === 'running' && (
+                    <button type="button" onClick={skipToEnd}>
+                      Skip to the end
+                    </button>
+                  )}
                 </>
               ) : (
                 <>
