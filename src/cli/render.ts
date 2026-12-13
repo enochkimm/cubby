@@ -107,7 +107,7 @@ export function terminalRenderer(
         line();
         if (event.route === 'chosen') {
           const chosen = (event.steps ?? []).map((step) => teamOf(step.team)?.name ?? step.team);
-          line(`  ${dim(`No team was named, so ${event.by ?? 'the coordinator'} chose: `)}${bold(chosen.join(', '))}${dim('.')}`);
+          line(chosen.length > 0 ? `  ${dim(`No team was named, so ${event.by ?? 'the coordinator'} chose: `)}${bold(chosen.join(', '))}${dim('.')}` : `  ${dim(`No team was named, and ${event.by ?? 'the coordinator'} judged that `)}${bold('no team is needed')}${dim('.')}`);
           if (event.why) line(`  ${dim(event.why)}`);
         } else {
           line(`  ${dim(event.route === 'default' ? `No team was named, so ${event.by ?? 'the company'} sends it down the default route.` : `${event.by ?? 'The engine'} follows the order the request names.`)}`);

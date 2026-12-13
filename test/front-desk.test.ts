@@ -116,6 +116,16 @@ describe('the front desk', () => {
     expect(unread.record.outcomes.map((o) => o.team)).toEqual(['research', 'design']);
   });
 
+  it('ends the job with the coordinator\'s answer when it judges that no team is needed', async () => {
+    const { record, model, events, store } = await run((call) => (call.who.phase === 'route' ? 'TEAMS: NONE\nWHY: This is plain arithmetic, so no team is needed; the answer is 4.' : undefined), 'What is 2 + 2?');
+    // One call, to choose. Nobody works, nobody grades, and no summary is asked for.
+    expect(spoken(model)).toEqual(['Gus:route']);
+    expect(events.find((e) => e.type === 'routed')).toMatchObject({ route: 'chosen', steps: [], why: expect.stringContaining('the answer is 4') as string });
+    expect(events.some((e) => e.type === 'step-started')).toBe(false);
+    expect(record).toMatchObject({ status: 'done', steps: [], outcomes: [], summary: { title: 'No team was needed' } });
+    expect(store.work.get(record.summary?.file ?? '')).toContain('the answer is 4');
+  });
+
   it('does not ask when the request names its teams, or when there is no coordinator', async () => {
     const named = await run();
     expect(spoken(named.model)).not.toContain('Gus:route');
@@ -134,6 +144,10 @@ describe('the front desk', () => {
     expect(parseChoice('TEAMS: ALL\nWHY: Everyone.', teams).teams).toEqual(['research', 'design']);
     expect(parseChoice('TEAMS: every team', teams).teams).toEqual(['research', 'design']);
     // A team that does not exist is not a choice. Neither is a reply with no such line.
+    expect(parseChoice('TEAMS: NONE\nWHY: The answer is 4.', teams)).toEqual({ teams: [], why: 'The answer is 4.' });
+    expect(parseChoice('**Teams:** None needed\n**Why:** We do not do tax returns.', teams).teams).toEqual([]);
+    // "None" with no reason is too thin to end a job on, so it is not taken as a choice.
+    expect(parseChoice('TEAMS: none', teams).teams).toBeNull();
     expect(parseChoice('TEAMS: Marketing', teams).teams).toBeNull();
     expect(parseChoice('Research should do it.', teams).teams).toBeNull();
   });

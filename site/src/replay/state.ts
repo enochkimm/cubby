@@ -132,9 +132,9 @@ export function excerptOf(text: string, limit = 150): string {
   return line.length <= limit ? line : `${line.slice(0, limit - 1).trimEnd()}…`;
 }
 
-/** How many teams the coordinator chose, of how many it could have: "every team", "one team", "2 of the 6 teams". */
+/** How many teams the coordinator chose, of how many it could have: "no team", "every team", "one team", "2 of the 6 teams". */
 function chosenOf(chosen: number, offered: number): string {
-  return chosen >= offered ? 'every team' : chosen === 1 ? 'one team' : `${chosen} of the ${offered} teams`;
+  return chosen === 0 ? 'no team' : chosen >= offered ? 'every team' : chosen === 1 ? 'one team' : `${chosen} of the ${offered} teams`;
 }
 
 /** Applies one event. Pure, so the office can be tested without a browser. */

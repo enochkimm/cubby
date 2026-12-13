@@ -177,6 +177,8 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
 
   emit({ type: 'job-started', job: id, company: company.name, request, billing: model.billing, steps });
   let route: Route = options.route ?? 'named';
+  /** The coordinator's own answer, when it judged that the request needs no team. */
+  let answer: string | undefined;
 
   const outcomes: StepOutcome[] = [];
   const finished: { team: Team; title: string; text: string; stage: number }[] = [];
@@ -196,6 +198,8 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
       if (choice.teams) {
         steps = narrowed(steps, choice.teams);
         route = 'chosen';
+        // No team at all: the coordinator's sentence is the whole of the job's result.
+        if (steps.length === 0) answer = choice.why;
       }
       emit({ type: 'routed', by: coordinator.member.name, route, ...(route === 'chosen' ? { steps } : {}), ...(choice.why ? { why: choice.why } : {}) });
     } else {
@@ -278,7 +282,15 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
   // problem writing it is noted and does not change the job's own outcome.
   let summary: JobRecord['summary'];
   const coordinator = coordinatorAt(0);
-  if (coordinator && outcomes.length > 0 && status !== 'failed') {
+  if (coordinator && answer !== undefined && status === 'done') {
+    // Nobody worked, so there is nothing to summarise and no call to make. The coordinator's
+    // own sentence is saved as the job's one piece, so the owner has their answer to read.
+    const title = 'No team was needed';
+    const text = `# ${title}\n\n${answer}\n\n*${coordinator.member.name} read the request and sent it to no team.*`;
+    const file = store.saveWork({ team: coordinator.team.id, job: id, title, text, status: 'done', lead: coordinator.member.name, checker: coordinator.member.name, date: now(), simulated });
+    emit({ type: 'work-saved', step: 0, team: coordinator.team.id, title, file, status: 'done' });
+    summary = { title, file };
+  } else if (coordinator && outcomes.length > 0 && status !== 'failed') {
     try {
       const waiting = gate.list().filter((a) => a.job === id && a.status === 'pending' && a.kind !== 'run').map((a) => `${a.kind}${a.usd !== undefined ? ` $${a.usd}` : ''}: ${a.what}`);
       const results = outcomes.map((o) => ({ team: company.teams.find((t) => t.id === o.team)?.name ?? o.team, title: o.title, status: o.status, text: finished.find((f) => f.team.id === o.team)?.text ?? notHandedOn(o.violations) }));

@@ -93,6 +93,9 @@ export function RunCard({ company, state, tab, paused, problems, colourOf, onLoo
         })}
       </ol>
       {/* While the coordinator is still choosing, every team is listed and nothing has been left out yet. */}
+      {state.route === 'chosen' && state.steps.length === 0 && (
+        <p className="left-out">{desk ?? 'The coordinator'} read the request and judged that no team was needed. The answer is in the summary.</p>
+      )}
       {leftOut.length > 0 && state.steps.length > 0 && state.route !== null && (
         <p className="left-out">
           {state.route === 'chosen'

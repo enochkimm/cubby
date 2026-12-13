@@ -148,7 +148,9 @@ export function routePrompt(request: string, teams: Team[]): string {
     'Choose the teams whose work this request asks for, and no others. Every team costs time and money. ' +
       'A request for one small thing needs one team. A question about whether to take on something large may need them all. ' +
       'A team that would only repeat or decorate another team\'s work is not needed.',
-    'Reply in this form and nothing else:\nTEAMS: the names of the teams, separated by commas, or ALL\nWHY: one sentence, written to the owner',
+    'Some requests are not a job for any team: a plain question you can answer yourself, or something this company does not do. ' +
+      'For those, choose no team, and make your sentence the answer or the reason.',
+    'Reply in this form and nothing else:\nTEAMS: the names of the teams, separated by commas, or ALL, or NONE\nWHY: one sentence, written to the owner',
   ].join('\n\n');
 }
 

@@ -83,7 +83,7 @@ for (const [index, { company: name, request }] of asked.entries()) {
   const end = events.find((event) => event.type === 'job-finished');
   const worked = events.flatMap((event) => (event.type === 'step-started' ? [nameIn(company, event.team)] : []));
   const searches = events.reduce((n, event) => n + (event.type === 'searched' ? event.queries.length : 0), 0);
-  if (routed?.type === 'routed' && routed.route !== 'named') console.log(`   ${routed.by ?? 'The coordinator'} ${routed.route === 'chosen' ? 'chose' : 'could not choose, so it went to'}: ${worked.length > 0 ? '' : '(none started) '}${(routed.steps ?? reading.steps).map((step) => nameIn(company, step.team)).join(', ')}${routed.why ? `. "${routed.why}"` : ''}`);
+  if (routed?.type === 'routed' && routed.route !== 'named') console.log(`   ${routed.by ?? 'The coordinator'} ${routed.route === 'chosen' ? 'chose' : 'could not choose, so it went to'}: ${(routed.steps ?? reading.steps).map((step) => nameIn(company, step.team)).join(', ') || 'no team'}${routed.why ? `. "${routed.why}"` : ''}`);
   if (end?.type === 'job-finished') {
     total += end.usd;
     console.log(`   Ended as ${end.status}${end.reason ? `: ${end.reason}` : ''}`);
