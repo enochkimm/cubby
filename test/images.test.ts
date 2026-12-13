@@ -266,7 +266,7 @@ describe('the Higgsfield add-on', () => {
 
     const refused = (() => Promise.resolve(new Response('no', { status: 401, statusText: 'Unauthorized' }))) as typeof fetch;
     const error = await maker(refused).make({ prompt: 'x', aspect: '4:3' }).catch((e: unknown) => e);
-    expect(String(error)).toContain('401');
+    expect(String(error)).toContain('Higgsfield did not accept the key in HF_CREDENTIALS');
     expect(String(error)).not.toContain('secret');
   });
 

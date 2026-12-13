@@ -197,6 +197,7 @@ export function terminalRenderer(
         line();
         const summary = { done: green('Done'), blocked: red('Blocked'), stopped: yellow('Stopped'), failed: red('Failed') }[event.status];
         line(`  ${bold(summary)}${event.reason ? `  ${event.reason}` : ''}`);
+        if (event.detail) line(`  ${dim(`What the provider said: ${event.detail}`)}`);
         line(`  ${dim('Cost'.padEnd(10))}${usd(event.usd)} of a ${dollars(company.budget.perJobUsd)} job cap, in ${calls} model ${calls === 1 ? 'call' : 'calls'}`);
         break;
       }

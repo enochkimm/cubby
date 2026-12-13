@@ -1,6 +1,7 @@
 import type { Approval } from '../../../src/approvals/gate.ts';
 import type { JobStatus, Stamped } from '../../../src/events.ts';
 import type { Phase } from '../../../src/model/types.ts';
+import type { Trouble } from '../../../src/trouble/plain.ts';
 
 /** What one team member is doing right now, as far as the office needs to know. */
 export type Activity = { kind: 'idle' } | { kind: 'working'; phase: Phase };
@@ -62,7 +63,7 @@ export interface OfficeState {
   /** Model calls and their cost so far, by team id. */
   spending: Record<string, { calls: number; usd: number }>;
   /** How the job ended, once it has. */
-  result: { status: JobStatus; reason?: string } | null;
+  result: { status: JobStatus; reason?: string; trouble?: Trouble; detail?: string } | null;
   /** Every hand-off so far, oldest first. The office acts on the ones it has not seen yet. */
   handoffs: Handoff[];
   /** Pictures made so far, by the team that asked for them. */
@@ -254,7 +255,7 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
         activity: {},
         speaker: null,
         moment: null,
-        result: event.reason ? { status: event.status, reason: event.reason } : { status: event.status },
+        result: { status: event.status, ...(event.reason ? { reason: event.reason } : {}), ...(event.trouble ? { trouble: event.trouble } : {}), ...(event.detail ? { detail: event.detail } : {}) },
       };
 
     case 'handed-off':

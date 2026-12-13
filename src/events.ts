@@ -2,6 +2,7 @@ import type { Approval } from './approvals/gate.ts';
 import type { Phase } from './model/types.ts';
 import type { Step } from './request/read.ts';
 import type { Violation } from './rules/check.ts';
+import type { Trouble } from './trouble/plain.ts';
 
 /**
  * Everything that happens during a job, as a stream of small facts. The engine emits them
@@ -53,7 +54,7 @@ export type JobEvent =
   | { type: 'approval-asked'; step: number; team: string; approval: Approval }
   | { type: 'handed-off'; step: number; from: string; to: string; by?: string }
   | { type: 'cost'; team: string; member: string; usd: number; totalUsd: number }
-  | { type: 'job-finished'; job: string; status: JobStatus; reason?: string; usd: number };
+  | { type: 'job-finished'; job: string; status: JobStatus; reason?: string; trouble?: Trouble; detail?: string; usd: number };
 
 /** An event with the time it happened. */
 export type Stamped = JobEvent & { at: string };

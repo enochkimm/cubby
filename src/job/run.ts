@@ -13,6 +13,8 @@ import type { ImageMaker } from '../images/types.ts';
 import type { Model } from '../model/types.ts';
 import type { Step } from '../request/read.ts';
 import type { Violation } from '../rules/check.ts';
+import { plainError } from '../trouble/plain.ts';
+import type { Trouble } from '../trouble/plain.ts';
 import type { Store } from '../store/types.ts';
 import type { Brief } from '../team/prompts.ts';
 import { redoWork, runTeam } from '../team/run.ts';
@@ -67,6 +69,9 @@ export interface JobRecord {
   steps: Step[];
   status: JobStatus;
   reason?: string;
+  /** When the job failed for a reason outside it, such as a refused key: what kind, and the provider's own words. */
+  trouble?: Trouble;
+  detail?: string;
   outcomes: StepOutcome[];
   /** The coordinator's summary for the owner, when the company has a coordinator. */
   summary?: { title: string; file: string };
@@ -161,6 +166,8 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
   const finished: { team: Team; title: string; text: string; stage: number }[] = [];
   let status: JobStatus = 'done';
   let reason: string | undefined;
+  let trouble: Trouble | undefined;
+  let detail: string | undefined;
 
   try {
     for (const [index, step] of steps.entries()) {
@@ -228,7 +235,11 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
     }
   } catch (error) {
     status = error instanceof BudgetStop ? 'stopped' : 'failed';
-    reason = error instanceof Error ? error.message : String(error);
+    // A refused key or a service in trouble is told in plain words, with the original kept beside it.
+    const plain = plainError(error);
+    reason = plain?.says ?? (error instanceof Error ? error.message : String(error));
+    trouble = plain?.trouble;
+    detail = plain?.detail;
   }
 
   // The coordinator's summary for the owner. It is worth having however the job ended, so a
@@ -249,7 +260,10 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
     } catch (error) {
       if (status === 'done') {
         status = error instanceof BudgetStop ? 'stopped' : 'failed';
-        reason = `The work is finished, but the summary could not be written. ${error instanceof Error ? error.message : String(error)}`;
+        const plain = plainError(error);
+        reason = `The work is finished, but the summary could not be written. ${plain?.says ?? (error instanceof Error ? error.message : String(error))}`;
+        trouble = plain?.trouble;
+        detail = plain?.detail;
       }
     }
   }
@@ -262,6 +276,8 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
     steps,
     status,
     ...(reason ? { reason } : {}),
+    ...(trouble ? { trouble } : {}),
+    ...(detail ? { detail } : {}),
     outcomes,
     ...(summary ? { summary } : {}),
     usd: log.spentOnJob(id),
@@ -269,7 +285,7 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
     finishedAt: now().toISOString(),
   };
   store.saveJob(record);
-  emit({ type: 'job-finished', job: id, status, ...(reason ? { reason } : {}), usd: record.usd });
+  emit({ type: 'job-finished', job: id, status, ...(reason ? { reason } : {}), ...(trouble ? { trouble } : {}), ...(detail ? { detail } : {}), usd: record.usd });
   return record;
 
   /**

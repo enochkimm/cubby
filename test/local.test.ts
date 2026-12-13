@@ -8,7 +8,7 @@ import { KEYS, keysFound, problemWith, saveKey, withVariable } from '../src/loca
 import { LocalRuns, Refused } from '../src/local/runs.ts';
 import type { Followed } from '../src/local/runs.ts';
 import { startApp } from '../src/local/server.ts';
-import type { RunningApp } from '../src/local/server.ts';
+import type { AppOptions, RunningApp } from '../src/local/server.ts';
 import type { Recording, RunSummary } from '../src/recording.ts';
 import { fakeModel, tinyCompany } from './helpers.ts';
 
@@ -85,14 +85,15 @@ describe('which requests the local app answers', () => {
 });
 
 /** The local app with a stand-in model, a company made for tests, and folders of its own. */
-async function open(options: { notReady?: () => string | null } = {}) {
+async function open(options: { notReady?: () => string | null; checkKey?: AppOptions['checkKey'] } = {}) {
   const root = tempFolder();
   const site = path.join(root, 'site');
   fs.mkdirSync(site);
   fs.writeFileSync(path.join(site, 'index.html'), '<!doctype html><head><title>cubby</title></head>');
   const model = fakeModel();
-  const runs = new LocalRuns({ offers: [{ id: 'tiny', company: tinyCompany(), presets: [{ label: 'Kettles', request: 'Research looks into kettles.' }] }], workspace: path.join(root, 'workspace'), model: () => model, ...options });
-  const app = await startApp({ site, envFile: path.join(root, '.env'), runs });
+  const { checkKey, ...forRuns } = options;
+  const runs = new LocalRuns({ offers: [{ id: 'tiny', company: tinyCompany(), presets: [{ label: 'Kettles', request: 'Research looks into kettles.' }] }], workspace: path.join(root, 'workspace'), model: () => model, ...forRuns });
+  const app = await startApp({ site, envFile: path.join(root, '.env'), runs, ...(checkKey ? { checkKey } : {}) });
   apps.push(app);
   return { app, runs, root, model };
 }
@@ -156,11 +157,39 @@ describe('the local app', () => {
   it('saves a key to .env and never sends it back', async () => {
     const { app, root } = await open();
     const saved = await ask(app, 'POST', '/api/keys', { body: { name: 'anthropic', value: ` ${A_KEY} ` } });
-    expect(saved.json).toEqual({ keys: { anthropic: true, higgsfield: false } });
+    // No check was set up here, so the answer says the key was saved without one.
+    expect(saved.json).toEqual({ keys: { anthropic: true, higgsfield: false }, checked: false });
     expect(fs.readFileSync(path.join(root, '.env'), 'utf8')).toBe(`${KEYS.anthropic}=${A_KEY}\n`);
 
     const session = await ask(app, 'GET', '/api/session');
     expect(saved.text + session.text).not.toContain(A_KEY);
+  });
+
+  it('asks the key\'s own service before saving, and does not save a key it refuses', async () => {
+    const asked: string[] = [];
+    const { app, root } = await open({
+      checkKey: (name, value) => {
+        asked.push(name);
+        return Promise.resolve(value.endsWith('bad') ? { verdict: 'refused', why: 'Anthropic did not accept that key.' } : { verdict: 'accepted' });
+      },
+    });
+    const refused = await ask(app, 'POST', '/api/keys', { body: { name: 'anthropic', value: `${A_KEY}bad` } });
+    expect(refused.status).toBe(400);
+    expect(refused.json).toEqual({ problem: 'Anthropic did not accept that key.' });
+    expect(fs.existsSync(path.join(root, '.env'))).toBe(false);
+
+    const accepted = await ask(app, 'POST', '/api/keys', { body: { name: 'anthropic', value: A_KEY } });
+    expect(accepted.json).toEqual({ keys: { anthropic: true, higgsfield: false }, checked: true });
+    // Something that is not shaped like a key is turned away before anyone is asked about it.
+    await ask(app, 'POST', '/api/keys', { body: { name: 'anthropic', value: 'short' } });
+    expect(asked).toEqual(['anthropic', 'anthropic']);
+  });
+
+  it('saves a key it could not check, and says it was not checked', async () => {
+    const { app, root } = await open({ checkKey: () => Promise.reject(new Error('no network')) });
+    const saved = await ask(app, 'POST', '/api/keys', { body: { name: 'anthropic', value: A_KEY } });
+    expect(saved.json).toEqual({ keys: { anthropic: true, higgsfield: false }, checked: false });
+    expect(fs.readFileSync(path.join(root, '.env'), 'utf8')).toContain(A_KEY);
   });
 
   it('will not save something that is not a key, or a key from a request without the code', async () => {
