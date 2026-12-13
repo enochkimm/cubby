@@ -382,15 +382,33 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying, local, live: live
           <section className="intro" data-tab="Start here" aria-label="Welcome">
             <h1>Welcome to cubby</h1>
             <p className="lede">An agency run by AI agents. Every figure in this office is one.</p>
-            <div className="actions">
-              <button type="button" className="primary" onClick={startTour}>
-                Take the tour
-              </button>
-              <button type="button" onClick={watchOne}>
-                Watch a recorded run
-              </button>
-              {start}
-            </div>
+            {/*
+              What a visitor can do first, each with a line saying what it is. The one most
+              worth pressing leads: giving the teams a job where that is possible, and the
+              tour where it is not.
+            */}
+            <ul className="choices">
+              {onStart && (
+                <li>
+                  <button type="button" className="primary" onClick={onStart}>
+                    <b>Start a request</b>
+                    <small>Give the teams a job, on your own key.</small>
+                  </button>
+                </li>
+              )}
+              <li>
+                <button type="button" className={onStart ? undefined : 'primary'} onClick={startTour}>
+                  <b>Take the tour</b>
+                  <small>A walk through the office, room by room.</small>
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={watchOne}>
+                  <b>Watch a recorded run</b>
+                  <small>A real job a model did earlier, replayed.</small>
+                </button>
+              </li>
+            </ul>
             {!onStart && (
               <a className="quiet-link" href={`${REPOSITORY}#run-it-on-your-computer`}>
                 Or run it yourself, on your own computer

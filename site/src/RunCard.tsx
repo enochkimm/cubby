@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Company } from '../../src/company/types.ts';
+import { listOf } from '../../src/words.ts';
 import { flowOf, nowLine, teamSteps } from './replay/narrate.ts';
 import type { FlowStep, Progress } from './replay/narrate.ts';
 import type { OfficeState } from './replay/state.ts';
@@ -34,6 +35,9 @@ export function RunCard({ company, state, tab, paused, problems, colourOf, onLoo
   const position = teams.findIndex((step) => step.progress === 'now') + 1;
   const now = nowLine(state, company);
   const graded = company.teams.some((team) => team.kind === 'front-desk');
+  // An office of six teams with two at work needs a word on where the others are.
+  const desk = company.teams.find((team) => team.kind === 'front-desk')?.members[0]?.name;
+  const leftOut = company.teams.filter((team) => team.kind !== 'front-desk' && !state.steps.some((step) => step.team === team.id)).map((team) => team.name);
 
   return (
     <section className="intro run" data-tab={tab} aria-label="This run">
@@ -87,6 +91,11 @@ export function RunCard({ company, state, tab, paused, problems, colourOf, onLoo
           );
         })}
       </ol>
+      {leftOut.length > 0 && state.steps.length > 0 && (
+        <p className="left-out">
+          {desk ? `${desk} sent this` : 'This went'} only to the {listOf(teams.map((step) => step.label))} {teams.length === 1 ? 'team' : 'teams'}, which the request named. Not needed: {listOf(leftOut)}.
+        </p>
+      )}
 
       {children}
     </section>

@@ -165,6 +165,14 @@ button:focus-visible {
   color: var(--ink);
 }
 
+/* Under the steps of a job that went to some teams only: who was left out, and why. */
+.left-out {
+  margin: 0.6rem 0 0;
+  color: var(--quiet);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
 /* What the cost is made of, set under the total as two columns: what, and how much. */
 .cost:has(+ .split) {
   margin-bottom: 0.35rem;
@@ -663,8 +671,46 @@ button:focus-visible {
 }
 
 .actions + .quiet-link,
+.choices + .quiet-link,
 .requests + .quiet-link {
   margin-top: 0.7rem;
+}
+
+/* The welcome card's choices: one under another and the same width, each with a line saying what it does. */
+.choices {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choices button {
+  display: grid;
+  gap: 0.1rem;
+  width: 100%;
+  padding: 0.6rem 0.9rem 0.65rem;
+  /* Two lines of text sit badly in a pill. */
+  border-radius: 0.9rem;
+  text-align: left;
+}
+
+.choices b {
+  font-weight: 600;
+}
+
+.choices small {
+  color: var(--quiet);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.choices .primary small {
+  color: rgb(255 255 255 / 82%);
+}
+
+.choices button:not(.primary):hover {
+  border-color: var(--ink);
 }
 
 .requests button:hover {
@@ -1857,6 +1903,13 @@ button:disabled {
 
   .intro:not(.guide) .actions.after .primary {
     flex-basis: 100%;
+  }
+}
+
+/* On a phone the welcome's choices are names only, so all of them are on the first screen. */
+@media (max-width: 760px) {
+  .choices small {
+    display: none;
   }
 }
 

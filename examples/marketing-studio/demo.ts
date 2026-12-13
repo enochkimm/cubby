@@ -131,5 +131,7 @@ What this bakery's own regulars come for. Nothing found was specific to bakeries
 
 1. Put your name in the opening.
 2. Approve sending the first issue to the mailing list.
-3. Ask ten regulars at the till what they come for, before the second issue.`,
+3. Ask ten regulars at the till what they come for, before the second issue.
+
+*I sent this only to Insight and Copy, the teams the request named. Strategy, Creative, Digital and Production were not needed.*`,
 };
