@@ -8,12 +8,9 @@
    "recordedOn": "2026-12-13"
   },
   "id": "game-studio--launch-week--fable-5-2",
-  "label": "Claude Fable 5.2",
+  "label": "What should launch week lead with?",
   "request": "Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.",
-  "series": {
-   "title": "One request, each model",
-   "about": "\"What should launch week lead with?\" asked of Quiet Kettle Games once with each model. It is one run each, so some of the difference is chance."
-  }
+  "series": "game-studio--launch-week"
  },
  "company": {
   "name": "Quiet Kettle Games",

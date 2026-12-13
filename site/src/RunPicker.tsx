@@ -1,4 +1,5 @@
 import type { RunSummary } from '../../src/recording.ts';
+import { modelName } from '../../src/cost/estimate.ts';
 import { groupsOf } from './groups.ts';
 
 interface Props {
@@ -26,7 +27,8 @@ export function RunPicker({ runs, current, disabled, onPick }: Props) {
           <optgroup key={group.key} label={group.title}>
             {group.runs.map((run) => (
               <option key={run.id} value={run.id}>
-                {run.label}
+                {/* Runs of one request on several models share its words, so the model tells them apart. */}
+                {run.series && run.source.kind === 'model' ? `${run.label} (${modelName(run.source.model)})` : run.label}
               </option>
             ))}
           </optgroup>

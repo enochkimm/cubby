@@ -10,7 +10,7 @@ The website replays recorded runs in a 3D office built from the company file. It
 
 > **Status.** The site replays six runs written by a real model (Claude Haiku 5.5, recorded on 11 and 12 December 2026), beside two scripted demos that say so. In four of the six the research teams searched the web, and a house rule held the links in their work to pages those searches returned. Four have a generated picture. The words and pictures are as the runs made them. Recording found faults that tests with stand-ins had missed, and three of the six were recorded again after those were fixed: a reply that spent its whole allowance thinking, a source read as two pages because it was cited as both `http` and `https`, and a picture request that was missed because it was written in bold.
 >
-> The site also sets one small request side by side as four models wrote it (Claude Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2, recorded on 13 December 2026), with what each took and cost. Each model was run once, so some of the difference between them is chance. The request was reworded twice before these runs, after trial runs on Haiku came back thin, and the teams' instructions were changed once, after a trial handed back a post full of blanks. Those trials are not on the site.
+> One of Quiet Kettle Games' requests was also run on four models (Claude Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2, recorded on 13 December 2026). The list offers it once, with a button for each model saying what that run took and cost. Each model was run once, so some of the difference between them is chance. The request was reworded twice before these runs, after trial runs on Haiku came back thin, and the teams' instructions were changed once, after a trial handed back a post full of blanks. Those trials are not on the site.
 
 ## Try it
 
@@ -236,7 +236,7 @@ npm run compare                              # one request, once with each model
 npm run compare -- --yes --limit 3           # run it, spending at most $3 in all
 ```
 
-`npm run compare` records the same two-team request once with each model, cheapest first, so the site can set them side by side: what each wrote, how long it took and what it cost. Each run may spend up to twice its estimate and no more than is left of the limit, and a model whose usual cost would not fit in what is left is not started.
+`npm run compare` records the same two-team request once with each model, cheapest first. The site lists the request once, under its company, with a button for each model: what it wrote, how long it took and what it cost. Each run may spend up to twice its estimate and no more than is left of the limit, and a model whose usual cost would not fit in what is left is not started.
 
 Real recordings are made by hand, within the company's cost caps, and committed; that is what visitors see. A key in `.env` is not enough to make images: the number allowed has to be given each time. Pictures are copied into `site/public/runs/<recording>/`, so the site serves its own files. Nothing on the site can start a model call on anyone's money but the visitor's own.
 

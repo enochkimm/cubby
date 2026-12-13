@@ -750,6 +750,41 @@ button:focus-visible {
   text-align: left;
 }
 
+/* One request that was run on several models: the request once, then a button for each model.
+   It is drawn as a card like the runs around it, but it is not itself pressed. */
+.requests .by-model {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.55rem 0.8rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: #fff;
+}
+
+.requests .by-model > small {
+  color: var(--quiet);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.requests .by-model > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+/* Each model's button is coloured like the label that names a model on the other runs. */
+.requests .by-model button {
+  padding: 0.4rem 0.6rem;
+  border-radius: 0.6rem;
+  background: var(--manila);
+}
+
+.requests .by-model button b {
+  font-size: 0.86rem;
+}
+
 .actions + .quiet-link,
 .choices + .quiet-link,
 .requests + .quiet-link {

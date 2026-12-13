@@ -88,8 +88,8 @@ export async function recordReal({ example, company, summary, images, approvedBy
   });
 }
 
-/** Where a run goes in the list: model-written runs, then scripted ones, then any series, which a visitor reaches last. */
-const rank = (run: RunSummary) => (run.series ? 2 : run.source.kind === 'scripted' ? 1 : 0);
+/** Where a run goes in the list: model-written runs, then a request run on several models, then scripted demos. */
+const rank = (run: RunSummary) => (run.source.kind === 'scripted' ? 2 : run.series ? 1 : 0);
 
 /**
  * Rewrites the list the website reads from every recording on disk, so recordings made
