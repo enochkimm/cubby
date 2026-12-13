@@ -11,6 +11,8 @@
    "recordedOn": "2026-12-11"
   },
   "status": "done",
+  "teams": 6,
+  "searches": 6,
   "pictures": 1
  },
  {
@@ -25,6 +27,8 @@
    "recordedOn": "2026-12-12"
   },
   "status": "done",
+  "teams": 2,
+  "searches": 7,
   "pictures": 0
  },
  {
@@ -39,6 +43,8 @@
    "recordedOn": "2026-12-12"
   },
   "status": "done",
+  "teams": 2,
+  "searches": 0,
   "pictures": 1
  },
  {
@@ -53,6 +59,8 @@
    "recordedOn": "2026-12-12"
   },
   "status": "done",
+  "teams": 2,
+  "searches": 10,
   "pictures": 0
  },
  {
@@ -67,6 +75,8 @@
    "recordedOn": "2026-12-11"
   },
   "status": "done",
+  "teams": 6,
+  "searches": 8,
   "pictures": 1
  },
  {
@@ -81,6 +91,8 @@
    "recordedOn": "2026-12-11"
   },
   "status": "done",
+  "teams": 2,
+  "searches": 0,
   "pictures": 1
  },
  {
@@ -93,6 +105,8 @@
    "kind": "scripted"
   },
   "status": "done",
+  "teams": 6,
+  "searches": 0,
   "pictures": 0
  },
  {
@@ -105,6 +119,8 @@
    "kind": "scripted"
   },
   "status": "done",
+  "teams": 2,
+  "searches": 0,
   "pictures": 0
  }
 ]

@@ -249,6 +249,12 @@ const summaries = fs
   .readdirSync(OUT)
   .filter((file) => file.endsWith('.json') && file !== 'index.json')
   .map((file) => JSON.parse(fs.readFileSync(path.join(OUT, file), 'utf8')) as Recording)
-  .map((recording): RunSummary => ({ ...recording.summary, status: recording.job.status, pictures: recording.assets.length }))
+  .map((recording): RunSummary => ({
+    ...recording.summary,
+    status: recording.job.status,
+    teams: new Set(recording.events.flatMap((event) => (event.type === 'step-started' ? [event.team] : []))).size,
+    searches: recording.costs.reduce((n, cost) => n + (cost.searches ?? 0), 0),
+    pictures: recording.assets.length,
+  }))
   .sort((a, b) => Number(a.source.kind === 'scripted') - Number(b.source.kind === 'scripted') || a.id.localeCompare(b.id));
 fs.writeFileSync(path.join(OUT, 'index.json'), `${JSON.stringify(summaries, null, 1)}\n`);

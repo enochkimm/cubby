@@ -41,11 +41,13 @@ export interface RunSummary {
   request: string;
   source: RunSource;
   /**
-   * How the job ended and how many pictures it made. Only in the list of recordings, where
-   * they are filled in from each recording when the list is built, so a visitor can see
-   * which run was stopped or has pictures before choosing one.
+   * How the job ended, how many teams worked on it, and how many web searches and pictures
+   * it made. Only in the list of recordings, where they are filled in from each recording
+   * when the list is built, so a visitor can see what a run holds before choosing one.
    */
   status?: JobStatus;
+  teams?: number;
+  searches?: number;
   pictures?: number;
 }
 

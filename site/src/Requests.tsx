@@ -14,8 +14,8 @@ function writerOf(run: RunSummary): string {
 /** What is worth knowing about a run before choosing it, beyond whose office it is. */
 function notesOn(run: RunSummary): string[] {
   const ending = { done: '', blocked: 'stopped by a house rule', stopped: 'stopped at its spending limit', failed: 'did not finish' }[run.status ?? 'done'];
-  const pictures = run.pictures ? `${run.pictures} ${run.pictures === 1 ? 'picture' : 'pictures'}` : '';
-  return [run.companyName, pictures, ending].filter(Boolean);
+  const count = (n: number | undefined, one: string, many: string) => (n ? `${n} ${n === 1 ? one : many}` : '');
+  return [run.companyName, count(run.teams, 'team', 'teams'), count(run.searches, 'web search', 'web searches'), count(run.pictures, 'picture', 'pictures'), ending].filter(Boolean);
 }
 
 /**
