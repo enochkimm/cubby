@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Recording, RecordedWork, RunSummary } from '../../src/recording.ts';
 import { HowItWorks, REPOSITORY } from './HowItWorks.tsx';
 import { Requests } from './Requests.tsx';
-import { RunPicker } from './RunPicker.tsx';
 import { localDay } from '../../src/time.ts';
 import { minutesAndSeconds } from '../../src/words.ts';
 import { modelName } from '../../src/cost/estimate.ts';
@@ -362,7 +361,6 @@ function Site({ runs, recording, watch, onLeave, playAtOnce, onPlaying, local, l
 
   // Until something has been played, the card introduces the project to a first-time visitor.
   const welcome = !isLive && replay.state.status === 'waiting';
-  const picker = <RunPicker runs={runs} current={isLive ? null : summary.id} disabled={live.running} onPick={playRequest} />;
   // Only the local app can start a request. The public site points to how to get it.
   const start = onStart && (
     <button type="button" onClick={() => onStart()} disabled={live.running}>
@@ -501,7 +499,7 @@ function Site({ runs, recording, watch, onLeave, playAtOnce, onPlaying, local, l
                   {/* For a visitor who wants what was made more than the making of it. */}
                   {state.status === 'running' && (
                     <button type="button" onClick={skipToEnd}>
-                      Skip to the end
+                      Skip to end
                     </button>
                   )}
                 </>
@@ -519,28 +517,34 @@ function Site({ runs, recording, watch, onLeave, playAtOnce, onPlaying, local, l
                       Play again
                     </button>
                   )}
+                  {/* The list of runs is one press away once a replay is over, as well as from the top of the card. */}
+                  {!isLive && state.status === 'finished' && runs.length > 1 && (
+                    <button type="button" onClick={back?.go}>
+                      Watch another
+                    </button>
+                  )}
                 </>
-              )}
-              {state.status === 'running' && (
-                <button type="button" aria-pressed={follow} onClick={() => setFollow(!follow)}>
-                  Follow the action
-                </button>
               )}
               {state.status === 'finished' && (fixKey || start)}
             </div>
-            {/* A recording can be hurried along. A run being made now goes at the model's own speed. */}
-            {!isLive && replay.playing && (
-              <div className="speed" role="group" aria-label="Replay speed">
-                <span>Speed</span>
-                {SPEEDS.map((speed) => (
-                  <button key={speed} type="button" aria-pressed={replay.speed === speed} aria-label={speed === 1 ? 'Normal speed' : `${speed} times faster`} onClick={() => replay.setSpeed(speed)}>
-                    {speed}×
-                  </button>
-                ))}
+            {/* How the run is watched, on one quieter line under what can be done to it. */}
+            {state.status === 'running' && (
+              <div className="tools">
+                {/* A recording can be hurried along. A run being made now goes at the model's own speed. */}
+                {!isLive && replay.playing && (
+                  <div className="speed" role="group" aria-label="Replay speed">
+                    {SPEEDS.map((speed) => (
+                      <button key={speed} type="button" aria-pressed={replay.speed === speed} aria-label={speed === 1 ? 'Normal speed' : `${speed} times faster`} onClick={() => replay.setSpeed(speed)}>
+                        {speed}×
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <button type="button" className="follow" aria-pressed={follow} onClick={() => setFollow(!follow)}>
+                  Follow the action
+                </button>
               </div>
             )}
-            {/* Choosing another run would cut this one short, so the menu waits until it is held or over. */}
-            {(state.status === 'finished' || replay.paused) && picker}
           </RunCard>
         )}
 

@@ -7,7 +7,7 @@ import type { Recording } from '../src/recording.ts';
 import { applyEvent as reduce, initialState } from '../site/src/replay/state.ts';
 import { timeOf } from '../site/src/replay/timing.ts';
 import { listed } from '../src/record/listed.ts';
-import { aboutMinutes, clock, minutesAndSeconds, shortTime } from '../src/words.ts';
+import { aboutMinutes, clock, minutesAndSeconds, shortAbout, shortTime } from '../src/words.ts';
 
 describe('saying how long', () => {
   it('rounds a guess to minutes and no finer', () => {
@@ -28,6 +28,12 @@ describe('saying how long', () => {
     expect(shortTime(68)).toBe('1 min 8 sec');
     expect(shortTime(120)).toBe('2 min');
     expect(shortTime(0)).toBe('0 sec');
+  });
+
+  it('gives a rough time in few words for a list', () => {
+    expect(shortAbout(20)).toBe('under 1 min');
+    expect(shortAbout(68)).toBe('1 min');
+    expect(shortAbout(404)).toBe('7 min');
   });
 
   it('writes a running clock', () => {

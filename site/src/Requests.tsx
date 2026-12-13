@@ -1,6 +1,6 @@
 import type { RunSummary } from '../../src/recording.ts';
 import { modelName } from '../../src/cost/estimate.ts';
-import { aboutMinutes, shortTime } from '../../src/words.ts';
+import { shortAbout, shortTime } from '../../src/words.ts';
 import { groupsOf } from './groups.ts';
 import type { Choice } from './groups.ts';
 
@@ -10,9 +10,12 @@ interface Props {
   onPick: (id: string) => void;
 }
 
-/** How a run came to be, said first in its note: the visitor's own, a model's, or written by hand. */
+/**
+ * How a run came to be, where its label does not already say. A run a model wrote carries the
+ * model's name, so only the visitor's own runs and the demos written by hand are marked.
+ */
 function madeBy(run: RunSummary): string {
-  return run.local ? 'Your run' : run.source.kind === 'scripted' ? 'Scripted demo' : 'Real run';
+  return run.local ? 'Your run' : run.source.kind === 'scripted' ? 'Scripted demo' : '';
 }
 
 /** What is worth knowing about a run before choosing it. */
@@ -20,8 +23,22 @@ function notesOn(run: RunSummary): string[] {
   const ending = { done: '', blocked: 'stopped by a house rule', stopped: 'stopped at its spending limit', failed: 'did not finish' }[run.status ?? 'done'];
   const count = (n: number | undefined, one: string, many: string) => (n ? `${n} ${n === 1 ? one : many}` : '');
   // How long the job really took. A replay is shorter or longer, as the visitor likes.
-  const took = run.seconds ? `took ${aboutMinutes(run.seconds).replace('about ', '')}` : '';
-  return [madeBy(run), count(run.teams, 'team', 'teams'), count(run.searches, 'web search', 'web searches'), count(run.pictures, 'picture', 'pictures'), took, ending].filter(Boolean);
+  const took = run.seconds ? shortAbout(run.seconds) : '';
+  return [madeBy(run), count(run.teams, 'team', 'teams'), count(run.searches, 'search', 'searches'), count(run.pictures, 'picture', 'pictures'), took, ending].filter(Boolean);
+}
+
+/**
+ * A model's name with its maker read out and not shown. In a list every name starts with the
+ * same word, and the room is better spent on the part that differs.
+ */
+function Short({ name }: { name: string }) {
+  if (!name.startsWith('Claude ')) return <>{name}</>;
+  return (
+    <>
+      <span className="sr-only">Claude </span>
+      {name.slice('Claude '.length)}
+    </>
+  );
 }
 
 const costOf = (usd: number | undefined) => (usd === undefined ? '' : usd < 0.01 ? 'under 1¢' : `$${usd.toFixed(2)}`);
@@ -36,14 +53,15 @@ function ModelChoice({ choice, first, onPick }: { choice: Extract<Choice, { kind
   return (
     <div className="by-model" role="group" aria-labelledby={title}>
       <b id={title}>{choice.label}</b>
-      <small>A real run on each model. Pick one to watch. Each was run once, so some of the difference is chance.</small>
+      <small>Pick a model to watch. Each ran it once, so some of the difference is chance.</small>
       <div>
         {choice.runs.map((run, at) => {
           const name = run.source.kind === 'model' ? modelName(run.source.model) : run.label;
           return (
             <button key={run.id} type="button" autoFocus={first && at === 0} onClick={() => onPick(run.id)}>
-              {/* The maker's name is the same on every button, so it is read out and not shown. */}
-              <b>{name.startsWith('Claude ') ? [<span key="maker" className="sr-only">Claude </span>, name.slice(7)] : name}</b>
+              <b>
+                <Short name={name} />
+              </b>
               <small>{[run.seconds ? shortTime(run.seconds) : '', costOf(run.usd)].filter(Boolean).join(', ')}</small>
             </button>
           );
@@ -92,14 +110,16 @@ export function Requests({ runs, onPick }: Props) {
                   <li key={run.id}>
                     <button type="button" autoFocus={first} onClick={() => onPick(run.id)}>
                       <b>{run.label}</b>
-                      {/* Which model wrote it. */}
-                      {run.source.kind === 'model' && (
-                        <span className="model">
-                          <span className="sr-only">Written by </span>
-                          {modelName(run.source.model)}
-                        </span>
-                      )}
-                      <small>{notesOn(run).join(', ')}</small>
+                      <span className="facts">
+                        {/* Which model wrote it. */}
+                        {run.source.kind === 'model' && (
+                          <span className="model">
+                            <span className="sr-only">Written by </span>
+                            <Short name={modelName(run.source.model)} />
+                          </span>
+                        )}
+                        <small>{notesOn(run).join(', ')}</small>
+                      </span>
                     </button>
                   </li>
                 );
@@ -109,7 +129,7 @@ export function Requests({ runs, onPick }: Props) {
         );
       })}
       <p className="key">
-        {anyReal && 'A real run was written earlier by the model named under it and is replayed here. '}A scripted demo was written by hand.
+        {anyReal && 'A run with a model named under it is real: that model wrote it earlier, and it is replayed here. '}A scripted demo was written by hand.
       </p>
     </div>
   );

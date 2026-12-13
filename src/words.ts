@@ -36,3 +36,8 @@ export function shortTime(seconds: number): string {
   const rest = whole % 60;
   return [minutes ? `${minutes} min` : '', rest || !minutes ? `${rest} sec` : ''].filter(Boolean).join(' ');
 }
+
+/** A rough time in the fewest words, for a list: "under 1 min", "7 min". */
+export function shortAbout(seconds: number): string {
+  return seconds < 45 ? 'under 1 min' : `${Math.max(1, Math.round(seconds / 60))} min`;
+}

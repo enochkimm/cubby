@@ -13,6 +13,10 @@
   --serif: 'Zilla Slab', Rockwell, Georgia, serif;
   --sans: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --lift: 0 1px 0 rgb(28 34 51 / 5%), 0 12px 32px rgb(28 34 51 / 10%);
+  /* What a row or a button turns when it is pointed at: the folder colour, thinned. */
+  --tint: rgb(236 223 189 / 45%);
+  /* One corner for everything that is pressed, and a rounder one for the cards they sit on. */
+  --radius: 8px;
   color-scheme: light;
 }
 
@@ -34,7 +38,7 @@ body {
 
 button {
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: var(--radius);
   background: #fff;
   color: var(--ink);
   font: inherit;
@@ -109,11 +113,11 @@ button:focus-visible {
   position: absolute;
   top: 2.4rem;
   left: 1.2rem;
-  width: min(21rem, 30%);
-  padding: 1rem 1.2rem 1.1rem;
+  width: min(22.5rem, 32%);
+  padding: 1.1rem 1.3rem 1.2rem;
   box-shadow: var(--lift);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--card);
   backdrop-filter: blur(6px);
 }
@@ -131,17 +135,17 @@ button:focus-visible {
 }
 
 .source {
-  margin: -0.4rem 0 0;
+  margin: -0.3rem 0 0;
   color: var(--quiet);
   font-size: 0.82rem;
-  font-style: italic;
+  line-height: 1.5;
 }
 
 .meter {
   width: 15rem;
   height: 0.45rem;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: var(--radius);
   background: #fff;
   overflow: hidden;
 }
@@ -264,7 +268,7 @@ button:focus-visible {
 .view-buttons {
   display: inline-flex;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: var(--radius);
   background: #fff;
 }
 
@@ -279,10 +283,11 @@ button:focus-visible {
   padding: 0.45rem 0.9rem;
 }
 
+/* Stopping the motion is a setting and not the thing to press first, so when it is on the
+   button is outlined in ink where a main action would be filled with it. */
 .motion[aria-pressed='true'] {
   border-color: var(--ink);
-  background: var(--ink);
-  color: #fff;
+  box-shadow: inset 0 0 0 1px var(--ink);
 }
 
 .view p {
@@ -300,11 +305,13 @@ button:focus-visible {
   font-size: 0.92rem;
   padding: 1rem 1.1rem;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--card);
   backdrop-filter: blur(6px);
   box-shadow: var(--lift);
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
 }
 
 .panel h2 {
@@ -451,35 +458,6 @@ button:focus-visible {
   quotes: none;
 }
 
-.runs {
-  display: grid;
-  gap: 0.3rem;
-  margin: 1rem 0 0.9rem;
-}
-
-.runs label {
-  color: var(--quiet);
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.runs select {
-  width: 100%;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--ink);
-  border-radius: 10px;
-  background: #fff;
-  color: var(--ink);
-  font: inherit;
-  font-weight: 600;
-  text-overflow: ellipsis;
-}
-
-.runs select:focus-visible {
-  outline: 3px solid #4f6d8f;
-  outline-offset: 2px;
-}
-
 .lede {
   margin: 0;
   color: var(--quiet);
@@ -494,12 +472,17 @@ button:focus-visible {
   font-weight: 600;
 }
 
-/* Where the run stands on the left, and which model wrote it on the right. */
-.run .count {
+/* The top line of a run's card: the way out on the left, the model that wrote it on the right. */
+.run .top {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.6rem;
+  margin: -0.15rem 0 0.9rem;
+}
+
+.run .top .model {
+  margin-left: auto;
 }
 
 /* The name of the model that wrote a run, as a small label. */
@@ -515,9 +498,11 @@ button:focus-visible {
 }
 
 /* The way out of a run sits at the top of its card, where a visitor looks for one. */
-.run .back {
-  display: block;
-  margin: -0.2rem 0 0.6rem;
+.run .back::before {
+  content: '‹';
+  display: inline-block;
+  margin-right: 0.35rem;
+  text-decoration: none;
 }
 
 .run h1 {
@@ -610,37 +595,79 @@ button:focus-visible {
   text-underline-offset: 0.25em;
 }
 
-.actions button[aria-pressed='true'] {
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--ink);
-}
-
-/* How fast a recording plays: a label and three small buttons, quieter than the row above. */
-.speed {
+/* How a run is watched, under what can be done to it: how fast, and whether the view keeps
+   up with the team at work. Quieter than the row above, and kept on one line. */
+.tools {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem;
-  margin-top: 0.6rem;
-  color: var(--quiet);
+  justify-content: space-between;
+  gap: 0.5rem 0.8rem;
+  margin-top: 0.7rem;
   font-size: 0.85rem;
 }
 
-.speed span {
-  margin-right: 0.2rem;
+/* The three speeds are one control, so they are drawn joined, with the one in use filled in. */
+.speed {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
 }
 
 .speed button {
-  min-width: 2.75rem;
+  min-width: 2.6rem;
   min-height: 2rem;
   padding: 0.2rem 0.5rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 2px);
+  background: none;
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
 }
 
 .speed button[aria-pressed='true'] {
-  border-color: var(--ink);
   background: var(--ink);
   color: #fff;
+}
+
+/* A setting that is on or off, so it is drawn as a tick box with its name beside it. */
+.follow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2rem;
+  padding: 0.2rem 0.15rem;
+  border: 0;
+  background: none;
+}
+
+.follow::before {
+  content: '';
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: #fff;
+}
+
+.follow[aria-pressed='true']::before {
+  background: var(--ink);
+}
+
+/* The tick, drawn the way the ticks on the steps of a job are. */
+.follow[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  width: 0.24rem;
+  height: 0.48rem;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  translate: 0 -62%;
+  rotate: 40deg;
 }
 
 .more {
@@ -665,6 +692,8 @@ button:focus-visible {
 
 /* A lesser choice on the welcome card, set as a line of text. */
 .quiet-link {
+  /* A link is drawn in the line of text unless told otherwise, and then takes no space above it. */
+  display: inline-block;
   padding: 0.2rem 0;
   border: 0;
   background: none;
@@ -682,7 +711,7 @@ button:focus-visible {
 /* The requests a visitor can pick from: one wide button each, the question first. */
 .requests {
   display: grid;
-  gap: 1rem;
+  gap: 1.4rem;
   margin: 0.9rem 0;
 }
 
@@ -707,6 +736,17 @@ button:focus-visible {
     margin-inline: -0.3rem;
     padding: 0.2rem 0.3rem;
     overflow-y: auto;
+    /* A slim bar, so the list reads as a sheet that scrolls and not as a box inside a box. */
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+    /* A shadow along whichever edge has more of the list beyond it. Each shadow is fixed to
+       the box, and a patch of the card's own white travels with the list and covers the
+       shadow once that end is reached. */
+    background:
+      linear-gradient(#fff 40%, transparent) top / 100% 1.6rem no-repeat local,
+      linear-gradient(transparent, #fff 60%) bottom / 100% 1.6rem no-repeat local,
+      linear-gradient(rgb(28 34 51 / 9%), transparent) top / 100% 0.5rem no-repeat scroll,
+      linear-gradient(transparent, rgb(28 34 51 / 9%)) bottom / 100% 0.5rem no-repeat scroll;
   }
 }
 
@@ -714,9 +754,9 @@ button:focus-visible {
 /* A company's name over its runs, with a line under it saying what kind of company it is. */
 .requests h2 {
   display: grid;
-  gap: 0.05rem;
-  margin: 0 0 0.5rem;
-  font: 600 1rem/1.25 var(--serif);
+  gap: 0.1rem;
+  margin: 0 0 0.55rem;
+  font: 600 1.08rem/1.25 var(--serif);
 }
 
 .requests h2 small {
@@ -732,57 +772,90 @@ button:focus-visible {
   line-height: 1.4;
 }
 
+/* The runs of a company are rows on a ruled sheet, like the steps of a job on the run's own
+   card: a line between each, no box round any. A row is one button, the whole width. */
 .requests ul {
-  display: grid;
-  gap: 0.4rem;
   margin: 0;
   padding: 0;
+  border-top: 1px solid var(--ink);
   list-style: none;
 }
 
-.requests button {
+.requests li {
+  border-bottom: 1px solid var(--line);
+}
+
+.requests li > button {
+  position: relative;
   display: grid;
-  gap: 0.15rem;
+  gap: 0.3rem;
   width: 100%;
-  padding: 0.55rem 0.8rem;
-  /* Two lines of text sit badly in a pill. */
-  border-radius: 0.9rem;
+  padding: 0.7rem 1.7rem 0.75rem 0.55rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
   text-align: left;
 }
 
-/* One request that was run on several models: the request once, then a button for each model.
-   It is drawn as a card like the runs around it, but it is not itself pressed. */
-.requests .by-model {
-  display: grid;
-  gap: 0.15rem;
-  padding: 0.55rem 0.8rem 0.7rem;
-  border: 1px solid var(--line);
-  border-radius: 0.9rem;
-  background: #fff;
+/* An arrow at the end of each row says the row goes somewhere, and leans that way when pointed at. */
+.requests li > button::after {
+  content: '›';
+  position: absolute;
+  top: 50%;
+  right: 0.6rem;
+  color: var(--quiet);
+  font-size: 1.15rem;
+  line-height: 1;
+  translate: 0 -55%;
+  transition: translate 0.12s;
 }
 
-.requests .by-model > small {
-  color: var(--quiet);
-  font-size: 0.8rem;
-  line-height: 1.4;
+.requests li > button:hover,
+.requests .by-model button:hover {
+  background: var(--tint);
+}
+
+.requests li > button:hover::after {
+  color: var(--ink);
+  translate: 0.15rem -55%;
+}
+
+/* Under a request: the model that wrote it, as a label, and then the run in figures. */
+.requests .facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+/* One request that was run on several models: the request once, then a button for each model.
+   It is a row like the others, but it is the buttons inside it that are pressed. */
+.requests .by-model {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.7rem 0.55rem 0.8rem;
 }
 
 .requests .by-model > div {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.35rem;
-  margin-top: 0.45rem;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
 }
 
-/* Each model's button is coloured like the label that names a model on the other runs. */
 .requests .by-model button {
-  padding: 0.4rem 0.6rem;
-  border-radius: 0.6rem;
-  background: var(--manila);
+  display: grid;
+  gap: 0.05rem;
+  padding: 0.4rem 0.65rem 0.45rem;
+  text-align: left;
 }
 
 .requests .by-model button b {
-  font-size: 0.86rem;
+  font-size: 0.88rem;
+}
+
+.requests .by-model button small {
+  font-variant-numeric: tabular-nums;
 }
 
 .actions + .quiet-link,
@@ -804,9 +877,8 @@ button:focus-visible {
   display: grid;
   gap: 0.1rem;
   width: 100%;
-  padding: 0.6rem 0.9rem 0.65rem;
-  /* Two lines of text sit badly in a pill. */
-  border-radius: 0.9rem;
+  padding: 0.7rem 1rem 0.75rem;
+  border-radius: calc(var(--radius) + 2px);
   text-align: left;
 }
 
@@ -828,10 +900,6 @@ button:focus-visible {
   border-color: var(--ink);
 }
 
-.requests button:hover {
-  border-color: var(--ink);
-}
-
 .requests b {
   font-weight: 600;
   line-height: 1.3;
@@ -840,6 +908,7 @@ button:focus-visible {
 .requests small {
   color: var(--quiet);
   font-size: 0.8rem;
+  line-height: 1.4;
 }
 
 /*
@@ -958,7 +1027,7 @@ button:focus-visible {
   padding: 0.3rem 0.7rem;
   white-space: nowrap;
   border: 1px solid transparent;
-  border-radius: 7px;
+  border-radius: var(--radius);
   background: none;
   color: var(--ink);
   text-decoration: underline;
@@ -1284,7 +1353,7 @@ a:focus-visible,
   max-width: calc(100% - 2rem);
   padding: 0.3rem;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: var(--radius);
   background: #fff;
   transform: translateX(-50%);
 }
@@ -1827,7 +1896,18 @@ button:hover:not(:disabled) {
 }
 
 .actions button {
-  padding: 0.5rem 1rem;
+  min-height: 2.3rem;
+  padding: 0.45rem 0.95rem;
+}
+
+/* The buttons under a run share their row evenly, like the keys of a player. When the run
+   is over, the one that opens what it made has a row to itself and the rest share the next. */
+.run .actions button {
+  flex: 1 1 auto;
+}
+
+.run .actions.after .primary {
+  flex-basis: 100%;
 }
 
 button:disabled {
@@ -2182,8 +2262,7 @@ button:disabled {
 @media (max-width: 760px) {
   .start input,
   .start select,
-  .start textarea,
-  .runs select {
+  .start textarea {
     font-size: 1rem;
   }
 }

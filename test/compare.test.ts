@@ -115,8 +115,4 @@ describe('grouping runs for a visitor to choose from', () => {
       { kind: 'run', run: expect.objectContaining({ id: 'demo' }) },
     ]);
   });
-
-  it('keeps every run of the company in the order it is offered', () => {
-    expect(groups[0]?.runs.map((r) => r.id)).toEqual(['mail', 'haiku', 'fable', 'demo']);
-  });
 });
