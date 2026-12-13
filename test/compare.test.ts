@@ -1,0 +1,106 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import gameStudio from '../examples/game-studio/company.ts';
+import { script } from '../examples/game-studio/demo.ts';
+import { comparison } from '../examples/game-studio/requests.ts';
+import { groupsOf } from '../site/src/groups.ts';
+import { MODELS, estimateJob } from '../src/cost/estimate.ts';
+import { scriptedModel } from '../src/model/scripted.ts';
+import { capFor, shortName } from '../src/record/compare.ts';
+import { listed } from '../src/record/listed.ts';
+import { recordReal } from '../src/record/site-runs.ts';
+import type { RunSummary } from '../src/recording.ts';
+import { readRequest } from '../src/request/read.ts';
+
+describe('the most one run of a comparison may spend', () => {
+  it('is twice the usual cost when the limit has room', () => {
+    expect(capFor(0.316, 10)).toBe(0.64);
+    expect(capFor(1.264, 10)).toBe(2.53);
+  });
+
+  it('is never under the least a job can be given', () => {
+    expect(capFor(0.016, 10)).toBe(0.05);
+  });
+
+  it('is what is left of the limit when that is less, rounded down so the limit holds', () => {
+    expect(capFor(1.264, 2.037)).toBe(2.03);
+  });
+
+  it('is nothing when what is left would not cover the usual cost', () => {
+    expect(capFor(1.264, 1.2)).toBeNull();
+    expect(capFor(0.016, 0.04)).toBeNull();
+  });
+
+  it('files a model under its name without the maker', () => {
+    expect(shortName('claude-opus-5-5')).toBe('opus-5-5');
+  });
+});
+
+describe('the comparison request', () => {
+  const reading = readRequest(comparison.request, gameStudio);
+
+  it('names two teams that neither search nor make pictures', () => {
+    expect(reading.ok && reading.route).toBe('named');
+    const teams = reading.ok ? reading.steps.map((step) => gameStudio.teams.find((team) => team.id === step.team)) : [];
+    expect(teams.map((team) => team?.id)).toEqual(['strategy', 'writing']);
+    expect(teams.some((team) => team?.members.some((member) => member.searchesWeb || member.makesImages))).toBe(false);
+  });
+
+  it('usually costs under three dollars across every model', () => {
+    const steps = reading.ok ? reading.steps : [];
+    const usual = MODELS.reduce((sum, model) => sum + estimateJob({ company: gameStudio, steps, model: model.id }).usd, 0);
+    expect(usual).toBeGreaterThan(1.5);
+    expect(usual).toBeLessThan(3);
+  });
+});
+
+describe('recording a run as another model', () => {
+  const folders: string[] = [];
+  afterEach(() => {
+    for (const folder of folders.splice(0)) fs.rmSync(folder, { recursive: true, force: true });
+  });
+
+  it('runs a copy of the company with that model and limit, and marks the recording as one of a series', async () => {
+    const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'cubby-compare-'));
+    folders.push(workspace);
+    const series = { title: 'One request, each model', about: 'about' };
+    const recording = await recordReal({
+      example: 'game-studio',
+      company: { ...gameStudio, model: 'claude-opus-5-5', budget: { ...gameStudio.budget, perJobUsd: 1.27 } },
+      summary: { id: 'game-studio--launch-week--opus-5-5', label: 'Claude Opus 5.5', request: comparison.request, series },
+      approvedBy: 'a test',
+      model: scriptedModel(script),
+      workspace,
+    });
+    expect(recording.job.status).toBe('done');
+    expect(recording.summary.source).toMatchObject({ kind: 'model', model: 'claude-opus-5-5' });
+    expect(recording.summary.series).toEqual(series);
+    expect(recording.company.budget.perJobUsd).toBe(1.27);
+    expect(new Set(recording.events.flatMap((event) => (event.type === 'step-started' ? [event.team] : [])))).toEqual(new Set(['strategy', 'writing']));
+    // Priced as the model it ran as: the same words cost far more than they would with Haiku.
+    expect(listed(recording).usd).toBe(recording.job.usd);
+    expect(recording.job.usd).toBeGreaterThan(0.05);
+    // The company's own file is untouched.
+    expect(gameStudio.model).toBe('claude-haiku-5-5');
+  });
+});
+
+describe('grouping runs for a visitor to choose from', () => {
+  const run = (id: string, more: Partial<RunSummary> = {}): RunSummary => ({ id, company: 'game-studio', companyName: 'Quiet Kettle Games', label: id, request: 'r', source: { kind: 'scripted' }, ...more });
+  const series = { title: 'One request, each model', about: 'about' };
+
+  it('puts a series under its own heading after the companies, cheapest first', () => {
+    const groups = groupsOf([
+      run('fable', { series, usd: 1.2 }),
+      run('haiku', { series, usd: 0.02 }),
+      run('mail', { companyIs: 'A small studio' }),
+      run('newsletter', { company: 'marketing-studio', companyName: 'Slow Tuesday Studio' }),
+    ]);
+    expect(groups.map((group) => group.title)).toEqual(['Quiet Kettle Games', 'Slow Tuesday Studio', 'One request, each model']);
+    expect(groups[0]).toMatchObject({ about: 'A small studio', runs: [{ id: 'mail' }] });
+    expect(groups[2]?.runs.map((r) => r.id)).toEqual(['haiku', 'fable']);
+    expect(groups[2]?.about).toBe('about');
+  });
+});

@@ -1,4 +1,4 @@
-import type { Company } from '../company/types.ts';
+import type { Company, Team } from '../company/types.ts';
 import { coordinatorOf } from '../company/roles.ts';
 import type { Step } from '../request/read.ts';
 import { SEARCHES_PER_JOB } from '../search/ledger.ts';
@@ -69,6 +69,40 @@ export function estimateJob({ company, steps, model = company.model, pictures = 
   const makers = teams.filter((team) => team?.members.some((member) => member.makesImages)).length;
   const forPictures = makers > 0 ? pictures * pictureUsd : 0;
   return { usd: forModel + forSearches + forPictures, model: forModel, searches: forSearches, pictures: forPictures };
+}
+
+/**
+ * How long each part of a job takes, in seconds, from what fourteen real runs with
+ * claude-haiku-5-5 took in December 2026. A team that searches waits on its searches and
+ * reads what they return. A picture is made by another service, one at a time.
+ *
+ * A team's turn was longer in a larger job: about 30 to 45 seconds when two teams shared a
+ * request, about 65 when six did, because a request that needs every team asks more of each
+ * and hands each more to read. `team` is the turn in a job of one team, and `perTeamOnJob`
+ * is what each further team on the job adds to it.
+ */
+export const TYPICAL_SECONDS = { team: 40, perTeamOnJob: 5, searchingTeam: 85, summary: 7, choosing: 2, picture: 30 };
+
+/** How long one team's turn usually is, in a job that this many teams share. */
+export function teamSeconds(team: Team | undefined, teamsOnJob: number): number {
+  return searches(team) ? TYPICAL_SECONDS.searchingTeam : TYPICAL_SECONDS.team + TYPICAL_SECONDS.perTeamOnJob * Math.max(0, teamsOnJob - 1);
+}
+
+/** True when someone on the team can search the web, which is what makes its turn the longer kind. */
+export function searches(team: Team | undefined): boolean {
+  return team?.members.some((member) => member.searchesWeb) ?? false;
+}
+
+/**
+ * A guess at how long a job will take, by the same reckoning as its cost and with the same
+ * warning: it is what past runs took, with one model, and this one may differ.
+ */
+export function estimateSeconds({ company, steps, pictures = 0 }: Pick<EstimateOptions, 'company' | 'steps' | 'pictures'>, chosenByCoordinator = false): number {
+  const teams = [...new Set(steps.map((step) => step.team))].map((id) => company.teams.find((team) => team.id === id));
+  const working = teams.reduce((sum, team) => sum + teamSeconds(team, teams.length), 0);
+  const makers = teams.some((team) => team?.members.some((member) => member.makesImages));
+  const desk = coordinatorOf(company) ? TYPICAL_SECONDS.summary + (chosenByCoordinator ? TYPICAL_SECONDS.choosing : 0) : 0;
+  return working + desk + (makers ? pictures * TYPICAL_SECONDS.picture : 0);
 }
 
 /**

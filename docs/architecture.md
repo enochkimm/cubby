@@ -82,6 +82,6 @@ flowchart TD
 | A recording for the site | `scripts/record.ts --real` | `--yes` for model calls, and `--images <how many>` separately for images |
 | A run from the local app | `src/local/runs.ts` | Only on the person's own computer and key; one at a time, started by the Start button, inside a limit they set for it (never above the monthly cap) and the monthly cap itself |
 
-**An estimate is not a cap.** `cost/estimate.ts` guesses what a job will cost with each model, from the tokens six recorded runs used, so a person can choose a limit and a model before starting. Nothing is held to it. What holds is `cost/meter.ts`, which checks every call against the limit before it is made.
+**An estimate is not a cap.** `cost/estimate.ts` guesses what a job will cost with each model, from the tokens six recorded runs used, so a person can choose a limit and a model before starting. Nothing is held to it. What holds is `cost/meter.ts`, which checks every call against the limit before it is made. The same file guesses how long a job will take, from how long teams took in fourteen real runs with one model. The page shows that guess before a run, and during one a clock that counts the real time and reworks the time left as each team finishes (`site/src/replay/timing.ts`). A replay shows no clock, because it goes at the pace the visitor picks; it says how long the job took when it was made.
 
 Anything else a team wants to spend or send is a line of text in its work, turned into a pending approval. cubby has no code that carries one out.

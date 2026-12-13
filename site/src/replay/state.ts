@@ -43,6 +43,11 @@ export interface OfficeState {
   /** How those teams were settled, once that is known: named by the request, chosen by the coordinator, or every team. */
   route: Route | null;
   /**
+   * When the job started, when the team now at work started, and when the job ended, as the
+   * events were stamped. They are what a clock on a run being made is worked out from.
+   */
+  times: { started: string | null; teamStarted: string | null; ended: string | null };
+  /**
    * Whoever is working, or was the last to. It is kept through the short gaps between one
    * member finishing and the next starting, so the page always has someone to name.
    */
@@ -79,6 +84,7 @@ export const initialState: OfficeState = {
   request: '',
   steps: [],
   route: null,
+  times: { started: null, teamStarted: null, ended: null },
   speaker: null,
   moment: null,
   busyTeam: null,
@@ -143,7 +149,7 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
 
   switch (event.type) {
     case 'job-started':
-      return { ...initialState, status: 'running', request: event.request, steps: event.steps.map((step) => ({ team: step.team, stage: step.stage })) };
+      return { ...initialState, status: 'running', request: event.request, steps: event.steps.map((step) => ({ team: step.team, stage: step.stage })), times: { started: event.at, teamStarted: null, ended: null } };
 
     case 'routed':
       return {
@@ -168,7 +174,7 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
       };
 
     case 'step-started':
-      return { ...state, busyTeam: event.team, upNext: event.upNext, activity: {}, speaker: null, moment: 'working' };
+      return { ...state, busyTeam: event.team, upNext: event.upNext, activity: {}, speaker: null, moment: 'working', times: { ...state.times, teamStarted: event.at } };
 
     case 'speaking':
       return {
@@ -275,6 +281,7 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
         activity: {},
         speaker: null,
         moment: null,
+        times: { ...state.times, ended: event.at },
         result: { status: event.status, ...(event.reason ? { reason: event.reason } : {}), ...(event.trouble ? { trouble: event.trouble } : {}), ...(event.detail ? { detail: event.detail } : {}) },
       };
 

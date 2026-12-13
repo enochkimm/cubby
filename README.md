@@ -42,11 +42,11 @@ npm install && npm start
 `npm start` builds the site and opens it in your browser, served from your own machine at `http://127.0.0.1:4321`. It is the same office as the public site, with one more button: **Start a request**.
 
 1. The first time, it asks for an Anthropic API key. The key is checked with Anthropic, which costs nothing, and one that is refused is not saved. A good one is saved in `.env` in the cubby folder, a file git ignores, and is never shown again. Putting it in `.env` by hand works too.
-2. Pick a company, type a request or choose one of the suggestions, and press Start. Before anything runs, the form says which teams will take the request and lets you set three things:
+2. Pick a company, type a request or choose one of the suggestions, and press Start. Before anything runs, the form says which teams will take the request and about how long that takes (a team is usually done in about a minute, so six teams are about seven), and lets you set three things:
    - **A spending limit** for this job, $0.25 unless you change it, from $0.05 up to the company's limit for a month. The job is stopped before it could pass it.
    - **A model.** Each is listed with a guess at what this request would cost with it, and the form picks the most capable one that fits your limit until you pick one yourself. Choosing one that is over the limit is allowed, and the form says the job will probably stop part-way.
    - **Pictures**, none unless you ask. Asking for some needs a [Higgsfield](https://higgsfield.ai) key, which the form takes and saves the same way as the first key.
-3. The office plays the run as it happens. When it ends, the finished work opens from the same card, and the card shows what the job cost and what that was made of: the model, its web searches, and any pictures.
+3. The office plays the run as it happens, with a clock that counts the time so far and a guess at the time left. When it ends, the finished work opens from the same card, and the card shows what the job cost and what that was made of: the model, its web searches, and any pictures.
 4. Every run is kept in `workspace/` on your computer and listed under "Your runs" the next time you open the page. Nothing you run is sent to the public site.
 
 When a run fails for a reason outside it, the page and the terminal say what happened and what to do in plain words: the key was not accepted, the account has no credit, Anthropic is busy, the connection is down. What the provider actually said is kept underneath for a bug report. [`src/trouble/plain.ts`](src/trouble/plain.ts) is the whole list.
@@ -218,7 +218,7 @@ The site replays files in `site/public/runs/`.
 - **On a phone** the office sits above the words. Swiping up or down scrolls the page, even from on top of the office; swiping sideways turns it. Every room button is named, since a finger cannot hover, and the tour's buttons stay within reach of a thumb. A tablet gets two columns under the office.
 - **Sized to the screen.** Controls that sit on the office shrink with it, and buttons that start something are larger than those that only change the view. Name tags never drop below a size that can be read, and where two would cover each other one is lifted clear.
 - **Names.** Everyone in the room being looked at wears a name tag, and so does whoever is working. Tags are the same size on screen however far away their owner is.
-- **A replay says it is one.** The card's tab reads "Real run, replayed" or "Scripted demo", and the panel gives the date it was made. A replay can be watched at two or four times its usual speed, and the people in the office walk faster to match.
+- **A replay says it is one.** The card's tab reads "Real run, replayed" or "Scripted demo", and the panel gives the date it was made and how long the job took then. A replay can be watched at two or four times its usual speed, and the people in the office walk faster to match.
 - **The rest.** A run can be paused. Each kind of team has a room laid out for it and unlike the others: a library with a wall of books, a meeting room round one table, a studio with an easel and no desk, a study with a typewriter, a two-screen desk beside a row of racks, a packing room with a bench and a pallet. Each member has a face of their own. "How it works" explains the engine in six steps.
 - **Nothing on the public site spends money.** It only replays recordings, and the browser is told to refuse any connection from the page to another address. Starting a request is for the copy on your own computer.
 
@@ -230,7 +230,11 @@ npm run record -- --real --yes --images 4    # the same, and make at most 4 imag
 npm run record -- --real --yes --only store-page   # redo one run, by part of its id
 npm run try                                  # how a list of very different requests would be read. Free
 npm run try -- --yes                         # run them with a real model, and say what became of each
+npm run compare                              # one request, once with each model: what it would cost. Free
+npm run compare -- --yes --limit 3           # run it, spending at most $3 in all
 ```
+
+`npm run compare` records the same two-team request once with each model, cheapest first, so the site can set them side by side: what each wrote, how long it took and what it cost. Each run may spend up to twice its estimate and no more than is left of the limit, and a model whose usual cost would not fit in what is left is not started.
 
 Real recordings are made by hand, within the company's cost caps, and committed; that is what visitors see. A key in `.env` is not enough to make images: the number allowed has to be given each time. Pictures are copied into `site/public/runs/<recording>/`, so the site serves its own files. Nothing on the site can start a model call on anyone's money but the visitor's own.
 

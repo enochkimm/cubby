@@ -31,3 +31,15 @@ export const requests = [
       'then writing turns it into store page copy and a one-line pitch.',
   },
 ];
+
+/**
+ * One request that is run once with each model, so a visitor can set the same job side by
+ * side: what each model wrote, how long it took and what it cost. `npm run compare` makes
+ * the recordings. It names two teams that neither search nor make pictures, so the models
+ * are the only thing that differs, and the dearest of them stays affordable.
+ */
+export const comparison = {
+  id: 'launch-week',
+  label: 'What should launch week focus on?',
+  request: 'Strategy decides what the launch week of our mail-sorting puzzle game should focus on, then writing drafts the announcement post.',
+};

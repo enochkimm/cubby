@@ -17,6 +17,7 @@
     "cubby": "node bin/cubby.js",
     "record": "node scripts/record.ts",
     "try": "node scripts/try.ts",
+    "compare": "node scripts/compare.ts",
     "site": "vite",
     "build": "npm run record && vite build",
     "lint": "eslint .",

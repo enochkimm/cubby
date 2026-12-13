@@ -14,7 +14,9 @@
   "status": "done",
   "teams": 6,
   "searches": 6,
-  "pictures": 1
+  "seconds": 404,
+  "pictures": 1,
+  "usd": 0.22705369999999994
  },
  {
   "id": "game-studio--price-or-free",
@@ -31,7 +33,9 @@
   "status": "done",
   "teams": 2,
   "searches": 7,
-  "pictures": 0
+  "seconds": 119,
+  "pictures": 0,
+  "usd": 0.09446630000000002
  },
  {
   "id": "game-studio--store-page",
@@ -48,7 +52,9 @@
   "status": "done",
   "teams": 2,
   "searches": 0,
-  "pictures": 1
+  "seconds": 68,
+  "pictures": 1,
+  "usd": 0.1049092
  },
  {
   "id": "marketing-studio--bakery-newsletter",
@@ -65,7 +71,9 @@
   "status": "done",
   "teams": 2,
   "searches": 10,
-  "pictures": 0
+  "seconds": 171,
+  "pictures": 0,
+  "usd": 0.13229480000000005
  },
  {
   "id": "marketing-studio--bookshop-afternoons",
@@ -82,7 +90,9 @@
   "status": "done",
   "teams": 6,
   "searches": 8,
-  "pictures": 1
+  "seconds": 408,
+  "pictures": 1,
+  "usd": 0.24606299999999998
  },
  {
   "id": "marketing-studio--florist-window",
@@ -99,7 +109,9 @@
   "status": "done",
   "teams": 2,
   "searches": 0,
-  "pictures": 1
+  "seconds": 102,
+  "pictures": 1,
+  "usd": 0.1082535
  },
  {
   "id": "game-studio--demo",
@@ -114,7 +126,8 @@
   "status": "done",
   "teams": 6,
   "searches": 0,
-  "pictures": 0
+  "pictures": 0,
+  "usd": 0.005934600000000001
  },
  {
   "id": "marketing-studio--demo",
@@ -129,6 +142,7 @@
   "status": "done",
   "teams": 2,
   "searches": 0,
-  "pictures": 0
+  "pictures": 0,
+  "usd": 0.0015233999999999998
  }
 ]

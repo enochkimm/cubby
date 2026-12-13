@@ -4,7 +4,9 @@ import { HowItWorks, REPOSITORY } from './HowItWorks.tsx';
 import { Requests } from './Requests.tsx';
 import { RunPicker } from './RunPicker.tsx';
 import { localDay } from '../../src/time.ts';
+import { minutesAndSeconds } from '../../src/words.ts';
 import { CostSplit } from './CostSplit.tsx';
+import { RunClock } from './RunClock.tsx';
 import { StartDialog } from './live/StartDialog.tsx';
 import { useLiveRun } from './live/useLiveRun.ts';
 import { pictureAddress, useLocal } from './local/session.ts';
@@ -275,11 +277,14 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying, local, live: live
   const simulated = !isLive && summary.source.kind === 'scripted' ? ', simulated' : '';
   const request = isLive ? state.request : summary.request;
   // Every run says where its words came from.
+  // How long the job took when it was made, which a replay's own pace does not show.
+  const made = recording.job ? (Date.parse(recording.job.finishedAt) - Date.parse(recording.job.startedAt)) / 1000 : 0;
+  const took = summary.source.kind === 'model' && made > 0 ? minutesAndSeconds(made) : '';
   const source = isLive
     ? `${live.running ? 'Running now' : 'Made just now'} on this computer, written by ${company.model}`
     : summary.source.kind === 'scripted'
       ? 'Scripted demo: these replies were written by hand, not by a model'
-      : `${summary.local ? 'Your run' : 'A real run'}, made on ${dayInWords(summary.source.recordedOn)} and replayed here. Written by ${summary.source.model}`;
+      : `${summary.local ? 'Your run' : 'A real run'}, made on ${dayInWords(summary.source.recordedOn)}${took ? ` in ${took}` : ''} and replayed here. Written by ${summary.source.model}`;
 
   // The card's tab says at a glance what kind of run is on screen.
   const tab = isLive ? (live.running ? 'Running now' : 'Your run') : summary.source.kind === 'scripted' ? 'Scripted demo' : summary.local ? 'Your run, replayed' : 'Real run, replayed';
@@ -425,6 +430,7 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying, local, live: live
               <b>${state.costUsd.toFixed(4)}</b> of ${capUsd.toFixed(2)} for this job{simulated}
             </p>
             <CostSplit state={state} capUsd={capUsd} />
+            {isLive && <RunClock state={state} company={company} />}
             {state.result?.detail && (
               <details className="detail">
                 <summary>What the provider said</summary>
