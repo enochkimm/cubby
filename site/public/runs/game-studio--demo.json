@@ -374,7 +374,7 @@
    "title": "Summary: is the mail-sorting game worth making?",
    "file": "work/front-desk/2026-01-05-summary-is-the-mail-sorting-game-worth-making.md"
   },
-  "usd": 0.005934600000000001,
+  "usd": 0.006136399999999999,
   "startedAt": "2026-01-05T12:00:02.000Z",
   "finishedAt": "2026-01-05T12:07:44.000Z"
  },
@@ -565,8 +565,8 @@
    "type": "cost",
    "team": "research",
    "member": "Mara",
-   "usd": 0.0001799,
-   "totalUsd": 0.0005813,
+   "usd": 0.0001905,
+   "totalUsd": 0.0005919,
    "at": "2026-01-05T12:00:48.000Z"
   },
   {
@@ -603,8 +603,8 @@
    "type": "cost",
    "team": "research",
    "member": "Quill",
-   "usd": 0.00011740000000000001,
-   "totalUsd": 0.0006987,
+   "usd": 0.0001245,
+   "totalUsd": 0.0007164000000000001,
    "at": "2026-01-05T12:01:00.000Z"
   },
   {
@@ -637,8 +637,8 @@
    "type": "cost",
    "team": "research",
    "member": "Mara",
-   "usd": 0.0004898,
-   "totalUsd": 0.0011884999999999999,
+   "usd": 0.0005004,
+   "totalUsd": 0.0012168,
    "at": "2026-01-05T12:01:12.000Z"
   },
   {
@@ -662,8 +662,8 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.0001542,
-   "totalUsd": 0.0013426999999999998,
+   "usd": 0.00016130000000000002,
+   "totalUsd": 0.0013781000000000002,
    "at": "2026-01-05T12:01:22.000Z"
   },
   {
@@ -722,7 +722,7 @@
    "team": "strategy",
    "member": "Bram",
    "usd": 0.0001509,
-   "totalUsd": 0.0014935999999999999,
+   "totalUsd": 0.0015290000000000002,
    "at": "2026-01-05T12:01:42.000Z"
   },
   {
@@ -759,7 +759,7 @@
    "team": "strategy",
    "member": "Anouk",
    "usd": 0.0002123,
-   "totalUsd": 0.0017058999999999998,
+   "totalUsd": 0.0017413000000000003,
    "at": "2026-01-05T12:01:54.000Z"
   },
   {
@@ -783,8 +783,8 @@
    "type": "cost",
    "team": "strategy",
    "member": "Bram",
-   "usd": 0.0002824,
-   "totalUsd": 0.0019882999999999997,
+   "usd": 0.000293,
+   "totalUsd": 0.0020343,
    "at": "2026-01-05T12:02:04.000Z"
   },
   {
@@ -808,8 +808,8 @@
    "type": "cost",
    "team": "strategy",
    "member": "Elke",
-   "usd": 0.00019140000000000002,
-   "totalUsd": 0.0021796999999999997,
+   "usd": 0.0001985,
+   "totalUsd": 0.0022328,
    "at": "2026-01-05T12:02:14.000Z"
   },
   {
@@ -842,8 +842,8 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.0001732,
-   "totalUsd": 0.0023529,
+   "usd": 0.00018030000000000002,
+   "totalUsd": 0.0024131,
    "at": "2026-01-05T12:02:26.000Z"
   },
   {
@@ -921,7 +921,7 @@
    "team": "design",
    "member": "Sunniva",
    "usd": 0.0000827,
-   "totalUsd": 0.0024355999999999996,
+   "totalUsd": 0.0024958000000000003,
    "at": "2026-01-05T12:02:50.000Z"
   },
   {
@@ -958,7 +958,7 @@
    "team": "design",
    "member": "Ito",
    "usd": 0.0000967,
-   "totalUsd": 0.0025322999999999995,
+   "totalUsd": 0.0025925,
    "at": "2026-01-05T12:03:02.000Z"
   },
   {
@@ -982,8 +982,8 @@
    "type": "cost",
    "team": "design",
    "member": "Sunniva",
-   "usd": 0.00019760000000000003,
-   "totalUsd": 0.0027298999999999995,
+   "usd": 0.0002082,
+   "totalUsd": 0.0028007,
    "at": "2026-01-05T12:03:12.000Z"
   },
   {
@@ -1007,8 +1007,8 @@
    "type": "cost",
    "team": "design",
    "member": "Odile",
-   "usd": 0.00011380000000000001,
-   "totalUsd": 0.0028436999999999994,
+   "usd": 0.00012090000000000001,
+   "totalUsd": 0.0029216000000000003,
    "at": "2026-01-05T12:03:22.000Z"
   },
   {
@@ -1041,8 +1041,8 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.0001112,
-   "totalUsd": 0.0029548999999999995,
+   "usd": 0.00011830000000000002,
+   "totalUsd": 0.0030399000000000003,
    "at": "2026-01-05T12:03:34.000Z"
   },
   {
@@ -1102,8 +1102,8 @@
    "type": "cost",
    "team": "writing",
    "member": "Pell",
-   "usd": 0.0001213,
-   "totalUsd": 0.0030761999999999994,
+   "usd": 0.0001319,
+   "totalUsd": 0.0031718000000000002,
    "at": "2026-01-05T12:03:54.000Z"
   },
   {
@@ -1140,8 +1140,8 @@
    "type": "cost",
    "team": "writing",
    "member": "Ines",
-   "usd": 0.000102,
-   "totalUsd": 0.0031781999999999995,
+   "usd": 0.00010910000000000001,
+   "totalUsd": 0.0032809000000000002,
    "at": "2026-01-05T12:04:06.000Z"
   },
   {
@@ -1174,8 +1174,8 @@
    "type": "cost",
    "team": "writing",
    "member": "Pell",
-   "usd": 0.000139,
-   "totalUsd": 0.0033171999999999993,
+   "usd": 0.00014960000000000003,
+   "totalUsd": 0.0034305000000000004,
    "at": "2026-01-05T12:04:18.000Z"
   },
   {
@@ -1199,8 +1199,8 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.0001089,
-   "totalUsd": 0.003426099999999999,
+   "usd": 0.000116,
+   "totalUsd": 0.0035465,
    "at": "2026-01-05T12:04:28.000Z"
   },
   {
@@ -1233,8 +1233,8 @@
    "type": "cost",
    "team": "writing",
    "member": "Pell",
-   "usd": 0.00014680000000000002,
-   "totalUsd": 0.003572899999999999,
+   "usd": 0.0001574,
+   "totalUsd": 0.0037039,
    "at": "2026-01-05T12:04:40.000Z"
   },
   {
@@ -1276,7 +1276,7 @@
    "team": "development",
    "member": "Idris",
    "usd": 0.00009010000000000001,
-   "totalUsd": 0.003662999999999999,
+   "totalUsd": 0.003794,
    "at": "2026-01-05T12:04:56.000Z"
   },
   {
@@ -1313,7 +1313,7 @@
    "team": "development",
    "member": "Petra",
    "usd": 0.0001249,
-   "totalUsd": 0.003787899999999999,
+   "totalUsd": 0.0039189,
    "at": "2026-01-05T12:05:08.000Z"
   },
   {
@@ -1337,8 +1337,8 @@
    "type": "cost",
    "team": "development",
    "member": "Idris",
-   "usd": 0.0001845,
-   "totalUsd": 0.003972399999999999,
+   "usd": 0.00019510000000000003,
+   "totalUsd": 0.0041140000000000005,
    "at": "2026-01-05T12:05:18.000Z"
   },
   {
@@ -1362,8 +1362,8 @@
    "type": "cost",
    "team": "development",
    "member": "Soren",
-   "usd": 0.0001312,
-   "totalUsd": 0.004103599999999999,
+   "usd": 0.0001383,
+   "totalUsd": 0.0042523000000000005,
    "at": "2026-01-05T12:05:28.000Z"
   },
   {
@@ -1396,8 +1396,8 @@
    "type": "cost",
    "team": "development",
    "member": "Idris",
-   "usd": 0.00024310000000000003,
-   "totalUsd": 0.004346699999999999,
+   "usd": 0.0002537,
+   "totalUsd": 0.0045060000000000005,
    "at": "2026-01-05T12:05:40.000Z"
   },
   {
@@ -1421,8 +1421,8 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.0001254,
-   "totalUsd": 0.0044721,
+   "usd": 0.0001325,
+   "totalUsd": 0.0046385,
    "at": "2026-01-05T12:05:50.000Z"
   },
   {
@@ -1497,7 +1497,7 @@
    "team": "operations",
    "member": "Tomas",
    "usd": 0.000121,
-   "totalUsd": 0.004593099999999999,
+   "totalUsd": 0.0047595,
    "at": "2026-01-05T12:06:14.000Z"
   },
   {
@@ -1534,7 +1534,7 @@
    "team": "operations",
    "member": "Yuki",
    "usd": 0.0001425,
-   "totalUsd": 0.0047355999999999995,
+   "totalUsd": 0.004902,
    "at": "2026-01-05T12:06:26.000Z"
   },
   {
@@ -1558,8 +1558,8 @@
    "type": "cost",
    "team": "operations",
    "member": "Tomas",
-   "usd": 0.0001974,
-   "totalUsd": 0.004933,
+   "usd": 0.000208,
+   "totalUsd": 0.00511,
    "at": "2026-01-05T12:06:36.000Z"
   },
   {
@@ -1583,8 +1583,8 @@
    "type": "cost",
    "team": "operations",
    "member": "Halima",
-   "usd": 0.00015610000000000003,
-   "totalUsd": 0.0050891,
+   "usd": 0.0001632,
+   "totalUsd": 0.0052732,
    "at": "2026-01-05T12:06:46.000Z"
   },
   {
@@ -1617,8 +1617,8 @@
    "type": "cost",
    "team": "operations",
    "member": "Tomas",
-   "usd": 0.0002459,
-   "totalUsd": 0.005335,
+   "usd": 0.0002565,
+   "totalUsd": 0.005529699999999999,
    "at": "2026-01-05T12:06:58.000Z"
   },
   {
@@ -1642,8 +1642,8 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.0001564,
-   "totalUsd": 0.0054914000000000004,
+   "usd": 0.0001635,
+   "totalUsd": 0.005693199999999999,
    "at": "2026-01-05T12:07:08.000Z"
   },
   {
@@ -1732,7 +1732,7 @@
    "team": "front-desk",
    "member": "Noor",
    "usd": 0.0004432,
-   "totalUsd": 0.005934600000000001,
+   "totalUsd": 0.006136399999999999,
    "at": "2026-01-05T12:07:36.000Z"
   },
   {
@@ -1757,7 +1757,7 @@
    "type": "job-finished",
    "job": "demo-game-studio",
    "status": "done",
-   "usd": 0.005934600000000001,
+   "usd": 0.006136399999999999,
    "at": "2026-01-05T12:07:46.000Z"
   }
  ],
@@ -1857,9 +1857,9 @@
    "member": "Mara",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 889,
+   "inputTokens": 995,
    "outputTokens": 182,
-   "usd": 0.0001799,
+   "usd": 0.0001905,
    "billing": "simulated"
   },
   {
@@ -1869,9 +1869,9 @@
    "member": "Quill",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 654,
+   "inputTokens": 725,
    "outputTokens": 104,
-   "usd": 0.00011740000000000001,
+   "usd": 0.0001245,
    "billing": "simulated"
   },
   {
@@ -1881,9 +1881,9 @@
    "member": "Mara",
    "phase": "revise",
    "model": "claude-haiku-5-5",
-   "inputTokens": 848,
+   "inputTokens": 954,
    "outputTokens": 810,
-   "usd": 0.0004898,
+   "usd": 0.0005004,
    "billing": "simulated"
   },
   {
@@ -1894,9 +1894,9 @@
    "phase": "grade",
    "about": "research",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1297,
+   "inputTokens": 1368,
    "outputTokens": 49,
-   "usd": 0.0001542,
+   "usd": 0.00016130000000000002,
    "billing": "simulated"
   },
   {
@@ -1930,9 +1930,9 @@
    "member": "Bram",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1564,
+   "inputTokens": 1670,
    "outputTokens": 252,
-   "usd": 0.0002824,
+   "usd": 0.000293,
    "billing": "simulated"
   },
   {
@@ -1942,9 +1942,9 @@
    "member": "Elke",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1619,
+   "inputTokens": 1690,
    "outputTokens": 59,
-   "usd": 0.00019140000000000002,
+   "usd": 0.0001985,
    "billing": "simulated"
   },
   {
@@ -1955,9 +1955,9 @@
    "phase": "grade",
    "about": "strategy",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1577,
+   "inputTokens": 1648,
    "outputTokens": 31,
-   "usd": 0.0001732,
+   "usd": 0.00018030000000000002,
    "billing": "simulated"
   },
   {
@@ -1991,9 +1991,9 @@
    "member": "Sunniva",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 921,
+   "inputTokens": 1027,
    "outputTokens": 211,
-   "usd": 0.00019760000000000003,
+   "usd": 0.0002082,
    "billing": "simulated"
   },
   {
@@ -2003,9 +2003,9 @@
    "member": "Odile",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 933,
+   "inputTokens": 1004,
    "outputTokens": 41,
-   "usd": 0.00011380000000000001,
+   "usd": 0.00012090000000000001,
    "billing": "simulated"
   },
   {
@@ -2016,9 +2016,9 @@
    "phase": "grade",
    "about": "design",
    "model": "claude-haiku-5-5",
-   "inputTokens": 972,
+   "inputTokens": 1043,
    "outputTokens": 28,
-   "usd": 0.0001112,
+   "usd": 0.00011830000000000002,
    "billing": "simulated"
   },
   {
@@ -2028,9 +2028,9 @@
    "member": "Pell",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 738,
+   "inputTokens": 844,
    "outputTokens": 95,
-   "usd": 0.0001213,
+   "usd": 0.0001319,
    "billing": "simulated"
   },
   {
@@ -2040,9 +2040,9 @@
    "member": "Ines",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 800,
+   "inputTokens": 871,
    "outputTokens": 44,
-   "usd": 0.000102,
+   "usd": 0.00010910000000000001,
    "billing": "simulated"
   },
   {
@@ -2052,9 +2052,9 @@
    "member": "Pell",
    "phase": "revise",
    "model": "claude-haiku-5-5",
-   "inputTokens": 925,
+   "inputTokens": 1031,
    "outputTokens": 93,
-   "usd": 0.000139,
+   "usd": 0.00014960000000000003,
    "billing": "simulated"
   },
   {
@@ -2065,9 +2065,9 @@
    "phase": "grade",
    "about": "writing",
    "model": "claude-haiku-5-5",
-   "inputTokens": 854,
+   "inputTokens": 925,
    "outputTokens": 47,
-   "usd": 0.0001089,
+   "usd": 0.000116,
    "billing": "simulated"
   },
   {
@@ -2077,9 +2077,9 @@
    "member": "Pell",
    "phase": "redo",
    "model": "claude-haiku-5-5",
-   "inputTokens": 878,
+   "inputTokens": 984,
    "outputTokens": 118,
-   "usd": 0.00014680000000000002,
+   "usd": 0.0001574,
    "billing": "simulated"
   },
   {
@@ -2113,9 +2113,9 @@
    "member": "Idris",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 930,
+   "inputTokens": 1036,
    "outputTokens": 183,
-   "usd": 0.0001845,
+   "usd": 0.00019510000000000003,
    "billing": "simulated"
   },
   {
@@ -2125,9 +2125,9 @@
    "member": "Soren",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 962,
+   "inputTokens": 1033,
    "outputTokens": 70,
-   "usd": 0.0001312,
+   "usd": 0.0001383,
    "billing": "simulated"
   },
   {
@@ -2137,9 +2137,9 @@
    "member": "Idris",
    "phase": "revise",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1071,
+   "inputTokens": 1177,
    "outputTokens": 272,
-   "usd": 0.00024310000000000003,
+   "usd": 0.0002537,
    "billing": "simulated"
   },
   {
@@ -2150,9 +2150,9 @@
    "phase": "grade",
    "about": "development",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1034,
+   "inputTokens": 1105,
    "outputTokens": 44,
-   "usd": 0.0001254,
+   "usd": 0.0001325,
    "billing": "simulated"
   },
   {
@@ -2186,9 +2186,9 @@
    "member": "Tomas",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1214,
+   "inputTokens": 1320,
    "outputTokens": 152,
-   "usd": 0.0001974,
+   "usd": 0.000208,
    "billing": "simulated"
   },
   {
@@ -2198,9 +2198,9 @@
    "member": "Halima",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1246,
+   "inputTokens": 1317,
    "outputTokens": 63,
-   "usd": 0.00015610000000000003,
+   "usd": 0.0001632,
    "billing": "simulated"
   },
   {
@@ -2210,9 +2210,9 @@
    "member": "Tomas",
    "phase": "revise",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1344,
+   "inputTokens": 1450,
    "outputTokens": 223,
-   "usd": 0.0002459,
+   "usd": 0.0002565,
    "billing": "simulated"
   },
   {
@@ -2223,9 +2223,9 @@
    "phase": "grade",
    "about": "operations",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1374,
+   "inputTokens": 1445,
    "outputTokens": 38,
-   "usd": 0.0001564,
+   "usd": 0.0001635,
    "billing": "simulated"
   },
   {

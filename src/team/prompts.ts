@@ -105,11 +105,30 @@ function askingFor(team: Team): string {
   return lines.join('\n\n');
 }
 
+/**
+ * Said to whoever writes a team's work. A model that is unsure of a fact will otherwise hand
+ * back a form: a post with bracketed slots, two wordings to choose from, blanks for a name
+ * and a date. That is careful, and no use to the person who asked for a post.
+ */
+const USABLE =
+  'The work is the thing that was asked for, in a state the owner could use as it is: when the request asks for a post, the work is that post and reads as one. ' +
+  'Write it from what is known and leave out what is not. Put no blanks, bracketed slots or alternative wordings in it. ' +
+  'Anything that still has to be checked or decided goes in a short list after the piece, under `## Still to check`, and stays out of the piece itself.';
+
+/**
+ * Said to whoever asks for changes. A reviewer who wants a fact confirmed can otherwise ask
+ * for a placeholder where the fact would go, which is how a finished piece becomes a form.
+ */
+const ASKABLE =
+  'Ask only for changes the team can make with what it has been given. Where something is not known, ask for the piece to leave it out and name it after the piece as still to check. ' +
+  'Do not ask for blanks, placeholders, alternative wordings, or owners and dates to be put into the work.';
+
 export function draftPrompt(team: Team, brief: Brief, pieces: { member: string; text: string }[]): string {
   return [
     briefText(brief),
     pieces.length > 0 ? `Your teammates have finished their pieces:\n${pieces.map((p) => `<piece from="${p.member}">\n${p.text}\n</piece>`).join('\n')}` : '',
     "Write the team's finished work in Markdown, in at most 400 words. Start with a `# ` title line.",
+    USABLE,
     askingFor(team),
   ]
     .filter(Boolean)
@@ -123,6 +142,7 @@ export function reviewPrompt(brief: Brief, lead: Member, draft: string): string 
     "Check it against the request, your team's part, and the house rules. " +
       'Put `VERDICT: approve` or `VERDICT: revise` on the first line. ' +
       'For revise, follow it with a numbered list of at most five specific changes.',
+    ASKABLE,
   ].join('\n\n');
 }
 
@@ -137,6 +157,7 @@ export function revisePrompt(brief: Brief, from: string | undefined, draft: stri
     'Rewrite it with every point dealt with. Reply with the complete revised work and nothing else, starting with the `# ` title line. ' +
       'Its reader will see only this version and never the draft, so write it as the finished piece: say what was found and how sure it is, ' +
       'and leave out any mention of drafts, rounds, reviews or what was changed.',
+    USABLE,
   );
   return parts.join('\n\n');
 }
@@ -166,6 +187,7 @@ export function gradePrompt(brief: Brief, team: Team, work: string): string {
     'Grade it against this rubric:\n1. Does it answer the request?\n2. Is it specific, rather than general?\n3. Are its factual claims sourced?\n4. Does it follow the house rules?',
     'Put `GRADE: pass` or `GRADE: redo` on the first line. Use redo only for a real weakness. ' +
       'For redo, follow it with a numbered list of at most four concrete fixes. You are grading the work, not doing it.',
+    ASKABLE,
   ].join('\n\n');
 }
 
