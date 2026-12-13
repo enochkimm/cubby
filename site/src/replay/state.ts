@@ -1,5 +1,5 @@
 import type { Approval } from '../../../src/approvals/gate.ts';
-import type { JobStatus, Stamped } from '../../../src/events.ts';
+import type { JobStatus, Route, Stamped } from '../../../src/events.ts';
 import type { Phase } from '../../../src/model/types.ts';
 import type { Trouble } from '../../../src/trouble/plain.ts';
 
@@ -40,6 +40,8 @@ export interface OfficeState {
   request: string;
   /** The teams this job goes through, in order. Teams with the same stage start from the same hand-off. */
   steps: { team: string; stage: number }[];
+  /** How those teams were settled, once that is known: named by the request, chosen by the coordinator, or every team. */
+  route: Route | null;
   /**
    * Whoever is working, or was the last to. It is kept through the short gaps between one
    * member finishing and the next starting, so the page always has someone to name.
@@ -76,6 +78,7 @@ export const initialState: OfficeState = {
   status: 'waiting',
   request: '',
   steps: [],
+  route: null,
   speaker: null,
   moment: null,
   busyTeam: null,
@@ -97,6 +100,7 @@ export function memberKey(team: string, name: string): string {
 }
 
 const DID: Record<Phase, string> = {
+  route: 'chose the teams',
   plan: 'split the work',
   part: 'finished a piece',
   draft: 'wrote the draft',
@@ -128,6 +132,11 @@ export function excerptOf(text: string, limit = 150): string {
   return line.length <= limit ? line : `${line.slice(0, limit - 1).trimEnd()}…`;
 }
 
+/** How many teams the coordinator chose, of how many it could have: "every team", "one team", "2 of the 6 teams". */
+function chosenOf(chosen: number, offered: number): string {
+  return chosen >= offered ? 'every team' : chosen === 1 ? 'one team' : `${chosen} of the ${offered} teams`;
+}
+
 /** Applies one event. Pure, so the office can be tested without a browser. */
 export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
   const say = (line: FeedLine): FeedLine[] => [...state.feed, line];
@@ -139,10 +148,21 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
     case 'routed':
       return {
         ...state,
+        route: event.route,
+        // When the coordinator chose the teams, the job goes on with those and no others.
+        ...(event.steps ? { steps: event.steps.map((step) => ({ team: step.team, stage: step.stage })) } : {}),
+        speaker: null,
+        activity: {},
         feed: say({
           team: '',
           who: event.by ?? 'Routed',
-          text: event.route === 'default' ? 'sent the request round every team, since it names none' : 'sent the request to the teams it names, in that order',
+          text:
+            event.route === 'chosen'
+              ? `read the request, which names no team, and chose ${chosenOf(event.steps?.length ?? 0, state.steps.length)} for it`
+              : event.route === 'default'
+                ? 'sent the request round every team, since it names none'
+                : 'sent the request to the teams it names, in that order',
+          ...(event.why ? { excerpt: excerptOf(event.why) } : {}),
           tone: 'plain',
         }),
       };
@@ -161,8 +181,8 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
       return {
         ...state,
         activity: { ...state.activity, [memberKey(event.team, event.member)]: { kind: 'idle' } },
-        // A review or a grade is shown by the "reviewed" or "graded" event that follows it.
-        feed: event.phase === 'review' || event.phase === 'grade' ? state.feed : say({ team: event.team, who: event.member, text: DID[event.phase], excerpt: excerptOf(event.text), tone: 'plain' }),
+        // A review, a grade or a choice of teams is shown by the event that follows it.
+        feed: event.phase === 'review' || event.phase === 'grade' || event.phase === 'route' ? state.feed : say({ team: event.team, who: event.member, text: DID[event.phase], excerpt: excerptOf(event.text), tone: 'plain' }),
       };
 
     case 'rule-broken':

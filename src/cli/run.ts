@@ -40,7 +40,7 @@ export async function runCommand(args: string[]): Promise<number> {
   const monthSpent = new CostLog(store).spentInMonth(now);
   const { perJobUsd, perMonthUsd } = company.budget;
 
-  printReading(company, request, reading.steps);
+  printReading(company, request, reading.steps, process.stdout, reading.route);
   console.log();
   console.log(`  This job can spend up to ${bold(dollars(perJobUsd))}, the per-job cap, on ${company.model}.`);
   console.log(`  This month so far: ${usd(monthSpent)} of ${dollars(perMonthUsd)}.`);

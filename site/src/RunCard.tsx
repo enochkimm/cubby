@@ -33,7 +33,8 @@ export function RunCard({ company, state, tab, paused, problems, colourOf, onLoo
   const flow = flowOf(state, company);
   const teams = flow.filter((step) => step.id === step.team);
   const position = teams.findIndex((step) => step.progress === 'now') + 1;
-  const now = nowLine(state, company);
+  // A run that has been started and has not sent word yet has nobody to name.
+  const now = nowLine(state, company) || 'The job is starting.';
   const graded = company.teams.some((team) => team.kind === 'front-desk');
   // An office of six teams with two at work needs a word on where the others are.
   const desk = company.teams.find((team) => team.kind === 'front-desk')?.members[0]?.name;
@@ -91,9 +92,13 @@ export function RunCard({ company, state, tab, paused, problems, colourOf, onLoo
           );
         })}
       </ol>
-      {leftOut.length > 0 && state.steps.length > 0 && (
+      {/* While the coordinator is still choosing, every team is listed and nothing has been left out yet. */}
+      {leftOut.length > 0 && state.steps.length > 0 && state.route !== null && (
         <p className="left-out">
-          {desk ? `${desk} sent this` : 'This went'} only to the {listOf(teams.map((step) => step.label))} {teams.length === 1 ? 'team' : 'teams'}, which the request named. Not needed: {listOf(leftOut)}.
+          {state.route === 'chosen'
+            ? `${desk ?? 'The coordinator'} read the request and chose the ${listOf(teams.map((step) => step.label))} ${teams.length === 1 ? 'team' : 'teams'} for it.`
+            : `${desk ? `${desk} sent this` : 'This went'} only to the ${listOf(teams.map((step) => step.label))} ${teams.length === 1 ? 'team' : 'teams'}, which the request named.`}{' '}
+          Not needed: {listOf(leftOut)}.
         </p>
       )}
 

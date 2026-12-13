@@ -202,6 +202,9 @@ function RequestForm({ local, draft, change, onStarted, onAskKey, onCancel, unco
   const steps = reading?.ok ? reading.steps : null;
   const nameOf = (id: string) => company.teams.find((t) => t.id === id)?.name ?? id;
   const searchers = company.teams.flatMap((team) => team.members.filter((member) => member.searchesWeb).map((member) => member.name));
+  // When the request names no team, the coordinator picks them once the job has started, so
+  // what is known beforehand is the most the job could cost: every team.
+  const chooser = reading?.ok && reading.route === 'default' ? (company.teams.find((team) => team.kind === 'front-desk')?.members[0]?.name ?? null) : null;
 
   // The limit is typed, so it is text until it is a figure in range.
   const monthCap = company.budget.perMonthUsd;
@@ -274,6 +277,10 @@ function RequestForm({ local, draft, change, onStarted, onAskKey, onCancel, unco
 
       {reading && !reading.ok ? (
         <p className="problem">{reading.problem}</p>
+      ) : reading?.ok && reading.route === 'default' && chooser ? (
+        <p className="reading">
+          No team is named, so <b>{chooser} will read it and choose the teams it needs</b>. That is the first thing the job does.
+        </p>
       ) : reading?.ok && reading.route === 'default' ? (
         <p className="reading">
           No team is named, so every team takes it in turn: <b>{stagesOf(reading.steps).map((stage) => stage.map(nameOf).join(' and ')).join(', then ')}</b>.
@@ -354,22 +361,24 @@ function RequestForm({ local, draft, change, onStarted, onAskKey, onCancel, unco
             <label key={offered.id} className={offered.id === model ? 'chosen' : undefined}>
               <input type="radio" name="start-model" value={offered.id} checked={offered.id === model} onChange={() => change({ model: offered.id })} />
               <b>{offered.name}</b>
-              <span>{cost ? `about ${dollars(cost.usd)}` : ''}</span>
+              <span>{cost ? `${chooser ? 'up to about' : 'about'} ${dollars(cost.usd)}` : ''}</span>
               <small>{fits === null ? '' : fits ? (offered.id === fitted && draft.model === null ? 'Picked to fit your limit' : 'Fits your limit') : 'Over your limit'}</small>
             </label>
           );
         })}
         <p className="hint">
-          {steps
-            ? 'Each figure is a guess for this request, from what recorded runs used with Haiku. The other models may write more or less.'
-            : 'Type a request to see what each is likely to cost.'}
+          {!steps
+            ? 'Type a request to see what each is likely to cost.'
+            : chooser
+              ? `Each figure is a guess at the most this could cost, if ${chooser} sends it to every team. Fewer teams cost less. The guesses come from what recorded runs used with Haiku.`
+              : 'Each figure is a guess for this request, from what recorded runs used with Haiku. The other models may write more or less.'}
         </p>
       </fieldset>
 
       {over && expected && (
         <p className="note" role="status">
-          This request usually costs about {dollars(expected.usd)} with {MODELS.find((m) => m.id === model)?.name ?? model}, which is over your limit. It can still start, and will stop when it
-          reaches {dollars(limit)}.
+          {chooser ? 'With every team, this' : 'This'} request usually costs about {dollars(expected.usd)} with {MODELS.find((m) => m.id === model)?.name ?? model}, which is over your limit.
+          It can still start, and will stop when it reaches {dollars(limit)}.
         </p>
       )}
       {limitOk && limit > left && (

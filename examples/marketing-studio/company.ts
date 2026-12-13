@@ -10,6 +10,7 @@ import { defineCompany, standardTeams } from '#cubby';
  */
 export default defineCompany({
   name: 'Slow Tuesday Studio',
+  tagline: 'A small marketing studio for local shops',
   about:
     'Slow Tuesday Studio is a small marketing studio for independent local shops: bakeries, bookshops, florists. ' +
     'Our clients have little time and less budget, so we make a few small things that can be kept up. ' +

@@ -442,7 +442,8 @@ describe('the office state during a job', () => {
     expect(Object.keys(state.spending).sort()).toEqual(['design', 'development', 'front-desk', 'operations', 'research', 'strategy', 'writing']);
     const calls = Object.values(state.spending).reduce((sum, team) => sum + team.calls, 0);
     const usd = Object.values(state.spending).reduce((sum, team) => sum + team.usd, 0);
-    expect(calls).toBe(34);
+    // Thirty-four by the teams and the front desk's grades and summary, and one to choose the teams.
+    expect(calls).toBe(35);
     expect(usd).toBeCloseTo(state.costUsd);
   });
 

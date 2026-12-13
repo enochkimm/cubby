@@ -1,0 +1,12 @@
+# Requests of very different kinds, to see what cubby makes of each. One to a line, as
+#   example company | request
+# `npm run try` shows how each would be read and spends nothing. `npm run try -- --yes` runs them.
+
+game-studio | Write a two-line thank-you note to the players who tested our demo.
+game-studio | What is 2 + 2?
+game-studio | We have forty bug reports from the demo. Work out which five to fix first, and say why.
+game-studio | Ask Mara to find three recent cozy puzzle games and what each one charges.
+game-studio | Plan a launch week for the mail-sorting game: what happens each day, who does it, and what could go wrong.
+marketing-studio | A dog groomer wants more weekday bookings. What should they try first?
+marketing-studio | Copy and creative should make a chalkboard sign for a café's new oat-milk latte.
+marketing-studio | Translate this slogan into Spanish and French: Fresh bread, every morning.

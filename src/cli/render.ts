@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { positionOf, rolesOf } from '../company/roles.ts';
+import { coordinatorOf, positionOf, rolesOf } from '../company/roles.ts';
 import type { Company, Team } from '../company/types.ts';
 import type { Stamped } from '../events.ts';
 import type { Phase } from '../model/types.ts';
@@ -7,6 +7,7 @@ import type { Step } from '../request/read.ts';
 import { bold, clip, cyan, dim, dollars, green, red, usd, wrap, yellow } from './style.ts';
 
 const DID: Record<Phase, string> = {
+  route: 'chose the teams',
   plan: 'split the work',
   part: 'finished a piece',
   draft: 'wrote the draft',
@@ -18,6 +19,7 @@ const DID: Record<Phase, string> = {
 };
 
 const DOING: Record<Phase, string> = {
+  route: 'is choosing the teams',
   plan: 'is splitting the work',
   part: 'is working',
   draft: 'is writing the draft',
@@ -31,14 +33,16 @@ const DOING: Record<Phase, string> = {
 const widthOf = (out: NodeJS.WriteStream) => Math.min(out.columns ?? 100, 110);
 
 /** Prints a request and how it was read: which teams, in what order, each with its part. */
-export function printReading(company: Company, request: string, steps: Step[], out: NodeJS.WriteStream = process.stdout): void {
+export function printReading(company: Company, request: string, steps: Step[], out: NodeJS.WriteStream = process.stdout, route?: 'named' | 'default'): void {
   const width = widthOf(out);
   const nameOf = (id: string) => company.teams.find((t) => t.id === id)?.name ?? id;
   const teamWidth = Math.max(...steps.map((s) => nameOf(s.team).length));
 
   out.write(`\n  ${bold(company.name)}\n`);
   for (const part of wrap(`"${request}"`, width - 4)) out.write(`  ${dim(part)}\n`);
-  out.write(`\n  Read as ${steps.length} ${steps.length === 1 ? 'step' : 'steps'}\n`);
+  // A request that names no team is narrowed by the coordinator once the job starts, so these are the most it can be.
+  const chooser = route === 'default' ? coordinatorOf(company)?.member.name : undefined;
+  out.write(chooser ? `\n  No team is named, so ${chooser} will choose from these ${steps.length} when the job starts\n` : `\n  Read as ${steps.length} ${steps.length === 1 ? 'step' : 'steps'}\n`);
   // On the default route every team is given the whole request, so only the order is worth showing.
   const sameTask = steps.length > 1 && steps.every((s) => s.task === steps[0]?.task);
   steps.forEach((step, i) => {
@@ -59,7 +63,7 @@ export function printReading(company: Company, request: string, steps: Step[], o
  */
 export function terminalRenderer(
   company: Company,
-  options: { workspace?: string; showReading?: boolean; out?: NodeJS.WriteStream } = {},
+  options: { workspace?: string; showReading?: boolean; route?: 'named' | 'default'; out?: NodeJS.WriteStream } = {},
 ): (event: Stamped) => void {
   const out = options.out ?? process.stdout;
   const width = widthOf(out);
@@ -96,12 +100,18 @@ export function terminalRenderer(
   return (event) => {
     switch (event.type) {
       case 'job-started':
-        if (options.showReading !== false) printReading(company, event.request, event.steps, out);
+        if (options.showReading !== false) printReading(company, event.request, event.steps, out, options.route);
         break;
 
       case 'routed':
         line();
-        line(`  ${dim(event.route === 'default' ? `No team was named, so ${event.by ?? 'the company'} sends it down the default route.` : `${event.by ?? 'The engine'} follows the order the request names.`)}`);
+        if (event.route === 'chosen') {
+          const chosen = (event.steps ?? []).map((step) => teamOf(step.team)?.name ?? step.team);
+          line(`  ${dim(`No team was named, so ${event.by ?? 'the coordinator'} chose: `)}${bold(chosen.join(', '))}${dim('.')}`);
+          if (event.why) line(`  ${dim(event.why)}`);
+        } else {
+          line(`  ${dim(event.route === 'default' ? `No team was named, so ${event.by ?? 'the company'} sends it down the default route.` : `${event.by ?? 'The engine'} follows the order the request names.`)}`);
+        }
         break;
 
       case 'step-started': {
@@ -121,8 +131,8 @@ export function terminalRenderer(
 
       case 'spoke': {
         calls += 1;
-        // The plan, the review and the grade are shown by the events that follow them.
-        if (event.phase === 'plan' || event.phase === 'review' || event.phase === 'grade') break;
+        // The plan, the review, the grade and the choice of teams are shown by the events that follow them.
+        if (event.phase === 'plan' || event.phase === 'review' || event.phase === 'grade' || event.phase === 'route') break;
         const role = event.phase === 'summary' ? 'desk' : roleOf(event.team, event.member);
         said(event.member, role, `${DID[event.phase]}, ${words(event.text)} words`);
         break;

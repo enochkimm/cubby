@@ -188,12 +188,16 @@ if (real) {
   for (const name of names) await recordScripted(name);
 }
 
+// Each example company's tagline as it is now, for recordings made before it had one.
+const taglines = new Map<string, string | undefined>();
+for (const name of names) taglines.set(name, (await loadCompany(path.join(EXAMPLES, name, 'company.ts'))).tagline);
+
 // The list the website reads. It is rebuilt from every recording on disk, so real recordings
 // made earlier stay listed when only the scripted ones are refreshed. Model-written runs come first.
 const summaries = fs
   .readdirSync(OUT)
   .filter((file) => file.endsWith('.json') && file !== 'index.json')
   .map((file) => JSON.parse(fs.readFileSync(path.join(OUT, file), 'utf8')) as Recording)
-  .map(listed)
+  .map((recording) => listed(recording, taglines.get(recording.summary.company)))
   .sort((a, b) => Number(a.source.kind === 'scripted') - Number(b.source.kind === 'scripted') || a.id.localeCompare(b.id));
 fs.writeFileSync(path.join(OUT, 'index.json'), `${JSON.stringify(summaries, null, 1)}\n`);

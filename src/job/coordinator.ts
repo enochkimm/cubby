@@ -1,6 +1,7 @@
 import type { Member, Team } from '../company/types.ts';
+import { namesFor } from '../company/validate.ts';
 import { parseRuling } from '../team/parse.ts';
-import { gradePrompt, summaryPrompt } from '../team/prompts.ts';
+import { gradePrompt, routePrompt, summaryPrompt } from '../team/prompts.ts';
 import type { Brief } from '../team/prompts.ts';
 import { say } from '../team/run.ts';
 import type { TeamRunOptions } from '../team/run.ts';
@@ -31,7 +32,41 @@ export async function gradeWork(coordinator: Coordinator, team: Team, brief: Bri
   return parseGrade(await say(coordinator, coordinator.member, 'grade', gradePrompt(brief, team, work), team.id));
 }
 
+/** What the coordinator made of a request that names no team. */
+export interface Choice {
+  /** The ids of the teams chosen, or null when the reply could not be read and every team is to take it. */
+  teams: string[] | null;
+  why: string;
+}
+
+/**
+ * Reads the coordinator's choice of teams: a "TEAMS:" line naming them, or saying "all".
+ * Names are matched as a request's are, so an alias or an id will do. A reply that names
+ * no team that exists is not a choice, and the caller falls back to every team: doing too
+ * much costs more, and doing the wrong thing or nothing costs the owner their answer.
+ */
+export function parseChoice(reply: string, teams: Team[]): Choice {
+  const lines = reply.trim().split('\n');
+  const named = lines.map((line) => /^[\s>#*_-]*teams?\b[\s*_:=—–-]*(.+)$/iu.exec(line)?.[1]).find(Boolean) ?? '';
+  const why = (lines.map((line) => /^[\s>#*_-]*why\b[\s*_:=—–-]*(.+)$/iu.exec(line)?.[1]).find(Boolean) ?? '').replace(/\*\*|__/g, '').trim();
+  if (/^\W*(?:all|every|everyone|each)\b/iu.test(named)) return { teams: teams.map((team) => team.id), why };
+
+  const said = ` ${named.replace(/\*\*|__|`/g, '').toLowerCase()} `;
+  // The longest name is tried first, so "Player Research" is not also read as a team called "Player".
+  const chosen = teams.filter((team) =>
+    namesFor(team)
+      .sort((a, b) => b.length - a.length)
+      .some((name) => new RegExp(`(?<![\\p{L}\\p{N}])${name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u').test(said)),
+  );
+  return { teams: chosen.length > 0 ? chosen.map((team) => team.id) : null, why };
+}
+
+/** The coordinator reads a request that names no team and chooses which teams it needs. */
+export async function chooseTeams(coordinator: Coordinator, request: string, teams: Team[]): Promise<Choice> {
+  return parseChoice(await say(coordinator, coordinator.member, 'route', routePrompt(request, teams)), teams);
+}
+
 /** The coordinator writes the short account of the job that the owner reads. */
-export function summarise(coordinator: Coordinator, request: string, results: { team: string; title: string; text: string; status: string }[], waiting: string[], leftOut: string[] = []): Promise<string> {
-  return say(coordinator, coordinator.member, 'summary', summaryPrompt(request, results, waiting, leftOut));
+export function summarise(coordinator: Coordinator, request: string, results: { team: string; title: string; text: string; status: string }[], waiting: string[], leftOut: string[] = [], chosen = false): Promise<string> {
+  return say(coordinator, coordinator.member, 'summary', summaryPrompt(request, results, waiting, leftOut, chosen));
 }

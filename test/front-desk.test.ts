@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { defineCompany } from '../src/company/define.ts';
 import type { Stamped } from '../src/events.ts';
-import { parseGrade } from '../src/job/coordinator.ts';
+import { parseChoice, parseGrade } from '../src/job/coordinator.ts';
 import { runJob } from '../src/job/run.ts';
 import type { ModelCall } from '../src/model/types.ts';
 import { readRequest } from '../src/request/read.ts';
@@ -85,8 +85,57 @@ describe('the front desk', () => {
   it('reports who routed the request, and which way', async () => {
     const named = await run();
     expect(named.events.find((e) => e.type === 'routed')).toMatchObject({ by: 'Gus', route: 'named' });
-    const byDefault = await run(undefined, 'Is a kettle shop worth opening?');
-    expect(byDefault.events.find((e) => e.type === 'routed')).toMatchObject({ by: 'Gus', route: 'default' });
+  });
+
+  it('has the coordinator choose the teams when the request names none, and runs only those', async () => {
+    const { record, model, events } = await run((call) => (call.who.phase === 'route' ? 'TEAMS: Design\nWHY: It only asks for a poster.' : undefined), 'Is a kettle poster worth making?');
+    expect(spoken(model)[0]).toBe('Gus:route');
+    expect(model.calls[0]?.prompt).toContain('- Research: ');
+    expect(model.calls[0]?.prompt).toContain('- Design: ');
+    expect(events.find((e) => e.type === 'routed')).toMatchObject({ by: 'Gus', route: 'chosen', steps: [{ team: 'design', stage: 0 }], why: 'It only asks for a poster.' });
+    expect(record.steps.map((step) => step.team)).toEqual(['design']);
+    expect(record.outcomes.map((o) => o.team)).toEqual(['design']);
+    // The summary is told that the choice was the coordinator's, and who was left out.
+    expect(model.calls.at(-1)?.prompt).toContain('you chose which teams it needed. Research did not work on it.');
+  });
+
+  it('counts the choice as part of the job\'s cost, and makes it before any team starts', async () => {
+    const { events } = await run(undefined, 'Is a kettle shop worth opening?');
+    const order = events.map((e) => e.type);
+    expect(order.indexOf('routed')).toBeLessThan(order.indexOf('step-started'));
+    expect(events.find((e) => e.type === 'cost')).toMatchObject({ team: 'front-desk', member: 'Gus' });
+  });
+
+  it('sends the request to every team when the coordinator says all, or says nothing it can use', async () => {
+    const all = await run(undefined, 'Is a kettle shop worth opening?');
+    expect(all.events.find((e) => e.type === 'routed')).toMatchObject({ route: 'chosen' });
+    expect(all.record.outcomes.map((o) => o.team)).toEqual(['research', 'design']);
+
+    const unread = await run((call) => (call.who.phase === 'route' ? 'I think the Marketing team should take this.' : undefined), 'Is a kettle shop worth opening?');
+    expect(unread.events.find((e) => e.type === 'routed')).toMatchObject({ by: 'Gus', route: 'default' });
+    expect(unread.record.outcomes.map((o) => o.team)).toEqual(['research', 'design']);
+  });
+
+  it('does not ask when the request names its teams, or when there is no coordinator', async () => {
+    const named = await run();
+    expect(spoken(named.model)).not.toContain('Gus:route');
+    const noDesk = await run(undefined, 'Is a kettle shop worth opening?', tinyCompany());
+    expect(noDesk.events.find((e) => e.type === 'routed')).toMatchObject({ route: 'default' });
+    expect(noDesk.model.calls.some((call) => call.who.phase === 'route')).toBe(false);
+  });
+
+  it('reads the choice however the names are written, and keeps the company\'s order', () => {
+    const [research, design] = tinyCompany().teams;
+    if (!research || !design) throw new Error('unreachable');
+    const teams = [research, design];
+    expect(parseChoice('TEAMS: design, research\nWHY: Both.', teams)).toEqual({ teams: ['research', 'design'], why: 'Both.' });
+    expect(parseChoice('**Teams:** Design\n**Why:** Just a poster.', teams)).toEqual({ teams: ['design'], why: 'Just a poster.' });
+    expect(parseChoice('Here is my choice.\n\nTEAMS - the Research team only\nWHY - It is a question of fact.', teams)).toEqual({ teams: ['research'], why: 'It is a question of fact.' });
+    expect(parseChoice('TEAMS: ALL\nWHY: Everyone.', teams).teams).toEqual(['research', 'design']);
+    expect(parseChoice('TEAMS: every team', teams).teams).toEqual(['research', 'design']);
+    // A team that does not exist is not a choice. Neither is a reply with no such line.
+    expect(parseChoice('TEAMS: Marketing', teams).teams).toBeNull();
+    expect(parseChoice('Research should do it.', teams).teams).toBeNull();
   });
 
   it('still writes a summary when the job is blocked, and leaves the job blocked', async () => {

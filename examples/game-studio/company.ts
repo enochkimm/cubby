@@ -10,6 +10,7 @@ import { defineCompany, standardTeams } from '#cubby';
  */
 export default defineCompany({
   name: 'Quiet Kettle Games',
+  tagline: 'A small studio that makes short, calm puzzle games',
   about:
     'Quiet Kettle Games is a small independent studio that makes short, calm puzzle games for people who play in the evening. ' +
     'We ship small things and we finish them. We sound plain and warm, and we never oversell.',

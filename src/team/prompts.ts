@@ -137,6 +137,21 @@ export function revisePrompt(brief: Brief, from: string | undefined, draft: stri
   return parts.join('\n\n');
 }
 
+/**
+ * Asks the coordinator which teams a request needs, when the request names none. The teams
+ * are given in the order work reaches them, each with what it is for.
+ */
+export function routePrompt(request: string, teams: Team[]): string {
+  return [
+    `The request, as the company received it:\n<request>\n${request}\n</request>`,
+    `It names no team, so you decide which teams it needs. The teams, in the order work reaches them:\n${teams.map((team) => `- ${team.name}: ${team.does}`).join('\n')}`,
+    'Choose the teams whose work this request asks for, and no others. Every team costs time and money. ' +
+      'A request for one small thing needs one team. A question about whether to take on something large may need them all. ' +
+      'A team that would only repeat or decorate another team\'s work is not needed.',
+    'Reply in this form and nothing else:\nTEAMS: the names of the teams, separated by commas, or ALL\nWHY: one sentence, written to the owner',
+  ].join('\n\n');
+}
+
 /** The coordinator's rubric, the same four questions for every piece of work. */
 export function gradePrompt(brief: Brief, team: Team, work: string): string {
   return [
@@ -149,11 +164,11 @@ export function gradePrompt(brief: Brief, team: Team, work: string): string {
 }
 
 /**
- * `leftOut` is the teams the request did not name, when it named any. The owner reading the
- * report sees an office of several teams and work from a few of them, so the report says
- * why: the request was sent only where it asked to go.
+ * `leftOut` is the teams that did not work on the request: those it did not name, or, when
+ * it named none and `chosen` is true, those the coordinator left out. The owner reading the
+ * report sees an office of several teams and work from a few of them, so the report says why.
  */
-export function summaryPrompt(request: string, results: { team: string; title: string; text: string; status: string }[], waiting: string[], leftOut: string[] = []): string {
+export function summaryPrompt(request: string, results: { team: string; title: string; text: string; status: string }[], waiting: string[], leftOut: string[] = [], chosen = false): string {
   return [
     `The request, as the company received it:\n<request>\n${request}\n</request>`,
     `What the teams produced:\n${results.map((r) => `<work team="${r.team}" status="${r.status}" title="${r.title}">\n${r.text}\n</work>`).join('\n')}`,
@@ -166,10 +181,13 @@ export function summaryPrompt(request: string, results: { team: string; title: s
       '`## What we do not know`, what the teams said they could not find or did not guess; ' +
       '`## Waiting for you`, a numbered list of what needs the owner. ' +
       'Add nothing the teams did not say, and no number they did not give.',
-    leftOut.length > 0
-      ? `The request named the teams it wanted, so you sent it only to them. ${listOf(leftOut)} did not work on it. ` +
-        'End the report with one line in italics that says so: that you sent the request only to the teams it named, and which teams were not needed.'
-      : '',
+    leftOut.length > 0 && chosen
+      ? `The request named no team, so you chose which teams it needed. ${listOf(leftOut)} did not work on it. ` +
+        'End the report with one line in italics that says so: which teams you chose for this request, and which were not needed.'
+      : leftOut.length > 0
+        ? `The request named the teams it wanted, so you sent it only to them. ${listOf(leftOut)} did not work on it. ` +
+          'End the report with one line in italics that says so: that you sent the request only to the teams it named, and which teams were not needed.'
+        : '',
   ]
     .filter(Boolean)
     .join('\n\n');

@@ -56,7 +56,7 @@ export async function demoCommand(args: string[]): Promise<number> {
     route: reading.route,
     model: scriptedModel(demo.script, { delayMs: options.fast ? 0 : 450 }),
     store,
-    onEvent: terminalRenderer(company, { workspace: workspace.root }),
+    onEvent: terminalRenderer(company, { workspace: workspace.root, route: reading.route }),
   });
 
   const waiting = new ApprovalGate(store).list().filter((a) => a.status === 'pending').length;

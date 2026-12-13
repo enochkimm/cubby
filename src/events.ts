@@ -25,6 +25,9 @@ export type Verdict = 'approve' | 'revise';
  */
 export type JobStatus = 'done' | 'blocked' | 'stopped' | 'failed';
 
+/** How a job's teams were settled. */
+export type Route = 'named' | 'chosen' | 'default';
+
 /** What one person says or does. `team` on the wrapped event is the speaker's own team. */
 export type TeamEvent =
   | { type: 'speaking'; member: string; phase: Phase }
@@ -42,7 +45,12 @@ export type TeamEvent =
 export type JobEvent =
   | { type: 'job-started'; job: string; company: string; request: string; billing: 'real' | 'simulated'; steps: Step[] }
   /** How the order of teams was decided: named in the request, or the company's default route. */
-  | { type: 'routed'; by?: string; route: 'named' | 'default' }
+  /**
+   * How the job's teams were settled: the request named them, the coordinator chose them
+   * because it named none, or it went to every team on the default route. When they were
+   * chosen, `steps` is what the job will now do, in place of the steps it started with.
+   */
+  | { type: 'routed'; by?: string; route: Route; steps?: Step[]; why?: string }
   /** `upNext` lists teams in the same stage that will start from the same hand-off once this one is done. */
   | { type: 'step-started'; step: number; team: string; task: string; upNext: string[] }
   | (TeamEvent & { step: number; team: string })

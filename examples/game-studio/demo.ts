@@ -27,6 +27,11 @@ export const request =
   'If it is, what would it take to announce it?';
 
 export const script: Script = {
+  // Front Desk. The request names no team, so Noor reads it and chooses who it needs.
+
+  'front-desk/Noor/route': `TEAMS: ALL
+WHY: It asks whether to make the game and what announcing it would take, so every team has a part.`,
+
   // Player Research
 
   'research/Mara/plan': `Kofi: Find games like this one that have already shipped, how they sold, how crowded the shelf is now, and what players and critics say about games this short.`,

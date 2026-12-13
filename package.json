@@ -16,6 +16,7 @@
     "demo": "node bin/cubby.js demo",
     "cubby": "node bin/cubby.js",
     "record": "node scripts/record.ts",
+    "try": "node scripts/try.ts",
     "site": "vite",
     "build": "npm run record && vite build",
     "lint": "eslint .",

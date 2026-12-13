@@ -6,17 +6,16 @@ interface Props {
   onPick: (id: string) => void;
 }
 
-/** Where a run is from and what wrote its words, as a heading for the runs that share both. */
-function writerOf(run: RunSummary): string {
-  if (run.local) return 'Your runs, kept on this computer';
-  return run.source.kind === 'scripted' ? 'Scripted demos, written by hand' : `Real runs, recorded earlier. Written by ${run.source.model}`;
+/** How a run came to be, said first in its note: the visitor's own, a model's, or written by hand. */
+function madeBy(run: RunSummary): string {
+  return run.local ? 'Your run' : run.source.kind === 'scripted' ? 'Scripted demo' : 'Real run';
 }
 
-/** What is worth knowing about a run before choosing it, beyond whose office it is. */
+/** What is worth knowing about a run before choosing it. */
 function notesOn(run: RunSummary): string[] {
   const ending = { done: '', blocked: 'stopped by a house rule', stopped: 'stopped at its spending limit', failed: 'did not finish' }[run.status ?? 'done'];
   const count = (n: number | undefined, one: string, many: string) => (n ? `${n} ${n === 1 ? one : many}` : '');
-  return [run.companyName, count(run.teams, 'team', 'teams'), count(run.searches, 'web search', 'web searches'), count(run.pictures, 'picture', 'pictures'), ending].filter(Boolean);
+  return [madeBy(run), count(run.teams, 'team', 'teams'), count(run.searches, 'web search', 'web searches'), count(run.pictures, 'picture', 'pictures'), ending].filter(Boolean);
 }
 
 /**
@@ -24,22 +23,27 @@ function notesOn(run: RunSummary): string[] {
  * when the tour ends and when "Watch a recorded run" is pressed, which is when a visitor knows
  * enough to choose one.
  *
- * Runs are grouped by where they are from and what wrote them, because the same request can
- * be listed more than once: as a model answered it, as the hand-written demo, and as the
- * visitor ran it themselves in the local app. Each says whose office it is, since a request
- * may belong to another company than the one on screen.
+ * Runs are grouped by the company they were asked of, because each company has an office of
+ * its own and choosing a run of another company changes the office on screen. A heading
+ * says what kind of company each is. Under it, each run says how it was made: by a model,
+ * by hand for a demo, or by the visitor in the local app.
  */
 export function Requests({ runs, onPick }: Props) {
-  const writers = [...new Set(runs.map(writerOf))];
+  const companies = [...new Set(runs.map((run) => run.company))];
+  const models = [...new Set(runs.flatMap((run) => (run.source.kind === 'model' && !run.local ? [run.source.model] : [])))];
   return (
     <div className="requests">
-      {writers.map((writer, group) => (
-        <section key={writer} aria-labelledby={`requests-${group}`}>
-          <h2 id={`requests-${group}`}>{writer}</h2>
-          <ul>
-            {runs
-              .filter((run) => writerOf(run) === writer)
-              .map((run) => (
+      {companies.map((company, group) => {
+        const theirs = runs.filter((run) => run.company === company);
+        const about = theirs.find((run) => run.companyIs)?.companyIs;
+        return (
+          <section key={company} aria-labelledby={`requests-${group}`}>
+            <h2 id={`requests-${group}`}>
+              {theirs[0]?.companyName}
+              {about && <small>{about}</small>}
+            </h2>
+            <ul>
+              {theirs.map((run) => (
                 <li key={run.id}>
                   {/* The list takes the place of the button that opened it, so focus moves to its first choice. */}
                   <button type="button" autoFocus={run.id === runs[0]?.id} onClick={() => onPick(run.id)}>
@@ -48,9 +52,13 @@ export function Requests({ runs, onPick }: Props) {
                   </button>
                 </li>
               ))}
-          </ul>
-        </section>
-      ))}
+            </ul>
+          </section>
+        );
+      })}
+      <p className="key">
+        {models.length > 0 && `A real run was written by a model (${models.join(', ')}) earlier and is replayed here. `}A scripted demo was written by hand.
+      </p>
     </div>
   );
 }
