@@ -21,6 +21,17 @@ export interface HiggsfieldOptions {
 }
 
 /**
+ * Why Higgsfield turned a request down, in words that say what to do. A key it does not
+ * accept and a request it is limiting are the two a person can fix; anything else is
+ * reported as it came.
+ */
+function refusal(doing: string, status: number, statusText: string): string {
+  if (status === 401 || status === 403) return 'Higgsfield did not accept the key in HF_CREDENTIALS. Check that both parts were copied, with the colon between them, and save it again.';
+  if (status === 429) return 'Higgsfield is limiting how fast this key can be used, so the image was not made. Try again in a minute.';
+  return `Higgsfield refused ${doing} (${status} ${statusText}).`;
+}
+
+/**
  * Makes images with Higgsfield's API. This is the optional images add-on: it exists only
  * when HF_CREDENTIALS is set, and it bills the API balance behind that key.
  *
@@ -36,7 +47,7 @@ export function higgsfieldImages(options: HiggsfieldOptions): ImageMaker {
   const headers = { Authorization: `Key ${options.credentials}`, 'Content-Type': 'application/json', Accept: 'application/json' };
 
   const json = async (response: Response, doing: string): Promise<Record<string, unknown>> => {
-    if (!response.ok) throw new Error(`Higgsfield refused ${doing} (${response.status} ${response.statusText}).`);
+    if (!response.ok) throw new Error(refusal(doing, response.status, response.statusText));
     return (await response.json()) as Record<string, unknown>;
   };
 

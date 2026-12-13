@@ -11,6 +11,8 @@ interface Props {
   /** Called once the local app has started the run. */
   onStarted: (id: string, offer: Offer, request: string) => void;
   onClose: () => void;
+  /** Opens on the key, for a run that failed because the key was not accepted. */
+  forKey?: boolean;
 }
 
 /**
@@ -21,9 +23,11 @@ interface Props {
  * A key typed here goes to the local app on this computer, which saves it and never sends
  * it back. It is held in the box only until it is saved, never in the page's state.
  */
-export function StartDialog({ local, current, onStarted, onClose }: Props) {
+export function StartDialog({ local, current, onStarted, onClose, forKey = false }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [changingKey, setChangingKey] = useState(false);
+  const [changingKey, setChangingKey] = useState(forKey);
+  // False when a key was saved without its service confirming it, which the request form says.
+  const [confirmed, setConfirmed] = useState(true);
 
   useEffect(() => {
     const element = dialog.current;
@@ -36,12 +40,21 @@ export function StartDialog({ local, current, onStarted, onClose }: Props) {
   return (
     <dialog ref={dialog} className="reader start" aria-labelledby="start-title" onClose={onClose} onClick={(event) => event.target === dialog.current && close()}>
       {needsKey ? (
-        <KeyForm local={local} replacing={local.session.keys.anthropic} onSaved={() => setChangingKey(false)} onCancel={changingKey ? () => setChangingKey(false) : close} />
+        <KeyForm
+          local={local}
+          replacing={local.session.keys.anthropic}
+          onSaved={(checked) => {
+            setConfirmed(checked);
+            setChangingKey(false);
+          }}
+          onCancel={changingKey && !forKey ? () => setChangingKey(false) : close}
+        />
       ) : (
         <RequestForm
           local={local}
           current={current}
           onCancel={close}
+          unconfirmed={!confirmed}
           onChangeKey={() => setChangingKey(true)}
           onStarted={(id, offer, request) => {
             onStarted(id, offer, request);
@@ -53,7 +66,7 @@ export function StartDialog({ local, current, onStarted, onClose }: Props) {
   );
 }
 
-function KeyForm({ local, replacing, onSaved, onCancel }: { local: Local; replacing: boolean; onSaved: () => void; onCancel: () => void }) {
+function KeyForm({ local, replacing, onSaved, onCancel }: { local: Local; replacing: boolean; onSaved: (checked: boolean) => void; onCancel: () => void }) {
   const key = useRef<HTMLInputElement>(null);
   const [typed, setTyped] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -67,9 +80,9 @@ function KeyForm({ local, replacing, onSaved, onCancel }: { local: Local; replac
     setProblem('');
     local
       .saveKey('anthropic', value)
-      .then(() => {
+      .then((checked) => {
         if (key.current) key.current.value = '';
-        onSaved();
+        onSaved(checked);
       })
       .catch((error: unknown) => setProblem(error instanceof Error ? error.message : String(error)))
       .finally(() => setSaving(false));
@@ -79,8 +92,8 @@ function KeyForm({ local, replacing, onSaved, onCancel }: { local: Local; replac
     <form onSubmit={submit}>
       <h1 id="start-title">{replacing ? 'Change your Anthropic API key' : 'Add your Anthropic API key'}</h1>
       <p>
-        cubby needs a key to run a request with a real model. It is saved on this computer, in a file called <code>.env</code> in the cubby folder, and is not
-        shown again. It is sent to Anthropic and nowhere else.
+        cubby needs a key to run a request with a real model. It is checked with Anthropic, which costs nothing, then saved on this computer in a file called{' '}
+        <code>.env</code> in the cubby folder, and is not shown again. It is sent to Anthropic and nowhere else.
       </p>
 
       <label htmlFor="start-key">Anthropic API key</label>
@@ -96,7 +109,7 @@ function KeyForm({ local, replacing, onSaved, onCancel }: { local: Local; replac
           Cancel
         </button>
         <button type="submit" className="primary" disabled={!typed || saving}>
-          {saving ? 'Saving…' : 'Save key'}
+          {saving ? 'Checking…' : 'Save key'}
         </button>
       </div>
       <p className="fine">
@@ -116,9 +129,11 @@ interface RequestProps {
   onStarted: (id: string, offer: Offer, request: string) => void;
   onChangeKey: () => void;
   onCancel: () => void;
+  /** True when the key was saved without Anthropic confirming it. */
+  unconfirmed: boolean;
 }
 
-function RequestForm({ local, current, onStarted, onChangeKey, onCancel }: RequestProps) {
+function RequestForm({ local, current, onStarted, onChangeKey, onCancel, unconfirmed }: RequestProps) {
   const offers = local.session.companies;
   const [chosen, setChosen] = useState(offers.some((o) => o.id === current) ? current : (offers[0]?.id ?? ''));
   const offer = offers.find((o) => o.id === chosen);
@@ -150,6 +165,11 @@ function RequestForm({ local, current, onStarted, onChangeKey, onCancel }: Reque
   return (
     <form onSubmit={submit}>
       <h1 id="start-title">Start a request</h1>
+      {unconfirmed && (
+        <p className="note" role="status">
+          Your key is saved, but Anthropic could not be reached to check it. The first run will show whether it works.
+        </p>
+      )}
 
       {offers.length > 1 && (
         <>

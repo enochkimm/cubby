@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { loadCompany } from '../company/load.ts';
 import { higgsfieldFromEnv } from '../images/higgsfield.ts';
 import { limitImages } from '../images/limit.ts';
+import { checkKey } from '../local/check-key.ts';
 import { keysFound } from '../local/keys.ts';
 import { LocalRuns } from '../local/runs.ts';
 import type { Offer } from '../local/runs.ts';
@@ -67,7 +68,7 @@ export async function appCommand(args: string[]): Promise<number> {
     notReady: () => (keysFound().anthropic ? null : 'There is no Anthropic API key yet. Add one first.'),
   });
 
-  const app = await startApp({ site: SITE, envFile: '.env', runs, port: PORT }).catch(() => startApp({ site: SITE, envFile: '.env', runs }));
+  const app = await startApp({ site: SITE, envFile: '.env', runs, checkKey, port: PORT }).catch(() => startApp({ site: SITE, envFile: '.env', runs, checkKey }));
 
   console.log(`\n  ${bold('cubby')} is open at ${bold(app.url)}`);
   console.log(`  ${dim('It answers this computer only. Press Ctrl+C here to close it.')}`);

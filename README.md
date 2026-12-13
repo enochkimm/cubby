@@ -41,10 +41,12 @@ npm install && npm start
 
 `npm start` builds the site and opens it in your browser, served from your own machine at `http://127.0.0.1:4321`. It is the same office as the public site, with one more button: **Start a request**.
 
-1. The first time, it asks for an Anthropic API key. The key is saved in `.env` in the cubby folder, a file git ignores, and is never shown again. Putting it in `.env` by hand works too.
+1. The first time, it asks for an Anthropic API key. The key is checked with Anthropic, which costs nothing, and one that is refused is not saved. A good one is saved in `.env` in the cubby folder, a file git ignores, and is never shown again. Putting it in `.env` by hand works too.
 2. Pick a company, type a request or choose one of the suggestions, and press Start. The form says which teams will take the request and the most the job can spend before anything runs.
 3. The office plays the run as it happens. When it ends, the finished work opens from the same card, and the card shows what the job cost and what that was made of: the model and its web searches.
 4. Every run is kept in `workspace/` on your computer and listed under "Your runs" the next time you open the page. Nothing you run is sent to the public site.
+
+When a run fails for a reason outside it, the page and the terminal say what happened and what to do in plain words: the key was not accepted, the account has no credit, Anthropic is busy, the connection is down. What the provider actually said is kept underneath for a bug report. [`src/trouble/plain.ts`](src/trouble/plain.ts) is the whole list.
 
 The local app is built to be safe to leave running:
 

@@ -5,6 +5,7 @@ import type { AddressInfo } from 'node:net';
 import path from 'node:path';
 import { refusal } from './guard.ts';
 import { isKeyName, keysFound, problemWith, saveKey } from './keys.ts';
+import type { KeyName } from './keys.ts';
 import { Refused } from './runs.ts';
 import type { LocalRuns } from './runs.ts';
 
@@ -16,7 +17,16 @@ export interface AppOptions {
   runs: LocalRuns;
   /** The port to listen on. Nought asks the system for any free one. */
   port?: number;
+  /**
+   * Asks the key's own service whether it accepts the key, before the key is saved. A key
+   * that is refused is not saved. One that could not be checked, because the service could
+   * not be reached, is saved and the page is told it was not checked.
+   */
+  checkKey?: (name: KeyName, value: string) => Promise<KeyCheck>;
 }
+
+/** What a key's own service said about it. */
+export type KeyCheck = { verdict: 'accepted' | 'unchecked' } | { verdict: 'refused'; why: string };
 
 export interface RunningApp {
   url: string;
@@ -83,14 +93,18 @@ export function startApp(options: AppOptions): Promise<RunningApp> {
 
     if (route === 'POST keys') {
       return void readJson(request)
-        .then((body) => {
+        .then(async (body) => {
           const { name: key, value } = body as { name?: unknown; value?: unknown };
           if (!isKeyName(key) || typeof value !== 'string') return send(400, { problem: 'Say which key, and what it is.' });
           const problem = problemWith(key, value.trim());
           if (problem) return send(400, { problem });
+          // A key of the right shape can still be one its service turns away. Finding that
+          // out now costs nothing, and saves a run that fails on its first call.
+          const check = (await options.checkKey?.(key, value.trim()).catch((): KeyCheck => ({ verdict: 'unchecked' }))) ?? { verdict: 'unchecked' };
+          if (check.verdict === 'refused') return send(400, { problem: check.why });
           saveKey(options.envFile, key, value.trim());
           // The answer says which keys are there now. It never says what any of them is.
-          send(200, { keys: keysFound() });
+          send(200, { keys: keysFound(), checked: check.verdict === 'accepted' });
         })
         .catch(() => send(400, { problem: 'That could not be read.' }));
     }

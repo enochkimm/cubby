@@ -96,7 +96,8 @@ export function App() {
   // live for as long as that blank is what it shows, so asking to play the run again keeps
   // the finished office on screen until the kept copy has loaded and takes its place.
   const [following, setFollowing] = useState<Recording | null>(null);
-  const [starting, setStarting] = useState(false);
+  // The form that starts a request, open on the request or, after a refused key, on the key.
+  const [starting, setStarting] = useState<'request' | 'key' | null>(null);
   const follow = (offer: Offer, id: string, request: string) => {
     const blank = blankFor(offer, id, request);
     setFollowing(blank);
@@ -132,13 +133,14 @@ export function App() {
         onPlaying={() => setWanted(null)}
         local={local}
         live={live ? summary.id : null}
-        onStart={local ? () => setStarting(true) : undefined}
+        onStart={local ? (on = 'request') => setStarting(on) : undefined}
       />
       {starting && local && (
         <StartDialog
           local={local}
           current={summary.company}
-          onClose={() => setStarting(false)}
+          forKey={starting === 'key'}
+          onClose={() => setStarting(null)}
           onStarted={(id, offer, request) => follow(offer, id, request)}
         />
       )}
@@ -150,11 +152,6 @@ export function App() {
 function dayInWords(day: string): string {
   const [year = 0, month = 1, date = 1] = day.split('-').map(Number);
   return new Date(year, month - 1, date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-}
-
-/** A reason for stopping, in words a visitor can act on where the raw one would not help. */
-function explain(reason: string): string {
-  return /^401\b/.test(reason) ? `Anthropic did not accept that key. Check it and try again. (${reason})` : reason;
 }
 
 interface SiteProps {
@@ -170,7 +167,7 @@ interface SiteProps {
   /** The id of this run, when the local app is making it now and the page is following along. */
   live: string | null;
   /** Opens the form that starts a request. Only the local app can start one. */
-  onStart: (() => void) | undefined;
+  onStart: ((on?: 'request' | 'key') => void) | undefined;
 }
 
 /**
@@ -321,11 +318,17 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying, local, live: live
   const picker = <RunPicker runs={runs} current={isLive ? null : summary.id} disabled={live.running} onPick={playRequest} />;
   // Only the local app can start a request. The public site points to how to get it.
   const start = onStart && (
-    <button type="button" onClick={onStart} disabled={live.running}>
+    <button type="button" onClick={() => onStart()} disabled={live.running}>
       Start a request
     </button>
   );
-  const problems = [state.result?.reason ? explain(state.result.reason) : '', isLive ? (live.problem ?? '') : ''].filter(Boolean);
+  const problems = [state.result?.reason ?? '', isLive ? (live.problem ?? '') : ''].filter(Boolean);
+  // A run that failed on its key can be put right from here. Only the local app holds a key.
+  const fixKey = state.result?.trouble === 'key' && onStart && (
+    <button type="button" className="primary" onClick={() => onStart('key')}>
+      Change the key
+    </button>
+  );
 
   return (
     <div className="app">
@@ -390,7 +393,7 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying, local, live: live
             <ul className="choices">
               {onStart && (
                 <li>
-                  <button type="button" className="primary" onClick={onStart}>
+                  <button type="button" className="primary" onClick={() => onStart()}>
                     <b>Start a request</b>
                     <small>Give the teams a job, on your own key.</small>
                   </button>
@@ -421,6 +424,12 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying, local, live: live
               <b>${state.costUsd.toFixed(4)}</b> of ${capUsd.toFixed(2)} for this job{simulated}
             </p>
             <CostSplit state={state} capUsd={capUsd} />
+            {state.result?.detail && (
+              <details className="detail">
+                <summary>What the provider said</summary>
+                <p>{state.result.detail}</p>
+              </details>
+            )}
             {/* When a job is over there are three things to do next, and on a phone the first of them gets a line to itself. */}
             <div className={state.status === 'finished' ? 'actions after' : 'actions'}>
               {!isLive && replay.playing ? (
@@ -442,7 +451,7 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying, local, live: live
                   )}
                   {/* A run still being made has nothing to play again yet. */}
                   {!live.running && (
-                    <button type="button" className={state.status === 'finished' && finished[0] ? undefined : 'primary'} onClick={playRecording}>
+                    <button type="button" className={(state.status === 'finished' && finished[0]) || fixKey ? undefined : 'primary'} onClick={playRecording}>
                       Play again
                     </button>
                   )}
@@ -453,7 +462,7 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying, local, live: live
                   Follow the action
                 </button>
               )}
-              {state.status === 'finished' && start}
+              {state.status === 'finished' && (fixKey || start)}
             </div>
             {/* A recording can be hurried along. A run being made now goes at the model's own speed. */}
             {!isLive && replay.playing && (

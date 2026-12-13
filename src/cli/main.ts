@@ -4,7 +4,8 @@ import { approvalsCommand } from './approvals.ts';
 import { costsCommand } from './costs.ts';
 import { demoCommand } from './demo.ts';
 import { runCommand } from './run.ts';
-import { bold, red } from './style.ts';
+import { plainError } from '../trouble/plain.ts';
+import { bold, dim, red } from './style.ts';
 
 const HELP = `
   ${bold('cubby')}  a small company of AI teams
@@ -43,9 +44,13 @@ if (!command) {
   try {
     process.exitCode = await command(args);
   } catch (error) {
-    // A plain Error here is a problem the person can fix (a bad company file, a missing key),
-    // so only its message is shown. Anything else is a bug and keeps its stack trace.
-    if (error instanceof Error && (error instanceof CompanyError || error.name === 'Error')) {
+    // A refused key or a service in trouble is told in plain words. A plain Error is a
+    // problem the person can fix (a bad company file, a missing key), so only its message
+    // is shown. Anything else is a bug and keeps its stack trace.
+    const plain = plainError(error);
+    if (plain) {
+      console.error(`\n  ${red(plain.says)}\n  ${dim(`What the provider said: ${plain.detail}`)}\n`);
+    } else if (error instanceof Error && (error instanceof CompanyError || error.name === 'Error')) {
       console.error(`\n  ${red(error.message)}\n`);
     } else {
       console.error(error);

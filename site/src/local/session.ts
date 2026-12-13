@@ -29,8 +29,11 @@ export function pictureAddress(run: string, name: string): string {
 /** The local app's API, as the page uses it. Every call carries the session's code. */
 export interface Local {
   session: Session;
-  /** Saves a key and returns which keys are there now. Throws with the reason if it is refused. */
-  saveKey(name: 'anthropic' | 'higgsfield', value: string): Promise<void>;
+  /**
+   * Saves a key. Resolves to whether its own service confirmed it: false means it was saved
+   * without being checked. Throws with the reason if the key is refused, and then it is not saved.
+   */
+  saveKey(name: 'anthropic' | 'higgsfield', value: string): Promise<boolean>;
   /** Starts a run and returns its id. Throws with the reason if it cannot start. */
   start(company: string, request: string): Promise<string>;
   /** Every run kept on this computer, newest first. */
@@ -92,8 +95,9 @@ export function useLocal(): Local | null | undefined {
     runs,
     refresh,
     async saveKey(name, value) {
-      const { keys } = await answer<{ keys: Session['keys'] }>(await ask('keys', { name, value }));
+      const { keys, checked } = await answer<{ keys: Session['keys']; checked?: boolean }>(await ask('keys', { name, value }));
       setSession((current) => current && { ...current, keys });
+      return checked === true;
     },
     async start(company, request) {
       return (await answer<{ id: string }>(await ask('runs', { company, request }))).id;
