@@ -1,7 +1,7 @@
 import type { Approval } from './approvals/gate.ts';
 import type { Company } from './company/types.ts';
 import type { CostEntry } from './cost/log.ts';
-import type { Stamped } from './events.ts';
+import type { JobStatus, Stamped } from './events.ts';
 import type { JobRecord } from './job/run.ts';
 
 /** One saved piece of work, with its text, as the website shows it. */
@@ -40,6 +40,15 @@ export interface RunSummary {
   label: string;
   request: string;
   source: RunSource;
+  /**
+   * How the job ended, how many teams worked on it, and how many web searches and pictures
+   * it made. Only in the list of recordings, where they are filled in from each recording
+   * when the list is built, so a visitor can see what a run holds before choosing one.
+   */
+  status?: JobStatus;
+  teams?: number;
+  searches?: number;
+  pictures?: number;
 }
 
 /**

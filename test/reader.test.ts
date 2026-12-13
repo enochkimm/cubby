@@ -39,6 +39,13 @@ describe('the reader', () => {
     expect(splitHeader('# Just text')).toEqual({ meta: {}, body: '# Just text' });
   });
 
+  it('puts list items that are set further in inside the item above them', () => {
+    expect(html('- Accents, kept low:\n  - Dusty teal\n  - Soft ochre\n- Text: slate')).toBe('<ul><li>Accents, kept low:<ul><li>Dusty teal</li><li>Soft ochre</li></ul></li><li>Text: slate</li></ul>');
+    expect(html('1. Send the request\n   - one message\n2. Hold the test')).toBe('<ol><li>Send the request<ul><li>one message</li></ul></li><li>Hold the test</li></ol>');
+    // A list that starts set in is still one flat list, and a list of another kind ends it.
+    expect(html('  - one\n  - two\n1. first')).toBe('<ul><li>one</li><li>two</li></ul><ol><li>first</li></ol>');
+  });
+
   it('renders headings, paragraphs, lists and quotes', () => {
     expect(html('## Findings\n\nTwo lines\nof one paragraph.\n\n- one\n- two\n\n1. first\n2. second\n\n> A note.')).toBe(
       '<h2>Findings</h2><p>Two lines of one paragraph.</p><ul><li>one</li><li>two</li></ul><ol><li>first</li><li>second</li></ol><blockquote>A note.</blockquote>',

@@ -80,6 +80,14 @@ const BULLET = /^\s*[-*]\s+/;
 const NUMBER = /^\s*\d+[.)]\s+/;
 const HEADING = /^(#{1,4})\s+(.*)$/;
 
+/** How far a line is set in from the margin, counting a tab as four spaces. */
+function indentOf(line: string): number {
+  return (/^\s*/.exec(line)?.[0] ?? '').replace(/\t/g, '    ').length;
+}
+
+/** How much further in a list item has to start to belong to the item above it. */
+const NESTED_BY = 2;
+
 /** Renders the text of a piece of work. */
 export function renderMarkdown(body: string, imageFor: ImageSource = () => undefined): ReactNode[] {
   const lines = body.replace(/\r\n/g, '\n').split('\n');
@@ -91,6 +99,38 @@ export function renderMarkdown(body: string, imageFor: ImageSource = () => undef
     const taken: string[] = [];
     while (i < lines.length && test(lines[i] ?? '')) taken.push(lines[i++] ?? '');
     return taken;
+  };
+
+  // A list starting at the current line. An item set further in than the list belongs to
+  // the item above it, as a list of its own, which is how teams write a point with parts.
+  const list = (key: number): ReactNode => {
+    const first = lines[i] ?? '';
+    const depth = indentOf(first);
+    const ordered = NUMBER.test(first);
+    const marker = ordered ? NUMBER : BULLET;
+    const items: { text: string; inside: ReactNode[] }[] = [];
+    while (i < lines.length) {
+      const line = lines[i] ?? '';
+      if (!BULLET.test(line) && !NUMBER.test(line)) break;
+      const indent = indentOf(line);
+      const above = items.at(-1);
+      if (above && indent >= depth + NESTED_BY) above.inside.push(list(above.inside.length));
+      else if (indent >= depth && marker.test(line)) {
+        items.push({ text: line.replace(marker, ''), inside: [] });
+        i++;
+      } else break;
+    }
+    const List = ordered ? 'ol' : 'ul';
+    return (
+      <List key={key}>
+        {items.map((item, n) => (
+          <li key={n}>
+            {renderInline(item.text)}
+            {item.inside}
+          </li>
+        ))}
+      </List>
+    );
   };
 
   while (i < lines.length) {
@@ -134,17 +174,7 @@ export function renderMarkdown(body: string, imageFor: ImageSource = () => undef
       const quote = take((l) => l.startsWith('>')).map((l) => l.replace(/^>\s?/, ''));
       blocks.push(<blockquote key={key}>{renderInline(quote.join(' '))}</blockquote>);
     } else if (BULLET.test(line) || NUMBER.test(line)) {
-      const ordered = NUMBER.test(line);
-      const marker = ordered ? NUMBER : BULLET;
-      const items = take((l) => marker.test(l)).map((l) => l.replace(marker, ''));
-      const List = ordered ? 'ol' : 'ul';
-      blocks.push(
-        <List key={key}>
-          {items.map((item, n) => (
-            <li key={n}>{renderInline(item)}</li>
-          ))}
-        </List>,
-      );
+      blocks.push(list(key));
     } else {
       const paragraph = take((l) => l.trim() !== '' && !HEADING.test(l) && !BULLET.test(l) && !NUMBER.test(l) && !IMAGE.test(l) && !l.startsWith('>') && !l.startsWith('```'));
       blocks.push(<p key={key}>{renderInline(paragraph.join(' '))}</p>);

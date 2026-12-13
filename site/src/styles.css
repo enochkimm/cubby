@@ -546,8 +546,45 @@ button:focus-visible {
 /* The requests a visitor can pick from: one wide button each, the question first. */
 .requests {
   display: grid;
-  gap: 0.5rem;
+  gap: 1rem;
   margin: 0.9rem 0;
+}
+
+/* On a wide screen the card floats over the office and the page does not scroll, so a list
+   too long for the window scrolls inside its card. The card itself is left unclipped, because
+   its tab sits outside it. */
+@media (min-width: 1241px) {
+  .intro:has(.requests) {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100% - 3.6rem);
+  }
+
+  .intro:has(.requests) > * {
+    flex: none;
+  }
+
+  .intro:has(.requests) > .requests {
+    flex: 0 1 auto;
+    min-height: 6rem;
+    /* Room for the focus ring of a button at the edge. */
+    margin-inline: -0.3rem;
+    padding: 0.2rem 0.3rem;
+    overflow-y: auto;
+  }
+}
+
+/* Says what wrote the runs under it: a model, or a person writing a demo. */
+.requests h2 {
+  margin: 0 0 0.45rem;
+  color: var(--quiet);
+  font: 600 0.8rem var(--sans);
+}
+
+.requests ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -556,7 +593,7 @@ button:focus-visible {
   display: grid;
   gap: 0.15rem;
   width: 100%;
-  padding: 0.65rem 0.85rem;
+  padding: 0.55rem 0.8rem;
   /* Two lines of text sit badly in a pill. */
   border-radius: 0.9rem;
   text-align: left;
