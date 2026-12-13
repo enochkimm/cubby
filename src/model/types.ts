@@ -11,7 +11,7 @@ import type { Search } from '../search/ledger.ts';
  * three involve the coordinator, who grades a team's work ("grade"), may send it back once
  * ("redo", written by the team's lead), and sums up the job at the end ("summary").
  */
-export type Phase = 'plan' | 'part' | 'draft' | 'review' | 'revise' | 'grade' | 'redo' | 'summary';
+export type Phase = 'route' | 'plan' | 'part' | 'draft' | 'review' | 'revise' | 'grade' | 'redo' | 'summary';
 
 export interface ModelCall {
   model: string;

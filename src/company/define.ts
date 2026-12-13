@@ -41,6 +41,7 @@ export function defineCompany(input: CompanyInput): Company {
     name: input.name.trim(),
     slug: slugify(input.name),
     about: input.about.trim(),
+    ...(input.tagline?.trim() ? { tagline: input.tagline.trim() } : {}),
     teams,
     rules,
     route,

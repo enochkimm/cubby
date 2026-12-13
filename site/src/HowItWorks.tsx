@@ -44,7 +44,7 @@ export function HowItWorks({ company, onClose }: Props) {
         <ol className="steps">
           <li>
             <h2>A request arrives, in plain words</h2>
-            <p>Name the teams you want and they work in the order you name. Name none and the request goes round all of them. The route is worked out in code, before any model is called.</p>
+            <p>Name the teams you want and they work in the order you name. Name none and the front desk reads the request and chooses the teams it needs, so a small job does not put the whole office to work.</p>
           </li>
           <li>
             <h2>Each team works the same way</h2>

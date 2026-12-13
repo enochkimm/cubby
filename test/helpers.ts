@@ -84,6 +84,8 @@ export const SOURCES = 'https://example.org/a https://example.org/b';
 function defaultReply(call: ModelCall): string {
   const { member, phase } = call.who;
   switch (phase) {
+    case 'route':
+      return 'TEAMS: all\nWHY: Every team has a part in this.';
     case 'plan':
       return 'Ben: do the digging\nEli: do the sketches';
     case 'part':

@@ -63,7 +63,7 @@ The public site has no such button. It replays recorded runs and makes no connec
 ## Run it from the command line
 
 1. Copy `.env.example` to `.env` and put your Anthropic API key after `ANTHROPIC_API_KEY=`. The file is ignored by git.
-2. Give it a request. Name teams to choose who works on it and in what order, or name none and it goes round every team:
+2. Give it a request. Name teams to choose who works on it and in what order, or name none and the front desk chooses the teams it needs:
 
 ```sh
 npm run cubby -- run "Research looks into what players enjoy about short puzzle games, then design makes a one-page concept"
@@ -106,7 +106,7 @@ A company is one TypeScript file. Copy one of the examples, change it, and point
 
 | Example | What it shows | Its demo |
 | --- | --- | --- |
-| [`examples/game-studio`](examples/game-studio/company.ts) | The standard teams with one renamed. Its demo request names no team, so all six working teams take it in turn. | `npm run demo` |
+| [`examples/game-studio`](examples/game-studio/company.ts) | The standard teams with one renamed. Its demo request names no team, so the front desk chooses, and for this request it chooses all six. | `npm run demo` |
 | [`examples/marketing-studio`](examples/marketing-studio/company.ts) | Every team restaffed and five renamed, for a studio that works for local shops. Its demo request names two teams. | `npm run demo -- marketing-studio` |
 
 A name and a line about the company are enough. That gives it the seven standard teams, their rules, and the default route:
@@ -158,7 +158,7 @@ A team can be any size from one person up. A mistake in the file is reported in 
 
 ## How it behaves
 
-**Requests.** A request that names teams follows the order it names: "Research looks into X, then design makes a concept." Team names are often everyday words, so a name counts as naming the team only at the start of a sentence, after a word like "then", after a hand-off phrase like "hand it to", or when followed by "team". A request that names no team follows the company's default route: Research, then Strategy, then Design, Writing and Development from the same hand-off, then Operations. Reading a request uses no model call, and the reading is shown before anything runs.
+**Requests.** A request that names teams follows the order it names: "Research looks into X, then design makes a concept." Team names are often everyday words, so a name counts as naming the team only at the start of a sentence, after a word like "then", after a hand-off phrase like "hand it to", or when followed by "team". A request that names no team is read by the front desk first, which chooses the teams it needs from the company's default route: Research, then Strategy, then Design, Writing and Development from the same hand-off, then Operations. That choice is one small model call at the start of the job. It can leave teams out and cannot add or reorder them, and if the reply cannot be read the request goes to every team. A request that names its teams is read without a model, and the reading is shown before anything runs.
 
 A team can also be named by naming someone on it ("Ask Mara to..."), by joining it to one already named ("research and strategy"), or by a verb that leaves no doubt when it opens a sentence ("Write a tweet" goes to the writers). A request of one or two words that names no team is turned away before anything is spent.
 
@@ -228,6 +228,8 @@ The office can be stopped with a button, and starts still for anyone whose syste
 npm run record -- --real --yes               # record each preset request with a real model
 npm run record -- --real --yes --images 4    # the same, and make at most 4 images
 npm run record -- --real --yes --only store-page   # redo one run, by part of its id
+npm run try                                  # how a list of very different requests would be read. Free
+npm run try -- --yes                         # run them with a real model, and say what became of each
 ```
 
 Real recordings are made by hand, within the company's cost caps, and committed; that is what visitors see. A key in `.env` is not enough to make images: the number allowed has to be given each time. Pictures are copied into `site/public/runs/<recording>/`, so the site serves its own files. Nothing on the site can start a model call on anyone's money but the visitor's own.

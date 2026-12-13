@@ -28,11 +28,37 @@ const AMOUNT = /\d[\d,]*(?:\.\d+)?/gu;
  */
 export function findProposals(text: string): Proposal[] {
   const proposals: Proposal[] = [];
+  const marked = new Set<string>();
   for (const match of text.matchAll(PROPOSAL_LINE)) {
+    marked.add(match[0].trim());
     const kind = match[1]?.toLowerCase() === 'spend' ? 'spend' : 'send';
     const what = (match[3] ?? '').replace(/\*\*|__/g, '').trim();
     const amounts = kind === 'spend' ? [...(match[2] ?? '').matchAll(AMOUNT)].map((found) => Number(found[0].replaceAll(',', ''))).filter(Number.isFinite) : [];
     proposals.push(amounts.length > 0 ? { kind, what, usd: Math.max(...amounts) } : { kind, what });
   }
-  return proposals;
+  return [...proposals, ...unmarkedUnder(text, marked)];
+}
+
+// The heading a team is told to put its requests under, and where that section ends.
+const SECTION = /^#{1,4}[ \t]*needs approval\b.*$/imu;
+// Only an item at the margin. One set further in is part of the item above it.
+const ITEM = /^ ?(?:[-*•]|\d+[.)])[ \t]+(.+?)[ \t]*$/u;
+
+/**
+ * Requests written under "Needs approval" without the marker. The heading already says what
+ * they are, so each is taken as a request: to spend when it names a sum of money, and to
+ * send otherwise. A line that says nothing is being asked for is left out.
+ */
+function unmarkedUnder(text: string, marked: Set<string>): Proposal[] {
+  const heading = SECTION.exec(text);
+  if (!heading) return [];
+  const found: Proposal[] = [];
+  for (const line of text.slice(heading.index + heading[0].length).split('\n')) {
+    if (/^#{1,4}[ \t]/u.test(line)) break;
+    const what = ITEM.exec(line)?.[1]?.replace(/\*\*|__/g, '').trim();
+    if (!what || marked.has(line.trim()) || /^\[[^\]]*\]/u.test(what) || /^(?:none|nothing|n\/a|no approvals?)\b/iu.test(what)) continue;
+    const sum = /[$€£][ \t]?(\d[\d,]*(?:\.\d+)?)/u.exec(what)?.[1];
+    found.push(sum ? { kind: 'spend', what, usd: Number(sum.replaceAll(',', '')) } : { kind: 'send', what });
+  }
+  return found;
 }

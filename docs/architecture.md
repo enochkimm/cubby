@@ -8,10 +8,10 @@ flowchart TD
   request["a request, in plain words"]
 
   subgraph engine["Engine (src/)"]
-    read["request/read.ts<br/>which teams, in what order<br/>no model call"]
+    read["request/read.ts<br/>which teams the request names,<br/>in what order, no model call"]
     job["job/run.ts<br/>one stage at a time"]
     team["team/run.ts<br/>lead splits, teammates do parts,<br/>checker reviews, lead revises"]
-    desk["job/coordinator.ts<br/>front desk grades, sends back once,<br/>writes the summary"]
+    desk["job/coordinator.ts<br/>front desk chooses the teams when none<br/>is named, grades, sends back once,<br/>writes the summary"]
     rules["rules/check.ts<br/>banned words, required sources,<br/>required phrases"]
     meter["cost/meter.ts<br/>prices each call at its most,<br/>refuses one that would pass a cap"]
     gate["approvals/gate.ts<br/>a real run needs a person's yes"]
@@ -65,7 +65,7 @@ flowchart TD
 
 **Three seams keep the engine testable.** `Model`, `ImageMaker` and `Store` are interfaces. A real run uses the Anthropic API, optionally the Higgsfield API, and files on disk. The demo uses a scripted model and no images. Tests use stand-ins for all three, so they run without a network and assert on exactly what was asked of each.
 
-**The front desk is a team in the config and a role in the engine.** A team of kind `front-desk` is never a stop on a route. Its one member grades each team's finished work (`grade`), and the lead of a team whose work is sent back rewrites it once (`redo`). Deciding the route is done by `request/read.ts` without a model.
+**The front desk is a team in the config and a role in the engine.** A team of kind `front-desk` is never a stop on a route. Its one member grades each team's finished work (`grade`), and the lead of a team whose work is sent back rewrites it once (`redo`). A request that names its teams is routed by `request/read.ts` without a model, so the reading can be shown before anything is spent. One that names none begins with the coordinator choosing which teams it needs (`route`): one small call, counted in the job's cost like any other. The choice can only narrow the default route, never add to it or reorder it, and a reply that names no team that exists sends the request to every team, as a company without a front desk always does.
 
 **Everything the site shows comes from events.** `site/src/replay/state.ts` is a pure function from the previous state and one event to the next state. A recording being replayed and a run the local app is making both feed it, so the office behaves the same for both, and its behaviour is tested without a browser.
 

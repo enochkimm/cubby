@@ -7,7 +7,7 @@ import { CostLog } from '../cost/log.ts';
 import { BudgetStop, meter } from '../cost/meter.ts';
 import { withSecondTry } from '../model/room.ts';
 import { SearchLedger } from '../search/ledger.ts';
-import type { JobEvent, JobStatus, Stamped } from '../events.ts';
+import type { JobEvent, JobStatus, Route, Stamped } from '../events.ts';
 import { findImageBriefs, placeImage } from '../images/briefs.ts';
 import type { ImageMaker } from '../images/types.ts';
 import type { Model } from '../model/types.ts';
@@ -20,7 +20,7 @@ import type { Brief } from '../team/prompts.ts';
 import { redoWork, runTeam } from '../team/run.ts';
 import { titleOf } from '../team/parse.ts';
 import { localStamp } from '../time.ts';
-import { gradeWork, summarise } from './coordinator.ts';
+import { chooseTeams, gradeWork, summarise } from './coordinator.ts';
 import type { Coordinator } from './coordinator.ts';
 
 /** At most this many pictures are made for one team's piece of work, however many briefs it holds. */
@@ -31,7 +31,11 @@ export interface JobOptions {
   request: string;
   /** The request as read by request/read.ts. */
   steps: Step[];
-  /** Whether the request named its teams or follows the company's default route. Only reported, never acted on. */
+  /**
+   * Whether the request named its teams or follows the company's default route. A request
+   * on the default route names no team, and when the company has a coordinator the job
+   * begins with the coordinator choosing which of those teams it needs.
+   */
   route?: 'named' | 'default';
   model: Model;
   /** Where costs, approvals, events and the work itself are kept. */
@@ -58,6 +62,8 @@ export interface StepOutcome {
   approvals: string[];
   /** Paths of the pictures made for this work. */
   images: string[];
+  /** How the coordinator graded it, when there is a coordinator and the work was not blocked. A redo was reworked once and stands. */
+  grade?: 'pass' | 'redo';
 }
 
 /** The saved summary of a job. */
@@ -93,6 +99,16 @@ export function newJobId(request: string, now: Date): string {
 }
 
 /**
+ * The steps for the chosen teams only, with their stages counted again from nought. Teams
+ * that shared a stage still share one, so they start from the same hand-off as before.
+ */
+function narrowed(steps: Step[], teams: string[]): Step[] {
+  const kept = steps.filter((step) => teams.includes(step.team));
+  const stages = [...new Set(kept.map((step) => step.stage))].sort((a, b) => a - b);
+  return kept.map((step) => ({ ...step, stage: stages.indexOf(step.stage) }));
+}
+
+/**
  * What the coordinator is given in place of work that was blocked. The work itself is
  * withheld, since it broke a rule, but the reason is passed on so the summary can tell the
  * owner why a team produced nothing instead of reporting that no reason was given.
@@ -118,7 +134,9 @@ function notHandedOn(violations: Violation[]): string {
  *   - a model call fails.
  */
 export async function runJob(options: JobOptions): Promise<JobRecord> {
-  const { company, request, steps, model, store, images } = options;
+  const { company, request, model, store, images } = options;
+  // The steps the job will do. They are narrowed once, at the start, if the coordinator chooses the teams.
+  let steps = options.steps;
   const now = options.now ?? (() => new Date());
   const startedAt = now();
   const id = options.id ?? newJobId(request, startedAt);
@@ -160,7 +178,9 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
     front && { company, call, team: front.team, member: front.member, notify: (event) => emit({ ...event, step, team: front.team.id }) };
 
   emit({ type: 'job-started', job: id, company: company.name, request, billing: model.billing, steps });
-  emit({ type: 'routed', ...(front ? { by: front.member.name } : {}), route: options.route ?? 'named' });
+  let route: Route = options.route ?? 'named';
+  /** The coordinator's own answer, when it judged that the request needs no team. */
+  let answer: string | undefined;
 
   const outcomes: StepOutcome[] = [];
   const finished: { team: Team; title: string; text: string; stage: number }[] = [];
@@ -170,6 +190,24 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
   let detail: string | undefined;
 
   try {
+    // A request that names no team would go to every team. The coordinator reads it first and
+    // keeps only the teams it needs, in the order work reaches them. With no coordinator, or
+    // a reply that cannot be read, it goes to every team as before.
+    const coordinator = coordinatorAt(0);
+    if (route === 'default' && coordinator) {
+      const offered = company.teams.filter((team) => steps.some((step) => step.team === team.id));
+      const choice = await chooseTeams(coordinator, request, offered);
+      if (choice.teams) {
+        steps = narrowed(steps, choice.teams);
+        route = 'chosen';
+        // No team at all: the coordinator's sentence is the whole of the job's result.
+        if (steps.length === 0) answer = choice.why;
+      }
+      emit({ type: 'routed', by: coordinator.member.name, route, ...(route === 'chosen' ? { steps } : {}), ...(choice.why ? { why: choice.why } : {}) });
+    } else {
+      emit({ type: 'routed', ...(front ? { by: front.member.name } : {}), route });
+    }
+
     for (const [index, step] of steps.entries()) {
       const team = company.teams.find((t) => t.id === step.team);
       if (!team) throw new Error(`The request names a team "${step.team}" that this company does not have.`);
@@ -185,9 +223,11 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
 
       // The coordinator grades work that passed the house rules, and may send it back once.
       const coordinator = coordinatorAt(stepNumber);
+      let graded: 'pass' | 'redo' | undefined;
       if (coordinator && result.violations.length === 0) {
         const grade = await gradeWork(coordinator, team, brief, result.text);
         emit({ type: 'graded', step: stepNumber, team: team.id, by: coordinator.member.name, ...grade });
+        graded = grade.verdict;
         if (grade.verdict === 'redo') result = { ...result, ...(await redoWork(teamRun, coordinator.member.name, result.text, grade.notes)) };
       }
 
@@ -215,7 +255,7 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
             return approval.id;
           });
 
-      outcomes.push({ team: team.id, task: step.task, status: blocked ? 'blocked' : 'done', title: result.title, file, violations: result.violations, approvals, images: made.files });
+      outcomes.push({ team: team.id, task: step.task, status: blocked ? 'blocked' : 'done', title: result.title, file, violations: result.violations, approvals, images: made.files, ...(graded ? { grade: graded } : {}) });
 
       if (blocked) {
         status = 'blocked';
@@ -246,13 +286,27 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
   // problem writing it is noted and does not change the job's own outcome.
   let summary: JobRecord['summary'];
   const coordinator = coordinatorAt(0);
-  if (coordinator && outcomes.length > 0 && status !== 'failed') {
+  if (coordinator && answer !== undefined && status === 'done') {
+    // Nobody worked, so there is nothing to summarise and no call to make. The coordinator's
+    // own sentence is saved as the job's one piece, so the owner has their answer to read.
+    const title = 'No team was needed';
+    const text = `# ${title}\n\n${answer}\n\n*${coordinator.member.name} read the request and sent it to no team.*`;
+    const file = store.saveWork({ team: coordinator.team.id, job: id, title, text, status: 'done', lead: coordinator.member.name, checker: coordinator.member.name, date: now(), simulated });
+    emit({ type: 'work-saved', step: 0, team: coordinator.team.id, title, file, status: 'done' });
+    summary = { title, file };
+  } else if (coordinator && outcomes.length > 0 && status !== 'failed') {
     try {
       const waiting = gate.list().filter((a) => a.job === id && a.status === 'pending' && a.kind !== 'run').map((a) => `${a.kind}${a.usd !== undefined ? ` $${a.usd}` : ''}: ${a.what}`);
-      const results = outcomes.map((o) => ({ team: company.teams.find((t) => t.id === o.team)?.name ?? o.team, title: o.title, status: o.status, text: finished.find((f) => f.team.id === o.team)?.text ?? notHandedOn(o.violations) }));
-      // Teams the request did not name. A team the job never reached because it stopped early is not one of these.
+      const results = outcomes.map((o) => ({
+        team: company.teams.find((t) => t.id === o.team)?.name ?? o.team,
+        title: o.title,
+        // What has already happened to the piece, so the summary does not guess at it.
+        status: o.status === 'blocked' ? 'blocked' : o.grade === 'redo' ? 'done, graded and reworked once' : o.grade === 'pass' ? 'done, graded: pass' : 'done',
+        text: finished.find((f) => f.team.id === o.team)?.text ?? notHandedOn(o.violations),
+      }));
+      // Teams the request did not name, or the coordinator left out. A team the job never reached because it stopped early is not one of these.
       const leftOut = company.teams.filter((t) => t.kind !== 'front-desk' && !steps.some((s) => s.team === t.id)).map((t) => t.name);
-      const text = await summarise(coordinator, request, results, waiting, leftOut);
+      const text = await summarise(coordinator, request, results, waiting, leftOut, route === 'chosen');
       const title = titleOf(text, 'Summary');
       const file = store.saveWork({ team: coordinator.team.id, job: id, title, text, status: 'done', lead: coordinator.member.name, checker: coordinator.member.name, date: now(), simulated });
       emit({ type: 'work-saved', step: 0, team: coordinator.team.id, title, file, status: 'done' });

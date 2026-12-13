@@ -19,6 +19,7 @@ import type { Brief } from './prompts.ts';
  * a reply that still runs out gets one more try at twice the figure (model/room.ts).
  */
 export const OUTPUT_ALLOWANCE: Record<Phase, number> = {
+  route: 1500,
   plan: 2000,
   part: 3000,
   draft: 4000,

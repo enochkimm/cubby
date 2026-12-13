@@ -29,6 +29,7 @@ export interface FlowStep {
 export const TEAM_STEPS = ['Split', 'Parts', 'Write up', 'Check', 'Grade'] as const;
 
 const STEP_OF: Record<Phase, (typeof TEAM_STEPS)[number] | null> = {
+  route: null,
   plan: 'Split',
   part: 'Parts',
   draft: 'Write up',
@@ -56,6 +57,7 @@ export function nowLine(state: OfficeState, company: Company): string {
   if (speaker) {
     const busy = state.busyTeam ? nameOf(state.busyTeam) : 'the team';
     const doing: Record<Phase, string> = {
+      route: 'is reading the request and choosing the teams',
       plan: 'is splitting up the work',
       part: 'is doing their part',
       draft: 'is writing it up',
@@ -83,7 +85,8 @@ const ENDINGS: Record<JobStatus, string> = {
 
 /**
  * The run as a list of steps, from the request arriving to the summary. Teams that the
- * request did not name are not on it.
+ * request did not name are not on it. When the coordinator is choosing the teams, every
+ * team it may choose is listed until it has chosen, and then only the ones it kept.
  */
 export function flowOf(state: OfficeState, company: Company): FlowStep[] {
   const coordinator = coordinatorOf(company);

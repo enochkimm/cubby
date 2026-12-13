@@ -10,6 +10,7 @@
    "model": "claude-haiku-5-5",
    "recordedOn": "2026-12-11"
   },
+  "companyIs": "A small studio that makes short, calm puzzle games",
   "status": "done",
   "teams": 6,
   "searches": 6,
@@ -26,6 +27,7 @@
    "model": "claude-haiku-5-5",
    "recordedOn": "2026-12-12"
   },
+  "companyIs": "A small studio that makes short, calm puzzle games",
   "status": "done",
   "teams": 2,
   "searches": 7,
@@ -42,6 +44,7 @@
    "model": "claude-haiku-5-5",
    "recordedOn": "2026-12-12"
   },
+  "companyIs": "A small studio that makes short, calm puzzle games",
   "status": "done",
   "teams": 2,
   "searches": 0,
@@ -58,6 +61,7 @@
    "model": "claude-haiku-5-5",
    "recordedOn": "2026-12-12"
   },
+  "companyIs": "A small marketing studio for local shops",
   "status": "done",
   "teams": 2,
   "searches": 10,
@@ -74,6 +78,7 @@
    "model": "claude-haiku-5-5",
    "recordedOn": "2026-12-11"
   },
+  "companyIs": "A small marketing studio for local shops",
   "status": "done",
   "teams": 6,
   "searches": 8,
@@ -90,6 +95,7 @@
    "model": "claude-haiku-5-5",
    "recordedOn": "2026-12-11"
   },
+  "companyIs": "A small marketing studio for local shops",
   "status": "done",
   "teams": 2,
   "searches": 0,
@@ -104,6 +110,7 @@
   "source": {
    "kind": "scripted"
   },
+  "companyIs": "A small studio that makes short, calm puzzle games",
   "status": "done",
   "teams": 6,
   "searches": 0,
@@ -118,6 +125,7 @@
   "source": {
    "kind": "scripted"
   },
+  "companyIs": "A small marketing studio for local shops",
   "status": "done",
   "teams": 2,
   "searches": 0,

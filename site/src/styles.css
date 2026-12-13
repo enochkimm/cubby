@@ -673,10 +673,25 @@ button:focus-visible {
 }
 
 /* Says what wrote the runs under it: a model, or a person writing a demo. */
+/* A company's name over its runs, with a line under it saying what kind of company it is. */
 .requests h2 {
-  margin: 0 0 0.45rem;
+  display: grid;
+  gap: 0.05rem;
+  margin: 0 0 0.5rem;
+  font: 600 1rem/1.25 var(--serif);
+}
+
+.requests h2 small {
   color: var(--quiet);
-  font: 600 0.8rem var(--sans);
+  font: 400 0.8rem/1.35 var(--sans);
+}
+
+/* What the two kinds of run are, said once under the whole list. */
+.requests .key {
+  margin: 0;
+  color: var(--quiet);
+  font-size: 0.78rem;
+  line-height: 1.4;
 }
 
 .requests ul {

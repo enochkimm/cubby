@@ -40,6 +40,8 @@ export interface RunSummary {
   label: string;
   request: string;
   source: RunSource;
+  /** What kind of company the run belongs to, in a few words. Filled in for a list of runs, like the counts below. */
+  companyIs?: string;
   /** True for a run the local app made and keeps on this computer, as opposed to one that ships with the site. */
   local?: boolean;
   /**

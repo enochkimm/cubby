@@ -99,6 +99,8 @@ export interface CompanyInput {
   name: string;
   /** Two or three sentences on what the company does and how it sounds. Every member's prompt starts from it. */
   about: string;
+  /** What kind of company it is, in a few words, for a list of several: "A small studio that makes puzzle games". */
+  tagline?: string;
   /** Defaults to the seven standard teams (see company/template.ts). */
   teams?: Team[];
   /** Added to the rules the standard teams come with. */
@@ -118,6 +120,7 @@ export interface Company {
   /** Derived from the name; names this company's folder in the workspace. */
   slug: string;
   about: string;
+  tagline?: string;
   teams: Team[];
   rules: Rule[];
   route: RouteStop[];

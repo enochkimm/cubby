@@ -292,3 +292,24 @@ describe('a reply that is cut short after it searched', () => {
     expect(asked[1]).toEqual({ ...base, maxOutputTokens: 200 });
   });
 });
+
+describe('a request written under "Needs approval" with no marker', () => {
+  it('is still a request: to spend when it names a sum, to send otherwise', () => {
+    const work = '# Sign\n\nThree options.\n\n## Needs approval\n\n- Colette sends the three sign options to the café for sign-off.\n- Pay an illustrator $40 for a chalk drawing.\n- [send] Post it on the devlog\n\n## Notes\n\n- This is a note, not a request.';
+    expect(findProposals(work)).toEqual([
+      { kind: 'send', what: 'Post it on the devlog' },
+      { kind: 'send', what: 'Colette sends the three sign options to the café for sign-off.' },
+      { kind: 'spend', what: 'Pay an illustrator $40 for a chalk drawing.', usd: 40 },
+    ]);
+  });
+
+  it('is not made out of "none", a kind it does not know, or the parts of a marked request', () => {
+    expect(findProposals('## Needs approval\n\n- None.')).toEqual([]);
+    expect(findProposals('## Needs approval\n\n- [hold] Decide on the test later.')).toEqual([]);
+    expect(findProposals('## Needs approval\n\n- [send] The client: confirm these lines\n  - "our very first newsletter"\n  - "the bakery on the corner"')).toEqual([{ kind: 'send', what: 'The client: confirm these lines' }]);
+  });
+
+  it('is not looked for outside that section', () => {
+    expect(findProposals('## Plan\n\n- Send the draft to the café.\n- Spend $40 on chalk.')).toEqual([]);
+  });
+});
