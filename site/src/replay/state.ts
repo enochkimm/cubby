@@ -67,6 +67,8 @@ export interface OfficeState {
   handoffs: Handoff[];
   /** Pictures made so far, by the team that asked for them. */
   images: { team: string; file: string; brief: string }[];
+  /** What the job's cost is made of besides the model's writing. Both are inside `costUsd`. */
+  extras: { searches: number; imagesUsd: number; imagesSkipped: number };
 }
 
 export const initialState: OfficeState = {
@@ -86,6 +88,7 @@ export const initialState: OfficeState = {
   result: null,
   handoffs: [],
   images: [],
+  extras: { searches: 0, imagesUsd: 0, imagesSkipped: 0 },
 };
 
 export function memberKey(team: string, name: string): string {
@@ -103,12 +106,23 @@ const DID: Record<Phase, string> = {
   summary: 'wrote the summary',
 };
 
+/**
+ * A line of Markdown as plain words, for places that show text as it is. A link becomes its
+ * label, and marks for bold, italic and code are dropped.
+ */
+export function plainWords(text: string): string {
+  return text
+    .replace(/\[([^\]\n]+)\]\((?:https?:\/\/[^\s)]+)\)/g, '$1')
+    .replace(/\*\*|__|`/g, '')
+    .replace(/\s+([.,;:])/g, '$1');
+}
+
 /** The first line of real content in a reply, shortened to fit the feed. */
 export function excerptOf(text: string, limit = 150): string {
   const line =
     text
       .split('\n')
-      .map((l) => l.replace(/^[#>\-*\s]+/, '').replace(/\*\*/g, '').trim())
+      .map((l) => plainWords(l.replace(/^[#>\-*\s]+/, '')).trim())
       .find((l) => l && !/^(?:verdict|grade)\s*:/i.test(l)) ?? '';
   return line.length <= limit ? line : `${line.slice(0, limit - 1).trimEnd()}…`;
 }
@@ -191,6 +205,7 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
     case 'searched':
       return {
         ...state,
+        extras: { ...state.extras, searches: state.extras.searches + event.queries.length },
         feed: say({
           team: event.team,
           who: event.member,
@@ -204,11 +219,12 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
       return {
         ...state,
         images: [...state.images, { team: event.team, file: event.file, brief: event.brief }],
+        extras: { ...state.extras, imagesUsd: state.extras.imagesUsd + event.usd },
         feed: say({ team: event.team, who: 'Image made', text: `for $${event.usd.toFixed(2)}`, excerpt: excerptOf(event.brief), tone: 'saved' }),
       };
 
     case 'image-skipped':
-      return { ...state, feed: say({ team: event.team, who: 'Image not made', text: event.reason, tone: 'rule' }) };
+      return { ...state, extras: { ...state.extras, imagesSkipped: state.extras.imagesSkipped + 1 }, feed: say({ team: event.team, who: 'Image not made', text: event.reason, tone: 'rule' }) };
 
     case 'work-saved':
       return {
@@ -221,7 +237,7 @@ export function applyEvent(state: OfficeState, event: Stamped): OfficeState {
       return {
         ...state,
         approvals: [...state.approvals, event.approval],
-        feed: say({ team: event.team, who: 'Needs approval', text: event.approval.what, tone: 'approval' }),
+        feed: say({ team: event.team, who: 'Needs approval', text: plainWords(event.approval.what), tone: 'approval' }),
       };
 
     case 'cost': {

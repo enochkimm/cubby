@@ -3,8 +3,12 @@ import type { Recording, RecordedWork, RunSummary } from '../../src/recording.ts
 import { HowItWorks, REPOSITORY } from './HowItWorks.tsx';
 import { Requests } from './Requests.tsx';
 import { RunPicker } from './RunPicker.tsx';
-import { OwnKeyDialog } from './live/OwnKeyDialog.tsx';
+import { localDay } from '../../src/time.ts';
+import { CostSplit } from './CostSplit.tsx';
+import { StartDialog } from './live/StartDialog.tsx';
 import { useLiveRun } from './live/useLiveRun.ts';
+import { pictureAddress, useLocal } from './local/session.ts';
+import type { Local, Offer } from './local/session.ts';
 import { Office } from './office/Office.tsx';
 import { drawPortraits } from './office/portraits.ts';
 import { RunPanel } from './panel/RunPanel.tsx';
@@ -13,7 +17,7 @@ import { directoryFor } from './panel/parts.tsx';
 import { Reader } from './reader/Reader.tsx';
 import { RunCard } from './RunCard.tsx';
 import { roomToWatch } from './replay/narrate.ts';
-import { useReplay } from './replay/useReplay.ts';
+import { SPEEDS, useReplay } from './replay/useReplay.ts';
 import { TourCard } from './tour/TourCard.tsx';
 import { tourFor } from './tour/stops.ts';
 
@@ -25,44 +29,127 @@ async function load<T>(file: string): Promise<T> {
   return (await response.json()) as T;
 }
 
-/** The recorded runs a visitor can pick from, and the one they picked, loaded on demand. */
-function useRuns(): { runs: RunSummary[]; recording: Recording | null; pick: (id: string) => void } {
+interface Runs {
+  /** The runs that ship with the site. */
+  runs: RunSummary[];
+  recording: Recording | null;
+  /** Loads a run: one that ships with the site, or one the local app keeps. */
+  pick: (id: string, kept: 'with the site' | 'on this computer') => void;
+  /** Puts a recording on the page that was not loaded from anywhere. */
+  show: (recording: Recording) => void;
+}
+
+/** The runs a visitor can pick from, and the one they picked, loaded on demand. */
+function useRuns(local: Local | null | undefined): Runs {
   const [runs, setRuns] = useState<RunSummary[]>([]);
-  const [picked, setPicked] = useState<string | null>(null);
+  // What is on the page: a run to load from one of two places, or one put there as it is.
+  const [picked, setPicked] = useState<{ id: string; kept: 'with the site' | 'on this computer' | 'as shown' } | null>(null);
   const [recording, setRecording] = useState<Recording | null>(null);
 
   useEffect(() => {
     void load<RunSummary[]>('index.json').then((list) => {
       setRuns(list);
-      setPicked((current) => current ?? list[0]?.id ?? null);
+      setPicked((current) => current ?? (list[0] ? { id: list[0].id, kept: 'with the site' } : null));
     });
   }, []);
 
+  const read = local?.read;
   useEffect(() => {
-    if (!picked) return;
+    if (!picked || picked.kept === 'as shown') return;
     let current = true;
-    void load<Recording>(`${picked}.json`).then((loaded) => {
+    const loading = picked.kept === 'on this computer' && read ? read(picked.id) : load<Recording>(`${picked.id}.json`);
+    void loading.then((loaded) => {
       if (current) setRecording(loaded);
     });
     return () => {
       current = false;
     };
+    // The local app's functions are made anew on every render and must not reload the run.
   }, [picked]);
 
-  return { runs, recording, pick: setPicked };
+  // A recording put on the page counts as the one picked, so the list of runs arriving
+  // later does not replace it with the first example.
+  const show = (shown: Recording) => {
+    setPicked({ id: shown.summary.id, kept: 'as shown' });
+    setRecording(shown);
+  };
+  return { runs, recording, pick: (id, kept) => setPicked({ id, kept }), show };
+}
+
+/**
+ * A recording with nothing in it yet, for a run the local app has just started. It gives
+ * the page the company to draw, and the run's events arrive as they happen.
+ */
+function blankFor(offer: Offer, id: string, request: string): Recording {
+  const { company } = offer;
+  const summary: RunSummary = { id, company: offer.id, companyName: company.name, label: request, request, source: { kind: 'model', model: company.model, recordedOn: localDay(new Date()) }, local: true };
+  return { summary, company, events: [], work: [], assets: [], costs: [], approvals: [] } as unknown as Recording;
 }
 
 export function App() {
-  const { runs, recording, pick } = useRuns();
+  // The local app, when this page is served by one. On the public site there is none.
+  const local = useLocal();
+  const { runs, recording, pick, show } = useRuns(local);
   // The run a visitor asked to watch, which starts playing as soon as it has loaded.
   const [wanted, setWanted] = useState<string | null>(null);
-  if (!recording) return <p className="loading">Opening the office…</p>;
-  const watch = (id: string) => {
-    setWanted(id);
-    pick(id);
+  // The blank recording of the run being followed as the local app makes it. The page is
+  // live for as long as that blank is what it shows, so asking to play the run again keeps
+  // the finished office on screen until the kept copy has loaded and takes its place.
+  const [following, setFollowing] = useState<Recording | null>(null);
+  const [starting, setStarting] = useState(false);
+  const follow = (offer: Offer, id: string, request: string) => {
+    const blank = blankFor(offer, id, request);
+    setFollowing(blank);
+    show(blank);
   };
-  // A different run may be a different company, so everything on the page starts again.
-  return <Site key={recording.summary.id} runs={runs} recording={recording} watch={watch} playAtOnce={wanted === recording.summary.id} onPlaying={() => setWanted(null)} />;
+
+  // A run that was going when the page was opened is picked up where it is.
+  const going = local?.session.running;
+  useEffect(() => {
+    const offer = going && local?.session.companies.find((o) => o.id === going.company);
+    if (going && offer) follow(offer, going.id, going.request);
+    // Once, when the session opens.
+  }, [going?.id]);
+
+  if (local === undefined || !recording) return <p className="loading">Opening the office…</p>;
+  const kept = local?.runs ?? [];
+  const watch = (id: string) => {
+    const onThisComputer = id === following?.summary.id || kept.some((run) => run.id === id);
+    setWanted(id);
+    pick(id, onThisComputer ? 'on this computer' : 'with the site');
+  };
+  const { summary } = recording;
+  const live = recording === following;
+  return (
+    <>
+      {/* A different run may be a different company, so everything on the page starts again. */}
+      <Site
+        key={`${summary.id}${live ? ' live' : ''}`}
+        runs={[...kept, ...runs]}
+        recording={recording}
+        watch={watch}
+        playAtOnce={!live && wanted === summary.id}
+        onPlaying={() => setWanted(null)}
+        local={local}
+        live={live ? summary.id : null}
+        onStart={local ? () => setStarting(true) : undefined}
+      />
+      {starting && local && (
+        <StartDialog
+          local={local}
+          current={summary.company}
+          onClose={() => setStarting(false)}
+          onStarted={(id, offer, request) => follow(offer, id, request)}
+        />
+      )}
+    </>
+  );
+}
+
+/** A recording's date, 2026-12-11, as a visitor would say it: 11 December 2026. */
+function dayInWords(day: string): string {
+  const [year = 0, month = 1, date = 1] = day.split('-').map(Number);
+  return new Date(year, month - 1, date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 }
 
 /** A reason for stopping, in words a visitor can act on where the raw one would not help. */
@@ -78,22 +165,26 @@ interface SiteProps {
   /** True when this recording was loaded because the visitor asked to watch it. */
   playAtOnce: boolean;
   onPlaying: () => void;
+  /** The local app, when the page is served by one. */
+  local: Local | null;
+  /** The id of this run, when the local app is making it now and the page is following along. */
+  live: string | null;
+  /** Opens the form that starts a request. Only the local app can start one. */
+  onStart: (() => void) | undefined;
 }
 
 /**
  * The whole page: the office, and the cards that float over it. It shows one of two things,
- * a recorded run being replayed or a live run on the visitor's own key, and both reach the
+ * a recorded run being replayed or a run the local app is making now, and both reach the
  * office the same way, as an OfficeState.
  */
-function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
+function Site({ runs, recording, watch, playAtOnce, onPlaying, local, live: liveId, onStart }: SiteProps) {
   const { company, summary } = recording;
   const replay = useReplay(recording.events);
-  const live = useLiveRun(company);
-  const [mode, setMode] = useState<'replay' | 'live'>('replay');
+  const live = useLiveRun(local, liveId, () => local?.refresh());
   const [team, setTeam] = useState<string | null>(null);
   // The piece of work open in the reader, by its file name.
   const [reading, setReading] = useState<string | null>(null);
-  const [askingForKey, setAskingForKey] = useState(false);
   const [explaining, setExplaining] = useState(false);
 
   // The guided tour: which stop it is at, or null when it is not running.
@@ -114,7 +205,7 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [tour]);
-  const isLive = mode === 'live';
+  const isLive = liveId !== null;
   const state = isLive ? live.state : replay.state;
   const texts = isLive ? live.work : recording.work;
 
@@ -174,10 +265,12 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
   }, [state.work, texts, company]);
   const open = (file: string) => setReading(file);
   const onPage = finished.find((text) => text.file === reading);
-  // Pictures are served from the recording's own folder. A live run in the browser makes none.
+  // Pictures are served from the recording's own folder, or by the local app for a run it
+  // keeps. A run still going has its pictures put with it when it ends, so none shows before.
   const imageFor = (file: string) => {
-    const asset = isLive ? undefined : recording.assets.find((a) => a.name === file);
-    return asset && `${RUNS}${asset.file}`;
+    if (isLive) return !live.running && state.images.some((image) => image.file.endsWith(`/${file}`)) ? pictureAddress(summary.id, file) : undefined;
+    const asset = recording.assets.find((a) => a.name === file);
+    return asset && (summary.local ? pictureAddress(summary.id, asset.name) : `${RUNS}${asset.file}`);
   };
 
   const capUsd = company.budget.perJobUsd;
@@ -185,13 +278,17 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
   const request = isLive ? state.request : summary.request;
   // Every run says where its words came from.
   const source = isLive
-    ? `Live run on your own key, written by ${company.model}`
+    ? `${live.running ? 'Running now' : 'Made just now'} on this computer, written by ${company.model}`
     : summary.source.kind === 'scripted'
       ? 'Scripted demo: these replies were written by hand, not by a model'
-      : `Recorded run: written by ${summary.source.model} on ${summary.source.recordedOn}`;
+      : `${summary.local ? 'Your run' : 'A real run'}, made on ${dayInWords(summary.source.recordedOn)} and replayed here. Written by ${summary.source.model}`;
+
+  // The card's tab says at a glance what kind of run is on screen.
+  const tab = isLive ? (live.running ? 'Running now' : 'Your run') : summary.source.kind === 'scripted' ? 'Scripted demo' : summary.local ? 'Your run, replayed' : 'Real run, replayed';
 
   const playRecording = () => {
-    setMode('replay');
+    // A run just made is played again from the copy the local app kept.
+    if (isLive) return watch(summary.id);
     setFollow(true);
     setTeam(null);
     replay.play();
@@ -212,14 +309,20 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
     // Only when the page for this recording first appears.
   }, []);
   // With one recording there is nothing to choose between.
-  const watchOne = () => (runs.length > 1 ? setChoosing(true) : playRecording());
+  const watchOne = () => {
+    // A run that ended while the page showed something else is listed from here on.
+    local?.refresh();
+    if (runs.length > 1) setChoosing(true);
+    else playRecording();
+  };
 
   // Until something has been played, the card introduces the project to a first-time visitor.
   const welcome = !isLive && replay.state.status === 'waiting';
   const picker = <RunPicker runs={runs} current={isLive ? null : summary.id} disabled={live.running} onPick={playRequest} />;
-  const ownKey = (
-    <button type="button" onClick={() => setAskingForKey(true)} disabled={live.running}>
-      {live.running ? 'Running…' : 'Use your own key'}
+  // Only the local app can start a request. The public site points to how to get it.
+  const start = onStart && (
+    <button type="button" onClick={onStart} disabled={live.running}>
+      Start a request
     </button>
   );
   const problems = [state.result?.reason ? explain(state.result.reason) : '', isLive ? (live.problem ?? '') : ''].filter(Boolean);
@@ -268,7 +371,7 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
             <Requests runs={runs} onPick={playRequest} />
           </TourCard>
         ) : welcome && choosing ? (
-          <section className="intro tour" data-tab="Test run" aria-label="Pick a request">
+          <section className="intro tour" data-tab="Recorded runs" aria-label="Pick a request">
             <h1>Pick a request to watch</h1>
             <Requests runs={runs} onPick={playRequest} />
             <button type="button" className="quiet-link" onClick={() => setChoosing(false)}>
@@ -283,19 +386,23 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
               <button type="button" className="primary" onClick={startTour}>
                 Take the tour
               </button>
-              <button type="button" onClick={watchOne} disabled={live.running}>
-                Watch a test run
+              <button type="button" onClick={watchOne}>
+                Watch a recorded run
               </button>
+              {start}
             </div>
-            <button type="button" className="quiet-link" onClick={() => setAskingForKey(true)} disabled={live.running}>
-              {live.running ? 'Running…' : 'Or run a request on your own key'}
-            </button>
+            {!onStart && (
+              <a className="quiet-link" href={`${REPOSITORY}#run-it-on-your-computer`}>
+                Or run it yourself, on your own computer
+              </a>
+            )}
           </section>
         ) : (
-          <RunCard company={company} state={state} paused={!isLive && replay.paused} problems={problems} colourOf={colourOf} onLook={choose}>
+          <RunCard company={company} state={state} tab={tab} paused={!isLive && replay.paused} problems={problems} colourOf={colourOf} onLook={choose}>
             <p className="cost">
               <b>${state.costUsd.toFixed(4)}</b> of ${capUsd.toFixed(2)} for this job{simulated}
             </p>
+            <CostSplit state={state} capUsd={capUsd} />
             {/* When a job is over there are three things to do next, and on a phone the first of them gets a line to itself. */}
             <div className={state.status === 'finished' ? 'actions after' : 'actions'}>
               {!isLive && replay.playing ? (
@@ -315,9 +422,12 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
                       {state.result?.status === 'done' ? 'Read the finished work' : 'Read what was finished'}
                     </button>
                   )}
-                  <button type="button" className={state.status === 'finished' && finished[0] ? undefined : 'primary'} onClick={playRecording} disabled={live.running}>
-                    Play again
-                  </button>
+                  {/* A run still being made has nothing to play again yet. */}
+                  {!live.running && (
+                    <button type="button" className={state.status === 'finished' && finished[0] ? undefined : 'primary'} onClick={playRecording}>
+                      Play again
+                    </button>
+                  )}
                 </>
               )}
               {state.status === 'running' && (
@@ -325,15 +435,26 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
                   Follow the action
                 </button>
               )}
-              {state.status === 'finished' && ownKey}
+              {state.status === 'finished' && start}
             </div>
+            {/* A recording can be hurried along. A run being made now goes at the model's own speed. */}
+            {!isLive && replay.playing && (
+              <div className="speed" role="group" aria-label="Replay speed">
+                <span>Speed</span>
+                {SPEEDS.map((speed) => (
+                  <button key={speed} type="button" aria-pressed={replay.speed === speed} aria-label={speed === 1 ? 'Normal speed' : `${speed} times faster`} onClick={() => replay.setSpeed(speed)}>
+                    {speed}×
+                  </button>
+                ))}
+              </div>
+            )}
             {/* Choosing another run would cut this one short, so the menu waits until it is held or over. */}
             {(state.status === 'finished' || replay.paused) && picker}
           </RunCard>
         )}
 
         {/* After the introduction in the page, so a keyboard or a screen reader reaches "play" before the view controls. */}
-        <Office company={company} state={state} selectedTeam={shown} escort={stop?.team ?? null} onSelectTeam={choose} />
+        <Office company={company} state={state} selectedTeam={shown} escort={stop?.team ?? null} onSelectTeam={choose} pace={isLive ? 1 : replay.speed} />
 
         {/*
           During the tour the card on the left does the talking. The panel only says who is in
@@ -378,17 +499,6 @@ function Site({ runs, recording, watch, playAtOnce, onPlaying }: SiteProps) {
 
       {onPage && <Reader work={onPage} all={finished} nameOf={nameOf} colourOf={colourOf} imageFor={imageFor} onPick={setReading} onClose={() => setReading(null)} />}
       {explaining && <HowItWorks company={company} onClose={() => setExplaining(false)} />}
-      {askingForKey && (
-        <OwnKeyDialog
-          company={company}
-          suggestion={summary.request}
-          onClose={() => setAskingForKey(false)}
-          onRun={(apiKey, text) => {
-            setMode('live');
-            void live.start(apiKey, text);
-          }}
-        />
-      )}
     </div>
   );
 }

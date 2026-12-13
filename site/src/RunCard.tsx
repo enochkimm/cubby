@@ -7,6 +7,8 @@ import type { OfficeState } from './replay/state.ts';
 interface Props {
   company: Company;
   state: OfficeState;
+  /** The words on the card's tab: what kind of run this is, such as a real one being replayed. */
+  tab: string;
   /** True when a replay is being held part-way. */
   paused: boolean;
   /** Anything that went wrong, in words a visitor can act on. */
@@ -26,7 +28,7 @@ const STATE_WORD: Record<Progress, string> = { done: 'done', blocked: 'blocked',
  * under it every step of the job from the request to the summary, with the one it is on
  * opened up to show the steps inside the team.
  */
-export function RunCard({ company, state, paused, problems, colourOf, onLook, children }: Props) {
+export function RunCard({ company, state, tab, paused, problems, colourOf, onLook, children }: Props) {
   const flow = flowOf(state, company);
   const teams = flow.filter((step) => step.id === step.team);
   const position = teams.findIndex((step) => step.progress === 'now') + 1;
@@ -34,7 +36,7 @@ export function RunCard({ company, state, paused, problems, colourOf, onLook, ch
   const graded = company.teams.some((team) => team.kind === 'front-desk');
 
   return (
-    <section className="intro run" data-tab="This run" aria-label="This run">
+    <section className="intro run" data-tab={tab} aria-label="This run">
       <p className="count">
         {state.status === 'finished'
           ? 'Finished'

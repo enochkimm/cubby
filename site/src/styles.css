@@ -165,6 +165,41 @@ button:focus-visible {
   color: var(--ink);
 }
 
+/* What the cost is made of, set under the total as two columns: what, and how much. */
+.cost:has(+ .split) {
+  margin-bottom: 0.35rem;
+}
+
+.split {
+  margin: 0 0 0.9rem;
+  color: var(--quiet);
+  font-size: 0.82rem;
+}
+
+.split dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 0.8rem;
+  margin: 0;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--line);
+}
+
+.split dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.split p {
+  margin: 0.35rem 0 0;
+}
+
+.split .near {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .primary {
   padding: 0.5rem 1.1rem;
   border-color: var(--ink);
@@ -505,6 +540,34 @@ button:focus-visible {
 .actions button[aria-pressed='true'] {
   border-color: var(--ink);
   box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+/* How fast a recording plays: a label and three small buttons, quieter than the row above. */
+.speed {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+  color: var(--quiet);
+  font-size: 0.85rem;
+}
+
+.speed span {
+  margin-right: 0.2rem;
+}
+
+.speed button {
+  min-width: 2.75rem;
+  min-height: 2rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.speed button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
 }
 
 .more {
@@ -1668,29 +1731,30 @@ button:disabled {
   border-radius: 50%;
 }
 
-/* The form for a run on the visitor's own key. It shares the reader's dialog. */
-.own-key form {
+/* The form that starts a request in the local app, and the one that saves a key. They share the reader's dialog. */
+.start form {
   display: grid;
   gap: 0.6rem;
   padding: 1.8rem 2rem 1.6rem;
   font: 0.95rem/1.5 var(--sans);
 }
 
-.own-key h1 {
+.start h1 {
   font: 600 1.5rem/1.2 var(--serif);
 }
 
-.own-key p {
+.start p {
   margin: 0;
 }
 
-.own-key label {
+.start label {
   margin-top: 0.4rem;
   font-weight: 600;
 }
 
-.own-key input,
-.own-key textarea {
+.start input,
+.start select,
+.start textarea {
   width: 100%;
   padding: 0.55rem 0.7rem;
   border: 1px solid var(--line);
@@ -1701,7 +1765,7 @@ button:disabled {
   resize: vertical;
 }
 
-.own-key .reading {
+.start .reading {
   display: grid;
   gap: 0.2rem;
   margin: 0;
@@ -1709,14 +1773,48 @@ button:disabled {
   color: var(--quiet);
 }
 
-.own-key p.reading {
+.start p.reading {
   display: block;
   padding-left: 0;
 }
 
-.own-key .actions {
+.start .actions {
   justify-content: flex-end;
   margin-top: 0.6rem;
+}
+
+.start code {
+  font-size: 0.9em;
+}
+
+/* Requests to start from, each a button that fills the box above. */
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.presets button {
+  padding: 0.35rem 0.7rem;
+  color: var(--quiet);
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.presets button:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* A link in the small print at the foot of the form, set in the line it belongs to. */
+.start .fine .quiet-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font: inherit;
 }
 
 /* On a phone the header is one line: the name and the three links. The company's name gives
@@ -1765,8 +1863,9 @@ button:disabled {
 /* A text box set smaller than 16px makes Safari on a phone zoom the page when it is tapped,
    and leaves the visitor to zoom back out. */
 @media (max-width: 760px) {
-  .own-key input,
-  .own-key textarea,
+  .start input,
+  .start select,
+  .start textarea,
   .runs select {
     font-size: 1rem;
   }

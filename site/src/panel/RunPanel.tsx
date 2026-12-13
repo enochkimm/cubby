@@ -1,3 +1,4 @@
+import { plainWords } from '../replay/state.ts';
 import type { OfficeState } from '../replay/state.ts';
 import { Face, WorkCards } from './parts.tsx';
 import type { Directory } from './parts.tsx';
@@ -59,7 +60,7 @@ export function RunPanel({ state, directory, request, source, simulated, onOpen 
                   {approval.kind === 'spend' ? 'Spend' : 'Send'}
                   {approval.usd !== undefined && ` $${approval.usd}`}
                 </b>{' '}
-                {approval.what}
+                {plainWords(approval.what)}
               </li>
             ))}
           </ul>

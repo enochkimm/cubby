@@ -34,10 +34,14 @@ function pause(event: Stamped): number {
   }
 }
 
+/** The speeds a replay can be watched at. The office moves at the same multiple. */
+export const SPEEDS = [1, 2, 4] as const;
+export type Speed = (typeof SPEEDS)[number];
+
 /**
  * Plays a recorded job one event at a time. A recording keeps the order of events but not
  * their timing, because a scripted run takes milliseconds; the pauses here are chosen so a
- * person can follow who is doing what.
+ * person can follow who is doing what, and a visitor in a hurry can shorten them.
  */
 export interface Replay {
   state: OfficeState;
@@ -48,9 +52,15 @@ export interface Replay {
   play: () => void;
   pause: () => void;
   resume: () => void;
+  speed: Speed;
+  setSpeed: (speed: Speed) => void;
 }
 
 export function useReplay(events: Stamped[] | null): Replay {
+  const [speed, setSpeed] = useState<Speed>(1);
+  // Read when each pause is set, so a change of speed takes hold from the next event on.
+  const pace = useRef<Speed>(1);
+  pace.current = speed;
   const [state, setState] = useState<OfficeState>(initialState);
   const [playing, setPlaying] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -67,7 +77,7 @@ export function useReplay(events: Stamped[] | null): Replay {
       }
       setState((current) => applyEvent(current, event));
       next.current = index + 1;
-      timer.current = window.setTimeout(() => step(index + 1), pause(event));
+      timer.current = window.setTimeout(() => step(index + 1), pause(event) / pace.current);
     },
     [events],
   );
@@ -100,5 +110,5 @@ export function useReplay(events: Stamped[] | null): Replay {
     return () => window.clearTimeout(timer.current);
   }, [events]);
 
-  return { state, playing, paused, play, pause: hold, resume };
+  return { state, playing, paused, play, pause: hold, resume, speed, setSpeed };
 }

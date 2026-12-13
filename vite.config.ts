@@ -5,15 +5,16 @@ import type { Plugin } from 'vite';
 /**
  * A content security policy, written into the built page.
  *
- * The site lets a visitor run a job on their own API key. This policy is what backs the
- * promise that the key goes to the model provider and nowhere else: the browser itself
- * refuses any connection from the page to another address, whatever the page's code does.
+ * The page talks to the address it was served from and to nowhere else, and this policy has
+ * the browser enforce that whatever the page's code does. On the public site that means it
+ * cannot reach a model provider at all. In the local app it can reach only the local app,
+ * which is where the keys are kept.
  * It is left out of the development server, which needs inline scripts for live reload.
  */
 function contentSecurityPolicy(): Plugin {
   const policy = [
     "default-src 'self'",
-    "connect-src 'self' https://api.anthropic.com",
+    "connect-src 'self'",
     "script-src 'self'",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
