@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadCompany } from '../company/load.ts';
-import { higgsfieldFromEnv } from '../images/higgsfield.ts';
+import { higgsfieldFromEnv, imageUsdFromEnv } from '../images/higgsfield.ts';
 import { limitImages } from '../images/limit.ts';
 import { checkKey } from '../local/check-key.ts';
 import { keysFound } from '../local/keys.ts';
@@ -65,6 +65,7 @@ export async function appCommand(args: string[]): Promise<number> {
       const maker = higgsfieldFromEnv();
       return maker && limitImages(maker, most);
     },
+    pictureUsd: imageUsdFromEnv(),
     notReady: () => (keysFound().anthropic ? null : 'There is no Anthropic API key yet. Add one first.'),
   });
 

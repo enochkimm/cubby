@@ -229,6 +229,37 @@ describe('the local app', () => {
     expect((await run({ company: 'tiny', request: '   ' })).json).toMatchObject({ problem: expect.stringContaining('Type what you want') as string });
   });
 
+  it('runs with the limit and the model the person chose, and keeps them with the run', async () => {
+    const { app, runs } = await open();
+    const id = runs.start('tiny', 'Research looks into kettles.', { limitUsd: 1.5, model: 'claude-sonnet-5-5' });
+    // A page opened while it is going is told the same, so it shows the right limit.
+    expect(runs.running()).toEqual({ id, company: 'tiny', request: 'Research looks into kettles.', model: 'claude-sonnet-5-5', limitUsd: 1.5 });
+
+    await ask(app, 'GET', `/api/runs/${id}/events`);
+    const recording = (await ask(app, 'GET', `/api/runs/${id}`)).json as Recording;
+    expect(recording.company.model).toBe('claude-sonnet-5-5');
+    expect(recording.company.budget).toEqual({ perJobUsd: 1.5, perMonthUsd: 5 });
+    expect(recording.approvals).toMatchObject([{ kind: 'run', usd: 1.5 }]);
+  });
+
+  it('refuses a limit, a model or a picture count it could not hold a run to', async () => {
+    const { app } = await open();
+    const run = async (choices: object) => (await ask(app, 'POST', '/api/runs', { body: { company: 'tiny', request: 'Research looks into kettles.', ...choices } })).json as { problem?: string };
+    expect((await run({ limitUsd: 0.01 })).problem).toContain('between $0.05 and $5.00');
+    expect((await run({ limitUsd: 50 })).problem).toContain('between $0.05 and $5.00');
+    expect((await run({ model: 'a-model-with-no-price' })).problem).toContain('not a model cubby can price');
+    expect((await run({ pictures: 9 })).problem).toContain('from 0 to 4');
+    // No images add-on was set up for this app, which is what having no Higgsfield key means.
+    expect((await run({ pictures: 1 })).problem).toContain('Pictures need a Higgsfield key');
+  });
+
+  it('tells the page what a picture costs and what each company has spent this month', async () => {
+    const { app } = await open();
+    const before = (await ask(app, 'GET', '/api/session')).json as { pictureUsd: number; companies: { monthUsd: number }[] };
+    expect(before.pictureUsd).toBe(0.1);
+    expect(before.companies[0]?.monthUsd).toBe(0);
+  });
+
   it('runs one request at a time', async () => {
     const { runs } = await open();
     runs.start('tiny', 'Research looks into kettles.');

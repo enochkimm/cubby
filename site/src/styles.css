@@ -1808,7 +1808,10 @@ button:disabled {
 .start form {
   display: grid;
   gap: 0.6rem;
+  /* A long form scrolls inside the dialog, under the buttons at its foot. */
+  max-height: calc(100dvh - 3rem);
   padding: 1.8rem 2rem 1.6rem;
+  overflow-y: auto;
   font: 0.95rem/1.5 var(--sans);
 }
 
@@ -1888,6 +1891,144 @@ button:disabled {
   margin: 0;
   padding: 0;
   font: inherit;
+}
+
+/* What a run may spend and on what: two short fields side by side, each with a line under it. */
+.terms {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.2rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.terms .field {
+  display: grid;
+  gap: 0.3rem;
+  align-content: start;
+}
+
+.start .terms label {
+  margin-top: 0;
+}
+
+/* The dollar sign sits inside the box, in front of the figure. */
+.money {
+  position: relative;
+}
+
+.money span {
+  position: absolute;
+  top: 50%;
+  left: 0.7rem;
+  transform: translateY(-50%);
+  color: var(--quiet);
+}
+
+.start .money input {
+  padding-left: 1.5rem;
+}
+
+.start .hint {
+  margin: 0;
+  color: var(--quiet);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.start .hint.problem {
+  color: var(--rule);
+}
+
+/* The models as a list to pick one from: its name, what this request would cost with it, and whether that fits. */
+.models {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem 0.6rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.models .hint {
+  grid-column: 1 / -1;
+}
+
+.models legend {
+  margin-bottom: 0.3rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.start .models label {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 0.6rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.models label.chosen {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.start .models input {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--ink);
+}
+
+.models b {
+  font-weight: 600;
+}
+
+.models span {
+  font-variant-numeric: tabular-nums;
+}
+
+.models small {
+  grid-column: 2 / -1;
+  color: var(--quiet);
+  font-size: 0.82rem;
+}
+
+/* The form's buttons stay at the foot of the dialog while the form scrolls behind them. */
+.start .actions.foot {
+  position: sticky;
+  bottom: -1.6rem;
+  margin: 0.6rem -2rem -1.6rem;
+  padding: 0.7rem 2rem 1rem;
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+
+@media (max-width: 560px) {
+  .terms {
+    grid-template-columns: 1fr;
+  }
+
+  /* The limit's line goes under the limit, and the pictures' line under pictures. */
+  .terms #start-limit-hint {
+    order: 1;
+  }
+
+  .terms .field:nth-of-type(2) {
+    order: 2;
+  }
+
+  .terms #start-pictures-hint {
+    order: 3;
+  }
+
+  .models {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* On a phone the header is one line: the name and the three links. The company's name gives

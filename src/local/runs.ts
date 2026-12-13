@@ -2,11 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ApprovalGate } from '../approvals/gate.ts';
 import type { Company } from '../company/types.ts';
+import { MIN_JOB_USD, isOffered } from '../cost/estimate.ts';
+import { CostLog } from '../cost/log.ts';
 import type { Stamped } from '../events.ts';
 import type { ImageMaker } from '../images/types.ts';
 import { newJobId } from '../job/run.ts';
 import type { Model } from '../model/types.ts';
 import { listed } from '../record/listed.ts';
+import { MOST_PICTURES } from './limits.ts';
 import { makeRecording } from '../record/make.ts';
 import type { RecordedWork, Recording, RunSummary } from '../recording.ts';
 import { readRequest } from '../request/read.ts';
@@ -36,9 +39,21 @@ export interface LocalOptions {
   model: () => Model;
   /** The images add-on, limited to this many pictures, or nothing when it is off or has no key. */
   images?: (most: number) => ImageMaker | undefined;
+  /** What one picture is expected to cost, for the estimate the page shows before a run. */
+  pictureUsd?: number;
   /** Says why a run cannot start yet, such as a missing key, or null when it can. */
   notReady?: () => string | null;
   now?: () => Date;
+}
+
+/** What a person may set for one run, beside the request itself. Anything left out is the company's own. */
+export interface Choices {
+  /** The most pictures to make. Nought, the default, makes none. */
+  pictures?: number;
+  /** The most this run may spend, in place of the company's per-job cap. */
+  limitUsd?: number;
+  /** The model to use, in place of the company's own. */
+  model?: string;
 }
 
 /** Something wrong with what was asked for, in words for the page to show. */
@@ -66,7 +81,7 @@ type Listener = (item: Followed | null) => void;
  */
 export class LocalRuns {
   private readonly options: LocalOptions;
-  private current: { id: string; company: string; request: string; items: Followed[]; listeners: Set<Listener>; over: boolean } | null = null;
+  private current: { id: string; company: string; request: string; model: string; limitUsd: number; items: Followed[]; listeners: Set<Listener>; over: boolean } | null = null;
 
   constructor(options: LocalOptions) {
     this.options = options;
@@ -76,10 +91,23 @@ export class LocalRuns {
     return this.options.offers;
   }
 
+  /** What a company has spent on real runs so far this calendar month, which counts against its monthly cap. */
+  spentThisMonth(companyId: string): number {
+    const offer = this.options.offers.find((o) => o.id === companyId);
+    if (!offer) return 0;
+    const now = this.options.now ?? (() => new Date());
+    return new CostLog(fileStore(workspaceFor(offer.company, 'real', this.options.workspace))).spentInMonth(now());
+  }
+
+  /** What one picture is expected to cost. */
+  pictureUsd(): number {
+    return this.options.pictureUsd ?? 0.1;
+  }
+
   /** The run in progress, if there is one: enough for a page opened part-way through to pick it up. */
-  running(): { id: string; company: string; request: string } | null {
+  running(): { id: string; company: string; request: string; model: string; limitUsd: number } | null {
     const run = this.current;
-    return run && !run.over ? { id: run.id, company: run.company, request: run.request } : null;
+    return run && !run.over ? { id: run.id, company: run.company, request: run.request, model: run.model, limitUsd: run.limitUsd } : null;
   }
 
   /**
@@ -87,7 +115,7 @@ export class LocalRuns {
    * `follow` is how to watch it. Pressing Start in the page is the person approving the
    * spend, up to the cap they were shown.
    */
-  start(companyId: string, request: string, pictures = 0): string {
+  start(companyId: string, request: string, choices: Choices = {}): string {
     const offer = this.options.offers.find((o) => o.id === companyId);
     if (!offer) throw new Refused(400, 'There is no such company here.');
     if (this.running()) throw new Refused(409, 'A run is already going. Wait for it to finish.');
@@ -99,7 +127,21 @@ export class LocalRuns {
     const notReady = this.options.notReady?.();
     if (notReady) throw new Refused(400, notReady);
 
-    const { company } = offer;
+    // The run gets a copy of the company with the person's choices in it, so the caps the
+    // engine checks, and the recording that is kept, are the ones they were shown.
+    const { budget } = offer.company;
+    const limitUsd = choices.limitUsd ?? budget.perJobUsd;
+    if (!(limitUsd >= MIN_JOB_USD && limitUsd <= budget.perMonthUsd)) {
+      throw new Refused(400, `The spending limit has to be between $${MIN_JOB_USD.toFixed(2)} and $${budget.perMonthUsd.toFixed(2)}, which is this company's limit for a month.`);
+    }
+    const model = choices.model ?? offer.company.model;
+    if (model !== offer.company.model && !isOffered(model)) throw new Refused(400, 'That is not a model cubby can price, so it cannot keep the run inside its limit.');
+    const pictures = choices.pictures ?? 0;
+    if (!Number.isInteger(pictures) || pictures < 0 || pictures > MOST_PICTURES) throw new Refused(400, `Pictures can be from 0 to ${MOST_PICTURES}.`);
+    const images = pictures > 0 ? this.options.images?.(pictures) : undefined;
+    if (pictures > 0 && !images) throw new Refused(400, 'Pictures need a Higgsfield key. Add one, or set pictures to 0.');
+    const company: Company = { ...offer.company, model, budget: { ...budget, perJobUsd: limitUsd } };
+
     const now = this.options.now ?? (() => new Date());
     const id = newJobId(text, now());
     const workspace = workspaceFor(company, 'real', this.options.workspace);
@@ -108,14 +150,13 @@ export class LocalRuns {
     const approval = gate.ask({ kind: 'run', job: id, what: text, usd: company.budget.perJobUsd });
     gate.decide(approval.id, 'approved', 'the local app (Start button)');
 
-    const run = { id, company: offer.id, request: text, items: [] as Followed[], listeners: new Set<Listener>(), over: false };
+    const run = { id, company: offer.id, request: text, model, limitUsd, items: [] as Followed[], listeners: new Set<Listener>(), over: false };
     this.current = run;
     const tell = (item: Followed | null) => {
       if (item) run.items.push(item);
       for (const listener of run.listeners) listener(item);
     };
 
-    const images = pictures > 0 ? this.options.images?.(pictures) : undefined;
     const folder = path.join(workspace.root, 'recordings');
     void makeRecording({
       company,

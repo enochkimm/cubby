@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { MIN_JOB_USD, MODELS, estimateJob, modelFor } from '../../../src/cost/estimate.ts';
+import { MOST_PICTURES } from '../../../src/local/limits.ts';
 import type { Step } from '../../../src/request/read.ts';
 import { readRequest } from '../../../src/request/read.ts';
 import { SEARCHES_PER_JOB } from '../../../src/search/ledger.ts';
@@ -15,17 +17,34 @@ interface Props {
   forKey?: boolean;
 }
 
+type KeyName = 'anthropic' | 'higgsfield';
+
+/** What has been filled in so far. Kept here so a detour to save a key does not lose it. */
+interface Draft {
+  company: string;
+  request: string;
+  /** The spending limit as typed, which may not be a number yet. */
+  limit: string;
+  pictures: number;
+  /** The model the person picked, or null while the form is choosing one to fit the limit. */
+  model: string | null;
+}
+
 /**
  * Where a request is started in the local app. It asks for a key first if there is none,
- * then for the request, and shows what the request will cost at most and which teams will
- * take it before anything is spent.
+ * then for the request, and shows which teams will take it and what it is likely to cost
+ * with each model before anything is spent.
  *
  * A key typed here goes to the local app on this computer, which saves it and never sends
  * it back. It is held in the box only until it is saved, never in the page's state.
  */
 export function StartDialog({ local, current, onStarted, onClose, forKey = false }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [changingKey, setChangingKey] = useState(forKey);
+  const offers = local.session.companies;
+  const first = offers.find((o) => o.id === current) ?? offers[0];
+  const [draft, setDraft] = useState<Draft>({ company: first?.id ?? '', request: '', limit: (first?.company.budget.perJobUsd ?? 0.25).toFixed(2), pictures: 0, model: null });
+  // The key being asked for, when the form has stepped aside for one.
+  const [asking, setAsking] = useState<KeyName | null>(forKey || !local.session.keys.anthropic ? 'anthropic' : null);
   // False when a key was saved without its service confirming it, which the request form says.
   const [confirmed, setConfirmed] = useState(true);
 
@@ -35,27 +54,31 @@ export function StartDialog({ local, current, onStarted, onClose, forKey = false
   }, []);
 
   const close = () => dialog.current?.close();
-  const needsKey = !local.session.keys.anthropic || changingKey;
+  // Without an Anthropic key there is no request form to go back to, so Cancel closes.
+  const back = local.session.keys.anthropic && !forKey ? () => setAsking(null) : close;
 
   return (
     <dialog ref={dialog} className="reader start" aria-labelledby="start-title" onClose={onClose} onClick={(event) => event.target === dialog.current && close()}>
-      {needsKey ? (
+      {asking ? (
         <KeyForm
+          key={asking}
           local={local}
-          replacing={local.session.keys.anthropic}
+          which={asking}
+          replacing={local.session.keys[asking]}
           onSaved={(checked) => {
-            setConfirmed(checked);
-            setChangingKey(false);
+            if (asking === 'anthropic') setConfirmed(checked);
+            setAsking(null);
           }}
-          onCancel={changingKey && !forKey ? () => setChangingKey(false) : close}
+          onCancel={back}
         />
       ) : (
         <RequestForm
           local={local}
-          current={current}
-          onCancel={close}
+          draft={draft}
+          change={(part) => setDraft((was) => ({ ...was, ...part }))}
           unconfirmed={!confirmed}
-          onChangeKey={() => setChangingKey(true)}
+          onCancel={close}
+          onAskKey={setAsking}
           onStarted={(id, offer, request) => {
             onStarted(id, offer, request);
             close();
@@ -66,11 +89,28 @@ export function StartDialog({ local, current, onStarted, onClose, forKey = false
   );
 }
 
-function KeyForm({ local, replacing, onSaved, onCancel }: { local: Local; replacing: boolean; onSaved: (checked: boolean) => void; onCancel: () => void }) {
+/** The words that differ between the two keys the app can save. */
+const KEY_WORDS = {
+  anthropic: {
+    name: 'Anthropic API key',
+    placeholder: 'sk-ant-…',
+    why: 'cubby needs a key to run a request with a real model. It is checked with Anthropic, which costs nothing, then saved on this computer',
+    goes: 'It is sent to Anthropic and nowhere else.',
+  },
+  higgsfield: {
+    name: 'Higgsfield key',
+    placeholder: 'key-id:key-secret',
+    why: 'Pictures are made by Higgsfield, a separate service with an account of its own. Its key is two parts joined by a colon. It is saved on this computer',
+    goes: 'It is sent to Higgsfield and nowhere else.',
+  },
+} as const;
+
+function KeyForm({ local, which, replacing, onSaved, onCancel }: { local: Local; which: KeyName; replacing: boolean; onSaved: (checked: boolean) => void; onCancel: () => void }) {
   const key = useRef<HTMLInputElement>(null);
   const [typed, setTyped] = useState(false);
   const [saving, setSaving] = useState(false);
   const [problem, setProblem] = useState('');
+  const words = KEY_WORDS[which];
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -79,25 +119,28 @@ function KeyForm({ local, replacing, onSaved, onCancel }: { local: Local; replac
     setSaving(true);
     setProblem('');
     local
-      .saveKey('anthropic', value)
+      .saveKey(which, value)
       .then((checked) => {
         if (key.current) key.current.value = '';
         onSaved(checked);
       })
-      .catch((error: unknown) => setProblem(error instanceof Error ? error.message : String(error)))
-      .finally(() => setSaving(false));
+      .catch((error: unknown) => {
+        setProblem(error instanceof Error ? error.message : String(error));
+        setSaving(false);
+      });
   };
 
   return (
     <form onSubmit={submit}>
-      <h1 id="start-title">{replacing ? 'Change your Anthropic API key' : 'Add your Anthropic API key'}</h1>
+      <h1 id="start-title">
+        {replacing ? 'Change your' : which === 'anthropic' ? 'Add your' : 'Add a'} {words.name}
+      </h1>
       <p>
-        cubby needs a key to run a request with a real model. It is checked with Anthropic, which costs nothing, then saved on this computer in a file called{' '}
-        <code>.env</code> in the cubby folder, and is not shown again. It is sent to Anthropic and nowhere else.
+        {words.why} in a file called <code>.env</code> in the cubby folder, and is not shown again. {words.goes}
       </p>
 
-      <label htmlFor="start-key">Anthropic API key</label>
-      <input id="start-key" ref={key} type="password" autoComplete="off" spellCheck={false} placeholder="sk-ant-…" aria-describedby={problem ? 'start-key-problem' : undefined} onChange={(event) => setTyped(event.target.value.trim() !== '')} />
+      <label htmlFor="start-key">{words.name}</label>
+      <input id="start-key" ref={key} type="password" autoComplete="off" spellCheck={false} placeholder={words.placeholder} aria-describedby={problem ? 'start-key-problem' : undefined} onChange={(event) => setTyped(event.target.value.trim() !== '')} />
       {problem && (
         <p id="start-key-problem" className="problem" role="alert">
           {problem}
@@ -109,53 +152,83 @@ function KeyForm({ local, replacing, onSaved, onCancel }: { local: Local; replac
           Cancel
         </button>
         <button type="submit" className="primary" disabled={!typed || saving}>
-          {saving ? 'Checking…' : 'Save key'}
+          {saving ? (which === 'anthropic' ? 'Checking…' : 'Saving…') : 'Save key'}
         </button>
       </div>
-      <p className="fine">
-        A key comes from the{' '}
-        <a href="https://platform.claude.com/" target="_blank" rel="noreferrer noopener">
-          Claude Console
-        </a>
-        , under API keys. Runs are charged to that account.
-      </p>
+      {which === 'anthropic' ? (
+        <p className="fine">
+          A key comes from the{' '}
+          <a href="https://platform.claude.com/" target="_blank" rel="noreferrer noopener">
+            Claude Console
+          </a>
+          , under API keys. Runs are charged to that account.
+        </p>
+      ) : (
+        <p className="fine">
+          A key comes from your{' '}
+          <a href="https://higgsfield.ai" target="_blank" rel="noreferrer noopener">
+            Higgsfield
+          </a>{' '}
+          account. Each picture is charged there, at about ${local.session.pictureUsd.toFixed(2)}. cubby cannot check this key until the first picture is asked for.
+        </p>
+      )}
     </form>
   );
 }
 
 interface RequestProps {
   local: Local;
-  current: string;
+  draft: Draft;
+  change: (part: Partial<Draft>) => void;
   onStarted: (id: string, offer: Offer, request: string) => void;
-  onChangeKey: () => void;
+  onAskKey: (which: KeyName) => void;
   onCancel: () => void;
   /** True when the key was saved without Anthropic confirming it. */
   unconfirmed: boolean;
 }
 
-function RequestForm({ local, current, onStarted, onChangeKey, onCancel, unconfirmed }: RequestProps) {
+const dollars = (usd: number) => `$${usd.toFixed(2)}`;
+
+function RequestForm({ local, draft, change, onStarted, onAskKey, onCancel, unconfirmed }: RequestProps) {
   const offers = local.session.companies;
-  const [chosen, setChosen] = useState(offers.some((o) => o.id === current) ? current : (offers[0]?.id ?? ''));
-  const offer = offers.find((o) => o.id === chosen);
-  const [request, setRequest] = useState('');
+  const offer = offers.find((o) => o.id === draft.company);
   const [starting, setStarting] = useState(false);
   const [problem, setProblem] = useState('');
 
   if (!offer) return <p className="problem">There is no company to run a request for.</p>;
   const { company } = offer;
+  const request = draft.request;
   const reading = request.trim() ? readRequest(request, company) : null;
+  const steps = reading?.ok ? reading.steps : null;
   const nameOf = (id: string) => company.teams.find((t) => t.id === id)?.name ?? id;
-  const cap = `$${company.budget.perJobUsd.toFixed(2)}`;
   const searchers = company.teams.flatMap((team) => team.members.filter((member) => member.searchesWeb).map((member) => member.name));
+
+  // The limit is typed, so it is text until it is a figure in range.
+  const monthCap = company.budget.perMonthUsd;
+  const limit = Number(draft.limit);
+  const limitOk = draft.limit.trim() !== '' && limit >= MIN_JOB_USD && limit <= monthCap;
+  const left = Math.max(0, monthCap - offer.monthUsd);
+
+  const pictureUsd = local.session.pictureUsd;
+  const paints = steps?.some((step) => company.teams.find((t) => t.id === step.team)?.members.some((member) => member.makesImages)) ?? true;
+  const pictures = draft.pictures;
+  const needsPictureKey = pictures > 0 && !local.session.keys.higgsfield;
+
+  const estimate = (model: string) => (steps ? estimateJob({ company, steps, model, pictures, pictureUsd }) : null);
+  // Until the person picks a model, the form picks the most capable one that fits the limit.
+  const fitted = steps && limitOk ? modelFor(limit, { company, steps, pictures, pictureUsd }) : company.model;
+  const model = draft.model ?? fitted;
+  const expected = estimate(model);
+  const over = expected && limitOk && expected.usd > limit;
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
-    if (!reading?.ok || starting) return;
+    if (!reading?.ok || !limitOk || needsPictureKey || starting) return;
     setStarting(true);
     setProblem('');
     local
-      .start(offer.id, request.trim())
-      .then((id) => onStarted(id, offer, request.trim()))
+      .start(offer.id, request.trim(), { limitUsd: limit, model, pictures })
+      .then((id) => onStarted(id, { ...offer, company: { ...company, model, budget: { ...company.budget, perJobUsd: limit } } }, request.trim()))
       .catch((error: unknown) => {
         setProblem(error instanceof Error ? error.message : String(error));
         setStarting(false);
@@ -174,7 +247,7 @@ function RequestForm({ local, current, onStarted, onChangeKey, onCancel, unconfi
       {offers.length > 1 && (
         <>
           <label htmlFor="start-company">Company</label>
-          <select id="start-company" value={chosen} onChange={(event) => setChosen(event.target.value)}>
+          <select id="start-company" value={draft.company} onChange={(event) => change({ company: event.target.value, model: null })}>
             {offers.map((o) => (
               <option key={o.id} value={o.id}>
                 {o.company.name}
@@ -185,13 +258,13 @@ function RequestForm({ local, current, onStarted, onChangeKey, onCancel, unconfi
       )}
 
       <label htmlFor="start-request">What should {company.name} do?</label>
-      <textarea id="start-request" rows={4} value={request} placeholder="Name teams to choose who works on it, or name none and every team takes it in turn." onChange={(event) => setRequest(event.target.value)} />
+      <textarea id="start-request" rows={3} value={request} placeholder="Name teams to choose who works on it, or name none and every team takes it in turn." onChange={(event) => change({ request: event.target.value })} />
 
       {offer.presets.length > 0 && !request.trim() && (
         <ul className="presets" aria-label="Requests to start from">
           {offer.presets.map((preset) => (
             <li key={preset.label}>
-              <button type="button" onClick={() => setRequest(preset.request)}>
+              <button type="button" onClick={() => change({ request: preset.request })}>
                 {preset.label}
               </button>
             </li>
@@ -215,29 +288,124 @@ function RequestForm({ local, current, onStarted, onChangeKey, onCancel, unconfi
         </ol>
       ) : null}
 
-      <p>
-        This can spend up to <b>{cap}</b> on your Anthropic account. The job is stopped before it could pass that.
-      </p>
+      {/* What the run may spend, and on what. The figures beside each model are estimates; the limit is what holds. */}
+      <div className="terms">
+        <div className="field">
+          <label htmlFor="start-limit">Spending limit</label>
+          <div className="money">
+            <span aria-hidden="true">$</span>
+            <input
+              id="start-limit"
+              type="number"
+              inputMode="decimal"
+              min={MIN_JOB_USD}
+              max={monthCap}
+              step={0.05}
+              value={draft.limit}
+              aria-describedby="start-limit-hint"
+              aria-invalid={!limitOk}
+              onChange={(event) => change({ limit: event.target.value })}
+            />
+          </div>
+        </div>
+        <div className="field">
+          <label htmlFor="start-pictures">Pictures</label>
+          <input
+            id="start-pictures"
+            type="number"
+            inputMode="numeric"
+            min={0}
+            max={MOST_PICTURES}
+            step={1}
+            value={pictures}
+            aria-describedby="start-pictures-hint"
+            onChange={(event) => change({ pictures: Math.max(0, Math.min(MOST_PICTURES, Math.round(Number(event.target.value) || 0))) })}
+          />
+        </div>
+        <p id="start-limit-hint" className={limitOk ? 'hint' : 'hint problem'}>
+          {limitOk
+            ? `The job is stopped before it could pass this. This month so far: ${dollars(offer.monthUsd)} of ${dollars(monthCap)}.`
+            : `Set a limit from ${dollars(MIN_JOB_USD)} to ${dollars(monthCap)}, this company's limit for a month.`}
+        </p>
+        <p id="start-pictures-hint" className="hint">
+          {pictures === 0
+            ? 'None will be made. A picture is about ' + dollars(pictureUsd) + ', inside the limit.'
+            : !paints
+              ? 'No team on this request makes pictures, so none will be made.'
+              : `At most ${pictures}, about ${dollars(pictureUsd)} each, inside the limit.`}
+        </p>
+      </div>
+      {needsPictureKey && (
+        <p className="note">
+          Pictures need a Higgsfield key, and none is saved.{' '}
+          <button type="button" className="quiet-link" onClick={() => onAskKey('higgsfield')}>
+            Add one
+          </button>{' '}
+          or set pictures to 0.
+        </p>
+      )}
+
+      <fieldset className="models">
+        <legend>Model</legend>
+        {MODELS.map((offered) => {
+          const cost = estimate(offered.id);
+          const fits = cost && limitOk ? cost.usd <= limit : null;
+          return (
+            <label key={offered.id} className={offered.id === model ? 'chosen' : undefined}>
+              <input type="radio" name="start-model" value={offered.id} checked={offered.id === model} onChange={() => change({ model: offered.id })} />
+              <b>{offered.name}</b>
+              <span>{cost ? `about ${dollars(cost.usd)}` : ''}</span>
+              <small>{fits === null ? '' : fits ? (offered.id === fitted && draft.model === null ? 'Picked to fit your limit' : 'Fits your limit') : 'Over your limit'}</small>
+            </label>
+          );
+        })}
+        <p className="hint">
+          {steps
+            ? 'Each figure is a guess for this request, from what recorded runs used with Haiku. The other models may write more or less.'
+            : 'Type a request to see what each is likely to cost.'}
+        </p>
+      </fieldset>
+
+      {over && expected && (
+        <p className="note" role="status">
+          This request usually costs about {dollars(expected.usd)} with {MODELS.find((m) => m.id === model)?.name ?? model}, which is over your limit. It can still start, and will stop when it
+          reaches {dollars(limit)}.
+        </p>
+      )}
+      {limitOk && limit > left && (
+        <p className="note" role="status">
+          {dollars(left)} is left of this month's {dollars(monthCap)}, so the job would stop there.
+        </p>
+      )}
       {problem && (
         <p className="problem" role="alert">
           {problem}
         </p>
       )}
 
-      <div className="actions">
+      <p className="fine">
+        {searchers.length > 0 ? `${searchers.join(' and ')} may search the web, at most ${SEARCHES_PER_JOB} times. ` : ''}Your keys are saved on this computer.{' '}
+        <button type="button" className="quiet-link" onClick={() => onAskKey('anthropic')}>
+          Change the Anthropic key
+        </button>
+        {local.session.keys.higgsfield && (
+          <>
+            {' or '}
+            <button type="button" className="quiet-link" onClick={() => onAskKey('higgsfield')}>
+              the Higgsfield key
+            </button>
+          </>
+        )}
+      </p>
+      {/* Kept in view at the foot of the form, however long the form above it grows. */}
+      <div className="actions foot">
         <button type="button" onClick={onCancel}>
           Cancel
         </button>
-        <button type="submit" className="primary" disabled={!reading?.ok || starting}>
-          {starting ? 'Starting…' : `Start, up to ${cap}`}
+        <button type="submit" className="primary" disabled={!reading?.ok || !limitOk || needsPictureKey || starting}>
+          {starting ? 'Starting…' : `Start, up to ${limitOk ? dollars(limit) : '…'}`}
         </button>
       </div>
-      <p className="fine">
-        Uses {company.model}.{searchers.length > 0 ? ` ${searchers.join(' and ')} may search the web, at most ${SEARCHES_PER_JOB} times.` : ''} Your key is saved on this computer.{' '}
-        <button type="button" className="quiet-link" onClick={onChangeKey}>
-          Change it
-        </button>
-      </p>
     </form>
   );
 }
