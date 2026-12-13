@@ -1,4 +1,5 @@
 import type { RunSummary } from '../../src/recording.ts';
+import { modelName } from '../../src/cost/estimate.ts';
 import { aboutMinutes, minutesAndSeconds } from '../../src/words.ts';
 import { groupsOf } from './groups.ts';
 
@@ -37,7 +38,7 @@ function notesOn(run: RunSummary): string[] {
  */
 export function Requests({ runs, onPick }: Props) {
   const groups = groupsOf(runs);
-  const models = [...new Set(runs.flatMap((run) => (run.source.kind === 'model' && !run.local ? [run.source.model] : [])))];
+  const anyReal = runs.some((run) => run.source.kind === 'model' && !run.local);
   return (
     <div className="requests">
       {groups.map((group, at) => {
@@ -53,6 +54,13 @@ export function Requests({ runs, onPick }: Props) {
                   {/* The list takes the place of the button that opened it, so focus moves to its first choice. */}
                   <button type="button" autoFocus={run.id === groups[0]?.runs[0]?.id} onClick={() => onPick(run.id)}>
                     <b>{run.label}</b>
+                    {/* Which model wrote it. In a series the model is the run's name, so it is not said twice. */}
+                    {run.source.kind === 'model' && !run.series && (
+                      <span className="model">
+                        <span className="sr-only">Written by </span>
+                        {modelName(run.source.model)}
+                      </span>
+                    )}
                     <small>{notesOn(run).join(', ')}</small>
                   </button>
                 </li>
@@ -62,8 +70,7 @@ export function Requests({ runs, onPick }: Props) {
         );
       })}
       <p className="key">
-        {/* With one model its name fits here. With several, each run's own page says which wrote it. */}
-        {models.length > 0 && `A real run was written by a model${models.length === 1 ? ` (${models[0]})` : ''} earlier and is replayed here. `}A scripted demo was written by hand.
+        {anyReal && 'A real run was written earlier by the model named under it and is replayed here. '}A scripted demo was written by hand.
       </p>
     </div>
   );

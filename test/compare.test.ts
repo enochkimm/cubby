@@ -6,7 +6,7 @@ import gameStudio from '../examples/game-studio/company.ts';
 import { script } from '../examples/game-studio/demo.ts';
 import { comparison } from '../examples/game-studio/requests.ts';
 import { groupsOf } from '../site/src/groups.ts';
-import { MODELS, estimateJob } from '../src/cost/estimate.ts';
+import { MODELS, estimateJob, modelName } from '../src/cost/estimate.ts';
 import { scriptedModel } from '../src/model/scripted.ts';
 import { capFor, shortName } from '../src/record/compare.ts';
 import { listed } from '../src/record/listed.ts';
@@ -31,6 +31,11 @@ describe('the most one run of a comparison may spend', () => {
   it('is nothing when what is left would not cover the usual cost', () => {
     expect(capFor(1.264, 1.2)).toBeNull();
     expect(capFor(0.016, 0.04)).toBeNull();
+  });
+
+  it('names a model as a person would, and falls back to its id', () => {
+    expect(modelName('claude-fable-5-2')).toBe('Claude Fable 5.2');
+    expect(modelName('some-other-model')).toBe('some-other-model');
   });
 
   it('files a model under its name without the maker', () => {

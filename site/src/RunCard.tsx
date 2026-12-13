@@ -10,6 +10,10 @@ interface Props {
   state: OfficeState;
   /** The words on the card's tab: what kind of run this is, such as a real one being replayed. */
   tab: string;
+  /** The model that wrote the run, by name. Left out for a scripted demo, which no model wrote. */
+  model?: string;
+  /** The way out of this run, and where it leads. Left out while a run is being made. */
+  back?: { label: string; go: () => void };
   /** True when a replay is being held part-way. */
   paused: boolean;
   /** Anything that went wrong, in words a visitor can act on. */
@@ -29,7 +33,7 @@ const STATE_WORD: Record<Progress, string> = { done: 'done', blocked: 'blocked',
  * under it every step of the job from the request to the summary, with the one it is on
  * opened up to show the steps inside the team.
  */
-export function RunCard({ company, state, tab, paused, problems, colourOf, onLook, children }: Props) {
+export function RunCard({ company, state, tab, model, back, paused, problems, colourOf, onLook, children }: Props) {
   const flow = flowOf(state, company);
   const teams = flow.filter((step) => step.id === step.team);
   const position = teams.findIndex((step) => step.progress === 'now') + 1;
@@ -42,6 +46,11 @@ export function RunCard({ company, state, tab, paused, problems, colourOf, onLoo
 
   return (
     <section className="intro run" data-tab={tab} aria-label="This run">
+      {back && (
+        <button type="button" className="quiet-link back" onClick={back.go}>
+          {back.label}
+        </button>
+      )}
       <p className="count">
         {state.status === 'finished'
           ? 'Finished'
@@ -56,6 +65,12 @@ export function RunCard({ company, state, tab, paused, problems, colourOf, onLoo
                   : teams.some((step) => step.progress === 'done')
                     ? 'Work saved'
                     : 'Starting'}
+        {model && (
+          <span className="model">
+            <span className="sr-only">. Written by </span>
+            {model}
+          </span>
+        )}
       </p>
       <h1>{now}</h1>
       {/* Read out when it changes, for visitors who cannot see the office. */}
