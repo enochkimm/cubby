@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Company } from '../../src/company/types.ts';
+import { listOf } from '../../src/words.ts';
 import { flowOf, nowLine, teamSteps } from './replay/narrate.ts';
 import type { FlowStep, Progress } from './replay/narrate.ts';
 import type { OfficeState } from './replay/state.ts';
@@ -7,6 +8,8 @@ import type { OfficeState } from './replay/state.ts';
 interface Props {
   company: Company;
   state: OfficeState;
+  /** The words on the card's tab: what kind of run this is, such as a real one being replayed. */
+  tab: string;
   /** True when a replay is being held part-way. */
   paused: boolean;
   /** Anything that went wrong, in words a visitor can act on. */
@@ -26,15 +29,18 @@ const STATE_WORD: Record<Progress, string> = { done: 'done', blocked: 'blocked',
  * under it every step of the job from the request to the summary, with the one it is on
  * opened up to show the steps inside the team.
  */
-export function RunCard({ company, state, paused, problems, colourOf, onLook, children }: Props) {
+export function RunCard({ company, state, tab, paused, problems, colourOf, onLook, children }: Props) {
   const flow = flowOf(state, company);
   const teams = flow.filter((step) => step.id === step.team);
   const position = teams.findIndex((step) => step.progress === 'now') + 1;
   const now = nowLine(state, company);
   const graded = company.teams.some((team) => team.kind === 'front-desk');
+  // An office of six teams with two at work needs a word on where the others are.
+  const desk = company.teams.find((team) => team.kind === 'front-desk')?.members[0]?.name;
+  const leftOut = company.teams.filter((team) => team.kind !== 'front-desk' && !state.steps.some((step) => step.team === team.id)).map((team) => team.name);
 
   return (
-    <section className="intro run" data-tab="This run" aria-label="This run">
+    <section className="intro run" data-tab={tab} aria-label="This run">
       <p className="count">
         {state.status === 'finished'
           ? 'Finished'
@@ -85,6 +91,11 @@ export function RunCard({ company, state, paused, problems, colourOf, onLook, ch
           );
         })}
       </ol>
+      {leftOut.length > 0 && state.steps.length > 0 && (
+        <p className="left-out">
+          {desk ? `${desk} sent this` : 'This went'} only to the {listOf(teams.map((step) => step.label))} {teams.length === 1 ? 'team' : 'teams'}, which the request named. Not needed: {listOf(leftOut)}.
+        </p>
+      )}
 
       {children}
     </section>

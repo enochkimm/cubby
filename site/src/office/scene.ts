@@ -77,6 +77,7 @@ export class OfficeScene {
   private readonly floor: Floor;
   private readonly options: OfficeOptions;
   private still: boolean;
+  private pace = 1;
   private readonly timer = new THREE.Timer();
   /** Where the camera looks from, relative to what it looks at. Steeper when there are rows to see over. */
   private readonly viewDirection: THREE.Vector3;
@@ -477,10 +478,20 @@ export class OfficeScene {
     return found;
   }
 
+  /**
+   * How many times faster than usual the people in the office move. A replay watched at
+   * double speed gives each walk half the time, so the walkers have to keep up with it.
+   * The camera and the lights keep their own pace.
+   */
+  setPace(pace: number): void {
+    this.pace = pace;
+  }
+
   private readonly tick = (): void => {
     this.frame = requestAnimationFrame(this.tick);
     this.timer.update();
     const dt = Math.min(this.timer.getDelta(), 0.1);
+    const moved = dt * this.pace;
     const time = this.timer.getElapsed();
     const still = this.still;
 
@@ -536,10 +547,10 @@ export class OfficeScene {
     }
     this.setClocks();
 
-    this.cast.update(this.state, dt, time);
-    this.courier?.update(this.state, dt, time);
+    this.cast.update(this.state, moved, time);
+    this.courier?.update(this.state, moved, time);
     this.cat.update(dt, time, still);
-    this.effects.update(dt);
+    this.effects.update(moved);
     this.spreadTags(still ? 1 : Math.min(1, dt * 12));
 
     this.controls.update();

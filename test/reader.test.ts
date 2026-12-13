@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import company from '../examples/game-studio/company.ts';
 import { requests } from '../examples/game-studio/requests.ts';
 import { renderInline, renderMarkdown, splitHeader } from '../site/src/reader/markdown.tsx';
-import { excerptOf } from '../site/src/replay/state.ts';
+import { excerptOf, plainWords } from '../site/src/replay/state.ts';
 import { readRequest } from '../src/request/read.ts';
 
 const html = (markdown: string) => renderToStaticMarkup(createElement(Fragment, null, renderMarkdown(markdown)));
@@ -83,6 +83,13 @@ describe('feed excerpts', () => {
   it('takes the first line of content, without Markdown marks', () => {
     expect(excerptOf('# What players enjoy\n\n**Summary.** Players come for the tone.')).toBe('What players enjoy');
     expect(excerptOf('VERDICT: revise\n1. The second finding has no source.')).toBe('1. The second finding has no source.');
+  });
+
+  it('shows a link as its label where Markdown is not rendered', () => {
+    expect(plainWords('Steam app fee, only after **Steamworks** confirms it (source: [soonlab.ai](https://www.soonlab.ai/blog/steam/)). Not for payment now.')).toBe(
+      'Steam app fee, only after Steamworks confirms it (source: soonlab.ai). Not for payment now.',
+    );
+    expect(excerptOf('- A demo helps ([itch.io](https://itch.io/post/1)).')).toBe('A demo helps (itch.io).');
   });
 
   it('shortens a long line', () => {

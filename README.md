@@ -33,7 +33,29 @@ This needs Node 22.18 or newer, and nothing else: no account, no key. The demo's
      handed to   Operations  by Noor
 ```
 
-## Run it for real
+## Run it on your computer
+
+```sh
+npm install && npm start
+```
+
+`npm start` builds the site and opens it in your browser, served from your own machine at `http://127.0.0.1:4321`. It is the same office as the public site, with one more button: **Start a request**.
+
+1. The first time, it asks for an Anthropic API key. The key is saved in `.env` in the cubby folder, a file git ignores, and is never shown again. Putting it in `.env` by hand works too.
+2. Pick a company, type a request or choose one of the suggestions, and press Start. The form says which teams will take the request and the most the job can spend before anything runs.
+3. The office plays the run as it happens. When it ends, the finished work opens from the same card, and the card shows what the job cost and what that was made of: the model and its web searches.
+4. Every run is kept in `workspace/` on your computer and listed under "Your runs" the next time you open the page. Nothing you run is sent to the public site.
+
+The local app is built to be safe to leave running:
+
+- It listens only on your own machine (`127.0.0.1`), so nothing else on the network can reach it.
+- It answers only its own page. Each start makes a new random code that the page sends with every request, and a request from any other website is refused.
+- A key can be saved through it and never read back. The page is told only whether a key is there.
+- Runs start one at a time, each inside the cost caps, and only when someone presses Start.
+
+The public site has no such button. It replays recorded runs and makes no connection to any model.
+
+## Run it from the command line
 
 1. Copy `.env.example` to `.env` and put your Anthropic API key after `ANTHROPIC_API_KEY=`. The file is ignored by git.
 2. Give it a request. Name teams to choose who works on it and in what order, or name none and it goes round every team:
@@ -160,6 +182,7 @@ A team can be any size from one person up. A mistake in the file is reported in 
 | the approval gate | [`src/approvals/gate.ts`](src/approvals/gate.ts) |
 | the only place a real model is called | [`src/model/anthropic.ts`](src/model/anthropic.ts) |
 | the only place an image is requested | [`src/images/higgsfield.ts`](src/images/higgsfield.ts) |
+| the local app, and what it refuses | [`src/local/server.ts`](src/local/server.ts), [`src/local/guard.ts`](src/local/guard.ts) |
 
 [`docs/architecture.md`](docs/architecture.md) has one diagram of how these fit together.
 
@@ -173,7 +196,7 @@ npm run record   # re-record the scripted demo the site replays
 
 The site replays files in `site/public/runs/`.
 
-- **It says what it is first.** The landing is one line, "An agency run by AI agents", and two buttons: take the tour, or watch a test run. The tour ends by asking which request to watch, and so does the second button, so the choice comes once a visitor knows what they are choosing.
+- **It says what it is first.** The landing is one line, "An agency run by AI agents", and two buttons: take the tour, or watch a recorded run. The tour ends by asking which request to watch, and so does the second button, so the choice comes once a visitor knows what they are choosing.
 - **The office is the company file.** Each working team has a room, in the order work reaches them. The front desk is a counter in the lobby, facing the rooms, since the coordinator belongs to no one team and visits them all.
 - **Finished work has somewhere to go.** The lobby's back wall is a set of cubbies, one for each team. When a team saves a piece, a page flies to its cubby, and the front desk's page lists everything filed.
 - **A guided tour** takes the camera to each room in the order work reaches it, while the coordinator walks the route with a page in hand. Each stop is two or three short sentences written from the company file. It moves only on Next and can be skipped at any stop.
@@ -186,7 +209,9 @@ The site replays files in `site/public/runs/`.
 - **On a phone** the office sits above the words. Swiping up or down scrolls the page, even from on top of the office; swiping sideways turns it. Every room button is named, since a finger cannot hover, and the tour's buttons stay within reach of a thumb. A tablet gets two columns under the office.
 - **Sized to the screen.** Controls that sit on the office shrink with it, and buttons that start something are larger than those that only change the view. Name tags never drop below a size that can be read, and where two would cover each other one is lifted clear.
 - **Names.** Everyone in the room being looked at wears a name tag, and so does whoever is working. Tags are the same size on screen however far away their owner is.
-- **The rest.** A run can be paused. Each kind of team has a room laid out for it and unlike the others: a library with a wall of books, a meeting room round one table, a studio with an easel and no desk, a study with a typewriter, a two-screen desk beside a row of racks, a packing room with a bench and a pallet. Each member has a face of their own. "How it works" explains the engine in six steps. A visitor can also run a request on their own Anthropic key: that happens in their browser, the key goes only to Anthropic's API, and it is never stored.
+- **A replay says it is one.** The card's tab reads "Real run, replayed" or "Scripted demo", and the panel gives the date it was made. A replay can be watched at two or four times its usual speed, and the people in the office walk faster to match.
+- **The rest.** A run can be paused. Each kind of team has a room laid out for it and unlike the others: a library with a wall of books, a meeting room round one table, a studio with an easel and no desk, a study with a typewriter, a two-screen desk beside a row of racks, a packing room with a bench and a pallet. Each member has a face of their own. "How it works" explains the engine in six steps.
+- **Nothing on the public site spends money.** It only replays recordings, and the browser is told to refuse any connection from the page to another address. Starting a request is for the copy on your own computer.
 
 The office can be stopped with a button, and starts still for anyone whose system asks for reduced motion. [`docs/accessibility.md`](docs/accessibility.md) says what was checked and what was not.
 

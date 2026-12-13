@@ -6,9 +6,10 @@ interface Props {
   onPick: (id: string) => void;
 }
 
-/** What wrote a run's words, as a heading for the runs that share it. */
+/** Where a run is from and what wrote its words, as a heading for the runs that share both. */
 function writerOf(run: RunSummary): string {
-  return run.source.kind === 'scripted' ? 'Scripted demo, written by hand' : `Real runs, written by ${run.source.model}`;
+  if (run.local) return 'Your runs, kept on this computer';
+  return run.source.kind === 'scripted' ? 'Scripted demos, written by hand' : `Real runs, recorded earlier. Written by ${run.source.model}`;
 }
 
 /** What is worth knowing about a run before choosing it, beyond whose office it is. */
@@ -20,12 +21,13 @@ function notesOn(run: RunSummary): string[] {
 
 /**
  * The requests a visitor can watch the office take, each as a button that plays it. Shown
- * when the tour ends and when "Watch a test run" is pressed, which is when a visitor knows
+ * when the tour ends and when "Watch a recorded run" is pressed, which is when a visitor knows
  * enough to choose one.
  *
- * Runs are grouped by what wrote them, because the same request can be listed twice: once
- * as a model answered it, and once as the hand-written demo. Each says whose office it is,
- * since a request may belong to another company than the one on screen.
+ * Runs are grouped by where they are from and what wrote them, because the same request can
+ * be listed more than once: as a model answered it, as the hand-written demo, and as the
+ * visitor ran it themselves in the local app. Each says whose office it is, since a request
+ * may belong to another company than the one on screen.
  */
 export function Requests({ runs, onPick }: Props) {
   const writers = [...new Set(runs.map(writerOf))];

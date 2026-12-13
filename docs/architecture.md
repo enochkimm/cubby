@@ -67,7 +67,9 @@ flowchart TD
 
 **The front desk is a team in the config and a role in the engine.** A team of kind `front-desk` is never a stop on a route. Its one member grades each team's finished work (`grade`), and the lead of a team whose work is sent back rewrites it once (`redo`). Deciding the route is done by `request/read.ts` without a model.
 
-**Everything the site shows comes from events.** `site/src/replay/state.ts` is a pure function from the previous state and one event to the next state. A recording being replayed and a live run on a visitor's own key both feed it, so the office behaves the same for both, and its behaviour is tested without a browser.
+**Everything the site shows comes from events.** `site/src/replay/state.ts` is a pure function from the previous state and one event to the next state. A recording being replayed and a run the local app is making both feed it, so the office behaves the same for both, and its behaviour is tested without a browser.
+
+**The local app is a small server beside the same site.** `cubby app` (`npm start`) serves the built site from `127.0.0.1` and adds an API under `/api/`: save a key, start a run, follow it as a stream of events, list and read the runs kept in the workspace. The engine runs in that process, not in the browser, so the key never reaches the page. `local/guard.ts` refuses any request that does not come from the app's own page: the Host must be the app's own address, a cross-site request is turned away, and every call but the first carries a code made fresh at each start. `local/keys.ts` can write a key to `.env` and has no function that reads one back. The local app adds one tag to the page it serves. The page looks for that tag before it asks for anything; on the public site the tag is absent, so the page asks for nothing and shows recordings only.
 
 **The office is built from the company file.** `site/src/office/layout.ts` turns teams and members into rooms, places and doors, and gives the front desk a counter in a lobby in place of a room. What is in a room comes from the scene for its kind of team in `scenes.ts`: which furniture, on which patches of floor, and where each member stands. Every kind has its own scene. Walks are not drawn by hand. `walk.ts` finds each one on the floor plan: a straight line where nothing is in the way, and otherwise the shortest way round over a fine grid of the squares a figure fits on, straightened afterwards. Tests check, for every kind of room and teams of one to five, that no one stands on a patch with furniture on it, that no two people overlap, and that a walk between any two places a member goes keeps clear of every piece of furniture. Two people can still pass through each other. A room's furniture comes from its team's `kind`; a member's face comes from their name. Nothing about the office is stored.
 
@@ -78,6 +80,6 @@ flowchart TD
 | A model call | `src/model/anthropic.ts` | The run approval, then the caps in `cost/meter.ts` before every call |
 | An image | `src/images/higgsfield.ts` | Off without `HF_CREDENTIALS`; the same caps before every image; two per piece of work |
 | A recording for the site | `scripts/record.ts --real` | `--yes` for model calls, and `--images <how many>` separately for images |
-| A visitor's run | the visitor's browser | It is their key and their account; the same caps apply |
+| A run from the local app | `src/local/runs.ts` | Only on the person's own computer and key; one at a time, started by the Start button, inside the same caps |
 
 Anything else a team wants to spend or send is a line of text in its work, turned into a pending approval. cubby has no code that carries one out.

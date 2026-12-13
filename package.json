@@ -12,6 +12,7 @@
     "#cubby": "./src/index.ts"
   },
   "scripts": {
+    "start": "npm run build --silent && node bin/cubby.js app",
     "demo": "node bin/cubby.js demo",
     "cubby": "node bin/cubby.js",
     "record": "node scripts/record.ts",

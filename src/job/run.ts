@@ -239,7 +239,9 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
     try {
       const waiting = gate.list().filter((a) => a.job === id && a.status === 'pending' && a.kind !== 'run').map((a) => `${a.kind}${a.usd !== undefined ? ` $${a.usd}` : ''}: ${a.what}`);
       const results = outcomes.map((o) => ({ team: company.teams.find((t) => t.id === o.team)?.name ?? o.team, title: o.title, status: o.status, text: finished.find((f) => f.team.id === o.team)?.text ?? notHandedOn(o.violations) }));
-      const text = await summarise(coordinator, request, results, waiting);
+      // Teams the request did not name. A team the job never reached because it stopped early is not one of these.
+      const leftOut = company.teams.filter((t) => t.kind !== 'front-desk' && !steps.some((s) => s.team === t.id)).map((t) => t.name);
+      const text = await summarise(coordinator, request, results, waiting, leftOut);
       const title = titleOf(text, 'Summary');
       const file = store.saveWork({ team: coordinator.team.id, job: id, title, text, status: 'done', lead: coordinator.member.name, checker: coordinator.member.name, date: now(), simulated });
       emit({ type: 'work-saved', step: 0, team: coordinator.team.id, title, file, status: 'done' });

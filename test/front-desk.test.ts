@@ -96,6 +96,16 @@ describe('the front desk', () => {
     expect(model.calls.at(-1)?.prompt).toContain('blocked');
   });
 
+  it('tells the front desk which teams the request left out, and nothing of the kind when every team was used', async () => {
+    const some = await run(undefined, 'Design makes a poster about kettles.');
+    expect(some.record.outcomes.map((o) => o.team)).toEqual(['design']);
+    expect(some.model.calls.at(-1)?.prompt).toContain('Research did not work on it.');
+    expect(some.model.calls.at(-1)?.prompt).toContain('which teams were not needed');
+
+    const all = await run();
+    expect(all.model.calls.at(-1)?.prompt).not.toContain('did not work on it');
+  });
+
   it('tells the front desk which rule the blocked work broke, without handing on the work', async () => {
     const { model } = await run((call) => (call.who.team === 'research' && (call.who.phase === 'draft' || call.who.phase === 'revise') ? '# Kettles\n\nNo links, and a secret aside.' : undefined));
     const summary = model.calls.at(-1)?.prompt ?? '';

@@ -1,4 +1,5 @@
 import { CompanyError } from '../company/define.ts';
+import { appCommand } from './app.ts';
 import { approvalsCommand } from './approvals.ts';
 import { costsCommand } from './costs.ts';
 import { demoCommand } from './demo.ts';
@@ -8,6 +9,7 @@ import { bold, red } from './style.ts';
 const HELP = `
   ${bold('cubby')}  a small company of AI teams
 
+  npm start                              the website on this computer, with a Start button
   npm run demo                           a full run with simulated replies: no key, nothing spent
   npm run cubby -- run "<request>"       a real run (needs ANTHROPIC_API_KEY, asks before spending)
   npm run cubby -- costs                 what has been spent this month
@@ -24,6 +26,7 @@ const HELP = `
 
 /** Each command returns the process exit code. */
 const commands: Record<string, (args: string[]) => Promise<number>> = {
+  app: appCommand,
   demo: demoCommand,
   run: runCommand,
   costs: costsCommand,

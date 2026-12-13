@@ -33,6 +33,6 @@ export async function gradeWork(coordinator: Coordinator, team: Team, brief: Bri
 }
 
 /** The coordinator writes the short account of the job that the owner reads. */
-export function summarise(coordinator: Coordinator, request: string, results: { team: string; title: string; text: string; status: string }[], waiting: string[]): Promise<string> {
-  return say(coordinator, coordinator.member, 'summary', summaryPrompt(request, results, waiting));
+export function summarise(coordinator: Coordinator, request: string, results: { team: string; title: string; text: string; status: string }[], waiting: string[], leftOut: string[] = []): Promise<string> {
+  return say(coordinator, coordinator.member, 'summary', summaryPrompt(request, results, waiting, leftOut));
 }

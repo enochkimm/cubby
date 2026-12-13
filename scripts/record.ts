@@ -3,24 +3,20 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ApprovalGate } from '../src/approvals/gate.ts';
 import { loadCompany } from '../src/company/load.ts';
-import type { Company } from '../src/company/types.ts';
-import { CostLog } from '../src/cost/log.ts';
-import type { Stamped } from '../src/events.ts';
 import { higgsfieldFromEnv } from '../src/images/higgsfield.ts';
 import { limitImages } from '../src/images/limit.ts';
 import type { LimitedImages } from '../src/images/limit.ts';
-import type { ImageMaker } from '../src/images/types.ts';
-import { newJobId, runJob } from '../src/job/run.ts';
+import { newJobId } from '../src/job/run.ts';
 import { anthropicModel } from '../src/model/anthropic.ts';
 import { scriptedModel } from '../src/model/scripted.ts';
 import type { Script } from '../src/model/scripted.ts';
-import type { Model } from '../src/model/types.ts';
-import type { RecordedAsset, Recording, RunSummary } from '../src/recording.ts';
-import { readRequest } from '../src/request/read.ts';
+import { listed } from '../src/record/listed.ts';
+import { makeRecording } from '../src/record/make.ts';
+import type { MakeOptions } from '../src/record/make.ts';
+import type { Recording } from '../src/recording.ts';
 import { fileStore } from '../src/store/files.ts';
 import { localDay } from '../src/time.ts';
 import { memoryStore } from '../src/store/memory.ts';
-import type { Store } from '../src/store/types.ts';
 import { workspaceFor } from '../src/workspace/paths.ts';
 
 /**
@@ -62,70 +58,19 @@ function fixedClock(): () => Date {
   return () => new Date((time += 2000));
 }
 
-interface RunOptions {
-  company: Company;
-  summary: RunSummary;
-  model: Model;
-  store: Store;
-  /** Reads a saved piece of work back, and gives its path as the website should show it. */
-  work: { read: (file: string) => string; path: (file: string) => string; bytes: (file: string) => Uint8Array };
-  images?: ImageMaker;
-  jobId: string;
-  now?: () => Date;
-  runApproval?: string;
-}
+type RunOptions = Omit<MakeOptions, 'pictures'>;
 
-async function record({ company, summary, model, store, work, images, jobId, now, runApproval }: RunOptions): Promise<Recording> {
-  const reading = readRequest(summary.request, company);
-  if (!reading.ok) throw new Error(`${summary.id}: ${reading.problem}`);
-
-  const events: Stamped[] = [];
-  const job = await runJob({
-    company,
-    request: summary.request,
-    steps: reading.steps,
-    route: reading.route,
-    model,
-    store,
-    ...(images ? { images } : {}),
-    id: jobId,
-    ...(now ? { now } : {}),
-    ...(runApproval ? { runApproval } : {}),
-    onEvent: (event) => events.push(event.type === 'work-saved' || event.type === 'image-made' ? { ...event, file: work.path(event.file) } : event),
-  });
-  if (job.status !== 'done') console.warn(`  ${summary.id} ended as "${job.status}". ${job.reason ?? ''} It is recorded as it happened.`);
-
-  // Each picture gets its own copy beside the recording. A run recorded again starts clean.
-  const folder = path.join(OUT, summary.id);
-  fs.rmSync(folder, { recursive: true, force: true });
-  const assets: RecordedAsset[] = [];
-  for (const outcome of job.outcomes) {
-    for (const file of outcome.images) {
-      const name = path.basename(file);
-      fs.mkdirSync(folder, { recursive: true });
-      fs.writeFileSync(path.join(folder, name), work.bytes(file));
-      assets.push({ team: outcome.team, name, file: `${summary.id}/${name}` });
-    }
+/** Records one run for the website, with its pictures copied into a folder beside it. */
+async function record(options: RunOptions): Promise<Recording> {
+  const { id } = options.summary;
+  let recording: Recording;
+  try {
+    recording = await makeRecording({ ...options, pictures: { folder: path.join(OUT, id), as: (name) => `${id}/${name}` } });
+  } catch (error) {
+    throw new Error(`${id}: ${error instanceof Error ? error.message : String(error)}`, { cause: error });
   }
-
-  const front = company.teams.find((t) => t.kind === 'front-desk');
-  const saved = job.outcomes.map((o) => ({ file: o.file, team: o.team, title: o.title, status: o.status }));
-  if (job.summary && front) saved.push({ file: job.summary.file, team: front.id, title: job.summary.title, status: 'done' });
-
-  return {
-    summary,
-    company,
-    job: {
-      ...job,
-      outcomes: job.outcomes.map((o) => ({ ...o, file: work.path(o.file), images: o.images.map(work.path) })),
-      ...(job.summary ? { summary: { ...job.summary, file: work.path(job.summary.file) } } : {}),
-    },
-    events,
-    work: saved.map((w) => ({ ...w, file: work.path(w.file), markdown: work.read(w.file) })),
-    assets,
-    costs: new CostLog(store).entries().filter((entry) => entry.job === jobId),
-    approvals: new ApprovalGate(store).list().filter((approval) => approval.job === jobId),
-  };
+  if (recording.job.status !== 'done') console.warn(`  ${id} ended as "${recording.job.status}". ${recording.job.reason ?? ''} It is recorded as it happened.`);
+  return recording;
 }
 
 function save(recording: Recording): void {
@@ -249,12 +194,6 @@ const summaries = fs
   .readdirSync(OUT)
   .filter((file) => file.endsWith('.json') && file !== 'index.json')
   .map((file) => JSON.parse(fs.readFileSync(path.join(OUT, file), 'utf8')) as Recording)
-  .map((recording): RunSummary => ({
-    ...recording.summary,
-    status: recording.job.status,
-    teams: new Set(recording.events.flatMap((event) => (event.type === 'step-started' ? [event.team] : []))).size,
-    searches: recording.costs.reduce((n, cost) => n + (cost.searches ?? 0), 0),
-    pictures: recording.assets.length,
-  }))
+  .map(listed)
   .sort((a, b) => Number(a.source.kind === 'scripted') - Number(b.source.kind === 'scripted') || a.id.localeCompare(b.id));
 fs.writeFileSync(path.join(OUT, 'index.json'), `${JSON.stringify(summaries, null, 1)}\n`);

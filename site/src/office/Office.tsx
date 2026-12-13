@@ -11,13 +11,15 @@ interface Props {
   /** The room the coordinator should walk to, while the guided tour is at a team's stop. */
   escort: string | null;
   onSelectTeam: (team: string | null) => void;
+  /** How many times faster than usual the people move, to keep up with a replay that was sped up. */
+  pace?: number;
 }
 
 /**
  * The 3D office as a React component: it owns the canvas, keeps the scene up to date, and
  * offers buttons for everything a drag can do, so the view also works from a keyboard.
  */
-export function Office({ company, state, selectedTeam, escort, onSelectTeam }: Props) {
+export function Office({ company, state, selectedTeam, escort, onSelectTeam, pace = 1 }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<OfficeScene | null>(null);
   const floor = useMemo(() => layoutOffice(company), [company]);
@@ -64,6 +66,7 @@ export function Office({ company, state, selectedTeam, escort, onSelectTeam }: P
   useEffect(() => scene.current?.setState(state), [state]);
   useEffect(() => scene.current?.focus(selectedTeam), [selectedTeam]);
   useEffect(() => scene.current?.setEscort(escort), [escort]);
+  useEffect(() => scene.current?.setPace(pace), [pace]);
 
   return (
     <div className="office">

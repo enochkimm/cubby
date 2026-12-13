@@ -40,10 +40,12 @@ export interface RunSummary {
   label: string;
   request: string;
   source: RunSource;
+  /** True for a run the local app made and keeps on this computer, as opposed to one that ships with the site. */
+  local?: boolean;
   /**
    * How the job ended, how many teams worked on it, and how many web searches and pictures
-   * it made. Only in the list of recordings, where they are filled in from each recording
-   * when the list is built, so a visitor can see what a run holds before choosing one.
+   * it made. Only in a list of runs, where they are filled in from each recording, so a
+   * visitor can see what a run holds before choosing one.
    */
   status?: JobStatus;
   teams?: number;

@@ -3,6 +3,7 @@ import type { Company, Member, Team } from '../company/types.ts';
 import type { Assignment } from '../events.ts';
 import { describeRules } from '../rules/check.ts';
 import type { Violation } from '../rules/check.ts';
+import { listOf } from '../words.ts';
 
 /**
  * Every prompt the engine sends. They are kept together so the whole of what a team is told
@@ -147,7 +148,12 @@ export function gradePrompt(brief: Brief, team: Team, work: string): string {
   ].join('\n\n');
 }
 
-export function summaryPrompt(request: string, results: { team: string; title: string; text: string; status: string }[], waiting: string[]): string {
+/**
+ * `leftOut` is the teams the request did not name, when it named any. The owner reading the
+ * report sees an office of several teams and work from a few of them, so the report says
+ * why: the request was sent only where it asked to go.
+ */
+export function summaryPrompt(request: string, results: { team: string; title: string; text: string; status: string }[], waiting: string[], leftOut: string[] = []): string {
   return [
     `The request, as the company received it:\n<request>\n${request}\n</request>`,
     `What the teams produced:\n${results.map((r) => `<work team="${r.team}" status="${r.status}" title="${r.title}">\n${r.text}\n</work>`).join('\n')}`,
@@ -160,6 +166,10 @@ export function summaryPrompt(request: string, results: { team: string; title: s
       '`## What we do not know`, what the teams said they could not find or did not guess; ' +
       '`## Waiting for you`, a numbered list of what needs the owner. ' +
       'Add nothing the teams did not say, and no number they did not give.',
+    leftOut.length > 0
+      ? `The request named the teams it wanted, so you sent it only to them. ${listOf(leftOut)} did not work on it. ` +
+        'End the report with one line in italics that says so: that you sent the request only to the teams it named, and which teams were not needed.'
+      : '',
   ]
     .filter(Boolean)
     .join('\n\n');
