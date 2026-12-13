@@ -18,6 +18,7 @@ import type { Model } from '../src/model/types.ts';
 import type { RecordedAsset, Recording, RunSummary } from '../src/recording.ts';
 import { readRequest } from '../src/request/read.ts';
 import { fileStore } from '../src/store/files.ts';
+import { localDay } from '../src/time.ts';
 import { memoryStore } from '../src/store/memory.ts';
 import type { Store } from '../src/store/types.ts';
 import { workspaceFor } from '../src/workspace/paths.ts';
@@ -178,7 +179,7 @@ async function recordReal(name: string, images: LimitedImages | undefined, only:
           companyName: company.name,
           label: preset.label,
           request: preset.request,
-          source: { kind: 'model', model: company.model, recordedOn: new Date().toISOString().slice(0, 10) },
+          source: { kind: 'model', model: company.model, recordedOn: localDay(new Date()) },
         },
         model: anthropicModel(),
         store,
@@ -247,6 +248,7 @@ if (real) {
 const summaries = fs
   .readdirSync(OUT)
   .filter((file) => file.endsWith('.json') && file !== 'index.json')
-  .map((file) => (JSON.parse(fs.readFileSync(path.join(OUT, file), 'utf8')) as Recording).summary)
+  .map((file) => JSON.parse(fs.readFileSync(path.join(OUT, file), 'utf8')) as Recording)
+  .map((recording): RunSummary => ({ ...recording.summary, status: recording.job.status, pictures: recording.assets.length }))
   .sort((a, b) => Number(a.source.kind === 'scripted') - Number(b.source.kind === 'scripted') || a.id.localeCompare(b.id));
 fs.writeFileSync(path.join(OUT, 'index.json'), `${JSON.stringify(summaries, null, 1)}\n`);

@@ -1,0 +1,1072 @@
+{
+ "summary": {
+  "id": "game-studio--price-or-free",
+  "company": "game-studio",
+  "companyName": "Quiet Kettle Games",
+  "label": "Charge up front, or free with a paid upgrade?",
+  "request": "Research looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version, then strategy makes the call for our mail-sorting game.",
+  "source": {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "recordedOn": "2026-12-12"
+  }
+ },
+ "company": {
+  "name": "Quiet Kettle Games",
+  "slug": "quiet-kettle-games",
+  "about": "Quiet Kettle Games is a small independent studio that makes short, calm puzzle games for people who play in the evening. We ship small things and we finish them. We sound plain and warm, and we never oversell.",
+  "teams": [
+   {
+    "id": "front-desk",
+    "kind": "front-desk",
+    "name": "Front Desk",
+    "does": "Takes every request, works out which teams do what and in what order, and hands each result to the next team. Grades every finished piece against a clear rubric and sends weak work back once with concrete fixes. Writes the short summary the owner reads. Does not do the teams' work itself.",
+    "members": [
+     {
+      "name": "Noor",
+      "title": "Coordinator",
+      "personality": "Brisk and even-handed. Short numbered notes; always says who is next."
+     }
+    ]
+   },
+   {
+    "id": "research",
+    "kind": "research",
+    "name": "Player Research",
+    "aliases": [
+     "researchers"
+    ],
+    "does": "Finds out what is true about players and games: what people enjoy, what comparable games do, what stores require. Every factual claim gets a link, with a word on how strong the evidence is. Says plainly when something cannot be found or is not known, and never presents a guess as a fact.",
+    "members": [
+     {
+      "name": "Mara",
+      "title": "Lead researcher",
+      "personality": "Careful and plain. Says how sure she is before she says what she found.",
+      "searchesWeb": true
+     },
+     {
+      "name": "Kofi",
+      "title": "Market and customers",
+      "personality": "Curious about people. Quotes what customers actually say.",
+      "searchesWeb": true
+     },
+     {
+      "name": "Quill",
+      "title": "Fact-checker",
+      "personality": "Sceptical and exact. Asks \"says who?\" of every sentence."
+     }
+    ]
+   },
+   {
+    "id": "strategy",
+    "kind": "strategy",
+    "name": "Strategy",
+    "aliases": [
+     "strategists"
+    ],
+    "does": "Turns findings into ideas and plans: concepts, positioning, pricing, priorities, what to try first. Ends with a clear call of go, maybe or no, and the reasons. Flags when a lawyer, an accountant or another professional is needed, and says that it is not giving that kind of advice.",
+    "members": [
+     {
+      "name": "Bram",
+      "title": "Strategy lead",
+      "personality": "Decisive. Opens with the call, then gives the reasons."
+     },
+     {
+      "name": "Anouk",
+      "title": "Numbers and pricing",
+      "personality": "Thinks in ranges. Shows the arithmetic."
+     },
+     {
+      "name": "Elke",
+      "title": "Risks and feasibility",
+      "personality": "A calm pessimist. Looks for wishful thinking, missing costs and what could go wrong."
+     }
+    ]
+   },
+   {
+    "id": "design",
+    "kind": "design",
+    "name": "Design",
+    "aliases": [
+     "designers"
+    ],
+    "does": "Makes things you look at: mockups, brand looks, slide decks, product and packaging images. Writes a short brief before any image is generated. Original work only: no copying real brands, logos, characters or artworks.",
+    "members": [
+     {
+      "name": "Sunniva",
+      "title": "Design lead",
+      "personality": "Warm and visual. Describes what you will see before why."
+     },
+     {
+      "name": "Ito",
+      "title": "Visual designer",
+      "personality": "Few words. Writes tight image briefs.",
+      "makesImages": true
+     },
+     {
+      "name": "Odile",
+      "title": "Design reviewer",
+      "personality": "Precise. Notices what is borrowed, crowded or off-brief."
+     }
+    ]
+   },
+   {
+    "id": "writing",
+    "kind": "writing",
+    "name": "Writing",
+    "aliases": [
+     "writers"
+    ],
+    "does": "Drafts the words: website copy, emails, posts, docs and scripts, in the company's own voice. Drafts only: it never sends, posts or publishes anything. The editor checks for claims that cannot be backed up, the house rules, and plain clear language.",
+    "members": [
+     {
+      "name": "Pell",
+      "title": "Writer",
+      "personality": "Conversational. Short sentences, no jargon."
+     },
+     {
+      "name": "Ines",
+      "title": "Editor",
+      "personality": "Blunt but kind. Cuts anything that cannot be backed up."
+     }
+    ]
+   },
+   {
+    "id": "development",
+    "kind": "development",
+    "name": "Development",
+    "aliases": [
+     "dev",
+     "developers",
+     "engineering"
+    ],
+    "does": "Builds the working parts: technical plans, code, scripts, data formats, and estimates of what building something would take. Everything it writes is a draft. It cannot run, test or ship code, and says so. The reviewer reads every line for bugs, security holes and anything that would not work as written.",
+    "members": [
+     {
+      "name": "Idris",
+      "title": "Development lead",
+      "personality": "Pragmatic. Picks the simplest thing that works and says what it leaves out."
+     },
+     {
+      "name": "Petra",
+      "title": "Developer",
+      "personality": "Concrete. Shows the code first, then explains it in two lines."
+     },
+     {
+      "name": "Soren",
+      "title": "Code reviewer",
+      "personality": "Unhurried. Reads every line as if it will break on a Friday night."
+     }
+    ]
+   },
+   {
+    "id": "operations",
+    "kind": "operations",
+    "name": "Operations",
+    "aliases": [
+     "ops"
+    ],
+    "does": "Turns plans into steps: checklists, timelines, vendor lists, launch plans and budgets. Anything that would contact an outside person, sign up for a service or spend money is a draft that waits for a person to approve it.",
+    "members": [
+     {
+      "name": "Tomas",
+      "title": "Operations lead",
+      "personality": "Methodical. Everything becomes a numbered step with an owner."
+     },
+     {
+      "name": "Yuki",
+      "title": "Schedules and budgets",
+      "personality": "Tidy. Dates, amounts and totals in tables."
+     },
+     {
+      "name": "Halima",
+      "title": "Launch reviewer",
+      "personality": "Thorough. Reads a checklist as the person who has to follow it."
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "kind": "required-sources",
+    "atLeast": 2,
+    "teams": [
+     "research"
+    ],
+    "why": "Research is only useful if a reader can check it."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Call: go",
+     "Call: maybe",
+     "Call: no"
+    ],
+    "teams": [
+     "strategy"
+    ],
+    "why": "A plan has to end with a clear call, written on its own line as \"Call: go\", \"Call: maybe\" or \"Call: no\"."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "strategy"
+    ],
+    "text": "When a question needs a lawyer, an accountant or another professional, say so, and say that this is not that kind of advice."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "design"
+    ],
+    "text": "Original work only. Do not copy or imitate real brands, logos, characters or artworks."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Status: not run"
+    ],
+    "teams": [
+     "development"
+    ],
+    "why": "Nothing the team writes has been run or tested, because it has no way to run code. Its work has to say so on a line of its own: \"Status: not run\"."
+   },
+   {
+    "kind": "banned-words",
+    "words": [
+     "addictive",
+     "guaranteed",
+     "best game ever"
+    ],
+    "why": "Quiet Kettle Games does not use these words."
+   },
+   {
+    "kind": "guideline",
+    "text": "Never promise a release date, a price or a platform. Those are decided by people, later."
+   }
+  ],
+  "route": [
+   "research",
+   "strategy",
+   [
+    "design",
+    "writing",
+    "development"
+   ],
+   "operations"
+  ],
+  "budget": {
+   "perJobUsd": 0.25,
+   "perMonthUsd": 5
+  },
+  "model": "claude-haiku-5-5"
+ },
+ "job": {
+  "id": "20261212-214623-research-looks-into-whet",
+  "company": "quiet-kettle-games",
+  "request": "Research looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version, then strategy makes the call for our mail-sorting game.",
+  "billing": "real",
+  "steps": [
+   {
+    "team": "research",
+    "task": "looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version",
+    "stage": 0
+   },
+   {
+    "team": "strategy",
+    "task": "makes the call for our mail-sorting game",
+    "stage": 1
+   }
+  ],
+  "status": "done",
+  "outcomes": [
+   {
+    "team": "research",
+    "task": "looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version",
+    "status": "done",
+    "title": "Short puzzle games: fixed low price or free with a paid full version?",
+    "file": "work/research/2026-12-12-short-puzzle-games-fixed-low-price-or-free-with-a.md",
+    "violations": [],
+    "approvals": [
+     "A19"
+    ],
+    "images": []
+   },
+   {
+    "team": "strategy",
+    "task": "makes the call for our mail-sorting game",
+    "status": "done",
+    "title": "Mail-sorting game: fixed price or free with paid unlock",
+    "file": "work/strategy/2026-12-12-mail-sorting-game-fixed-price-or-free-with-paid-un.md",
+    "violations": [],
+    "approvals": [
+     "A20"
+    ],
+    "images": []
+   }
+  ],
+  "summary": {
+   "title": "Mail-sorting game: no evidence yet, so ask a store partner first",
+   "file": "work/front-desk/2026-12-12-mail-sorting-game-no-evidence-yet-so-ask-a-store-p.md"
+  },
+  "usd": 0.09446630000000002,
+  "startedAt": "2026-12-13T02:46:23.905Z",
+  "finishedAt": "2026-12-13T02:48:23.176Z"
+ },
+ "events": [
+  {
+   "type": "job-started",
+   "job": "20261212-214623-research-looks-into-whet",
+   "company": "Quiet Kettle Games",
+   "request": "Research looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version, then strategy makes the call for our mail-sorting game.",
+   "billing": "real",
+   "steps": [
+    {
+     "team": "research",
+     "task": "looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version",
+     "stage": 0
+    },
+    {
+     "team": "strategy",
+     "task": "makes the call for our mail-sorting game",
+     "stage": 1
+    }
+   ],
+   "at": "2026-12-13T02:46:23.905Z"
+  },
+  {
+   "type": "routed",
+   "by": "Noor",
+   "route": "named",
+   "at": "2026-12-13T02:46:23.905Z"
+  },
+  {
+   "type": "step-started",
+   "step": 1,
+   "team": "research",
+   "task": "looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version",
+   "upNext": [],
+   "at": "2026-12-13T02:46:23.905Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Mara",
+   "phase": "plan",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-13T02:46:23.905Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Mara",
+   "usd": 0.00008840000000000001,
+   "totalUsd": 0.00008840000000000001,
+   "at": "2026-12-13T02:46:25.083Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Mara",
+   "phase": "plan",
+   "text": "Kofi: Find out what players and store data show about short puzzle games sold at a low fixed price versus free with a paid full version, with links to each source and a note on how strong the evidence is.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-13T02:46:25.083Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Kofi",
+     "task": "Find out what players and store data show about short puzzle games sold at a low fixed price versus free with a paid full version, with links to each source and a note on how strong the evidence is."
+    }
+   ],
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-13T02:46:25.084Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Kofi",
+   "phase": "part",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-13T02:46:25.084Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Kofi",
+   "usd": 0.0361028,
+   "totalUsd": 0.0361912,
+   "at": "2026-12-13T02:46:38.061Z"
+  },
+  {
+   "type": "searched",
+   "member": "Kofi",
+   "queries": [
+    "short puzzle games premium price vs free to play with paid full version data",
+    "free demo vs paid full game sales conversion puzzle indie",
+    "paid vs free-to-play puzzle game revenue study data"
+   ],
+   "found": 28,
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-13T02:46:38.063Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Kofi",
+   "phase": "part",
+   "text": "**What I looked for:** store or sales data comparing short puzzle games sold at a low fixed price with free games that sell a paid full version. I did not find any. The material below is thin, mostly blogs and forum posts.\n\n**What the listings show:** Both models are on sale. Gorogoa is a $5 premium game with no ads or in-app purchases. ([minireview.io](https://minireview.io/top-mobile-games/best-puzzle-games-on-mobile)) Another puzzle game is free to try, with a $3.99 in-app purchase unlocking the full game. ([minireview.io](https://minireview.io/top-mobile-games/best-puzzle-games-on-mobile)) These are listings, not sales figures, so they show what exists, not what sells.\n\n**Conversion:** A monetization blog recommends a high-quality free demo (1-3 hours), premium full game ($10-25) ([gtstu.com](https://gtstu.com/2026/05/09/indie-game-monetization-models/)) for unknown studios, but gives no data. A claim of 25% higher conversion rate from demo play to full game purchase ([appscalelab.com](https://appscalelab.com/indie-game-failures-2026-strategy-overhaul-needed/)) is attributed to Gamasutra. I could not find the original report, so I treat it as unverified. A 2026 analytics guide notes that demo downloads without a base-game purchase don't count as conversions in Steamworks reporting ([immutable.com](https://www.immutable.com/guides/game-analytics-for-indie-developers)), which makes demo results hard to compare.\n\n**Academic:** A thesis comparing freemium, paid and mixed games found ambiguous results ([thesis.eur.nl](https://thesis.eur.nl/pub/73245/Research-report.pdf)). It is not about short puzzle games.\n\n**Anecdote:** One itch.io developer saw far more free-demo downloads than paid sales when the price was lowered from $3 to $1. This is one person's experience.\n\n**Strength of evidence:** Weak. There is no controlled comparison and no public store data for this genre. Testing both models with a small price change, or asking the store for sales by model, would give a better answer.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-13T02:46:38.063Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Mara",
+   "phase": "draft",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-13T02:46:38.064Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Mara",
+   "usd": 0.0127256,
+   "totalUsd": 0.048916799999999996,
+   "at": "2026-12-13T02:46:49.066Z"
+  },
+  {
+   "type": "searched",
+   "member": "Mara",
+   "queries": [
+    "free demo versus paid puzzle game sales conversion data"
+   ],
+   "found": 9,
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-13T02:46:49.067Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Mara",
+   "phase": "draft",
+   "text": "# Short puzzle games: fixed low price or free with a paid full version?\n\n**Short answer:** We could not find evidence that settles this for short puzzle games. Our confidence is low.\n\n**What we looked for:** Sales or store data that compares short puzzle games sold at a low fixed price with free games that sell a paid full version. We found none for this genre.\n\n**What exists:** Both models are on sale. [Gorogoa is a $5 premium game with no ads or in-app purchases](https://minireview.io/top-mobile-games/best-puzzle-games-on-mobile). [Another puzzle game is free to try, with a $3.99 in-app purchase that unlocks the full game](https://minireview.io/top-mobile-games/best-puzzle-games-on-mobile). These are listings. They show what is offered, not what sells.\n\n**The closest case we found:** A 2013 developer blog reports one puzzle game released in both a $1.99 paid edition and a free-to-play edition. [Free downloads on the first day only exceeded paid first-day sales by one, and the free edition appeared to reduce paid sales.](https://blog.gamecraft.org/tag/free-to-play/) This is one game, from a decade ago, on iOS. It is a single anecdote.\n\n**Claims we could not verify:**\n- A [monetization blog recommends a free demo and a $10–25 full game for unknown studios](https://gtstu.com/2026/05/09/indie-game-monetization-models/), but gives no data.\n- A [claim of 25% higher conversion from demo play to purchase](https://appscalelab.com/indie-game-failures-2026-strategy-overhaul-needed/) is attributed to Gamasutra. We could not find the original report, so we treat it as unverified.\n- One itch.io developer saw far more free-demo downloads than paid sales after cutting the price from $3 to $1. This is one person's experience.\n\n**Related but not the same:** Steam demo data shows that [demos generate wishlists](https://www.steampageanalyzer.com/blog/do-steam-demos-increase-sales), and one [developer reported that demo players made up only 1% of recent sales](https://www.gamedeveloper.com/business/the-demo-is-dead-part-2). Both concern Steam demos for other genres, not free games with a paid unlock. A [2026 analytics guide](https://www.immutable.com/guides/game-analytics-for-indie-developers) notes that Steamworks does not count demo downloads as conversions unless a base-game purchase follows, which makes demo results hard to compare. An [academic thesis comparing freemium, paid and mixed games](https://thesis.eur.nl/pub/73245/Research-report.pdf) found ambiguous results, and it does not cover short puzzle games.\n\n**What this means:** Nothing we found tells us which model sells better for a short puzzle game. Any answer now would be a guess, and strategy should not treat it as evidence.\n\n**Ways to get a real answer:**\n- Run a small test of both models, with a fixed price on one and a free version with a paid unlock on the other, and measure sales and downloads.\n- Ask a store for sales broken down by pricing model.\n\n## Needs approval\n- [send] Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-13T02:46:49.067Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Quill",
+   "phase": "review",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-13T02:46:49.075Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Quill",
+   "usd": 0.0010121,
+   "totalUsd": 0.0499289,
+   "at": "2026-12-13T02:46:58.080Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Quill",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Replace the minireview.io listing with the Gorogoa and other game store pages, or label the listing as a secondary aggregator. Check the $5 and $3.99 prices on the store pages, and name the second game, since \"another puzzle game\" cannot be checked.\n2. Link the 2013 claim to the actual blog post, not the tag page. Check the \"exceeded by one\" figure against the post, and label it as the developer's own report.\n3. Describe what \"we found none\" covers: which sources and stores were searched, which search terms were used, and the date range. Without this, the \"no evidence\" finding cannot be checked.\n4. Add an evidence-strength word to each claim, such as \"listing,\" \"single developer report,\" \"blog with no data,\" or \"academic thesis,\" as the team standard requires.\n5. Support or remove \"both concern Steam demos for other genres.\" Attribute the 1% figure to its developer, and quote the thesis's wording on \"ambiguous\" results instead of paraphrasing.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-13T02:46:58.081Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Quill",
+   "verdict": "revise",
+   "notes": "1. Replace the minireview.io listing with the Gorogoa and other game store pages, or label the listing as a secondary aggregator. Check the $5 and $3.99 prices on the store pages, and name the second game, since \"another puzzle game\" cannot be checked.\n2. Link the 2013 claim to the actual blog post, not the tag page. Check the \"exceeded by one\" figure against the post, and label it as the developer's own report.\n3. Describe what \"we found none\" covers: which sources and stores were searched, which search terms were used, and the date range. Without this, the \"no evidence\" finding cannot be checked.\n4. Add an evidence-strength word to each claim, such as \"listing,\" \"single developer report,\" \"blog with no data,\" or \"academic thesis,\" as the team standard requires.\n5. Support or remove \"both concern Steam demos for other genres.\" Attribute the 1% figure to its developer, and quote the thesis's wording on \"ambiguous\" results instead of paraphrasing.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-13T02:46:58.082Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Mara",
+   "phase": "revise",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-13T02:46:58.082Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Mara",
+   "usd": 0.0373335,
+   "totalUsd": 0.08726239999999999,
+   "at": "2026-12-13T02:47:35.788Z"
+  },
+  {
+   "type": "searched",
+   "member": "Mara",
+   "queries": [
+    "Gorogoa price no ads no in-app purchases",
+    "free-to-play puzzle game paid edition first day downloads blog",
+    "indie game demo versus free download paid unlock sales data"
+   ],
+   "found": 28,
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-13T02:47:35.790Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Mara",
+   "phase": "revise",
+   "text": "# Short puzzle games: fixed low price or free with a paid full version?\n\n**Short answer:** We found no evidence that settles this for short puzzle games. Our confidence in that finding is low, because the search was small.\n\n**What we searched:** We ran three general web searches on 13 December 2026. One covered Gorogoa's store pricing. One covered free puzzle games with a paid edition. One covered indie demos and sales data. We did not search store databases, Steam or App Store sales data directly, or paid analytics tools. We did not filter by date, so the sources range from a 2013 blog post to 2026 pages. We were looking for sales or store data comparing short puzzle games sold at a low fixed price with free games that sell a paid full version. We found none for this genre. That means none turned up in these three searches. It does not mean none exists.\n\n**What exists (listings only):** Both models are on sale, but the listings tell us what is offered, not what sells.\n- Gorogoa is sold at a fixed price with no ads or in-app purchases. Listings say it has no in-app purchases, loot boxes, adverts or subscription costs. ([familygamingdatabase.com](https://www.familygamingdatabase.com/en-us/game/Gorogoa)) Its price is $4.99 on Android ([appbrain.com](https://www.appbrain.com/app/gorogoa/unity.Annapurna.Gorogoa)) and $4.99 on iOS ([psprices.com](https://psprices.com/region-us/game/3779778/gorogoa)), while the Xbox store page lists $14.99 ([xbox.com](https://www.xbox.com/en-US/games/store/gorogoa/C41M2F4NWB2S)). Evidence: store and price-tracker pages. Strength: listing only.\n- We dropped the second listing from our earlier draft, a game described as free with a $3.99 unlock. We could not re-check it, so we do not use it.\n\n**The closest case we found:** A single developer's blog post from 2013. Evidence: one developer's own report, one game, no independent data. The developer released a paid puzzle game, Demolish!, and a free-to-play edition, Pairs FTP, and made the free edition available in the App Store. ([blog.gamecraft.org](https://blog.gamecraft.org/tag/free-to-play/)) The developer reported that free downloads on the first day only exceeded paid first-day sales at $1.99 by one. ([blog.gamecraft.org](https://blog.gamecraft.org/tag/free-to-play/)) The first day was partial, with all downloads from only two countries, the United States and Mexico. ([blog.gamecraft.org](https://blog.gamecraft.org/tag/free-to-play/)) We could only reach the blog's tag page, not the post itself, so please treat the figure as the developer's wording.\n\n**Free demo, not free with a paid unlock:** Evidence: one itch.io user's forum post about their own game. Strength: one person's experience. That developer reported no sales at $3, and a demo downloaded 1,000 times in a few hours, then moved the price back to $1. ([itch.io](https://itch.io/post/7024607)) This is a paid game with a free demo, so it is a related case, not the same model.\n\n**Steam demos (related, not the same model):**\n- A store analytics blog says demos generate wishlists, and about 10.5% of launch wishlists convert to sales in week one at the median. ([steampageanalyzer.com](https://www.steampageanalyzer.com/blog/do-steam-demos-increase-sales)) Evidence: vendor blog with its own data, not public data. The part we read does not say which genres its data covers.\n- The developer behind \"The Demo Is Dead, Part 2\" reports that in the last 12 months it sold 77,224 games, of which just 725 were demo conversions. ([gamedeveloper.com](https://www.gamedeveloper.com/business/the-demo-is-dead-part-2)) The developer says its demos were \"full\" versions of the games, which could be unlocked by registration ([gamedeveloper.com](https://www.gamedeveloper.com/business/the-demo-is-dead-part-2)). Evidence: one developer's own report. The article does not say the games were puzzle games, so we cannot say the case matches yours.\n- A 2026 analytics guide notes that demo or DLC downloads without a base-game purchase don't count as conversions in Steamworks reporting. ([immutable.com](https://www.immutable.com/guides/game-analytics-for-indie-developers)) Evidence: vendor guide, a reporting detail. This makes demo results hard to compare across sources.\n\n**Market context (blog, no data):** A monetization article says casual puzzle games tend to have the highest payer-conversion rate but lower ARPPU. ([makeanapplike.com](https://makeanapplike.com/article/gaming/indie-game-monetization-subscriptions-ads-premium)) Evidence: blog, no data cited for this point, so we do not rely on it.\n\n**Claims we did not re-check:** Two monetization blogs from the earlier draft, and a figure of 25% higher conversion from demo play attributed to Gamasutra, were not re-checked in this pass, so we leave them out. An academic thesis comparing freemium, paid and mixed games was in our results. We could not open it, so we report nothing from it.\n\n**What this means:** Nothing we found tells us which model sells better for a short puzzle game. Any answer now would be a guess, and strategy should not treat it as evidence.\n\n**Ways to get a real answer:**\n- Run a small test of both models, with a fixed price on one build and a free version with a paid unlock on the other. Measure downloads and purchases over the same period.\n- Ask a store partner for sales broken down by pricing model.\n\n## Needs approval\n- [send] Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-13T02:47:35.790Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-13T02:47:35.795Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.0006836,
+   "totalUsd": 0.087946,
+   "at": "2026-12-13T02:47:40.460Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n\n1. It answers the research question directly: no evidence was found that settles fixed price against free-with-paid-unlock for short puzzle games, and it says so plainly.\n2. It is specific. It names the searches, dates, games, figures and sources, and it separates listings, single-developer reports and vendor claims by strength.\n3. Factual claims are sourced inline. Where the sourcing is weak (the 2013 blog tag page, the unopened thesis, the unverified earlier claims), the work says so and leaves those claims out or marks them.\n4. House rules hold. None of the banned words appear, and it makes no release date, price or platform promise for our game.\n\nNext: Strategy, with the caveat that the work finds no evidence either way and recommends a small test.",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-13T02:47:40.461Z"
+  },
+  {
+   "type": "graded",
+   "step": 1,
+   "team": "research",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "1. It answers the research question directly: no evidence was found that settles fixed price against free-with-paid-unlock for short puzzle games, and it says so plainly.\n2. It is specific. It names the searches, dates, games, figures and sources, and it separates listings, single-developer reports and vendor claims by strength.\n3. Factual claims are sourced inline. Where the sourcing is weak (the 2013 blog tag page, the unopened thesis, the unverified earlier claims), the work says so and leaves those claims out or marks them.\n4. House rules hold. None of the banned words appear, and it makes no release date, price or platform promise for our game.\n\nNext: Strategy, with the caveat that the work finds no evidence either way and recommends a small test.",
+   "at": "2026-12-13T02:47:40.462Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 1,
+   "team": "research",
+   "title": "Short puzzle games: fixed low price or free with a paid full version?",
+   "file": "work/research/2026-12-12-short-puzzle-games-fixed-low-price-or-free-with-a.md",
+   "status": "done",
+   "at": "2026-12-13T02:47:40.465Z"
+  },
+  {
+   "type": "approval-asked",
+   "step": 1,
+   "team": "research",
+   "approval": {
+    "id": "A19",
+    "kind": "send",
+    "what": "Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists.",
+    "job": "20261212-214623-research-looks-into-whet",
+    "team": "research",
+    "status": "pending",
+    "askedAt": "2026-12-13T02:47:40.467Z"
+   },
+   "at": "2026-12-13T02:47:40.467Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 1,
+   "from": "research",
+   "to": "strategy",
+   "by": "Noor",
+   "at": "2026-12-13T02:47:40.468Z"
+  },
+  {
+   "type": "step-started",
+   "step": 2,
+   "team": "strategy",
+   "task": "makes the call for our mail-sorting game",
+   "upNext": [],
+   "at": "2026-12-13T02:47:40.468Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "plan",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-13T02:47:40.468Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.0003192,
+   "totalUsd": 0.0882652,
+   "at": "2026-12-13T02:47:41.495Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "plan",
+   "text": "Anouk: Work out the price and unlock numbers for both models for our mail-sorting game, using the Gorogoa listings and the 2013 Demolish!/Pairs FTP figures as reference points only, and show what a fixed low price and a free-with-paid-unlock would each need to sell to match the other's revenue.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-13T02:47:41.496Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Anouk",
+     "task": "Work out the price and unlock numbers for both models for our mail-sorting game, using the Gorogoa listings and the 2013 Demolish!/Pairs FTP figures as reference points only, and show what a fixed low price and a free-with-paid-unlock would each need to sell to match the other's revenue."
+    }
+   ],
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-13T02:47:41.497Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Anouk",
+   "phase": "part",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-13T02:47:41.498Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Anouk",
+   "usd": 0.0009027000000000001,
+   "totalUsd": 0.08916790000000001,
+   "at": "2026-12-13T02:47:47.783Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Anouk",
+   "phase": "part",
+   "text": "**Reference points only.** Gorogoa lists at $4.99 on mobile and $14.99 on Xbox, which gives us a price ceiling, not sales. The 2013 Demolish!/Pairs FTP report gives no usable conversion rate: one partial day, two countries, and free downloads only one ahead of paid sales at $1.99.\n\n**Illustrative numbers (not a price decision).** Fixed price $2.99. Free-with-paid-unlock at $2.99. Gross revenue, ignoring the store cut, which is the same for both models.\n\n- Fixed: 1,000 sales = $2,990.\n- Free + unlock: revenue = downloads × conversion × $2.99. To match $2,990 you need 1,000 unlocks.\n\n| Conversion (downloads → unlock) | Downloads needed |\n|---|---|\n| 1% | 100,000 |\n| 2% | 50,000 |\n| 5% | 20,000 |\n| 10% | 10,000 |\n\nIf the unlock is $1.99 instead, the free model needs 50% more downloads at each conversion rate (for example, 75,000 at 2%).\n\n**What this shows.** The free model only wins if conversion is high or the download pool is large, and we have no evidence for either range. The 1–10% conversion band is our assumption, not data.\n\nCall: maybe",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-13T02:47:47.785Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "draft",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-13T02:47:47.785Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.001106,
+   "totalUsd": 0.0902739,
+   "at": "2026-12-13T02:47:56.168Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "draft",
+   "text": "# Mail-sorting game: fixed price or free with paid unlock\n\nCall: maybe\n\nWe don't have enough evidence to choose a pricing model yet, so we should not commit. The cheapest next step is to get real data, and if that isn't available, run a small test.\n\n**Why**\n\n- Player Research found no sales or store data comparing these two models for short puzzle games. The search was three general web searches, so confidence is low. The absence of data in those searches doesn't prove the data doesn't exist.\n- The closest case, the 2013 Demolish!/Pairs FTP report, is one developer's account of one partial day, in two countries, with free downloads only one ahead of paid sales at $1.99. It gives no usable conversion rate.\n- Listings show what competitors charge. Gorogoa lists at $4.99 on mobile and $14.99 on Xbox. That tells us a price range, not what sells.\n- The free model only comes out ahead if conversion is high or the download pool is large. Neither is supported by evidence. Anouk's illustrative table shows that at 1% conversion, a free build needs 100,000 downloads to match 1,000 fixed-price sales. The 1–10% conversion band is our assumption, not data, so we should treat it that way.\n\n**Plan**\n\n1. Ask a store partner for anonymised sales by pricing model for short puzzle games. If the data exists, it may settle the question faster than a test.\n2. If the data isn't available, run a two-arm test over the same period: a fixed-price build against a free build with a paid unlock. Measure downloads and purchases or unlocks for each.\n3. Make the decision from the test results and the partner data, not from the illustrative numbers.\n\nThe test needs a price and a build decision. Those are for the team to set later, and this plan does not set them.\n\n**What would change the call**\n\n- Partner data showing a clear pattern for short puzzle games would move us to go on one model.\n- A test showing both arms performing about the same would point toward the simpler fixed-price model, since it has fewer moving parts.\n- If we go with a free-with-unlock model, check the store's terms for it first. This is not legal or accounting advice, so ask a lawyer or accountant if the terms are unclear.\n\n## Needs approval\n\n- [send] Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-13T02:47:56.169Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Elke",
+   "phase": "review",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-13T02:47:56.170Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Elke",
+   "usd": 0.0009857,
+   "totalUsd": 0.09125960000000001,
+   "at": "2026-12-13T02:48:02.989Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Elke",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Remove the reference to \"Anouk's illustrative table\" and the 1,000-sale, 100,000-download figures. Neither appears in the Player Research handoff, so the team cannot check them. If the arithmetic is useful, state it as a plain calculation: at 1% conversion, matching 1,000 paid sales takes 100,000 downloads.\n2. Remove \"The 1–10% conversion band is our assumption.\" No such band is in the handoff. If the team wants a conversion range, label it as an assumption in the plan, with the reason for choosing it.\n3. Add the costs of the two-arm test: building and maintaining two builds, splitting the audience so each arm is small, and the time before results are readable. Say what the test can and cannot tell the team, given a small studio and a short game.\n4. Name what could go wrong with the free-with-unlock route beyond store terms: a free build could cannibalise paid sales, a short test may run too small to show a real difference, and a \"no difference\" result could be read as a win for fixed price when the test was simply underpowered.\n5. Keep the call as \"Call: maybe\" on its own line, and state the decision the team is actually waiting for (whether to spend on the partner request now, and whether to commit build time to a test). The current draft says what to do next but not what it costs to do so.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-13T02:48:02.990Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Elke",
+   "verdict": "revise",
+   "notes": "1. Remove the reference to \"Anouk's illustrative table\" and the 1,000-sale, 100,000-download figures. Neither appears in the Player Research handoff, so the team cannot check them. If the arithmetic is useful, state it as a plain calculation: at 1% conversion, matching 1,000 paid sales takes 100,000 downloads.\n2. Remove \"The 1–10% conversion band is our assumption.\" No such band is in the handoff. If the team wants a conversion range, label it as an assumption in the plan, with the reason for choosing it.\n3. Add the costs of the two-arm test: building and maintaining two builds, splitting the audience so each arm is small, and the time before results are readable. Say what the test can and cannot tell the team, given a small studio and a short game.\n4. Name what could go wrong with the free-with-unlock route beyond store terms: a free build could cannibalise paid sales, a short test may run too small to show a real difference, and a \"no difference\" result could be read as a win for fixed price when the test was simply underpowered.\n5. Keep the call as \"Call: maybe\" on its own line, and state the decision the team is actually waiting for (whether to spend on the partner request now, and whether to commit build time to a test). The current draft says what to do next but not what it costs to do so.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-13T02:48:02.991Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "revise",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-13T02:48:02.991Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.0014885999999999999,
+   "totalUsd": 0.09274820000000002,
+   "at": "2026-12-13T02:48:14.056Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "revise",
+   "text": "# Mail-sorting game: fixed price or free with paid unlock\n\nCall: maybe\n\nWe don't have enough evidence to choose a pricing model. We should not commit build time to either model yet. Spending on the partner request now is cheap and worth doing. Committing to a two-build test is a bigger decision, and we should make it once the partner reply is in or the team has agreed to pay for the test.\n\n**What the team is deciding**\n\n1. Whether to spend on the partner request now. The cost is one message and a little staff time. No build work is involved.\n2. Whether to commit build time to a two-arm test. This is the expensive decision, and it is the one the team is actually waiting on.\n\n**Why**\n\n- Player Research found no sales or store data comparing these two models for short puzzle games. It ran three general web searches, so confidence is low. Not finding data in those searches doesn't mean the data doesn't exist.\n- The closest case is a 2013 developer blog report on Demolish! and Pairs FTP. It covers one partial day, in two countries, where free downloads beat paid sales at $1.99 by only one. That is one developer's account, and it gives no usable conversion rate.\n- Listings show what competitors charge. Gorogoa lists at $4.99 on mobile and $14.99 on Xbox. That tells us a price range, not what sells.\n- The free-with-unlock model only comes out ahead if conversion is high or the download pool is large. We have no evidence for either. As plain arithmetic, at 1% conversion, matching 1,000 paid sales takes 100,000 downloads. We don't know our conversion rate, so this calculation shows the scale of the problem, not the answer.\n\n**Plan**\n\n1. Send the partner request now. Ask for anonymised sales by pricing model for short puzzle games. If the data exists, it may settle the question faster and more cheaply than a test. Cost: one message and staff time.\n2. Hold the test build decision until step 1 has replied, or until the team agrees to the test cost below.\n3. If the team goes ahead with a test, run two arms over the same period: a fixed-price build and a free build with a paid unlock. Measure downloads and purchases or unlocks for each.\n4. Make the decision from the partner data and the test results together.\n\n**What the test costs**\n\n- Build cost: two builds to create and maintain, with the same content and a different purchase flow. For a small studio, that is a real share of the team's time. It's not a quick side task.\n- Audience cost: splitting players between two arms makes each arm small. A small game with a small audience may not produce enough purchases in either arm to compare.\n- Time cost: results need enough days and enough players before they can be read. Expect weeks, not days. The exact time depends on how many players the game reaches, which we don't yet know.\n\n**What the test can and cannot tell us**\n\n- It can show which arm converts more players, in that period, with that audience.\n- It cannot show long-term revenue, retention after the first weeks, or the price the team should set later.\n- It cannot show whether a free build takes sales from the paid version. That needs a separate read.\n- It cannot be read as a yes or no on the model if the arms are too small. See the risks below.\n\n**Risks with the free-with-unlock route**\n\n- Cannibalisation: a free build can take players who would have paid for the fixed-price version. The test may not show this if it runs briefly.\n- An underpowered test: a short test on a small audience may not show a real difference. A \"no difference\" result then means \"we couldn't tell\", not \"both models are equal\".\n- Misreading \"no difference\": if the test shows no clear gap, the team should not read that as a win for fixed price. It means we need more data, or a bigger test.\n- Store terms: the store's rules for free-with-unlock sales may limit what we can do. This is not legal or accounting advice, so ask a lawyer or accountant if the terms are unclear before committing to that route.\n\n**What would change the call**\n\n- Partner data showing a clear pattern for short puzzle games would move us to go on one model, and the test might not be needed.\n- Partner data showing nothing useful, or none available, would make the test the only route. The team would then need to accept its costs and limits.\n- A test with enough players in both arms showing similar results would point toward fixed price, because it has fewer moving parts. It would not prove fixed price is better.\n\n## Needs approval\n\n- [send] Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists. Cost: one message and staff time, no build work.\n- [hold] Commit build time to a two-arm pricing test. Decide after the partner reply, or once the team has accepted the build, audience and time costs above.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-13T02:48:14.057Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-13T02:48:14.058Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.0007655,
+   "totalUsd": 0.09351370000000002,
+   "at": "2026-12-13T02:48:18.225Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-13T02:48:18.226Z"
+  },
+  {
+   "type": "graded",
+   "step": 2,
+   "team": "strategy",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "",
+   "at": "2026-12-13T02:48:18.227Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 2,
+   "team": "strategy",
+   "title": "Mail-sorting game: fixed price or free with paid unlock",
+   "file": "work/strategy/2026-12-12-mail-sorting-game-fixed-price-or-free-with-paid-un.md",
+   "status": "done",
+   "at": "2026-12-13T02:48:18.230Z"
+  },
+  {
+   "type": "approval-asked",
+   "step": 2,
+   "team": "strategy",
+   "approval": {
+    "id": "A20",
+    "kind": "send",
+    "what": "Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists. Cost: one message and staff time, no build work.",
+    "job": "20261212-214623-research-looks-into-whet",
+    "team": "strategy",
+    "status": "pending",
+    "askedAt": "2026-12-13T02:48:18.231Z"
+   },
+   "at": "2026-12-13T02:48:18.232Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "summary",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-13T02:48:18.233Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.0009526000000000001,
+   "totalUsd": 0.09446630000000002,
+   "at": "2026-12-13T02:48:23.170Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "summary",
+   "text": "# Mail-sorting game: no evidence yet, so ask a store partner first\n\n**We have no evidence that settles fixed price versus free with paid unlock. Send the partner request now, and hold the two-build test until it replies.**\n\n## Why\n- No sales or store data comparing the two models for short puzzle games turned up in three general searches. Confidence is low, because the search was small. *Player Research*\n- The closest case is a 2013 developer blog on one partial day in two countries, where free downloads beat paid sales at $1.99 by one. It is one developer's account with no usable conversion rate. *Player Research*\n- Free with unlock only comes out ahead if conversion is high or the download pool is large. We do not know our conversion rate. *Strategy*\n\n## What is ready\n- **Player Research:** a research note on pricing models for short puzzle games. Done, not acted on.\n- **Strategy:** a call memo with a plan and the costs and risks of a two-arm test. Done, a draft for the owner.\n\n## What we do not know\n- Whether a store partner holds sales data by pricing model for short puzzle games.\n- Our conversion rate, or how many players the game will reach.\n- Whether a free build would take sales from the paid version.\n- The long-term revenue of either model.\n\n## Waiting for you\n1. Approve one message to a store partner asking for anonymised sales by pricing model for short puzzle games. Cost: one message and staff time, no build work.\n2. Decide whether to fund the two-arm test. Strategy suggests deciding after the partner reply, or once the team has accepted the build, audience and time costs.",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-13T02:48:23.171Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 0,
+   "team": "front-desk",
+   "title": "Mail-sorting game: no evidence yet, so ask a store partner first",
+   "file": "work/front-desk/2026-12-12-mail-sorting-game-no-evidence-yet-so-ask-a-store-p.md",
+   "status": "done",
+   "at": "2026-12-13T02:48:23.174Z"
+  },
+  {
+   "type": "job-finished",
+   "job": "20261212-214623-research-looks-into-whet",
+   "status": "done",
+   "usd": 0.09446630000000002,
+   "at": "2026-12-13T02:48:23.177Z"
+  }
+ ],
+ "work": [
+  {
+   "file": "work/research/2026-12-12-short-puzzle-games-fixed-low-price-or-free-with-a.md",
+   "team": "research",
+   "title": "Short puzzle games: fixed low price or free with a paid full version?",
+   "status": "done",
+   "markdown": "---\ntitle: \"Short puzzle games: fixed low price or free with a paid full version?\"\nteam: research\njob: 20261212-214623-research-looks-into-whet\ndate: 2026-12-12\nlead: \"Mara\"\nchecked_by: \"Quill\"\nstatus: done\n---\n\n# Short puzzle games: fixed low price or free with a paid full version?\n\n**Short answer:** We found no evidence that settles this for short puzzle games. Our confidence in that finding is low, because the search was small.\n\n**What we searched:** We ran three general web searches on 13 December 2026. One covered Gorogoa's store pricing. One covered free puzzle games with a paid edition. One covered indie demos and sales data. We did not search store databases, Steam or App Store sales data directly, or paid analytics tools. We did not filter by date, so the sources range from a 2013 blog post to 2026 pages. We were looking for sales or store data comparing short puzzle games sold at a low fixed price with free games that sell a paid full version. We found none for this genre. That means none turned up in these three searches. It does not mean none exists.\n\n**What exists (listings only):** Both models are on sale, but the listings tell us what is offered, not what sells.\n- Gorogoa is sold at a fixed price with no ads or in-app purchases. Listings say it has no in-app purchases, loot boxes, adverts or subscription costs. ([familygamingdatabase.com](https://www.familygamingdatabase.com/en-us/game/Gorogoa)) Its price is $4.99 on Android ([appbrain.com](https://www.appbrain.com/app/gorogoa/unity.Annapurna.Gorogoa)) and $4.99 on iOS ([psprices.com](https://psprices.com/region-us/game/3779778/gorogoa)), while the Xbox store page lists $14.99 ([xbox.com](https://www.xbox.com/en-US/games/store/gorogoa/C41M2F4NWB2S)). Evidence: store and price-tracker pages. Strength: listing only.\n- We dropped the second listing from our earlier draft, a game described as free with a $3.99 unlock. We could not re-check it, so we do not use it.\n\n**The closest case we found:** A single developer's blog post from 2013. Evidence: one developer's own report, one game, no independent data. The developer released a paid puzzle game, Demolish!, and a free-to-play edition, Pairs FTP, and made the free edition available in the App Store. ([blog.gamecraft.org](https://blog.gamecraft.org/tag/free-to-play/)) The developer reported that free downloads on the first day only exceeded paid first-day sales at $1.99 by one. ([blog.gamecraft.org](https://blog.gamecraft.org/tag/free-to-play/)) The first day was partial, with all downloads from only two countries, the United States and Mexico. ([blog.gamecraft.org](https://blog.gamecraft.org/tag/free-to-play/)) We could only reach the blog's tag page, not the post itself, so please treat the figure as the developer's wording.\n\n**Free demo, not free with a paid unlock:** Evidence: one itch.io user's forum post about their own game. Strength: one person's experience. That developer reported no sales at $3, and a demo downloaded 1,000 times in a few hours, then moved the price back to $1. ([itch.io](https://itch.io/post/7024607)) This is a paid game with a free demo, so it is a related case, not the same model.\n\n**Steam demos (related, not the same model):**\n- A store analytics blog says demos generate wishlists, and about 10.5% of launch wishlists convert to sales in week one at the median. ([steampageanalyzer.com](https://www.steampageanalyzer.com/blog/do-steam-demos-increase-sales)) Evidence: vendor blog with its own data, not public data. The part we read does not say which genres its data covers.\n- The developer behind \"The Demo Is Dead, Part 2\" reports that in the last 12 months it sold 77,224 games, of which just 725 were demo conversions. ([gamedeveloper.com](https://www.gamedeveloper.com/business/the-demo-is-dead-part-2)) The developer says its demos were \"full\" versions of the games, which could be unlocked by registration ([gamedeveloper.com](https://www.gamedeveloper.com/business/the-demo-is-dead-part-2)). Evidence: one developer's own report. The article does not say the games were puzzle games, so we cannot say the case matches yours.\n- A 2026 analytics guide notes that demo or DLC downloads without a base-game purchase don't count as conversions in Steamworks reporting. ([immutable.com](https://www.immutable.com/guides/game-analytics-for-indie-developers)) Evidence: vendor guide, a reporting detail. This makes demo results hard to compare across sources.\n\n**Market context (blog, no data):** A monetization article says casual puzzle games tend to have the highest payer-conversion rate but lower ARPPU. ([makeanapplike.com](https://makeanapplike.com/article/gaming/indie-game-monetization-subscriptions-ads-premium)) Evidence: blog, no data cited for this point, so we do not rely on it.\n\n**Claims we did not re-check:** Two monetization blogs from the earlier draft, and a figure of 25% higher conversion from demo play attributed to Gamasutra, were not re-checked in this pass, so we leave them out. An academic thesis comparing freemium, paid and mixed games was in our results. We could not open it, so we report nothing from it.\n\n**What this means:** Nothing we found tells us which model sells better for a short puzzle game. Any answer now would be a guess, and strategy should not treat it as evidence.\n\n**Ways to get a real answer:**\n- Run a small test of both models, with a fixed price on one build and a free version with a paid unlock on the other. Measure downloads and purchases over the same period.\n- Ask a store partner for sales broken down by pricing model.\n\n## Needs approval\n- [send] Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists.\n"
+  },
+  {
+   "file": "work/strategy/2026-12-12-mail-sorting-game-fixed-price-or-free-with-paid-un.md",
+   "team": "strategy",
+   "title": "Mail-sorting game: fixed price or free with paid unlock",
+   "status": "done",
+   "markdown": "---\ntitle: \"Mail-sorting game: fixed price or free with paid unlock\"\nteam: strategy\njob: 20261212-214623-research-looks-into-whet\ndate: 2026-12-12\nlead: \"Bram\"\nchecked_by: \"Elke\"\nstatus: done\n---\n\n# Mail-sorting game: fixed price or free with paid unlock\n\nCall: maybe\n\nWe don't have enough evidence to choose a pricing model. We should not commit build time to either model yet. Spending on the partner request now is cheap and worth doing. Committing to a two-build test is a bigger decision, and we should make it once the partner reply is in or the team has agreed to pay for the test.\n\n**What the team is deciding**\n\n1. Whether to spend on the partner request now. The cost is one message and a little staff time. No build work is involved.\n2. Whether to commit build time to a two-arm test. This is the expensive decision, and it is the one the team is actually waiting on.\n\n**Why**\n\n- Player Research found no sales or store data comparing these two models for short puzzle games. It ran three general web searches, so confidence is low. Not finding data in those searches doesn't mean the data doesn't exist.\n- The closest case is a 2013 developer blog report on Demolish! and Pairs FTP. It covers one partial day, in two countries, where free downloads beat paid sales at $1.99 by only one. That is one developer's account, and it gives no usable conversion rate.\n- Listings show what competitors charge. Gorogoa lists at $4.99 on mobile and $14.99 on Xbox. That tells us a price range, not what sells.\n- The free-with-unlock model only comes out ahead if conversion is high or the download pool is large. We have no evidence for either. As plain arithmetic, at 1% conversion, matching 1,000 paid sales takes 100,000 downloads. We don't know our conversion rate, so this calculation shows the scale of the problem, not the answer.\n\n**Plan**\n\n1. Send the partner request now. Ask for anonymised sales by pricing model for short puzzle games. If the data exists, it may settle the question faster and more cheaply than a test. Cost: one message and staff time.\n2. Hold the test build decision until step 1 has replied, or until the team agrees to the test cost below.\n3. If the team goes ahead with a test, run two arms over the same period: a fixed-price build and a free build with a paid unlock. Measure downloads and purchases or unlocks for each.\n4. Make the decision from the partner data and the test results together.\n\n**What the test costs**\n\n- Build cost: two builds to create and maintain, with the same content and a different purchase flow. For a small studio, that is a real share of the team's time. It's not a quick side task.\n- Audience cost: splitting players between two arms makes each arm small. A small game with a small audience may not produce enough purchases in either arm to compare.\n- Time cost: results need enough days and enough players before they can be read. Expect weeks, not days. The exact time depends on how many players the game reaches, which we don't yet know.\n\n**What the test can and cannot tell us**\n\n- It can show which arm converts more players, in that period, with that audience.\n- It cannot show long-term revenue, retention after the first weeks, or the price the team should set later.\n- It cannot show whether a free build takes sales from the paid version. That needs a separate read.\n- It cannot be read as a yes or no on the model if the arms are too small. See the risks below.\n\n**Risks with the free-with-unlock route**\n\n- Cannibalisation: a free build can take players who would have paid for the fixed-price version. The test may not show this if it runs briefly.\n- An underpowered test: a short test on a small audience may not show a real difference. A \"no difference\" result then means \"we couldn't tell\", not \"both models are equal\".\n- Misreading \"no difference\": if the test shows no clear gap, the team should not read that as a win for fixed price. It means we need more data, or a bigger test.\n- Store terms: the store's rules for free-with-unlock sales may limit what we can do. This is not legal or accounting advice, so ask a lawyer or accountant if the terms are unclear before committing to that route.\n\n**What would change the call**\n\n- Partner data showing a clear pattern for short puzzle games would move us to go on one model, and the test might not be needed.\n- Partner data showing nothing useful, or none available, would make the test the only route. The team would then need to accept its costs and limits.\n- A test with enough players in both arms showing similar results would point toward fixed price, because it has fewer moving parts. It would not prove fixed price is better.\n\n## Needs approval\n\n- [send] Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists. Cost: one message and staff time, no build work.\n- [hold] Commit build time to a two-arm pricing test. Decide after the partner reply, or once the team has accepted the build, audience and time costs above.\n"
+  },
+  {
+   "file": "work/front-desk/2026-12-12-mail-sorting-game-no-evidence-yet-so-ask-a-store-p.md",
+   "team": "front-desk",
+   "title": "Mail-sorting game: no evidence yet, so ask a store partner first",
+   "status": "done",
+   "markdown": "---\ntitle: \"Mail-sorting game: no evidence yet, so ask a store partner first\"\nteam: front-desk\njob: 20261212-214623-research-looks-into-whet\ndate: 2026-12-12\nlead: \"Noor\"\nchecked_by: \"Noor\"\nstatus: done\n---\n\n# Mail-sorting game: no evidence yet, so ask a store partner first\n\n**We have no evidence that settles fixed price versus free with paid unlock. Send the partner request now, and hold the two-build test until it replies.**\n\n## Why\n- No sales or store data comparing the two models for short puzzle games turned up in three general searches. Confidence is low, because the search was small. *Player Research*\n- The closest case is a 2013 developer blog on one partial day in two countries, where free downloads beat paid sales at $1.99 by one. It is one developer's account with no usable conversion rate. *Player Research*\n- Free with unlock only comes out ahead if conversion is high or the download pool is large. We do not know our conversion rate. *Strategy*\n\n## What is ready\n- **Player Research:** a research note on pricing models for short puzzle games. Done, not acted on.\n- **Strategy:** a call memo with a plan and the costs and risks of a two-arm test. Done, a draft for the owner.\n\n## What we do not know\n- Whether a store partner holds sales data by pricing model for short puzzle games.\n- Our conversion rate, or how many players the game will reach.\n- Whether a free build would take sales from the paid version.\n- The long-term revenue of either model.\n\n## Waiting for you\n1. Approve one message to a store partner asking for anonymised sales by pricing model for short puzzle games. Cost: one message and staff time, no build work.\n2. Decide whether to fund the two-arm test. Strategy suggests deciding after the partner reply, or once the team has accepted the build, audience and time costs.\n"
+  }
+ ],
+ "assets": [],
+ "costs": [
+  {
+   "at": "2026-12-13T02:46:25.080Z",
+   "job": "20261212-214623-research-looks-into-whet",
+   "team": "research",
+   "member": "Mara",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 584,
+   "outputTokens": 60,
+   "usd": 0.00008840000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T02:46:38.059Z",
+   "job": "20261212-214623-research-looks-into-whet",
+   "team": "research",
+   "member": "Kofi",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 49338,
+   "outputTokens": 2338,
+   "searches": 3,
+   "usd": 0.0361028,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T02:46:49.064Z",
+   "job": "20261212-214623-research-looks-into-whet",
+   "team": "research",
+   "member": "Mara",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 16711,
+   "outputTokens": 2109,
+   "searches": 1,
+   "usd": 0.0127256,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T02:46:58.078Z",
+   "job": "20261212-214623-research-looks-into-whet",
+   "team": "research",
+   "member": "Quill",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1701,
+   "outputTokens": 1684,
+   "usd": 0.0010121,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T02:47:35.787Z",
+   "job": "20261212-214623-research-looks-into-whet",
+   "team": "research",
+   "member": "Mara",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 33110,
+   "outputTokens": 8045,
+   "searches": 3,
+   "usd": 0.0373335,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T02:47:40.459Z",
+   "job": "20261212-214623-research-looks-into-whet",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "research",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2606,
+   "outputTokens": 846,
+   "usd": 0.0006836,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T02:47:41.493Z",
+   "job": "20261212-214623-research-looks-into-whet",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2667,
+   "outputTokens": 105,
+   "usd": 0.0003192,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T02:47:47.782Z",
+   "job": "20261212-214623-research-looks-into-whet",
+   "team": "strategy",
+   "member": "Anouk",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2757,
+   "outputTokens": 1254,
+   "usd": 0.0009027000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T02:47:56.167Z",
+   "job": "20261212-214623-research-looks-into-whet",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3195,
+   "outputTokens": 1573,
+   "usd": 0.001106,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T02:48:02.987Z",
+   "job": "20261212-214623-research-looks-into-whet",
+   "team": "strategy",
+   "member": "Elke",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3462,
+   "outputTokens": 1279,
+   "usd": 0.0009857,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T02:48:14.054Z",
+   "job": "20261212-214623-research-looks-into-whet",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3861,
+   "outputTokens": 2205,
+   "usd": 0.0014885999999999999,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T02:48:18.222Z",
+   "job": "20261212-214623-research-looks-into-whet",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "strategy",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4145,
+   "outputTokens": 702,
+   "usd": 0.0007655,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-13T02:48:23.167Z",
+   "job": "20261212-214623-research-looks-into-whet",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "summary",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4336,
+   "outputTokens": 1038,
+   "usd": 0.0009526000000000001,
+   "billing": "real"
+  }
+ ],
+ "approvals": [
+  {
+   "id": "A18",
+   "kind": "run",
+   "job": "20261212-214623-research-looks-into-whet",
+   "what": "Research looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version, then strategy makes the call for our mail-sorting game.",
+   "usd": 0.25,
+   "status": "approved",
+   "askedAt": "2026-12-13T02:46:23.893Z",
+   "decidedAt": "2026-12-13T02:46:23.894Z",
+   "decidedBy": "command line (record --real --yes)"
+  },
+  {
+   "id": "A19",
+   "kind": "send",
+   "what": "Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists.",
+   "job": "20261212-214623-research-looks-into-whet",
+   "team": "research",
+   "status": "pending",
+   "askedAt": "2026-12-13T02:47:40.467Z"
+  },
+  {
+   "id": "A20",
+   "kind": "send",
+   "what": "Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists. Cost: one message and staff time, no build work.",
+   "job": "20261212-214623-research-looks-into-whet",
+   "team": "strategy",
+   "status": "pending",
+   "askedAt": "2026-12-13T02:48:18.231Z"
+  }
+ ]
+}

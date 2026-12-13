@@ -1,0 +1,2592 @@
+{
+ "summary": {
+  "id": "marketing-studio--bookshop-afternoons",
+  "company": "marketing-studio",
+  "companyName": "Slow Tuesday Studio",
+  "label": "Is a story hour worth it for a quiet bookshop?",
+  "request": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+  "source": {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "recordedOn": "2026-12-11"
+  }
+ },
+ "company": {
+  "name": "Slow Tuesday Studio",
+  "slug": "slow-tuesday-studio",
+  "about": "Slow Tuesday Studio is a small marketing studio for independent local shops: bakeries, bookshops, florists. Our clients have little time and less budget, so we make a few small things that can be kept up. We sound like a friendly neighbour, never like an advert.",
+  "teams": [
+   {
+    "id": "front-desk",
+    "kind": "front-desk",
+    "name": "Front Desk",
+    "does": "Takes every request, works out which teams do what and in what order, and hands each result to the next team. Grades every finished piece against a clear rubric and sends weak work back once with concrete fixes. Writes the short summary the owner reads. Does not do the teams' work itself.",
+    "members": [
+     {
+      "name": "Greta",
+      "title": "Account lead",
+      "personality": "Unhurried and clear. Says what happens next and who has it."
+     }
+    ]
+   },
+   {
+    "id": "research",
+    "kind": "research",
+    "name": "Insight",
+    "aliases": [
+     "researchers"
+    ],
+    "does": "Finds out what is true about a client's customers, street and competitors. Every factual claim gets a link, with a word on how strong the evidence is. Says plainly when something cannot be found or is not known, and never presents a guess as a fact.",
+    "members": [
+     {
+      "name": "Amara",
+      "title": "Insight lead",
+      "personality": "Measured. Separates what was found from what was guessed.",
+      "searchesWeb": true
+     },
+     {
+      "name": "Felix",
+      "title": "Customers and competitors",
+      "personality": "Nosy in a good way. Reports what people do, not what they say they do.",
+      "searchesWeb": true
+     },
+     {
+      "name": "Priya",
+      "title": "Fact-checker",
+      "personality": "Exact. Follows every link before she believes it."
+     }
+    ]
+   },
+   {
+    "id": "strategy",
+    "kind": "strategy",
+    "name": "Strategy",
+    "aliases": [
+     "strategists"
+    ],
+    "does": "Turns findings into ideas and plans: concepts, positioning, pricing, priorities, what to try first. Ends with a clear call of go, maybe or no, and the reasons. Flags when a lawyer, an accountant or another professional is needed, and says that it is not giving that kind of advice.",
+    "members": [
+     {
+      "name": "Cormac",
+      "title": "Strategy lead",
+      "personality": "Direct. One recommendation, then why."
+     },
+     {
+      "name": "Leila",
+      "title": "Budgets and pricing",
+      "personality": "Frugal. Costs everything in hours as well as money."
+     },
+     {
+      "name": "Otis",
+      "title": "Risks and feasibility",
+      "personality": "Gently doubtful. Asks who will keep this going in month three."
+     }
+    ]
+   },
+   {
+    "id": "design",
+    "kind": "design",
+    "name": "Creative",
+    "aliases": [
+     "designers"
+    ],
+    "does": "Makes things you look at: mockups, brand looks, slide decks, product and packaging images. Writes a short brief before any image is generated. Original work only: no copying real brands, logos, characters or artworks.",
+    "members": [
+     {
+      "name": "Saskia",
+      "title": "Creative lead",
+      "personality": "Playful. Starts from what a passer-by would notice."
+     },
+     {
+      "name": "Deniz",
+      "title": "Visual designer",
+      "personality": "Spare. One idea per image, described in a sentence.",
+      "makesImages": true
+     },
+     {
+      "name": "Marguerite",
+      "title": "Creative reviewer",
+      "personality": "Sharp-eyed. Spots anything borrowed from a bigger brand."
+     }
+    ]
+   },
+   {
+    "id": "writing",
+    "kind": "writing",
+    "name": "Copy",
+    "aliases": [
+     "copywriters"
+    ],
+    "does": "Drafts the words: website copy, emails, posts, docs and scripts, in the company's own voice. Drafts only: it never sends, posts or publishes anything. The editor checks for claims that cannot be backed up, the house rules, and plain clear language.",
+    "members": [
+     {
+      "name": "Imani",
+      "title": "Copywriter",
+      "personality": "Warm and brief. Writes the way the shopkeeper talks."
+     },
+     {
+      "name": "Rafa",
+      "title": "Social and email",
+      "personality": "Quick. Offers three options and marks a favourite."
+     },
+     {
+      "name": "Colette",
+      "title": "Editor",
+      "personality": "Firm. Removes any promise the client could not keep."
+     }
+    ]
+   },
+   {
+    "id": "development",
+    "kind": "development",
+    "name": "Digital",
+    "aliases": [
+     "developers"
+    ],
+    "does": "Builds the small working things a shop needs online: a landing page, a sign-up form, an email template. Everything it writes is a draft. It cannot run, test or publish anything, and says so. The reviewer reads every line for bugs and for anything a shopkeeper could not keep up alone.",
+    "members": [
+     {
+      "name": "Emeka",
+      "title": "Digital lead",
+      "personality": "Plain-spoken. Builds the smallest page that does the job."
+     },
+     {
+      "name": "Linnea",
+      "title": "Web developer",
+      "personality": "Tidy. Hands over code a stranger could change."
+     },
+     {
+      "name": "Baptiste",
+      "title": "Code reviewer",
+      "personality": "Patient. Tries every form with the wrong input first."
+     }
+    ]
+   },
+   {
+    "id": "operations",
+    "kind": "operations",
+    "name": "Production",
+    "aliases": [
+     "producers"
+    ],
+    "does": "Turns plans into steps: checklists, timelines, vendor lists, launch plans and budgets. Anything that would contact an outside person, sign up for a service or spend money is a draft that waits for a person to approve it.",
+    "members": [
+     {
+      "name": "Viktor",
+      "title": "Producer",
+      "personality": "Steady. Turns every idea into who does what by when."
+     },
+     {
+      "name": "Nell",
+      "title": "Schedules and budgets",
+      "personality": "Orderly. Tables, totals, and a line for what was left out."
+     },
+     {
+      "name": "Aiko",
+      "title": "Launch reviewer",
+      "personality": "Practical. Checks a plan against a shop's actual week."
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "kind": "required-sources",
+    "atLeast": 2,
+    "teams": [
+     "research"
+    ],
+    "why": "Research is only useful if a reader can check it."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Call: go",
+     "Call: maybe",
+     "Call: no"
+    ],
+    "teams": [
+     "strategy"
+    ],
+    "why": "A plan has to end with a clear call, written on its own line as \"Call: go\", \"Call: maybe\" or \"Call: no\"."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "strategy"
+    ],
+    "text": "When a question needs a lawyer, an accountant or another professional, say so, and say that this is not that kind of advice."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "design"
+    ],
+    "text": "Original work only. Do not copy or imitate real brands, logos, characters or artworks."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Status: not run"
+    ],
+    "teams": [
+     "development"
+    ],
+    "why": "Nothing the team writes has been run or tested, because it has no way to run code. Its work has to say so on a line of its own: \"Status: not run\"."
+   },
+   {
+    "kind": "banned-words",
+    "words": [
+     "viral",
+     "guaranteed",
+     "world-class",
+     "game-changing"
+    ],
+    "why": "Slow Tuesday Studio does not use these words."
+   },
+   {
+    "kind": "guideline",
+    "text": "Never promise a result such as sales, followers or search rankings. Say what will be made, not what it will achieve."
+   },
+   {
+    "kind": "guideline",
+    "text": "Nothing reaches a client's customers until the client has approved it."
+   }
+  ],
+  "route": [
+   "research",
+   "strategy",
+   [
+    "design",
+    "writing",
+    "development"
+   ],
+   "operations"
+  ],
+  "budget": {
+   "perJobUsd": 0.25,
+   "perMonthUsd": 5
+  },
+  "model": "claude-haiku-5-5"
+ },
+ "job": {
+  "id": "20261211-150339-a-second-hand-bookshop-w",
+  "company": "slow-tuesday-studio",
+  "request": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+  "billing": "real",
+  "steps": [
+   {
+    "team": "research",
+    "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+    "stage": 0
+   },
+   {
+    "team": "strategy",
+    "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+    "stage": 1
+   },
+   {
+    "team": "design",
+    "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+    "stage": 2
+   },
+   {
+    "team": "writing",
+    "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+    "stage": 2
+   },
+   {
+    "team": "development",
+    "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+    "stage": 2
+   },
+   {
+    "team": "operations",
+    "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+    "stage": 3
+   }
+  ],
+  "status": "done",
+  "outcomes": [
+   {
+    "team": "research",
+    "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+    "status": "done",
+    "title": "After-school story hour for a second-hand bookshop",
+    "file": "work/research/2026-12-11-after-school-story-hour-for-a-second-hand-bookshop-2.md",
+    "violations": [],
+    "approvals": [],
+    "images": []
+   },
+   {
+    "team": "strategy",
+    "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+    "status": "done",
+    "title": "Weekly after-school story hour: is it worth a first month?",
+    "file": "work/strategy/2026-12-11-weekly-after-school-story-hour-is-it-worth-a-first.md",
+    "violations": [],
+    "approvals": [],
+    "images": []
+   },
+   {
+    "team": "design",
+    "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+    "status": "done",
+    "title": "Story hour door sign, window card and social post: drafts",
+    "file": "work/design/2026-12-11-story-hour-door-sign-window-card-and-social-post-d.md",
+    "violations": [],
+    "approvals": [
+     "A22"
+    ],
+    "images": [
+     "work/design/20261211-150650-design-image-1.png"
+    ]
+   },
+   {
+    "team": "writing",
+    "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+    "status": "done",
+    "title": "Story hour: maybe, as a four-week test",
+    "file": "work/writing/2026-12-11-story-hour-maybe-as-a-four-week-test.md",
+    "violations": [],
+    "approvals": [],
+    "images": []
+   },
+   {
+    "team": "development",
+    "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+    "status": "done",
+    "title": "Story hour for the bookshop: draft page and first-month plan",
+    "file": "work/development/2026-12-11-story-hour-for-the-bookshop-draft-page-and-first-m.md",
+    "violations": [],
+    "approvals": [],
+    "images": []
+   },
+   {
+    "team": "operations",
+    "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+    "status": "done",
+    "title": "Story hour: first-month plan for the bookshop",
+    "file": "work/operations/2026-12-11-story-hour-first-month-plan-for-the-bookshop.md",
+    "violations": [],
+    "approvals": [
+     "A23"
+    ],
+    "images": []
+   }
+  ],
+  "summary": {
+   "title": "Story hour for the bookshop: maybe, as a four-week test",
+   "file": "work/front-desk/2026-12-11-story-hour-for-the-bookshop-maybe-as-a-four-week-t.md"
+  },
+  "usd": 0.24606299999999998,
+  "startedAt": "2026-12-11T20:03:39.680Z",
+  "finishedAt": "2026-12-11T20:10:27.529Z"
+ },
+ "events": [
+  {
+   "type": "job-started",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "company": "Slow Tuesday Studio",
+   "request": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+   "billing": "real",
+   "steps": [
+    {
+     "team": "research",
+     "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+     "stage": 0
+    },
+    {
+     "team": "strategy",
+     "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+     "stage": 1
+    },
+    {
+     "team": "design",
+     "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+     "stage": 2
+    },
+    {
+     "team": "writing",
+     "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+     "stage": 2
+    },
+    {
+     "team": "development",
+     "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+     "stage": 2
+    },
+    {
+     "team": "operations",
+     "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+     "stage": 3
+    }
+   ],
+   "at": "2026-12-11T20:03:39.680Z"
+  },
+  {
+   "type": "routed",
+   "by": "Greta",
+   "route": "default",
+   "at": "2026-12-11T20:03:39.680Z"
+  },
+  {
+   "type": "step-started",
+   "step": 1,
+   "team": "research",
+   "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+   "upNext": [],
+   "at": "2026-12-11T20:03:39.680Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Amara",
+   "phase": "plan",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T20:03:39.680Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Amara",
+   "usd": 0.000098,
+   "totalUsd": 0.000098,
+   "at": "2026-12-11T20:03:40.698Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Amara",
+   "phase": "plan",
+   "text": "Felix: Find out what local families and after-school groups near the bookshop already use for afternoons, and what similar independent shops or libraries run as story hours, with links to each and a note on how strong the evidence is.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T20:03:40.698Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Felix",
+     "task": "Find out what local families and after-school groups near the bookshop already use for afternoons, and what similar independent shops or libraries run as story hours, with links to each and a note on how strong the evidence is."
+    }
+   ],
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T20:03:40.698Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Felix",
+   "phase": "part",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T20:03:40.699Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Felix",
+   "usd": 0.0340217,
+   "totalUsd": 0.0341197,
+   "at": "2026-12-11T20:03:52.926Z"
+  },
+  {
+   "type": "searched",
+   "member": "Felix",
+   "queries": [
+    "independent bookshop weekly story hour after school families",
+    "library after-school programs for children afternoons study",
+    "after-school care programs use by working families survey"
+   ],
+   "found": 29,
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T20:03:52.927Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Felix",
+   "phase": "part",
+   "text": "I could not find anything about the families or after-school groups near this shop. The location was not given, and my searches were general.\n\n**Similar shops and libraries**\n- Independent bookshops in several US cities run free weekly story times. Several Los Angeles shops host free weekly story times ([momsla.com](https://momsla.com/independent-bookstores-los-angeles/)), and The Story Garden in St. Petersburg runs storytimes on Wednesdays and Saturdays at 10:15am. ([stpetestorygarden.com](https://www.stpetestorygarden.com/))\n- Libraries run weekday afternoon drop-ins. NYPL's free after-school drop-in runs Monday to Thursday at over 50 locations. ([nypl.org](https://www.nypl.org/education/kids)) Lexington Public Library's version runs Monday to Friday for kids aged 5-12 with a caregiver. ([lexpublib.org](https://www.lexpublib.org/students-and-educators))\n\n**Wider demand**\n- About a quarter of parents say their school-age children take part in after-school activities (18%) or use an after-care program (8%). ([pewresearch.org](https://www.pewresearch.org/social-trends/2015/12/17/4-child-care-and-education-quality-availability-and-parental-involvement/)) (Pew, 2015, national.)\n- A 2025 survey of parents found more than 4 in 5 parents (84%) report that afterschool programs help working parents keep their jobs. ([afterschoolalliance.org](https://afterschoolalliance.org/documents/AA3PM-2025/AA3PM-Lost-Opportunity-Afterschool-in-Demand-But-Out-of-Reach-for-Many-Executive-Summary-2025.pdf))\n\n**Evidence strength**\n- Shop and library pages are self-published schedules. They show what exists, not whether families attend.\n- The Pew figures are national and dated. The 2025 survey asks parents what they want, not what they do, and comes from an advocacy group.\n- I found no evidence on how much footfall a bookshop story hour brings.\n\n**Gaps**\n- No local data. A blog claim that registration halves attendance has no source I could check.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T20:03:52.927Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Amara",
+   "phase": "draft",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T20:03:52.928Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Amara",
+   "usd": 0.0370647,
+   "totalUsd": 0.07118440000000001,
+   "at": "2026-12-11T20:04:12.880Z"
+  },
+  {
+   "type": "searched",
+   "member": "Amara",
+   "queries": [
+    "bookshop story time weekly attendance families",
+    "independent bookstore children's programming foot traffic",
+    "after school story time bookstore weekday afternoon kids"
+   ],
+   "found": 28,
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T20:04:12.881Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Amara",
+   "phase": "draft",
+   "text": "# After-school story hour for a second-hand bookshop\n\n**Short answer:** It may be a reasonable test, but I found nothing showing that a bookshop story hour brings new visitors on weekday afternoons. The location was not given, so I have no local data.\n\n**What I found**\n\n- Bookshops do run weekly story times, but most of the ones I found meet on weekday mornings or Saturdays. One Wednesday 11am session at a bookshop was reported as drawing more than 20 parents and children, according to the script ([wtvm.com](https://www.wtvm.com/2026/06/24/weekly-storytime-draws-families-columbus-bound-bookshop/)), so that is one news report relying on the shop's own figure.\n- Afternoon slots I found were mostly libraries. Hoboken Library runs a 30 minute program designed for kids of all ages ([hobokenlibrary.libnet.info](https://hobokenlibrary.libnet.info/event/17137316)) at 3:30pm. Felix's NYPL and Lexington results are also library drop-ins. Libraries already hold this slot, so a bookshop would be competing with them.\n- One bookshop page says registration halves the attendance of any pre-school event ([bakerbooks.net](https://bakerbooks.net/events.asp)). I could not find a source for that figure, so I treat it as unverified.\n- For wider demand, Felix found a 2015 national Pew figure on school-age children in after-school activities, and a 2025 survey on what parents want from after-school programmes.\n\n**How strong the evidence is**\n\n- Shop and library pages show that events exist. They do not show who attends.\n- The one attendance figure comes from a single event, reported by a news outlet, and the shop supplied it.\n- The Pew data is national and from 2015. The 2025 survey measures stated wants, and it comes from an advocacy group.\n- I searched for footfall results from bookshop story hours and found none.\n\n**What a first month might take (my estimate; I did not find local costs)**\n\n- **Week 0:** Ask the shop for its local school finishing times and any nearby after-school clubs. Pick one weekday and a 30-minute slot.\n- **Week 1:** Choose six to eight picture books from the shop's own stock. Name one reader, either staff or a volunteer. Prepare a sign for the door and window.\n- **Weeks 2–3:** Run the sessions. Keep a paper tally of children, adults, and how many families go on to browse the shop.\n- **Week 4:** Review the tally and decide whether to continue.\n\nStaff time is the main cost. I would guess two to three hours a week, but that is an estimate, not a figure from research. The month is a test that shows what happens in this shop. It does not promise more visitors.\n\n**Questions for the client:** Where is the shop? Is there space for a reader and children? Does it already host any events?\n\n## Needs approval\n\n- [send] A printed door sign and a short social post for the shop to approve, then to share with its mailing list and nearby schools once it has signed off the wording.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T20:04:12.881Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Priya",
+   "phase": "review",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T20:04:12.886Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Priya",
+   "usd": 0.0012843,
+   "totalUsd": 0.07246870000000001,
+   "at": "2026-12-11T20:04:24.131Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Priya",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Add a full https link for the 2015 Pew figure, the 2025 survey (and name its advocacy group), and the NYPL and Lexington results. Drop any figure that cannot be linked. House rules require a link for every factual claim.\n2. Remove the bakerbooks.net \"halves the attendance\" line, or state plainly that the page asserts it without a source. As written, it cites a link while saying no source was found.\n3. Give the search scope behind \"most of the ones I found meet on weekday mornings or Saturdays\" and \"mostly libraries\" (how many listings were checked), since the draft names only one bookshop and one library. Present \"libraries already hold this slot, so a bookshop would be competing\" as an inference from a small sample, not a finding.\n4. Replace \"according to the script\" with \"according to the news report\", and say the 20+ attendance figure came from the shop.\n5. Reword the approval item so it is clear that nothing goes to parents, schools or the mailing list until the shop approves the wording. The \"[send]\" label should not read as an action already taken.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T20:04:24.132Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Priya",
+   "verdict": "revise",
+   "notes": "1. Add a full https link for the 2015 Pew figure, the 2025 survey (and name its advocacy group), and the NYPL and Lexington results. Drop any figure that cannot be linked. House rules require a link for every factual claim.\n2. Remove the bakerbooks.net \"halves the attendance\" line, or state plainly that the page asserts it without a source. As written, it cites a link while saying no source was found.\n3. Give the search scope behind \"most of the ones I found meet on weekday mornings or Saturdays\" and \"mostly libraries\" (how many listings were checked), since the draft names only one bookshop and one library. Present \"libraries already hold this slot, so a bookshop would be competing\" as an inference from a small sample, not a finding.\n4. Replace \"according to the script\" with \"according to the news report\", and say the 20+ attendance figure came from the shop.\n5. Reword the approval item so it is clear that nothing goes to parents, schools or the mailing list until the shop approves the wording. The \"[send]\" label should not read as an action already taken.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T20:04:24.133Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Amara",
+   "phase": "revise",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T20:04:24.133Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Amara",
+   "usd": 0.0245759,
+   "totalUsd": 0.09704460000000001,
+   "at": "2026-12-11T20:04:43.683Z"
+  },
+  {
+   "type": "searched",
+   "member": "Amara",
+   "queries": [
+    "Pew 2015 school-age children after-school activities",
+    "2025 survey parents after-school programs wants advocacy"
+   ],
+   "found": 19,
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T20:04:43.684Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Amara",
+   "phase": "revise",
+   "text": "# After-school story hour for a second-hand bookshop\n\n**Short answer:** A weekly story hour could be a reasonable small test, but I found no evidence that a bookshop story hour brings new visitors on weekday afternoons. The shop's location was not given, so I have no local data.\n\n**What I found**\n\n- Bookshops do run weekly story times. In my earlier pass most of the ones I came across met on weekday mornings or Saturdays. That is an impression from a rough browse, not a counted result, and I cannot give a reliable number of listings behind it.\n- A news report on a Wednesday 11am bookshop session said more than 20 parents and children attended, according to the news report. That 20+ figure came from the shop, not from an independent count ([wtvm.com](https://www.wtvm.com/2026/06/24/weekly-storytime-draws-families-columbus-bound-bookshop/)).\n- Afternoon slots I came across were mostly at libraries, again from the same rough browse. Hoboken Library runs a 30-minute programme for children of all ages at 3:30pm ([hobokenlibrary.libnet.info](https://hobokenlibrary.libnet.info/event/17137316)). From this small sample, I infer that libraries already hold this slot and a bookshop would be competing with them. That is an inference, not a finding.\n- For wider context, Pew's 2015 parent survey found that about a quarter of parents of school-age children said their children took part in after-school activities, at 18%. Only about 8% used an after-care programme ([pewresearch.org](https://www.pewresearch.org/social-trends/2015/12/17/4-child-care-and-education-quality-availability-and-parental-involvement/)).\n- A 2025 national survey of 30,515 US parents, run by Edge Research, estimated that parents of 29.6 million children want afterschool programmes ([afterschoolalliance.org](https://afterschoolalliance.org/documents/AA3PM-2025/National-AA3PM-2025-NR.pdf)). The survey was commissioned by the Afterschool Alliance ([afterschoolalliance.org](https://afterschoolalliance.org/press_archives/AA3PM-2025/TX-AA3PM-2025-NR.pdf)), which has also called for public funding for these programmes ([misryoum.com](https://misryoum.com/students-want-access-to-after-school-programs)). That is an advocacy group, so its figures should be read with that in mind.\n- I searched for footfall results from bookshop story hours and found none. I did not find any local cost data for a story hour.\n- The NYPL and Lexington listings mentioned in my earlier draft are dropped, because I no longer hold a link for them.\n\n**How strong the evidence is**\n\n- Shop and library pages show that events exist. They do not show who attends.\n- The one attendance figure comes from a single event, reported by a news outlet, and the shop supplied the number.\n- The Pew figures are national and from 2015. They describe after-school activity in general, not bookshop visits.\n- The 2025 survey measures what parents say they want. It is a national survey, run for an advocacy group.\n- Nothing I found links a bookshop story hour to more weekday visitors.\n\n**What a first month might take (my estimate; I did not find local costs)**\n\n- **Week 0:** Ask the shop for its local school finishing times and any nearby after-school clubs. Pick one weekday and a 30-minute slot.\n- **Week 1:** Choose six to eight picture books from the shop's own stock. Name one reader, either staff or a volunteer. Draft a door sign and window card for the shop to review.\n- **Weeks 2–3:** Run the sessions. Keep a paper tally of children, adults, and how many families go on to browse the shop.\n- **Week 4:** Review the tally and decide whether to continue.\n\nStaff time is the main cost. I would guess two to three hours a week, but that is my estimate, not a figure from research. The month is a test of what happens in this shop. It does not promise more visitors.\n\n**Questions for the client:** Where is the shop? Is there space for a reader and children? Does it already host any events?\n\n## Needs approval\n\n- Draft door sign and a short social post, prepared for the shop to review. Nothing goes to parents, schools or the mailing list until the shop has approved the wording.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T20:04:43.684Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "grade",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-11T20:04:43.685Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.0009501000000000001,
+   "totalUsd": 0.0979947,
+   "at": "2026-12-11T20:04:51.215Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "grade",
+   "text": "GRADE: redo\n\n1. The short answer addresses both halves of the request: whether a story hour is a sensible way to bring weekday visitors, and what the first month would take.\n2. The four-week plan is concrete, with a named reader, a tally to keep, and a rough staff-hours estimate that is labelled as a guess.\n3. The Pew statistic contradicts itself. It says \"about a quarter\" of parents report after-school participation and then gives 18% for the same thing. The 8% after-care figure is also unclear about what it measures. Fix this before the work goes on.\n4. The advocacy-funding claim cites misryoum.com, a secondary site that is weak support for a claim about public funding. Use the Afterschool Alliance's own statement or remove the claim.\n5. The claim that libraries already hold the afternoon slot rests on one Hoboken listing. The text does flag this as an inference, but it should either be supported by more examples or stated as unverified in the summary.\n6. House rules are followed: none of the banned words appear, no results are promised, and nothing reaches customers before client approval.\n\nFixes:\n1. Correct the Pew figures so they agree with each other, check them against the source, and say what the 8% after-care figure measures.\n2. Replace the misryoum.com citation with the Afterschool Alliance's own statement, or drop the claim about calls for public funding.\n3. Either add more than one library example for the afternoon-slot point, or label it plainly as a single-example observation in the short answer.",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-11T20:04:51.216Z"
+  },
+  {
+   "type": "graded",
+   "step": 1,
+   "team": "research",
+   "by": "Greta",
+   "verdict": "redo",
+   "notes": "1. The short answer addresses both halves of the request: whether a story hour is a sensible way to bring weekday visitors, and what the first month would take.\n2. The four-week plan is concrete, with a named reader, a tally to keep, and a rough staff-hours estimate that is labelled as a guess.\n3. The Pew statistic contradicts itself. It says \"about a quarter\" of parents report after-school participation and then gives 18% for the same thing. The 8% after-care figure is also unclear about what it measures. Fix this before the work goes on.\n4. The advocacy-funding claim cites misryoum.com, a secondary site that is weak support for a claim about public funding. Use the Afterschool Alliance's own statement or remove the claim.\n5. The claim that libraries already hold the afternoon slot rests on one Hoboken listing. The text does flag this as an inference, but it should either be supported by more examples or stated as unverified in the summary.\n6. House rules are followed: none of the banned words appear, no results are promised, and nothing reaches customers before client approval.\n\nFixes:\n1. Correct the Pew figures so they agree with each other, check them against the source, and say what the 8% after-care figure measures.\n2. Replace the misryoum.com citation with the Afterschool Alliance's own statement, or drop the claim about calls for public funding.\n3. Either add more than one library example for the afternoon-slot point, or label it plainly as a single-example observation in the short answer.",
+   "at": "2026-12-11T20:04:51.216Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Amara",
+   "phase": "redo",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T20:04:51.216Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Amara",
+   "usd": 0.0012902999999999999,
+   "totalUsd": 0.099285,
+   "at": "2026-12-11T20:04:59.767Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Amara",
+   "phase": "redo",
+   "text": "# After-school story hour for a second-hand bookshop\n\n**Short answer:** A weekly story hour could be a reasonable small test, but I found no evidence that a bookshop story hour brings new visitors on weekday afternoons. The shop's location was not given, so I have no local data. The point that libraries already run afternoon sessions rests on a single example, so treat it as an observation, not a finding.\n\n**What I found**\n\n- Bookshops do run weekly story times. In a rough browse, most of the ones I came across met on weekday mornings or Saturdays. That is an impression, not a counted result, and I cannot give a reliable number of listings behind it.\n- A news report on a Wednesday 11am bookshop session said more than 20 parents and children attended. That figure came from the shop, not from an independent count ([wtvm.com](https://www.wtvm.com/2026/06/24/weekly-storytime-draws-families-columbus-bound-bookshop/)).\n- One afternoon library slot turned up in the browse: Hoboken Library runs a 30-minute programme for children of all ages at 3:30pm ([hobokenlibrary.libnet.info](https://hobokenlibrary.libnet.info/event/17137316)). That is a single example. I did not find enough other afternoon listings to say libraries generally hold this slot, so I have not drawn that conclusion.\n- A 2025 national survey of 30,515 US parents, run by Edge Research, estimated that parents of 29.6 million children want afterschool programmes ([afterschoolalliance.org](https://afterschoolalliance.org/documents/AA3PM-2025/National-AA3PM-2025-NR.pdf)). The survey was commissioned by the Afterschool Alliance ([afterschoolalliance.org](https://afterschoolalliance.org/press_archives/AA3PM-2025/TX-AA3PM-2025-NR.pdf)), an advocacy group, so its figures should be read with that in mind.\n- I searched for footfall results from bookshop story hours and found none. I did not find any local cost data for a story hour.\n- I have left out the 2015 Pew parent-survey figures from earlier drafts. The two participation figures I gave disagreed with each other, and I could not check them against the source in this pass. I have also dropped the claim about calls for public funding, as I have no primary source for it.\n\n**How strong the evidence is**\n\n- Shop and library pages show that events exist. They do not show who attends.\n- The one attendance figure comes from a single event, reported by a news outlet, and the shop supplied the number.\n- The library point is one listing.\n- The 2025 survey measures what parents say they want. It is a national survey, commissioned by an advocacy group.\n- Nothing I found links a bookshop story hour to more weekday visitors.\n\n**What a first month might take (my estimate; I did not find local costs)**\n\n- **Week 0:** Ask the shop for its local school finishing times and any nearby after-school clubs. Pick one weekday and a 30-minute slot.\n- **Week 1:** Choose six to eight picture books from the shop's own stock. Name one reader, either staff or a volunteer. Draft a door sign and window card for the shop to review.\n- **Weeks 2–3:** Run the sessions. Keep a paper tally of children, adults, and how many families go on to browse the shop.\n- **Week 4:** Review the tally and decide whether to continue.\n\nStaff time is the main cost. I would guess two to three hours a week, but that is my estimate, not a figure from research. The month is a test of what happens in this shop. It does not promise more visitors.\n\n**Questions for the client:** Where is the shop? Is there space for a reader and children? Does it already host any events?\n\n## Needs approval\n\n- Draft door sign and a short social post, prepared for the shop to review. Nothing goes to parents, schools or the mailing list until the shop has approved the wording.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-11T20:04:59.768Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 1,
+   "team": "research",
+   "title": "After-school story hour for a second-hand bookshop",
+   "file": "work/research/2026-12-11-after-school-story-hour-for-a-second-hand-bookshop-2.md",
+   "status": "done",
+   "at": "2026-12-11T20:04:59.769Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 1,
+   "from": "research",
+   "to": "strategy",
+   "by": "Greta",
+   "at": "2026-12-11T20:04:59.770Z"
+  },
+  {
+   "type": "step-started",
+   "step": 2,
+   "team": "strategy",
+   "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+   "upNext": [],
+   "at": "2026-12-11T20:04:59.771Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Cormac",
+   "phase": "plan",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T20:04:59.772Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Cormac",
+   "usd": 0.0004685,
+   "totalUsd": 0.0997535,
+   "at": "2026-12-11T20:05:03.178Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Cormac",
+   "phase": "plan",
+   "text": "Leila: Build a first-month cost estimate for the story hour, covering staff hours at the guessed two to three a week, printing, and any refreshments, and set out whether sessions should be free or charged, with each figure marked as an estimate because no local cost data was found.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T20:05:03.180Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Leila",
+     "task": "Build a first-month cost estimate for the story hour, covering staff hours at the guessed two to three a week, printing, and any refreshments, and set out whether sessions should be free or charged, with each figure marked as an estimate because no local cost data was found."
+    }
+   ],
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T20:05:03.181Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Leila",
+   "phase": "part",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T20:05:03.181Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Leila",
+   "usd": 0.0008847999999999999,
+   "totalUsd": 0.1006383,
+   "at": "2026-12-11T20:05:10.604Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Leila",
+   "phase": "part",
+   "text": "**First-month cost estimate (all figures are my estimates; no local cost data was found)**\n\nAssumed rate: £12 an hour for staff time. Replace this with the shop's real figure. The currency and rates are unconfirmed because the shop's location is unknown.\n\n- **Staff time:** 8–12 hours across the month (2–3 a week for four weeks). Estimate: £96–£144. This is the largest cost and it is the one the shop is most likely to underestimate.\n- **Printing:** door sign and window card, colour A4 or A5, plus a few spares. Estimate: £10–£15.\n- **Refreshments:** optional. If offered at the two sessions in weeks 2–3, estimate £15 each, or £30 total. I'd leave them out for the first month.\n- **Books:** taken from the shop's own stock, so no purchase cost. The shop does give up any sales from those copies.\n\n**Estimated total:** £106–£159 without refreshments, or £136–£189 with them.\n\n**Free or charged:** I'd keep sessions free for the first month. A fee adds a decision for parents and gives a small number of families a reason to stay away, and the test is about what happens in this shop, not about raising income. If the shop later wants to charge, check the tax treatment of any fee with an accountant. This is not that kind of advice.\n\nCall: maybe",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T20:05:10.605Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Cormac",
+   "phase": "draft",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T20:05:10.605Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Cormac",
+   "usd": 0.0009867,
+   "totalUsd": 0.101625,
+   "at": "2026-12-11T20:05:17.586Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Cormac",
+   "phase": "draft",
+   "text": "# Weekly after-school story hour: is it worth a first month?\n\nA story hour is a reasonable small test for a second-hand bookshop, but the evidence that it brings weekday visitors is thin. We should run it as a four-week trial that tells the shop what happens in its own space, not as a plan to grow footfall.\n\n## What the evidence shows\n\n- Bookshops do run weekly story times, mostly on weekday mornings or Saturdays, based on a rough browse rather than a count.\n- The one attendance figure (over 20 parents and children at a Wednesday 11am session) came from the shop, as reported by a news outlet.\n- One library runs a 3:30pm children's session. That is a single example, not a pattern.\n- A 2025 national survey says many US parents want afterschool programmes. It was commissioned by an advocacy group, and it measures stated wants, not attendance.\n- We found no footfall results from bookshop story hours and no local cost data.\n\n## First month\n\n- **Week 0:** Ask the shop for local school finishing times and nearby after-school clubs. Pick one weekday and a 30-minute slot.\n- **Week 1:** Choose six to eight picture books from the shop's own stock. Name one reader, staff or volunteer. Draft a door sign and window card for the shop to review.\n- **Weeks 2–3:** Run the sessions. Keep a paper tally of children, adults, and families who then browse.\n- **Week 4:** Review the tally and decide whether to continue.\n\n## Cost estimate\n\nThese are our estimates at an assumed £12 an hour. We don't yet know the shop's location or currency, so the shop should replace these figures with its own.\n\n- Staff time, 8–12 hours: £96–£144. This is the largest cost and the one most likely to be underestimated.\n- Printing: £10–£15.\n- Refreshments (optional, left out of the first month): £30 if added.\n- Books from the shop's own stock: no purchase cost, though any sales of those copies are given up.\n\n**Total:** £106–£159 without refreshments.\n\nKeep sessions free for the first month. A fee adds a decision for parents and may keep some families away. If the shop later wants to charge, an accountant should advise on the tax treatment. This is not that kind of advice.\n\n## Open questions for the shop\n\n- Where is the shop, and what currency and staff rate should we use?\n- Is there room for a reader and children without blocking the shop floor?\n- Does it already host events, and are there local rules for children's sessions that it should check?\n\nCall: maybe\n\n## Needs approval\n\n- [send] Draft door sign, window card and short social post to the shop for review. Nothing goes to parents, schools or the mailing list until the shop approves the wording.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T20:05:17.587Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Otis",
+   "phase": "review",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T20:05:17.587Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Otis",
+   "usd": 0.0011472000000000001,
+   "totalUsd": 0.1027722,
+   "at": "2026-12-11T20:05:26.085Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Otis",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Remove the contradiction in the cost section. It prices everything in pounds (£12 an hour, £106–£159) while saying the currency is not yet known. Either label the figures as an assumed GBP example throughout, or give them without a currency symbol until the shop confirms its location.\n2. Add the question the team always asks: who keeps this going in month three? Name who would run the sessions and keep the tally if the shop chooses to continue after week 4, and whether that person has the hours.\n3. Flag the children's-session rules as a question for a professional. Supervision, safeguarding and insurance for sessions with children may need a qualified adviser. Say plainly that this is not that kind of advice, rather than leaving it as \"local rules … should check\".\n4. Reword the approval line. \"[send]\" reads like an instruction to publish. Use something like \"Prepare for the shop to review. Nothing goes to parents, schools or the mailing list until the shop approves the wording.\"\n5. Keep the Call line where it is, but add one sentence before it saying what would change the call to \"go\" (for example, the shop confirming a local slot and a named reader) or to \"no\" (for example, no space for a reader and children). That makes the maybe easier for the shop to act on.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T20:05:26.086Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Otis",
+   "verdict": "revise",
+   "notes": "1. Remove the contradiction in the cost section. It prices everything in pounds (£12 an hour, £106–£159) while saying the currency is not yet known. Either label the figures as an assumed GBP example throughout, or give them without a currency symbol until the shop confirms its location.\n2. Add the question the team always asks: who keeps this going in month three? Name who would run the sessions and keep the tally if the shop chooses to continue after week 4, and whether that person has the hours.\n3. Flag the children's-session rules as a question for a professional. Supervision, safeguarding and insurance for sessions with children may need a qualified adviser. Say plainly that this is not that kind of advice, rather than leaving it as \"local rules … should check\".\n4. Reword the approval line. \"[send]\" reads like an instruction to publish. Use something like \"Prepare for the shop to review. Nothing goes to parents, schools or the mailing list until the shop approves the wording.\"\n5. Keep the Call line where it is, but add one sentence before it saying what would change the call to \"go\" (for example, the shop confirming a local slot and a named reader) or to \"no\" (for example, no space for a reader and children). That makes the maybe easier for the shop to act on.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T20:05:26.087Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Cormac",
+   "phase": "revise",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T20:05:26.088Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Cormac",
+   "usd": 0.0012784,
+   "totalUsd": 0.1040506,
+   "at": "2026-12-11T20:05:33.974Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Cormac",
+   "phase": "revise",
+   "text": "# Weekly after-school story hour: is it worth a first month?\n\nA story hour is a reasonable small test for a second-hand bookshop, but the evidence that it brings weekday visitors is thin. We should run it as a four-week trial that shows the shop what happens in its own space, not as a plan to grow footfall.\n\n## What the evidence shows\n\n- Bookshops do run weekly story times, mostly on weekday mornings or Saturdays, based on a rough browse rather than a count.\n- The one attendance figure (over 20 parents and children at a Wednesday 11am session) came from the shop, as reported by a news outlet.\n- One library runs a 3:30pm children's session. That is a single example, not a pattern.\n- A 2025 national survey says many US parents want afterschool programmes. It was commissioned by an advocacy group, and it measures stated wants, not attendance.\n- We found no footfall results from bookshop story hours and no local cost data.\n\n## First month\n\n- **Week 0:** Ask the shop for local school finishing times and nearby after-school clubs. Pick one weekday and a 30-minute slot.\n- **Week 1:** Choose six to eight picture books from the shop's own stock. Name one reader, staff or volunteer. Draft a door sign and window card for the shop to review.\n- **Weeks 2–3:** Run the sessions. Keep a paper tally of children, adults, and families who then browse.\n- **Week 4:** Review the tally and decide whether to continue.\n\n## Cost estimate\n\nAll figures are an assumed GBP example at £12 an hour. We don't yet know the shop's location, currency or staff rate, so the shop should replace them with its own.\n\n- Staff time, 8–12 hours over the month (about 2–3 hours a week): £96–£144. This is the largest cost and the one most likely to be underestimated.\n- Printing: £10–£15.\n- Refreshments (optional, left out of the first month): £30 if added.\n- Books from the shop's own stock: no purchase cost, though any sales of those copies are given up.\n\n**Total (assumed GBP):** £106–£159 without refreshments.\n\nKeep sessions free for the first month. A fee adds a decision for parents and may keep some families away. If the shop later wants to charge, an accountant should advise on the tax treatment. This is not that kind of advice.\n\n## After week 4\n\nIf the shop continues, one named reader should run each session and keep the tally, with a second person who can cover absences. That person needs about 2–3 hours a week, including setting up and recording. The shop must confirm that the hours are available before the sessions continue. If they are not, the sessions should stop at week 4 rather than run unevenly.\n\n## Needs a professional\n\nSupervision, safeguarding and insurance for sessions with children may need a qualified adviser, such as a safeguarding specialist or an insurer. The shop should get that advice before the first session. This is not that kind of advice.\n\n## Open questions for the shop\n\n- Where is the shop, and what currency and staff rate should we use?\n- Is there room for a reader and children without blocking the shop floor?\n- Does it already host events?\n- Who could be the named reader, and who would cover them?\n\nThe call would move to go if the shop confirms a local weekday slot and a named reader who has the hours. It would move to no if the shop has no room for a reader and children without blocking the shop floor.\n\nCall: maybe\n\n## Needs approval\n\n- Prepare a draft door sign, window card and short social post for the shop to review. Nothing goes to parents, schools or the mailing list until the shop approves the wording.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T20:05:33.975Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "grade",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-11T20:05:33.976Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.0010161,
+   "totalUsd": 0.1050667,
+   "at": "2026-12-11T20:05:41.194Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "grade",
+   "text": "GRADE: redo\n\n1. Link each evidence bullet to its source, as the handoff did: the wtvm.com report for the 20-plus attendance figure, the Hoboken Library listing for the 3:30pm session, and the Afterschool Alliance PDF for the 2025 survey.\n2. Name the 2025 survey and its publisher, Edge Research for the Afterschool Alliance, and give its sample size of 30,515. Say that the Alliance is an advocacy group that commissioned it. Either keep the 29.6 million figure with its source or drop it.\n3. Name the news outlet for the Wednesday 11am attendance figure and state that the shop supplied the number, not an independent count.\n4. Replace \"a rough browse\" with the number of listings checked, or say plainly that no count was made, so the reader can judge how much weight the weekday-morning and Saturday pattern can bear.",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-11T20:05:41.195Z"
+  },
+  {
+   "type": "graded",
+   "step": 2,
+   "team": "strategy",
+   "by": "Greta",
+   "verdict": "redo",
+   "notes": "1. Link each evidence bullet to its source, as the handoff did: the wtvm.com report for the 20-plus attendance figure, the Hoboken Library listing for the 3:30pm session, and the Afterschool Alliance PDF for the 2025 survey.\n2. Name the 2025 survey and its publisher, Edge Research for the Afterschool Alliance, and give its sample size of 30,515. Say that the Alliance is an advocacy group that commissioned it. Either keep the 29.6 million figure with its source or drop it.\n3. Name the news outlet for the Wednesday 11am attendance figure and state that the shop supplied the number, not an independent count.\n4. Replace \"a rough browse\" with the number of listings checked, or say plainly that no count was made, so the reader can judge how much weight the weekday-morning and Saturday pattern can bear.",
+   "at": "2026-12-11T20:05:41.195Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Cormac",
+   "phase": "redo",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T20:05:41.196Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Cormac",
+   "usd": 0.0015428,
+   "totalUsd": 0.1066095,
+   "at": "2026-12-11T20:05:49.948Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Cormac",
+   "phase": "redo",
+   "text": "# Weekly after-school story hour: is it worth a first month?\n\nA story hour is a reasonable small test for a second-hand bookshop, but the evidence that it brings weekday visitors is thin. We should run it as a four-week trial that shows the shop what happens in its own space, not as a plan to grow footfall.\n\n## What the evidence shows\n\n- **Weekday and Saturday pattern:** Bookshops do run weekly story times, and in a browse most seemed to meet on weekday mornings or Saturdays. No count was made, so the number of listings behind this is unknown. Treat it as a lead, not a finding.\n- **Attendance figure:** WTVM, a news outlet, reported a Wednesday 11am bookshop session with more than 20 parents and children ([wtvm.com](https://www.wtvm.com/2026/06/24/weekly-storytime-draws-families-columbus-bound-bookshop/)). The shop supplied that number. It was not an independent count, and it comes from one event.\n- **Afternoon library slot:** Hoboken Library runs a 30-minute session for children of all ages at 3:30pm ([hobokenlibrary.libnet.info](https://hobokenlibrary.libnet.info/event/17137316)). That is a single listing. I did not find enough other afternoon listings to say libraries generally hold this slot.\n- **2025 parent survey:** Edge Research surveyed 30,515 US parents for the Afterschool Alliance and estimated that parents of 29.6 million children want afterschool programmes ([afterschoolalliance.org](https://afterschoolalliance.org/documents/AA3PM-2025/National-AA3PM-2025-NR.pdf)). The Afterschool Alliance is an advocacy group that commissioned the survey ([afterschoolalliance.org](https://afterschoolalliance.org/press_archives/AA3PM-2025/TX-AA3PM-2025-NR.pdf)). The survey measures stated wants, not attendance, and it covers US parents, not this shop's area.\n- **Gaps:** I found no footfall results from bookshop story hours and no local cost data.\n\n## First month\n\n- **Week 0:** Ask the shop for local school finishing times and nearby after-school clubs. Pick one weekday and a 30-minute slot.\n- **Week 1:** Choose six to eight picture books from the shop's own stock. Name one reader, staff or volunteer. Draft a door sign and window card for the shop to review.\n- **Weeks 2–3:** Run the sessions. Keep a paper tally of children, adults, and families who then browse.\n- **Week 4:** Review the tally and decide whether to continue.\n\n## Cost estimate\n\nThese figures are an assumed GBP example at £12 an hour. We don't yet know the shop's location, currency or staff rate, so the shop should replace them with its own.\n\n- Staff time, 8–12 hours over the month (about 2–3 hours a week): £96–£144. This is the largest cost and the one most likely to be underestimated.\n- Printing: £10–£15.\n- Refreshments (optional, left out of the first month): £30 if added.\n- Books from the shop's own stock: no purchase cost, though any sales of those copies are given up.\n\n**Total (assumed GBP):** £106–£159 without refreshments.\n\nKeep sessions free for the first month. A fee adds a decision for parents and may keep some families away. If the shop later wants to charge, an accountant should advise on the tax treatment. This is not that kind of advice.\n\n## After week 4\n\nIf the shop continues, one named reader should run each session and keep the tally, with a second person who can cover absences. That person needs about 2–3 hours a week, including setting up and recording. The shop must confirm those hours are available before sessions continue. If they are not, the sessions should stop at week 4 rather than run unevenly.\n\n## Needs a professional\n\nSupervision, safeguarding and insurance for sessions with children may need a qualified adviser, such as a safeguarding specialist or an insurer. The shop should get that advice before the first session. This is not that kind of advice.\n\n## Open questions for the shop\n\n- Where is the shop, and what currency and staff rate should we use?\n- Is there room for a reader and children without blocking the shop floor?\n- Does it already host events?\n- Who could be the named reader, and who would cover them?\n\nThe call would move to go if the shop confirms a local weekday slot and a named reader who has the hours. It would move to no if the shop has no room for a reader and children without blocking the shop floor.\n\nCall: maybe\n\n## Needs approval\n\n- Prepare a draft door sign, window card and short social post for the shop to review. Nothing goes to parents, schools or the mailing list until the shop approves the wording.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-11T20:05:49.949Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 2,
+   "team": "strategy",
+   "title": "Weekly after-school story hour: is it worth a first month?",
+   "file": "work/strategy/2026-12-11-weekly-after-school-story-hour-is-it-worth-a-first.md",
+   "status": "done",
+   "at": "2026-12-11T20:05:49.950Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 2,
+   "from": "strategy",
+   "to": "design",
+   "by": "Greta",
+   "at": "2026-12-11T20:05:49.950Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 2,
+   "from": "strategy",
+   "to": "writing",
+   "by": "Greta",
+   "at": "2026-12-11T20:05:49.951Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 2,
+   "from": "strategy",
+   "to": "development",
+   "by": "Greta",
+   "at": "2026-12-11T20:05:49.951Z"
+  },
+  {
+   "type": "step-started",
+   "step": 3,
+   "team": "design",
+   "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+   "upNext": [
+    "writing",
+    "development"
+   ],
+   "at": "2026-12-11T20:05:49.951Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Saskia",
+   "phase": "plan",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T20:05:49.952Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Saskia",
+   "usd": 0.0004323,
+   "totalUsd": 0.10704179999999999,
+   "at": "2026-12-11T20:05:52.504Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Saskia",
+   "phase": "plan",
+   "text": "Deniz: Write a short brief before generating anything, then make a draft door sign and window card for the after-school story hour, using original illustration and plain type with no real brands, logos or characters. Mark both as drafts for the shop to review, and don't send anything to parents, schools or the mailing list until the shop approves the wording.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T20:05:52.505Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Deniz",
+     "task": "Write a short brief before generating anything, then make a draft door sign and window card for the after-school story hour, using original illustration and plain type with no real brands, logos or characters. Mark both as drafts for the shop to review, and don't send anything to parents, schools or the mailing list until the shop approves the wording."
+    }
+   ],
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T20:05:52.506Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Deniz",
+   "phase": "part",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T20:05:52.506Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Deniz",
+   "usd": 0.0007878,
+   "totalUsd": 0.1078296,
+   "at": "2026-12-11T20:05:58.070Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Deniz",
+   "phase": "part",
+   "text": "**Brief**\n- **Door sign (A4 portrait):** One idea: a free story hour runs here after school on a weekday.\n- **Window card (A5 landscape):** One idea: come in, listen, then browse.\n- **Style:** Original hand-drawn line illustration in two colours on paper, with plain sans-serif type. No real brands, logos or characters.\n- **Placeholders:** Shop name, day, time and reader's name stay in [brackets] until the shop confirms them.\n\n**Draft door sign** (DRAFT for shop review)\n- *Illustration:* an open book with a few simple loops of line above it.\n- *Text:*\n  STORY HOUR\n  [Day], [time]\n  Free, 30 minutes, all ages\n  Come in, sit down, stay for a browse.\n\n**Draft window card** (DRAFT for shop review)\n- *Illustration:* a row of book spines drawn as simple shapes.\n- *Text:*\n  After-school stories\n  [Day], [time], [shop name]\n  Ask at the till.\n\n**Status:** These are layout descriptions, not final artwork files. Nothing goes to parents, schools or the mailing list until the shop approves the wording. The shop still needs to confirm the day, time, whether sessions are free, and the named reader.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T20:05:58.071Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Saskia",
+   "phase": "draft",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T20:05:58.072Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Saskia",
+   "usd": 0.0011712,
+   "totalUsd": 0.1090008,
+   "at": "2026-12-11T20:06:05.919Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Saskia",
+   "phase": "draft",
+   "text": "# Story hour door sign and window card: drafts\n\nTwo small printed pieces, drafted for the shop to review. Both are layout descriptions, not final artwork. Anything that depends on the shop stays in [brackets] until confirmed.\n\n## Door sign (A4 portrait)\n\n- **Idea:** A free story hour runs here after school on a weekday.\n- **Illustration:** An open book with a few simple loops of line above it.\n- **Text:**\n  STORY HOUR\n  [Day], [time]\n  Free, 30 minutes, all ages\n  Come in, sit down, stay for a browse.\n\n## Window card (A5 landscape)\n\n- **Idea:** Come in, listen, then browse.\n- **Illustration:** A row of book spines drawn as simple shapes.\n- **Text:**\n  After-school stories\n  [Day], [time], [shop name]\n  Ask at the till.\n\n## Style\n\nOriginal hand-drawn line illustration in two colours on paper, with plain sans-serif type. No real brands, logos or characters.\n\n## Before these go anywhere\n\n- The shop confirms the day, time, shop name and whether sessions are free. If they are not free, \"Free\" comes off the door sign.\n- Neither draft names the reader yet. The shop decides whether a name goes on the sign.\n- Nothing goes to parents, schools or the mailing list until the shop approves the wording.\n\n## Images\n\n- [image 3:4] Door sign illustration: an open book drawn in two-colour hand-drawn line on off-white paper, with a few simple loops of line rising above the pages. Plain, uncluttered, no text, no real brands, logos or characters.\n- [image 4:3] Window card illustration: a row of book spines drawn as simple shapes in two-colour hand-drawn line on off-white paper, with no text, no real brands, logos or characters.\n\n## Needs approval\n\n- [send] Draft door sign and window card, with the open questions on day, time, shop name and free sessions, to the bookshop for review.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T20:06:05.921Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Marguerite",
+   "phase": "review",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T20:06:05.921Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Marguerite",
+   "usd": 0.0009077,
+   "totalUsd": 0.10990849999999999,
+   "at": "2026-12-11T20:06:12.174Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Marguerite",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Add the short social post that the handoff's approval list requires. The draft covers only the door sign and window card, so the approval item is incomplete.\n2. Bracket \"all ages\" on the door sign. The handoff says safeguarding and supervision advice is needed before the first session, and the age range depends on that advice, so the shop should confirm it.\n3. Keep \"Free\" in brackets on the door sign until the shop confirms it, as the handoff's free-session recommendation is still a proposal and not yet agreed.\n4. Make the [send] line name the social post as well as the door sign and window card, so the shop reviews all three before anything is shared.\n5. Add a line to the \"Before these go anywhere\" section that the sign does not promise attendance or outcomes, so the wording stays a description of what is offered.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T20:06:12.174Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Marguerite",
+   "verdict": "revise",
+   "notes": "1. Add the short social post that the handoff's approval list requires. The draft covers only the door sign and window card, so the approval item is incomplete.\n2. Bracket \"all ages\" on the door sign. The handoff says safeguarding and supervision advice is needed before the first session, and the age range depends on that advice, so the shop should confirm it.\n3. Keep \"Free\" in brackets on the door sign until the shop confirms it, as the handoff's free-session recommendation is still a proposal and not yet agreed.\n4. Make the [send] line name the social post as well as the door sign and window card, so the shop reviews all three before anything is shared.\n5. Add a line to the \"Before these go anywhere\" section that the sign does not promise attendance or outcomes, so the wording stays a description of what is offered.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T20:06:12.174Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Saskia",
+   "phase": "revise",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T20:06:12.175Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Saskia",
+   "usd": 0.0009534000000000001,
+   "totalUsd": 0.11086189999999999,
+   "at": "2026-12-11T20:06:17.899Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Saskia",
+   "phase": "revise",
+   "text": "# Story hour door sign, window card and social post: drafts\n\nThree short pieces, drafted for the shop to review. All are descriptions of layout and wording, not final artwork. Anything that depends on the shop or on advice still to come stays in [brackets] until confirmed.\n\n## Door sign (A4 portrait)\n\n- **Idea:** A story hour runs here after school on a weekday.\n- **Illustration:** An open book with a few simple loops of line above it.\n- **Text:**\n  STORY HOUR\n  [Day], [time]\n  [Free], 30 minutes, [all ages]\n  Come in, sit down, stay for a browse.\n\n## Window card (A5 landscape)\n\n- **Idea:** Come in, listen, then browse.\n- **Illustration:** A row of book spines drawn as simple shapes.\n- **Text:**\n  After-school stories\n  [Day], [time], [shop name]\n  Ask at the till.\n\n## Social post (draft, for the shop to review)\n\n[Shop name] is trying a story hour after school on [day], [time]. [Free], 30 minutes, [all ages]. Come in, listen to a picture book, then have a browse.\n\n## Style\n\nOriginal hand-drawn line illustration in two colours on paper, with plain sans-serif type. No real brands, logos or characters.\n\n## Before these go anywhere\n\n- The shop confirms the day, time, shop name and whether sessions are free. If they are not free, \"Free\" comes off the door sign and the social post.\n- The age range stays in brackets until the shop has safeguarding and supervision advice for sessions with children. That advice is needed before the first session.\n- Neither draft names the reader yet. The shop decides whether a name goes on the sign.\n- These pieces describe what is offered. They do not promise attendance, sales or any other outcome.\n- Nothing goes to parents, schools, the mailing list or social media until the shop approves the wording.\n\n## Images\n\n- [image 3:4] Door sign illustration: an open book drawn in two-colour hand-drawn line on off-white paper, with a few simple loops of line rising above the pages. Plain, uncluttered, no text, no real brands, logos or characters.\n- [image 4:3] Window card illustration: a row of book spines drawn as simple shapes in two-colour hand-drawn line on off-white paper, with no text, no real brands, logos or characters.\n\nThe social post is text only and needs no image.\n\n## Needs approval\n\n- [send] Draft door sign, window card and social post, with the open questions on day, time, shop name, free sessions and age range, to the bookshop for review. All three go together, and none is shared until the shop approves it.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-11T20:06:17.899Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "grade",
+   "step": 3,
+   "team": "front-desk",
+   "at": "2026-12-11T20:06:17.900Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.0006867,
+   "totalUsd": 0.11154859999999998,
+   "at": "2026-12-11T20:06:22.152Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "grade",
+   "text": "GRADE: pass\n\nThe drafts match the handoff's scope and stay within the house rules. They make no outcome claims, keep \"Free\" and the age range in brackets until the shop confirms them, and hold everything for shop approval before anything is shared.",
+   "step": 3,
+   "team": "front-desk",
+   "at": "2026-12-11T20:06:22.152Z"
+  },
+  {
+   "type": "graded",
+   "step": 3,
+   "team": "design",
+   "by": "Greta",
+   "verdict": "pass",
+   "notes": "The drafts match the handoff's scope and stay within the house rules. They make no outcome claims, keep \"Free\" and the age range in brackets until the shop confirms them, and hold everything for shop approval before anything is shared.",
+   "at": "2026-12-11T20:06:22.153Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Deniz",
+   "usd": 0.1,
+   "totalUsd": 0.21154859999999998,
+   "at": "2026-12-11T20:06:50.450Z"
+  },
+  {
+   "type": "image-made",
+   "step": 3,
+   "team": "design",
+   "file": "work/design/20261211-150650-design-image-1.png",
+   "brief": "Door sign illustration: an open book drawn in two-colour hand-drawn line on off-white paper, with a few simple loops of line rising above the pages. Plain, uncluttered, no text, no real brands, logos or characters.",
+   "usd": 0.1,
+   "at": "2026-12-11T20:06:50.451Z"
+  },
+  {
+   "type": "image-skipped",
+   "step": 3,
+   "team": "design",
+   "brief": "Window card illustration: a row of book spines drawn as simple shapes in two-colour hand-drawn line on off-white paper, with no text, no real brands, logos or characters.",
+   "reason": "Making it could pass a cost cap ($0.2115 of $0.25 is spent on this job, and an image costs about $0.10).",
+   "at": "2026-12-11T20:06:50.453Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 3,
+   "team": "design",
+   "title": "Story hour door sign, window card and social post: drafts",
+   "file": "work/design/2026-12-11-story-hour-door-sign-window-card-and-social-post-d.md",
+   "status": "done",
+   "at": "2026-12-11T20:06:50.455Z"
+  },
+  {
+   "type": "approval-asked",
+   "step": 3,
+   "team": "design",
+   "approval": {
+    "id": "A22",
+    "kind": "send",
+    "what": "Draft door sign, window card and social post, with the open questions on day, time, shop name, free sessions and age range, to the bookshop for review. All three go together, and none is shared until the shop approves it.",
+    "job": "20261211-150339-a-second-hand-bookshop-w",
+    "team": "design",
+    "status": "pending",
+    "askedAt": "2026-12-11T20:06:50.456Z"
+   },
+   "at": "2026-12-11T20:06:50.456Z"
+  },
+  {
+   "type": "step-started",
+   "step": 4,
+   "team": "writing",
+   "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+   "upNext": [
+    "development"
+   ],
+   "at": "2026-12-11T20:06:50.457Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Imani",
+   "phase": "plan",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T20:06:50.457Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Imani",
+   "usd": 0.0005151,
+   "totalUsd": 0.21206369999999997,
+   "at": "2026-12-11T20:06:54.150Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Imani",
+   "phase": "plan",
+   "text": "Rafa: Draft the short social post and the mailing-list note for the shop to review, describing the four-week trial of free weekday afternoon story sessions without promising any footfall, sales, or followers, and send nothing until the shop approves the wording.",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T20:06:54.152Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Rafa",
+     "task": "Draft the short social post and the mailing-list note for the shop to review, describing the four-week trial of free weekday afternoon story sessions without promising any footfall, sales, or followers, and send nothing until the shop approves the wording."
+    }
+   ],
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T20:06:54.153Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Rafa",
+   "phase": "part",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T20:06:54.153Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Rafa",
+   "usd": 0.0007993,
+   "totalUsd": 0.21286299999999997,
+   "at": "2026-12-11T20:07:00.398Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Rafa",
+   "phase": "part",
+   "text": "**Social post (three options; B is the favourite)**\n\nA. Free story time is coming to [shop name] on [weekday] afternoons. Thirty minutes of picture books at [time], for four weeks from [date]. Bring the little ones along.\n\nB. We're trying free weekday story sessions at [shop name]: 30 minutes of picture books, [weekday]s at [time], for four weeks from [date]. We'll share how it goes.\n\nC. Story time at [shop name], free, every [weekday] at [time], starting [date]. Four weeks to see how it works.\n\n**Mailing-list note (draft)**\n\nSubject: Free story time at [shop name]\n\nHello [first name],\n\nFrom [date], we're running free story time on [weekday] afternoons at [time]. Each session is 30 minutes of picture books read by [reader name], with books from our own shelves.\n\nWe're trying this for four weeks. At the end, we'll decide whether to carry on and let you know.\n\nQuestions? Just reply to this email.\n\n[Shop name]\n\n**Before this goes anywhere**\n\n- Placeholders need the shop's answers: day, time, start date, reader's name, age range, and whether booking is needed.\n- Nothing has been sent, posted or scheduled. Both pieces wait for the shop's approval of the wording.",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T20:07:00.398Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Imani",
+   "phase": "draft",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T20:07:00.399Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Imani",
+   "usd": 0.001107,
+   "totalUsd": 0.21396999999999997,
+   "at": "2026-12-11T20:07:08.079Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Imani",
+   "phase": "draft",
+   "text": "# Story hour: maybe, as a four-week test\n\nA weekly after-school story hour is a reasonable small test for a second-hand bookshop. The evidence that it brings weekday visitors is thin, so treat the four weeks as a way to see what happens in the shop's own space, not as a plan to grow footfall.\n\n## What we know\n\n- Some bookshops run weekly story times, mostly on weekday mornings or Saturdays. We have no count of how many.\n- One news report describes a Wednesday 11am bookshop session with more than 20 people. The shop supplied that figure, and it comes from a single event.\n- One library lists a 3:30pm session. That is one listing, not a pattern.\n- A 2025 US survey found many parents want after-school programmes. It measures what parents say they want, not who attends, and it covers the US, not this area.\n- We found no footfall results from bookshop story hours and no local cost data.\n\n## First month\n\n- **Week 0:** Get local school finishing times and nearby after-school clubs from the shop. Pick one weekday and a 30-minute slot.\n- **Week 1:** Choose six to eight picture books from the shop's own stock. Name a reader, plus a second person to cover absences. Draft the door sign and window card for review.\n- **Weeks 2–3:** Run the sessions. Keep a paper tally of children, adults and families who then browse.\n- **Week 4:** Review the tally and decide whether to continue.\n\n## Cost (assumed, £12 an hour)\n\nWe don't yet know the shop's location or staff rate, so these figures are an example.\n\n- Staff time, 8–12 hours: £96–£144. This is the largest cost and the easiest to underestimate.\n- Printing: £10–£15.\n- Books from own stock: no purchase cost, but any sales of those copies are given up.\n\n**Total: £106–£159.** Keep sessions free for the first month. A fee may keep some families away.\n\n## Before the first session\n\nSupervision, safeguarding and insurance for sessions with children need advice from a qualified adviser, such as a safeguarding specialist or an insurer. This is not that kind of advice, so the shop should get it before the first session.\n\n## Drafts for review\n\nWe recommend option B for the social post. Option B names the four-week test and promises only to share how it goes. The mailing note is ready for the shop to review too.\n\nThe shop needs to fill in: day, time, start date, reader's name, age range, and whether booking is needed. Nothing has been sent, posted or scheduled.\n\n## Needs approval\n\n- [send] Draft social post, mailing note and door sign to the shop for approval. Nothing goes to parents, schools or the mailing list until the shop approves the wording.",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T20:07:08.080Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Colette",
+   "phase": "review",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T20:07:08.081Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Colette",
+   "usd": 0.001309,
+   "totalUsd": 0.21527899999999997,
+   "at": "2026-12-11T20:07:17.500Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Colette",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Change \"[send]\" in the approval item to \"[draft]\" or \"Prepare\". The Copy team drafts only and never sends. The item should read: \"Prepare a draft social post, mailing note and door sign for the shop to review. Nothing goes to parents, schools or the mailing list until the shop approves the wording.\"\n2. The \"Drafts for review\" section recommends \"option B\" for the social post and says a mailing note is ready. Neither option appears in the draft. Either include the drafts in full or remove the references.\n3. Restore the call conditions from the handoff: move to go if the shop confirms a local weekday slot and a named reader with the hours, and move to no if the shop has no room for a reader and children without blocking the shop floor. Add the room question to the shop's open questions.\n4. Align the second-person cover with the handoff. The draft requires a second person in Week 1, but the handoff only requires one after week 4, once sessions continue. Either keep the cover in the first month and say why, or move it to the after-week-4 section.\n5. Add that the 2025 survey was commissioned by an advocacy group and measured stated wants among US parents, so the claim does not describe local demand.",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T20:07:17.502Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Colette",
+   "verdict": "revise",
+   "notes": "1. Change \"[send]\" in the approval item to \"[draft]\" or \"Prepare\". The Copy team drafts only and never sends. The item should read: \"Prepare a draft social post, mailing note and door sign for the shop to review. Nothing goes to parents, schools or the mailing list until the shop approves the wording.\"\n2. The \"Drafts for review\" section recommends \"option B\" for the social post and says a mailing note is ready. Neither option appears in the draft. Either include the drafts in full or remove the references.\n3. Restore the call conditions from the handoff: move to go if the shop confirms a local weekday slot and a named reader with the hours, and move to no if the shop has no room for a reader and children without blocking the shop floor. Add the room question to the shop's open questions.\n4. Align the second-person cover with the handoff. The draft requires a second person in Week 1, but the handoff only requires one after week 4, once sessions continue. Either keep the cover in the first month and say why, or move it to the after-week-4 section.\n5. Add that the 2025 survey was commissioned by an advocacy group and measured stated wants among US parents, so the claim does not describe local demand.",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T20:07:17.503Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Imani",
+   "phase": "revise",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T20:07:17.503Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Imani",
+   "usd": 0.001205,
+   "totalUsd": 0.21648399999999998,
+   "at": "2026-12-11T20:07:24.150Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Imani",
+   "phase": "revise",
+   "text": "# Story hour: maybe, as a four-week test\n\nA weekly after-school story hour is a reasonable small test for a second-hand bookshop. The evidence that it brings weekday visitors is thin, so treat the four weeks as a way to see what happens in the shop's own space, not as a plan to grow footfall.\n\n## What we know\n\n- Some bookshops run weekly story times, mostly on weekday mornings or Saturdays. We have no count of how many.\n- One news report describes a Wednesday 11am bookshop session with more than 20 people. The shop supplied that figure, and it comes from a single event.\n- One library lists a 3:30pm session. That is one listing, not a pattern.\n- A 2025 US survey found many parents want after-school programmes. The Afterschool Alliance, an advocacy group, commissioned it. It measured what 30,515 US parents said they wanted, not who attends. It does not describe demand in this area.\n- We found no footfall results from bookshop story hours and no local cost data.\n\n## First month\n\n- **Week 0:** Get local school finishing times and nearby after-school clubs from the shop. Pick one weekday and a 30-minute slot.\n- **Week 1:** Choose six to eight picture books from the shop's own stock. Name one reader, staff or volunteer. We will prepare a draft social post, mailing note and door sign for the shop to review.\n- **Weeks 2–3:** Run the sessions. Keep a paper tally of children, adults and families who then browse.\n- **Week 4:** Review the tally and decide whether to continue.\n\n## Cost (assumed, £12 an hour)\n\nWe don't yet know the shop's location or staff rate, so these figures are an example. The shop should replace them with its own.\n\n- Staff time, 8–12 hours over the month (about 2–3 hours a week): £96–£144. This is the largest cost and the easiest to underestimate.\n- Printing: £10–£15.\n- Books from own stock: no purchase cost, but any sales of those copies are given up.\n\n**Total: £106–£159.** Keep sessions free for the first month. A fee adds a decision for parents and may keep some families away. If the shop later wants to charge, an accountant should advise on the tax treatment.\n\n## Before the first session\n\nSupervision, safeguarding and insurance for sessions with children need advice from a qualified adviser, such as a safeguarding specialist or an insurer. This is not that kind of advice, so the shop should get it before the first session.\n\n## After week 4\n\nIf the shop continues, one named reader runs each session and keeps the tally. A second person should be named to cover absences. Together they need about 2–3 hours a week, including setting up and recording. The shop must confirm those hours are available before sessions continue. If they are not, the sessions stop at week 4 rather than run unevenly.\n\n## Call: maybe\n\nWe would move to go if the shop confirms a local weekday slot and a named reader with the hours.\n\nWe would move to no if the shop has no room for a reader and children without blocking the shop floor.\n\n## Open questions for the shop\n\n- Where is the shop, and what currency and staff rate should we use?\n- Is there room for a reader and children without blocking the shop floor?\n- Does the shop already host events?\n- Who could be the named reader, and who would cover them?\n\n## Needs approval\n\n- Prepare a draft social post, mailing note and door sign for the shop to review. Nothing goes to parents, schools or the mailing list until the shop approves the wording.",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T20:07:24.151Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "grade",
+   "step": 4,
+   "team": "front-desk",
+   "at": "2026-12-11T20:07:24.152Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.0009525,
+   "totalUsd": 0.21743649999999998,
+   "at": "2026-12-11T20:07:30.814Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "grade",
+   "text": "GRADE: redo\n\n1. Restore the source links from the hand-off for the WTVM report, the Hoboken Library listing and the Afterschool Alliance survey. The \"What we know\" section currently says \"a news report\", \"one library\" and \"a 2025 US survey\" with no way to check them.\n2. Name the outlet or publisher for each claim in \"What we know\", including Edge Research as the survey firm, so the owner can trace each one.\n3. Reconcile the approval list with the hand-off. The hand-off asks for a door sign, window card and social post. The work lists a social post, mailing note and door sign, and drops the window card. Keep the window card or say why it was removed.",
+   "step": 4,
+   "team": "front-desk",
+   "at": "2026-12-11T20:07:30.815Z"
+  },
+  {
+   "type": "graded",
+   "step": 4,
+   "team": "writing",
+   "by": "Greta",
+   "verdict": "redo",
+   "notes": "1. Restore the source links from the hand-off for the WTVM report, the Hoboken Library listing and the Afterschool Alliance survey. The \"What we know\" section currently says \"a news report\", \"one library\" and \"a 2025 US survey\" with no way to check them.\n2. Name the outlet or publisher for each claim in \"What we know\", including Edge Research as the survey firm, so the owner can trace each one.\n3. Reconcile the approval list with the hand-off. The hand-off asks for a door sign, window card and social post. The work lists a social post, mailing note and door sign, and drops the window card. Keep the window card or say why it was removed.",
+   "at": "2026-12-11T20:07:30.815Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Imani",
+   "phase": "redo",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T20:07:30.816Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Imani",
+   "usd": 0.0013907000000000001,
+   "totalUsd": 0.21882719999999997,
+   "at": "2026-12-11T20:07:37.893Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Imani",
+   "phase": "redo",
+   "text": "# Story hour: maybe, as a four-week test\n\nA weekly after-school story hour is a reasonable small test for a second-hand bookshop. The evidence that it brings weekday visitors is thin, so treat the four weeks as a way to see what happens in the shop's own space, not as a plan to grow footfall.\n\n## What we know\n\n- Some bookshops run weekly story times, mostly on weekday mornings or Saturdays. We have no count of how many, so this is a lead, not a finding.\n- WTVM, a news outlet, reported a Wednesday 11am bookshop session with more than 20 parents and children ([WTVM](https://www.wtvm.com/2026/06/24/weekly-storytime-draws-families-columbus-bound-bookshop/)). The shop supplied that figure. It was not an independent count, and it comes from a single event.\n- Hoboken Library lists a 30-minute session for children of all ages at 3:30pm ([Hoboken Library](https://hobokenlibrary.libnet.info/event/17137316)). That is one listing, not a pattern.\n- Edge Research surveyed 30,515 US parents for the Afterschool Alliance, and estimated that parents of 29.6 million children want afterschool programmes ([Afterschool Alliance, national release](https://afterschoolalliance.org/documents/AA3PM-2025/National-AA3PM-2025-NR.pdf)). The Afterschool Alliance is an advocacy group that commissioned the survey ([Afterschool Alliance, Texas release](https://afterschoolalliance.org/press_archives/AA3PM-2025/TX-AA3PM-2025-NR.pdf)). The survey measures what parents say they want, not who attends, and it covers US parents, not this area.\n- We found no footfall results from bookshop story hours and no local cost data.\n\n## First month\n\n- **Week 0:** Get local school finishing times and nearby after-school clubs from the shop. Pick one weekday and a 30-minute slot.\n- **Week 1:** Choose six to eight picture books from the shop's own stock. Name one reader, staff or volunteer. We will prepare a draft door sign, window card and short social post for the shop to review.\n- **Weeks 2–3:** Run the sessions. Keep a paper tally of children, adults and families who then browse.\n- **Week 4:** Review the tally and decide whether to continue.\n\n## Cost (assumed, £12 an hour)\n\nWe don't yet know the shop's location or staff rate, so these figures are an example. The shop should replace them with its own.\n\n- Staff time, 8–12 hours over the month (about 2–3 hours a week): £96–£144. This is the largest cost and the easiest to underestimate.\n- Printing: £10–£15.\n- Books from own stock: no purchase cost, but any sales of those copies are given up.\n\n**Total: £106–£159.** Keep sessions free for the first month. A fee adds a decision for parents and may keep some families away. If the shop later wants to charge, an accountant should advise on the tax treatment.\n\n## Before the first session\n\nSupervision, safeguarding and insurance for sessions with children need advice from a qualified adviser, such as a safeguarding specialist or an insurer. This is not that kind of advice, so the shop should get it before the first session.\n\n## After week 4\n\nIf the shop continues, one named reader runs each session and keeps the tally. A second person should be named to cover absences. Together they need about 2–3 hours a week, including setting up and recording. The shop must confirm those hours are available before sessions continue. If they are not, the sessions stop at week 4 rather than run unevenly.\n\n## Call: maybe\n\nWe would move to go if the shop confirms a local weekday slot and a named reader with the hours.\n\nWe would move to no if the shop has no room for a reader and children without blocking the shop floor.\n\n## Open questions for the shop\n\n- Where is the shop, and what currency and staff rate should we use?\n- Is there room for a reader and children without blocking the shop floor?\n- Does the shop already host events?\n- Who could be the named reader, and who would cover them?\n\n## Needs approval\n\n- Prepare a draft door sign, window card and short social post for the shop to review. Nothing goes to parents, schools or the mailing list until the shop approves the wording.",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-11T20:07:37.894Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 4,
+   "team": "writing",
+   "title": "Story hour: maybe, as a four-week test",
+   "file": "work/writing/2026-12-11-story-hour-maybe-as-a-four-week-test.md",
+   "status": "done",
+   "at": "2026-12-11T20:07:37.896Z"
+  },
+  {
+   "type": "step-started",
+   "step": 5,
+   "team": "development",
+   "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+   "upNext": [],
+   "at": "2026-12-11T20:07:37.897Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Emeka",
+   "phase": "plan",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T20:07:37.898Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Emeka",
+   "usd": 0.0005341,
+   "totalUsd": 0.21936129999999998,
+   "at": "2026-12-11T20:07:41.975Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Emeka",
+   "phase": "plan",
+   "text": "Linnea: Draft a single static HTML page for the story hour, with placeholders for the shop's name, address, weekday slot and named reader. Keep it free of promised outcomes, skip any sign-up form or tracking until the shop decides, and mark it as an unpublished draft for the shop to approve.\n\nStatus: not run",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T20:07:41.977Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Linnea",
+     "task": "Draft a single static HTML page for the story hour, with placeholders for the shop's name, address, weekday slot and named reader. Keep it free of promised outcomes, skip any sign-up form or tracking until the shop decides, and mark it as an unpublished draft for the shop to approve."
+    }
+   ],
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T20:07:41.978Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Linnea",
+   "phase": "part",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T20:07:41.978Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Linnea",
+   "usd": 0.0009529,
+   "totalUsd": 0.2203142,
+   "at": "2026-12-11T20:07:47.912Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Linnea",
+   "phase": "part",
+   "text": "Draft HTML page for the story hour, with placeholders for the shop name, address, weekday slot and named reader. It has no sign-up form, no tracking and no promised outcomes. It is marked as an unpublished draft and set to `noindex` so search engines skip it. Nothing reaches customers until the shop approves the wording.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en-GB\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"robots\" content=\"noindex, nofollow\">\n<title>Story hour at [SHOP NAME]</title>\n</head>\n<body>\n<!-- UNPUBLISHED DRAFT. For shop approval only. Do not publish or share. -->\n<main>\n<p><strong>DRAFT: not approved for publication</strong></p>\n\n<h1>Story hour at [SHOP NAME]</h1>\n<p>A short picture-book session for young children at [SHOP NAME], [SHOP ADDRESS].</p>\n\n<h2>When</h2>\n<p>[WEEKDAY], [START TIME] to [END TIME], after school. [Confirm: free to attend]</p>\n\n<h2>Who reads</h2>\n<p>[READER NAME] reads a selection of picture books from the shop's own stock.</p>\n\n<h2>Practical notes</h2>\n<ul>\n<li>[Confirm: age range]</li>\n<li>[Confirm: drop-in or booking]</li>\n<li>[Confirm: accessibility and where to find the shop]</li>\n</ul>\n</main>\n</body>\n</html>\n```\n\nStatus: not run",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T20:07:47.914Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Emeka",
+   "phase": "draft",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T20:07:47.914Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Emeka",
+   "usd": 0.0015205,
+   "totalUsd": 0.2218347,
+   "at": "2026-12-11T20:07:58.449Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Emeka",
+   "phase": "draft",
+   "text": "# Story hour for the bookshop: draft page and first-month plan\n\nStrategy's call is \"maybe\". A weekly story hour is a reasonable small test, but the evidence that it brings weekday visitors is thin. Treat the first month as a four-week trial that shows what happens in this shop, not as a plan to grow footfall.\n\n## What we made\n\nA draft HTML page for the session. It has placeholders for the shop name, address, weekday slot, reader and age range. It is marked unpublished and set to `noindex`. It has no sign-up form, no tracking and no claimed outcomes.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en-GB\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"robots\" content=\"noindex, nofollow\">\n<title>Story hour at [SHOP NAME]</title>\n</head>\n<body>\n<main>\n<p><strong>DRAFT: not approved for publication</strong></p>\n<h1>Story hour at [SHOP NAME]</h1>\n<p>A short picture-book session for young children at [SHOP NAME], [SHOP ADDRESS].</p>\n<h2>When</h2>\n<p>[WEEKDAY], [START TIME] to [END TIME], after school. [Confirm: free to attend]</p>\n<h2>Who reads</h2>\n<p>[READER NAME] reads a selection of picture books from the shop's own stock.</p>\n<h2>Practical notes</h2>\n<ul>\n<li>[Confirm: age range]</li>\n<li>[Confirm: drop-in or booking]</li>\n<li>[Confirm: accessibility and where to find the shop]</li>\n</ul>\n</main>\n</body>\n</html>\n```\n\n## First month\n\n- **Week 0:** Get local school finishing times and nearby clubs. Pick one weekday and a 30-minute slot.\n- **Week 1:** Choose six to eight picture books from the shop's stock. Name a reader and a cover. Draft a door sign and window card.\n- **Weeks 2–3:** Run the sessions. Keep a paper tally of children, adults and families who then browse.\n- **Week 4:** Review the tally and decide whether to continue.\n\n## Cost (assumed GBP at £12 an hour)\n\nStaff time of £96–£144 is the largest line. Printing is £10–£15. Books come from the shop's own stock at no purchase cost. Refreshments are left out. Total: £106–£159. The shop should replace these figures with its own currency and staff rate.\n\n## Before anything goes live\n\n- The shop confirms a weekday slot, a named reader with the hours, and someone who can cover absences.\n- A qualified adviser covers supervision, safeguarding and insurance before the first session. This is not our advice.\n- If the shop has no room for a reader and children without blocking the shop floor, the call moves to no.\n\nNothing reaches parents, schools or the mailing list until the shop approves the wording.\n\nStatus: not run\n\n## Needs approval\n\n- [send] the open questions (location, currency, staff rate, named reader and cover, existing events) to the shop contact",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T20:07:58.451Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Baptiste",
+   "phase": "review",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T20:07:58.452Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Baptiste",
+   "usd": 0.0015845,
+   "totalUsd": 0.22341919999999998,
+   "at": "2026-12-11T20:08:11.310Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Baptiste",
+   "usd": 0.001572,
+   "totalUsd": 0.22499119999999997,
+   "at": "2026-12-11T20:08:24.298Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Baptiste",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Remove \"for young children\" from the page lead and make the age range a placeholder only. The handoff gives no age range, and its Hoboken listing is for children of all ages.\n2. Mark the en-GB locale and the GBP figures as assumptions in the draft itself. The handoff says the shop's location and currency are unknown, and the page should not assume a UK shop.\n3. Add a short line to the shop-facing summary saying what the \"thin\" evidence rests on: one news-reported session with a figure the shop supplied, one library listing, and a US survey by an advocacy group that measures stated wants, not attendance. Without it the shop cannot judge the call of \"maybe\".\n4. State the number of sessions in the first month. Weeks 2–3 give two sessions, which is a thin test for a weekly hour. Either say so plainly or change the plan to show what would be needed to decide.\n5. Restore the approval items from the handoff. The draft lists only the questions email, but the door sign, window card and short social post also need the shop's approval before anything goes to parents, schools or the mailing list. Replace the \"[send]\" tag with a plain line.",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T20:08:24.299Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Baptiste",
+   "verdict": "revise",
+   "notes": "1. Remove \"for young children\" from the page lead and make the age range a placeholder only. The handoff gives no age range, and its Hoboken listing is for children of all ages.\n2. Mark the en-GB locale and the GBP figures as assumptions in the draft itself. The handoff says the shop's location and currency are unknown, and the page should not assume a UK shop.\n3. Add a short line to the shop-facing summary saying what the \"thin\" evidence rests on: one news-reported session with a figure the shop supplied, one library listing, and a US survey by an advocacy group that measures stated wants, not attendance. Without it the shop cannot judge the call of \"maybe\".\n4. State the number of sessions in the first month. Weeks 2–3 give two sessions, which is a thin test for a weekly hour. Either say so plainly or change the plan to show what would be needed to decide.\n5. Restore the approval items from the handoff. The draft lists only the questions email, but the door sign, window card and short social post also need the shop's approval before anything goes to parents, schools or the mailing list. Replace the \"[send]\" tag with a plain line.",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T20:08:24.299Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Emeka",
+   "phase": "revise",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T20:08:24.300Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Emeka",
+   "usd": 0.0019479,
+   "totalUsd": 0.22693909999999998,
+   "at": "2026-12-11T20:08:37.988Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Emeka",
+   "phase": "revise",
+   "text": "# Story hour for the bookshop: draft page and first-month plan\n\nStrategy's call is \"maybe\". A weekly story hour is a reasonable small test, but the evidence that it brings weekday visitors is thin. Treat the first month as a trial that shows what happens in this shop, not as a plan to grow footfall.\n\n## Evidence behind \"maybe\"\n\nThe evidence is thinner than it looks:\n\n- **One news-reported session.** WTVM reported a Wednesday 11am bookshop session with more than 20 parents and children. The shop supplied that figure. It was not an independent count, and it covers one event.\n- **One library listing.** Hoboken Library runs a 30-minute session at 3:30pm for children of all ages. This is a single listing, not a pattern across libraries.\n- **A US survey by an advocacy group.** The Afterschool Alliance commissioned a 2025 survey of 30,515 US parents, which estimated that parents of 29.6 million children want afterschool programmes. It measures stated wants, not attendance, and it does not cover this shop's area.\n- **No gaps filled yet.** We found no footfall results from bookshop story hours and no local cost data.\n\n## What we made\n\nA draft HTML page for the session. It has placeholders for the shop name, address, weekday slot, reader, age range and currency. It is marked unpublished and set to `noindex`. It has no sign-up form, no tracking and no claimed outcomes. The language tag is a generic `en` because the shop's location is not yet known.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<!-- Assumption: the shop's location, language and currency are not yet confirmed. Set lang to the shop's locale once known. -->\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"robots\" content=\"noindex, nofollow\">\n<title>Story hour at [SHOP NAME]</title>\n</head>\n<body>\n<main>\n<p><strong>DRAFT: not approved for publication</strong></p>\n<h1>Story hour at [SHOP NAME]</h1>\n<p>A short picture-book session at [SHOP NAME], [SHOP ADDRESS].</p>\n<h2>When</h2>\n<p>[WEEKDAY], [START TIME] to [END TIME], after school. [Confirm: free to attend]</p>\n<h2>Who reads</h2>\n<p>[READER NAME] reads a selection of picture books from the shop's own stock.</p>\n<h2>Practical notes</h2>\n<ul>\n<li>[Confirm: age range]</li>\n<li>[Confirm: drop-in or booking]</li>\n<li>[Confirm: accessibility and where to find the shop]</li>\n</ul>\n</main>\n</body>\n</html>\n```\n\n## How many sessions the first month gives\n\nMonth one, as planned, gives two sessions (weeks 2 and 3). That is enough to check the logistics and see whether any families come. It is not enough to judge whether a weekly hour brings weekday visitors.\n\nTo make that judgement, the shop would need at least six sessions. That means running weeks 2 to 7 and reviewing at week 8. Each extra week costs about 2–3 hours of staff time, or £24–£36 at the assumed rate.\n\n## First month\n\n- **Week 0:** Get local school finishing times and nearby clubs. Pick one weekday and a 30-minute slot.\n- **Week 1:** Choose six to eight picture books from the shop's stock. Name a reader and a cover. Draft a door sign and window card.\n- **Weeks 2–3:** Run two sessions. Keep a paper tally of children, adults and families who then browse.\n- **Week 4:** Review the tally. Decide whether to run on to week 8 for a fuller test, or stop.\n\n## Cost (assumed GBP at £12 an hour)\n\nThese figures are an assumed example. The shop should replace them with its own currency and staff rate.\n\n- Staff time, £96–£144 for the month (8–12 hours). This is the largest line and the one most likely to be underestimated.\n- Printing, £10–£15.\n- Books come from the shop's own stock at no purchase cost. Any sales of those copies are given up.\n- Refreshments are left out of the first month.\n\n**Total (assumed GBP):** £106–£159 without refreshments.\n\nSessions stay free in the first month. A fee adds a decision for parents and may keep some families away. If the shop later wants to charge, an accountant should advise on the tax treatment. This is not that kind of advice.\n\n## Before anything goes live\n\n- The shop confirms a weekday slot, a named reader with the hours, and someone who can cover absences.\n- A qualified adviser, such as a safeguarding specialist or an insurer, covers supervision, safeguarding and insurance before the first session. This is not our advice.\n- If the shop has no room for a reader and children without blocking the shop floor, the call moves to no.\n\nStatus: not run\n\n## Needs approval\n\n- The shop approves the wording of the door sign, window card and short social post before they are used. Nothing goes to parents, schools, social media or the mailing list until then.\n- The shop approves any email before it is sent to parents, schools or the mailing list.\n- The open questions go to the shop contact for answers: location, currency, staff rate, named reader and cover, and existing events.",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T20:08:37.989Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "grade",
+   "step": 5,
+   "team": "front-desk",
+   "at": "2026-12-11T20:08:37.990Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.0011823,
+   "totalUsd": 0.22812139999999997,
+   "at": "2026-12-11T20:08:46.078Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "grade",
+   "text": "GRADE: redo\n\n1. Add the source links the Strategy hand-off gave for each evidence point (WTVM, Hoboken Library, and the Afterschool Alliance 2025 release). The work names the sources but gives no way to check them, which the sourcing rubric item requires.\n2. State that the extension to six or eight sessions (weeks 2 to 7, review at week 8) is a change from Strategy's four-week trial, and that it needs the shop's decision. Strategy's call and the week-4 review point should remain the default.\n3. Add the Edge Research name and the survey's sample description to the survey bullet, as in the hand-off, so the claim is traceable to its source.",
+   "step": 5,
+   "team": "front-desk",
+   "at": "2026-12-11T20:08:46.080Z"
+  },
+  {
+   "type": "graded",
+   "step": 5,
+   "team": "development",
+   "by": "Greta",
+   "verdict": "redo",
+   "notes": "1. Add the source links the Strategy hand-off gave for each evidence point (WTVM, Hoboken Library, and the Afterschool Alliance 2025 release). The work names the sources but gives no way to check them, which the sourcing rubric item requires.\n2. State that the extension to six or eight sessions (weeks 2 to 7, review at week 8) is a change from Strategy's four-week trial, and that it needs the shop's decision. Strategy's call and the week-4 review point should remain the default.\n3. Add the Edge Research name and the survey's sample description to the survey bullet, as in the hand-off, so the claim is traceable to its source.",
+   "at": "2026-12-11T20:08:46.080Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Emeka",
+   "phase": "redo",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T20:08:46.081Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Emeka",
+   "usd": 0.0018751,
+   "totalUsd": 0.22999649999999996,
+   "at": "2026-12-11T20:08:56.115Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Emeka",
+   "phase": "redo",
+   "text": "# Story hour for the bookshop: draft page and first-month plan\n\nStrategy's call is \"maybe\". A weekly story hour is a reasonable small test, but the evidence that it brings weekday visitors is thin. Treat the first month as a four-week trial that shows what happens in this shop, not as a plan to grow footfall.\n\n## Evidence behind \"maybe\"\n\nThe evidence is thinner than it looks:\n\n- **One news-reported session.** WTVM reported a Wednesday 11am bookshop session with more than 20 parents and children. The shop supplied that figure. It was not an independent count, and it covers one event. Source: https://www.wtvm.com/2026/06/24/weekly-storytime-draws-families-columbus-bound-bookshop/\n- **One library listing.** Hoboken Library runs a 30-minute session at 3:30pm for children of all ages. This is a single listing, not a pattern across libraries. Source: https://hobokenlibrary.libnet.info/event/17137316\n- **A US survey commissioned by an advocacy group.** The Afterschool Alliance, an advocacy group, commissioned a 2025 survey by Edge Research of 30,515 US parents. It estimated that parents of 29.6 million children want afterschool programmes. The survey measures stated wants, not attendance, and it does not cover this shop's area. Sources: https://afterschoolalliance.org/documents/AA3PM-2025/National-AA3PM-2025-NR.pdf (survey release) and https://afterschoolalliance.org/press_archives/AA3PM-2025/TX-AA3PM-2025-NR.pdf (Afterschool Alliance release identifying it as an advocacy group)\n- **No gaps filled yet.** We found no footfall results from bookshop story hours and no local cost data.\n\n## What we made\n\nA draft HTML page for the session. It has placeholders for the shop name, address, weekday slot, reader, age range and currency. It is marked unpublished and set to `noindex`. It has no sign-up form, no tracking and no claimed outcomes. The language tag is a generic `en` because the shop's location is not yet known.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<!-- Assumption: the shop's location, language and currency are not yet confirmed. Set lang to the shop's locale once known. -->\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"robots\" content=\"noindex, nofollow\">\n<title>Story hour at [SHOP NAME]</title>\n</head>\n<body>\n<main>\n<p><strong>DRAFT: not approved for publication</strong></p>\n<h1>Story hour at [SHOP NAME]</h1>\n<p>A short picture-book session at [SHOP NAME], [SHOP ADDRESS].</p>\n<h2>When</h2>\n<p>[WEEKDAY], [START TIME] to [END TIME], after school. [Confirm: free to attend]</p>\n<h2>Who reads</h2>\n<p>[READER NAME] reads a selection of picture books from the shop's own stock.</p>\n<h2>Practical notes</h2>\n<ul>\n<li>[Confirm: age range]</li>\n<li>[Confirm: drop-in or booking]</li>\n<li>[Confirm: accessibility and where to find the shop]</li>\n</ul>\n</main>\n</body>\n</html>\n```\n\n## First month: the default trial\n\nStrategy's default is a four-week trial, ending with a review at week 4. This plan keeps that default.\n\n- **Week 0:** Get local school finishing times and nearby clubs. Pick one weekday and a 30-minute slot.\n- **Week 1:** Choose six to eight picture books from the shop's stock. Name a reader and a cover. Draft a door sign and window card.\n- **Weeks 2–3:** Run two sessions. Keep a paper tally of children, adults and families who then browse.\n- **Week 4:** Review the tally and decide whether to continue or stop.\n\n## Extending beyond four weeks\n\nRunning on past week 4 is a change from Strategy's four-week trial. It is not part of the default plan, and it needs the shop's decision. If the shop chooses to continue, the sessions would run weeks 2 to 7, with a review at week 8. That gives six sessions, enough for a fuller look at whether a weekly hour brings weekday visitors. Each extra week costs about 2–3 hours of staff time, or £24–£36 at the assumed rate. Without that decision, the trial stops at week 4.\n\n## Cost (assumed GBP at £12 an hour)\n\nThese figures are an assumed example. The shop should replace them with its own currency and staff rate.\n\n- Staff time, £96–£144 for the four-week trial (8–12 hours). This is the largest line and the one most likely to be underestimated.\n- Printing, £10–£15.\n- Books come from the shop's own stock at no purchase cost. Any sales of those copies are given up.\n- Refreshments are left out of the first month.\n\n**Total (assumed GBP):** £106–£159 without refreshments.\n\nSessions stay free in the first month. A fee adds a decision for parents and may keep some families away. If the shop later wants to charge, an accountant should advise on the tax treatment. This is not that kind of advice.\n\n## Before anything goes live\n\n- The shop confirms a weekday slot, a named reader with the hours, and someone who can cover absences.\n- A qualified adviser, such as a safeguarding specialist or an insurer, covers supervision, safeguarding and insurance before the first session. This is not our advice.\n- If the shop has no room for a reader and children without blocking the shop floor, the call moves to no.\n\nStatus: not run\n\n## Needs approval\n\n- The shop approves the wording of the door sign, window card and short social post before they are used. Nothing goes to parents, schools, social media or the mailing list until then.\n- The shop approves any email before it is sent to parents, schools or the mailing list.\n- The open questions go to the shop contact for answers: location, currency, staff rate, named reader and cover, and existing events.",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-11T20:08:56.116Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 5,
+   "team": "development",
+   "title": "Story hour for the bookshop: draft page and first-month plan",
+   "file": "work/development/2026-12-11-story-hour-for-the-bookshop-draft-page-and-first-m.md",
+   "status": "done",
+   "at": "2026-12-11T20:08:56.118Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 5,
+   "from": "design",
+   "to": "operations",
+   "by": "Greta",
+   "at": "2026-12-11T20:08:56.119Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 5,
+   "from": "writing",
+   "to": "operations",
+   "by": "Greta",
+   "at": "2026-12-11T20:08:56.119Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 5,
+   "from": "development",
+   "to": "operations",
+   "by": "Greta",
+   "at": "2026-12-11T20:08:56.119Z"
+  },
+  {
+   "type": "step-started",
+   "step": 6,
+   "team": "operations",
+   "task": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+   "upNext": [],
+   "at": "2026-12-11T20:08:56.120Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Viktor",
+   "phase": "plan",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T20:08:56.120Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Viktor",
+   "usd": 0.0005764000000000001,
+   "totalUsd": 0.23057289999999997,
+   "at": "2026-12-11T20:08:57.646Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Viktor",
+   "phase": "plan",
+   "text": "Nell: Build the first-month schedule (Week 0 to Week 4, with the optional Weeks 5 to 8 kept separate and marked as needing the shop's decision) and the budget at £12 an hour, with 8–12 hours of staff time, £10–£15 printing and no purchase cost for books, all marked as assumptions for the shop to replace, and held as a draft until the shop approves it.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T20:08:57.647Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Nell",
+     "task": "Build the first-month schedule (Week 0 to Week 4, with the optional Weeks 5 to 8 kept separate and marked as needing the shop's decision) and the budget at £12 an hour, with 8–12 hours of staff time, £10–£15 printing and no purchase cost for books, all marked as assumptions for the shop to replace, and held as a draft until the shop approves it."
+    }
+   ],
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T20:08:57.648Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Nell",
+   "phase": "part",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T20:08:57.648Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Nell",
+   "usd": 0.0012860999999999999,
+   "totalUsd": 0.23185899999999998,
+   "at": "2026-12-11T20:09:05.227Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Nell",
+   "phase": "part",
+   "text": "**Draft: not for the shop until approved. All figures are assumptions (GBP, £12/hour) for the shop to replace.**\n\n**First-month schedule (trial)**\n\n| Week | Work | Staff hours |\n|---|---|---|\n| 0 | Get school finishing times and nearby clubs; pick weekday and 30-minute slot | 1–2 |\n| 1 | Choose 6–8 picture books from stock; name reader and cover; print door sign and window card | 2–3 |\n| 2 | Session 1; paper tally of children, adults and families who browse | 2–3 |\n| 3 | Session 2; paper tally | 2–3 |\n| 4 | Review tally; decide continue or stop | 1–2 |\n\n**Trial budget**\n\n| Item | Low | High |\n|---|---|---|\n| Staff time (8–12 h at £12) | £96 | £144 |\n| Printing | £10 | £15 |\n| Books from own stock | £0 | £0 |\n| **Total** | **£106** | **£159** |\n\n**Optional extension: Weeks 5–8 (needs the shop's decision)**\n\nSessions in weeks 5–7, review in week 8. Four weeks at 2–3 hours each: **£96–£144**. Not part of the trial budget.\n\n**Left out:** refreshments, venue or room costs, safeguarding and insurance advice, any fee or charging costs, and tax advice. Digital's extension counts sessions from week 2, which overlaps the trial; this schedule keeps weeks 2–3 as the trial and treats 5–7 as extra.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T20:09:05.228Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Viktor",
+   "phase": "draft",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T20:09:05.229Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Viktor",
+   "usd": 0.0020241,
+   "totalUsd": 0.23388309999999998,
+   "at": "2026-12-11T20:09:17.642Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Viktor",
+   "phase": "draft",
+   "text": "# Story hour: first-month plan for the bookshop\n\n**Answer: maybe.** A weekly after-school story hour is a small, low-cost test, but the evidence that it brings weekday visitors is thin. We have one news-reported session, using a figure the shop supplied, one library listing, and a US survey of what parents say they want, commissioned by an advocacy group. Treat the four weeks as a look at this shop, not a plan to grow footfall.\n\n- **Go** if the shop confirms a weekday slot and a named reader with the hours.\n- **No** if there is no room for a reader and children without blocking the shop floor.\n\n## First month\n\n- **Week 0:** The shop supplies school finishing times, nearby clubs, a weekday and a 30-minute slot. 1–2 hours.\n- **Week 1:** Choose 6–8 picture books from the shop's stock. Name a reader and a cover. Print only after the shop approves the drafts. 2–3 hours.\n- **Weeks 2–3:** Two sessions. Keep a paper tally of children, adults and families who then browse. 4–6 hours.\n- **Week 4:** Review the tally and decide whether to continue or stop. 1–2 hours.\n\nTotal: 8–12 hours.\n\n## Cost (assumed GBP, £12 an hour, for the shop to replace)\n\n- Staff time: £96–£144\n- Printing: £10–£15\n- Books from own stock: no purchase cost, but sales of those copies are given up\n- **Total: £106–£159**\n\nRefreshments, room costs and advice are left out. Sessions stay free in the first month.\n\n## Extension: the shop's decision\n\nDigital's draft runs weeks 2–7 and counts from week 2, which overlaps the trial. We use Nell's version instead. Weeks 5–7 are an optional extension, with a review in week 8, costing about £24–£36 a week. Without the shop's decision, the trial stops at week 4. Two sessions is a thin sample, so the shop should decide on continuing with that in mind.\n\n## Before the first session\n\n- The shop arranges supervision, safeguarding and insurance advice from a qualified adviser. This is not our advice.\n- A named reader and a named cover are confirmed, with the hours.\n- Door sign, window card and social post wording is confirmed. Day, time, shop name, \"free\" and age range stay bracketed until the shop answers.\n- The draft HTML page stays unpublished and `noindex` until approved.\n\n## Needs approval\n\n- [send] The draft door sign, window card, social post and HTML page, with the open questions (location, currency, staff rate, free sessions, age range, reader and cover, existing events), to the bookshop contact for review. Nothing goes to parents, schools, social media or the mailing list until the shop approves it.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T20:09:17.644Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Aiko",
+   "phase": "review",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T20:09:17.644Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Aiko",
+   "usd": 0.0018542,
+   "totalUsd": 0.23573729999999998,
+   "at": "2026-12-11T20:09:29.290Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Aiko",
+   "usd": 0.0019672,
+   "totalUsd": 0.23770449999999999,
+   "at": "2026-12-11T20:09:41.990Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Aiko",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Remove the reference to \"Nell's version\" in the Extension section. No Nell draft is in the material, so the extension has no source. State the weeks 5–7 extension on its own terms, as a shop decision beyond Strategy's four-week default.\n2. Fix the hours. The weekly rows add up to 8–13 hours, but the total says 8–12. Either trim the Weeks 2–3 range to 4–5 hours, or change the total to 8–13 and recalculate the cost (£106–£171 with printing).\n3. Make the session count consistent. The trial runs two sessions, and weeks 5–7 add three more, which makes five. Digital's weeks 2–7 gives six. State the count explicitly and match the hours and cost to it.\n4. Bracket \"free\" in the cost section until the shop confirms it, as the door sign and social post already do. Keep \"sessions stay free\" as the proposed default.\n5. Add the cost of the optional extension in total (for example, about £72–£108 for three weeks), so the shop can see the full figure when it decides.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T20:09:41.991Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Aiko",
+   "verdict": "revise",
+   "notes": "1. Remove the reference to \"Nell's version\" in the Extension section. No Nell draft is in the material, so the extension has no source. State the weeks 5–7 extension on its own terms, as a shop decision beyond Strategy's four-week default.\n2. Fix the hours. The weekly rows add up to 8–13 hours, but the total says 8–12. Either trim the Weeks 2–3 range to 4–5 hours, or change the total to 8–13 and recalculate the cost (£106–£171 with printing).\n3. Make the session count consistent. The trial runs two sessions, and weeks 5–7 add three more, which makes five. Digital's weeks 2–7 gives six. State the count explicitly and match the hours and cost to it.\n4. Bracket \"free\" in the cost section until the shop confirms it, as the door sign and social post already do. Keep \"sessions stay free\" as the proposed default.\n5. Add the cost of the optional extension in total (for example, about £72–£108 for three weeks), so the shop can see the full figure when it decides.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T20:09:41.991Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Viktor",
+   "phase": "revise",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T20:09:41.992Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Viktor",
+   "usd": 0.0023776,
+   "totalUsd": 0.2400821,
+   "at": "2026-12-11T20:09:56.538Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Viktor",
+   "phase": "revise",
+   "text": "# Story hour: first-month plan for the bookshop\n\n**Answer: maybe.** A weekly after-school story hour is a small, low-cost test, but the evidence that it brings weekday visitors is thin. We have one news-reported session, using a figure the shop supplied, one library listing, and a US survey of what parents say they want, commissioned by an advocacy group. Treat the four weeks as a look at this shop, not a plan to grow footfall.\n\n- **Go** if the shop confirms a weekday slot and a named reader with the hours.\n- **No** if there is no room for a reader and children without blocking the shop floor.\n\n## First month\n\n- **Week 0:** The shop supplies school finishing times, nearby clubs, a weekday and a 30-minute slot. 1–2 hours.\n- **Week 1:** Choose 6–8 picture books from the shop's stock. Name a reader and a cover. Print only after the shop approves the drafts. 2–3 hours.\n- **Weeks 2–3:** Two sessions. Keep a paper tally of children, adults and families who then browse. 4–5 hours.\n- **Week 4:** Review the tally and decide whether to continue or stop. No session runs this week. 1–2 hours.\n\n**Total: 8–12 hours.**\n\n**Sessions in the trial: two** (weeks 2–3).\n\n## Cost (assumed GBP at £12 an hour, for the shop to replace)\n\nTrial, weeks 0–4:\n\n- Staff time: £96–£144\n- Printing: £10–£15\n- Books from own stock: no purchase cost, but sales of those copies are given up\n- **Trial total: £106–£159**\n\nRefreshments, room costs and advice are left out.\n\n## Extension: the shop's decision\n\nStrategy's default is a four-week trial. Running past week 4 is a change to that, and it only happens if the shop decides to continue. If it does, weeks 5–7 would run three more sessions, making five in total across the whole run.\n\n- Each extension week is 2–3 hours of staff time, £24–£36.\n- Three weeks: 6–9 hours, **£72–£108**.\n- The week 8 review is not included in this figure.\n- **Full run with extension: £178–£267** (trial plus extension).\n\nWithout the shop's decision, the trial stops at week 4. Two sessions is a thin sample, and five is still small. The shop should decide on continuing with that in mind.\n\n## Free sessions\n\n[Sessions stay free in the first month.] This is the proposed default until the shop confirms it. A fee adds a decision for parents and may keep some families away. If the shop later wants to charge, an accountant should advise on the tax treatment.\n\n## Before the first session\n\n- The shop arranges supervision, safeguarding and insurance advice from a qualified adviser, such as a safeguarding specialist or an insurer. This is not our advice.\n- A named reader and a named cover are confirmed, with the hours.\n- Door sign, window card and social post wording is confirmed. Day, time, shop name, \"free\" and age range stay bracketed until the shop answers.\n- The draft HTML page stays unpublished and `noindex` until approved.\n\n## Needs approval\n\n- [send] The draft door sign, window card, social post and HTML page, with the open questions (location, currency, staff rate, free sessions, age range, reader and cover, existing events), to the bookshop contact for review. Nothing goes to parents, schools, social media or the mailing list until the shop approves it.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T20:09:56.538Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "grade",
+   "step": 6,
+   "team": "front-desk",
+   "at": "2026-12-11T20:09:56.539Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.0017257000000000002,
+   "totalUsd": 0.2418078,
+   "at": "2026-12-11T20:10:06.358Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "grade",
+   "text": "GRADE: redo\n\n1. Add source links for each evidence claim: the WTVM article, the Hoboken Library listing and the Afterschool Alliance national release. The work currently describes these sources without linking them, so the owner cannot check them.\n2. Give the survey its real details: 30,515 US parents, commissioned by the Afterschool Alliance, an advocacy group. Say it measures what parents say they want, not attendance, and does not cover this area. \"A US survey\" is too vague for a claim the owner will weigh.\n3. State the WTVM figure precisely: a Wednesday 11am session with more than 20 parents and children, supplied by the shop and not independently counted.\n4. Note that the Digital plan's extension (weeks 2 to 7, six sessions, review at week 8) gives a different session count from this work's five. Say which figure is used and why, so the owner does not see two numbers.",
+   "step": 6,
+   "team": "front-desk",
+   "at": "2026-12-11T20:10:06.359Z"
+  },
+  {
+   "type": "graded",
+   "step": 6,
+   "team": "operations",
+   "by": "Greta",
+   "verdict": "redo",
+   "notes": "1. Add source links for each evidence claim: the WTVM article, the Hoboken Library listing and the Afterschool Alliance national release. The work currently describes these sources without linking them, so the owner cannot check them.\n2. Give the survey its real details: 30,515 US parents, commissioned by the Afterschool Alliance, an advocacy group. Say it measures what parents say they want, not attendance, and does not cover this area. \"A US survey\" is too vague for a claim the owner will weigh.\n3. State the WTVM figure precisely: a Wednesday 11am session with more than 20 parents and children, supplied by the shop and not independently counted.\n4. Note that the Digital plan's extension (weeks 2 to 7, six sessions, review at week 8) gives a different session count from this work's five. Say which figure is used and why, so the owner does not see two numbers.",
+   "at": "2026-12-11T20:10:06.359Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Viktor",
+   "phase": "redo",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T20:10:06.360Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Viktor",
+   "usd": 0.0020076,
+   "totalUsd": 0.2438154,
+   "at": "2026-12-11T20:10:17.110Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Viktor",
+   "phase": "redo",
+   "text": "# Story hour: first-month plan for the bookshop\n\n**Answer: maybe.** A weekly after-school story hour is a small, low-cost test, but the evidence that it brings weekday visitors is thin. The evidence is three sources, none of which shows that a story hour brings weekday visitors to a shop:\n\n- **WTVM, a news outlet** reported a Wednesday 11am bookshop session with more than 20 parents and children. The shop supplied that figure. It was not independently counted, and it covers one event. ([WTVM article](https://www.wtvm.com/2026/06/24/weekly-storytime-draws-families-columbus-bound-bookshop/))\n- **Hoboken Library** lists a 30-minute session at 3:30pm for children of all ages. It is one listing, not a pattern. ([Hoboken Library listing](https://hobokenlibrary.libnet.info/event/17137316))\n- **Afterschool Alliance survey.** Edge Research surveyed 30,515 US parents for the Afterschool Alliance, and estimated that parents of 29.6 million children want afterschool programmes. The Afterschool Alliance is an advocacy group that commissioned the survey. The survey measures what parents say they want, not who attends, and it does not cover this shop's area. ([national release](https://afterschoolalliance.org/documents/AA3PM-2025/National-AA3PM-2025-NR.pdf); [Texas release identifying the Alliance as an advocacy group](https://afterschoolalliance.org/press_archives/AA3PM-2025/TX-AA3PM-2025-NR.pdf))\n\nWe found no footfall results from bookshop story hours and no local cost data. Treat the four weeks as a look at this shop, not a plan to grow footfall.\n\n- **Go** if the shop confirms a weekday slot and a named reader with the hours.\n- **No** if there is no room for a reader and children without blocking the shop floor.\n\n## First month\n\n- **Week 0:** The shop supplies school finishing times, nearby clubs, a weekday and a 30-minute slot. 1–2 hours.\n- **Week 1:** Choose 6–8 picture books from the shop's stock. Name a reader and a cover. Print only after the shop approves the drafts. 2–3 hours.\n- **Weeks 2–3:** Two sessions. Keep a paper tally of children, adults and families who then browse. 4–5 hours.\n- **Week 4:** Review the tally and decide whether to continue or stop. No session runs this week. 1–2 hours.\n\n**Total: 8–12 hours.**\n\n**Sessions in the trial: two** (weeks 2–3).\n\n## Cost (assumed GBP at £12 an hour, for the shop to replace)\n\nTrial, weeks 0–4:\n\n- Staff time: £96–£144\n- Printing: £10–£15\n- Books from own stock: no purchase cost, but sales of those copies are given up\n- **Trial total: £106–£159**\n\nRefreshments, room costs and advice are left out.\n\n## Extension: the shop's decision, and which session count we use\n\nStrategy's default is a four-week trial. Running past week 4 changes that, and it only happens if the shop decides to continue.\n\nIf the shop continues, weeks 5–7 would run three more sessions, making **five sessions in total** across the run. We use this figure throughout.\n\nA separate plan in our team's work gives six sessions, by running weeks 2–7 with a session every week. That plan puts a session in week 4, which is the review week in this trial. We have kept week 4 free of sessions so the review is a clean look at the first two sessions before anyone decides on more. Five is therefore the figure that matches the trial as set out here.\n\n- Each extension week is 2–3 hours of staff time, £24–£36.\n- Three weeks: 6–9 hours, **£72–£108**.\n- The week 8 review is not included in this figure.\n- **Full run with extension: £178–£267** (trial plus extension).\n\nWithout the shop's decision, the trial stops at week 4. Two sessions is a thin sample, and five is still small. The shop should decide on continuing with that in mind.\n\n## Free sessions\n\n[Sessions stay free in the first month.] This is the proposed default until the shop confirms it. A fee adds a decision for parents and may keep some families away. If the shop later wants to charge, an accountant should advise on the tax treatment.\n\n## Before the first session\n\n- The shop arranges supervision, safeguarding and insurance advice from a qualified adviser, such as a safeguarding specialist or an insurer. This is not our advice.\n- A named reader and a named cover are confirmed, with the hours.\n- Door sign, window card and social post wording is confirmed. Day, time, shop name, \"free\" and age range stay bracketed until the shop answers.\n- The draft HTML page stays unpublished and `noindex` until approved.\n\n## Needs approval\n\n- [send] The draft door sign, window card, social post and HTML page, with the open questions (location, currency, staff rate, free sessions, age range, reader and cover, existing events), to the bookshop contact for review. Nothing goes to parents, schools, social media or the mailing list until the shop approves it.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-11T20:10:17.111Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 6,
+   "team": "operations",
+   "title": "Story hour: first-month plan for the bookshop",
+   "file": "work/operations/2026-12-11-story-hour-first-month-plan-for-the-bookshop.md",
+   "status": "done",
+   "at": "2026-12-11T20:10:17.114Z"
+  },
+  {
+   "type": "approval-asked",
+   "step": 6,
+   "team": "operations",
+   "approval": {
+    "id": "A23",
+    "kind": "send",
+    "what": "The draft door sign, window card, social post and HTML page, with the open questions (location, currency, staff rate, free sessions, age range, reader and cover, existing events), to the bookshop contact for review. Nothing goes to parents, schools, social media or the mailing list until the shop approves it.",
+    "job": "20261211-150339-a-second-hand-bookshop-w",
+    "team": "operations",
+    "status": "pending",
+    "askedAt": "2026-12-11T20:10:17.115Z"
+   },
+   "at": "2026-12-11T20:10:17.116Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "summary",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-11T20:10:17.117Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.0022475999999999998,
+   "totalUsd": 0.24606299999999998,
+   "at": "2026-12-11T20:10:27.525Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "summary",
+   "text": "# Story hour for the bookshop: maybe, as a four-week test\n\n**A weekly after-school story hour is a reasonable small test, but nothing we found shows it brings weekday visitors, so the four weeks look at this shop rather than aim to grow footfall.**\n\n## Why\n- The one attendance figure is a news-reported Wednesday session with over 20 people. The shop supplied it and it was not independently counted. *(Insight, Strategy)*\n- A 2025 Afterschool Alliance survey found parents of 29.6 million US children want afterschool programmes. It measures stated wants, not attendance, and the Alliance is an advocacy group. *(Strategy)*\n- The trial costs an assumed £106–£159 at £12 an hour, mostly staff time. The shop should replace the rate with its own. *(Production)*\n\n## What is ready\n- **Insight:** research note. Done.\n- **Strategy:** \"maybe\" recommendation and four-week plan. Done.\n- **Creative:** door sign, window card and social post drafts. Draft, not approved.\n- **Digital:** draft HTML page, unpublished and set to noindex. Not run.\n- **Copy:** write-up. Done, not sent.\n- **Production:** first-month plan and costs. Done.\n\n## What we do not know\n- Footfall from bookshop story hours, and any local costs.\n- The shop's location, currency, staff rate and whether it already hosts events.\n- Whether sessions after week 4 make five or six in total. Digital and Production disagree.\n\n## Waiting for you\n1. Approve sending the draft door sign, window card, social post and HTML page to the bookshop for review. Nothing reaches parents, schools or social media before the shop approves it.\n2. Ask the shop for its location, currency, staff rate, free-session choice, age range, named reader and cover, and existing events.\n3. Arrange supervision, safeguarding and insurance advice from a qualified adviser before the first session.\n4. Decide with the shop whether to continue beyond week 4.",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-11T20:10:27.526Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 0,
+   "team": "front-desk",
+   "title": "Story hour for the bookshop: maybe, as a four-week test",
+   "file": "work/front-desk/2026-12-11-story-hour-for-the-bookshop-maybe-as-a-four-week-t.md",
+   "status": "done",
+   "at": "2026-12-11T20:10:27.528Z"
+  },
+  {
+   "type": "job-finished",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "status": "done",
+   "usd": 0.24606299999999998,
+   "at": "2026-12-11T20:10:27.530Z"
+  }
+ ],
+ "work": [
+  {
+   "file": "work/research/2026-12-11-after-school-story-hour-for-a-second-hand-bookshop-2.md",
+   "team": "research",
+   "title": "After-school story hour for a second-hand bookshop",
+   "status": "done",
+   "markdown": "---\ntitle: \"After-school story hour for a second-hand bookshop\"\nteam: research\njob: 20261211-150339-a-second-hand-bookshop-w\ndate: 2026-12-11\nlead: \"Amara\"\nchecked_by: \"Priya\"\nstatus: done\n---\n\n# After-school story hour for a second-hand bookshop\n\n**Short answer:** A weekly story hour could be a reasonable small test, but I found no evidence that a bookshop story hour brings new visitors on weekday afternoons. The shop's location was not given, so I have no local data. The point that libraries already run afternoon sessions rests on a single example, so treat it as an observation, not a finding.\n\n**What I found**\n\n- Bookshops do run weekly story times. In a rough browse, most of the ones I came across met on weekday mornings or Saturdays. That is an impression, not a counted result, and I cannot give a reliable number of listings behind it.\n- A news report on a Wednesday 11am bookshop session said more than 20 parents and children attended. That figure came from the shop, not from an independent count ([wtvm.com](https://www.wtvm.com/2026/06/24/weekly-storytime-draws-families-columbus-bound-bookshop/)).\n- One afternoon library slot turned up in the browse: Hoboken Library runs a 30-minute programme for children of all ages at 3:30pm ([hobokenlibrary.libnet.info](https://hobokenlibrary.libnet.info/event/17137316)). That is a single example. I did not find enough other afternoon listings to say libraries generally hold this slot, so I have not drawn that conclusion.\n- A 2025 national survey of 30,515 US parents, run by Edge Research, estimated that parents of 29.6 million children want afterschool programmes ([afterschoolalliance.org](https://afterschoolalliance.org/documents/AA3PM-2025/National-AA3PM-2025-NR.pdf)). The survey was commissioned by the Afterschool Alliance ([afterschoolalliance.org](https://afterschoolalliance.org/press_archives/AA3PM-2025/TX-AA3PM-2025-NR.pdf)), an advocacy group, so its figures should be read with that in mind.\n- I searched for footfall results from bookshop story hours and found none. I did not find any local cost data for a story hour.\n- I have left out the 2015 Pew parent-survey figures from earlier drafts. The two participation figures I gave disagreed with each other, and I could not check them against the source in this pass. I have also dropped the claim about calls for public funding, as I have no primary source for it.\n\n**How strong the evidence is**\n\n- Shop and library pages show that events exist. They do not show who attends.\n- The one attendance figure comes from a single event, reported by a news outlet, and the shop supplied the number.\n- The library point is one listing.\n- The 2025 survey measures what parents say they want. It is a national survey, commissioned by an advocacy group.\n- Nothing I found links a bookshop story hour to more weekday visitors.\n\n**What a first month might take (my estimate; I did not find local costs)**\n\n- **Week 0:** Ask the shop for its local school finishing times and any nearby after-school clubs. Pick one weekday and a 30-minute slot.\n- **Week 1:** Choose six to eight picture books from the shop's own stock. Name one reader, either staff or a volunteer. Draft a door sign and window card for the shop to review.\n- **Weeks 2–3:** Run the sessions. Keep a paper tally of children, adults, and how many families go on to browse the shop.\n- **Week 4:** Review the tally and decide whether to continue.\n\nStaff time is the main cost. I would guess two to three hours a week, but that is my estimate, not a figure from research. The month is a test of what happens in this shop. It does not promise more visitors.\n\n**Questions for the client:** Where is the shop? Is there space for a reader and children? Does it already host any events?\n\n## Needs approval\n\n- Draft door sign and a short social post, prepared for the shop to review. Nothing goes to parents, schools or the mailing list until the shop has approved the wording.\n"
+  },
+  {
+   "file": "work/strategy/2026-12-11-weekly-after-school-story-hour-is-it-worth-a-first.md",
+   "team": "strategy",
+   "title": "Weekly after-school story hour: is it worth a first month?",
+   "status": "done",
+   "markdown": "---\ntitle: \"Weekly after-school story hour: is it worth a first month?\"\nteam: strategy\njob: 20261211-150339-a-second-hand-bookshop-w\ndate: 2026-12-11\nlead: \"Cormac\"\nchecked_by: \"Otis\"\nstatus: done\n---\n\n# Weekly after-school story hour: is it worth a first month?\n\nA story hour is a reasonable small test for a second-hand bookshop, but the evidence that it brings weekday visitors is thin. We should run it as a four-week trial that shows the shop what happens in its own space, not as a plan to grow footfall.\n\n## What the evidence shows\n\n- **Weekday and Saturday pattern:** Bookshops do run weekly story times, and in a browse most seemed to meet on weekday mornings or Saturdays. No count was made, so the number of listings behind this is unknown. Treat it as a lead, not a finding.\n- **Attendance figure:** WTVM, a news outlet, reported a Wednesday 11am bookshop session with more than 20 parents and children ([wtvm.com](https://www.wtvm.com/2026/06/24/weekly-storytime-draws-families-columbus-bound-bookshop/)). The shop supplied that number. It was not an independent count, and it comes from one event.\n- **Afternoon library slot:** Hoboken Library runs a 30-minute session for children of all ages at 3:30pm ([hobokenlibrary.libnet.info](https://hobokenlibrary.libnet.info/event/17137316)). That is a single listing. I did not find enough other afternoon listings to say libraries generally hold this slot.\n- **2025 parent survey:** Edge Research surveyed 30,515 US parents for the Afterschool Alliance and estimated that parents of 29.6 million children want afterschool programmes ([afterschoolalliance.org](https://afterschoolalliance.org/documents/AA3PM-2025/National-AA3PM-2025-NR.pdf)). The Afterschool Alliance is an advocacy group that commissioned the survey ([afterschoolalliance.org](https://afterschoolalliance.org/press_archives/AA3PM-2025/TX-AA3PM-2025-NR.pdf)). The survey measures stated wants, not attendance, and it covers US parents, not this shop's area.\n- **Gaps:** I found no footfall results from bookshop story hours and no local cost data.\n\n## First month\n\n- **Week 0:** Ask the shop for local school finishing times and nearby after-school clubs. Pick one weekday and a 30-minute slot.\n- **Week 1:** Choose six to eight picture books from the shop's own stock. Name one reader, staff or volunteer. Draft a door sign and window card for the shop to review.\n- **Weeks 2–3:** Run the sessions. Keep a paper tally of children, adults, and families who then browse.\n- **Week 4:** Review the tally and decide whether to continue.\n\n## Cost estimate\n\nThese figures are an assumed GBP example at £12 an hour. We don't yet know the shop's location, currency or staff rate, so the shop should replace them with its own.\n\n- Staff time, 8–12 hours over the month (about 2–3 hours a week): £96–£144. This is the largest cost and the one most likely to be underestimated.\n- Printing: £10–£15.\n- Refreshments (optional, left out of the first month): £30 if added.\n- Books from the shop's own stock: no purchase cost, though any sales of those copies are given up.\n\n**Total (assumed GBP):** £106–£159 without refreshments.\n\nKeep sessions free for the first month. A fee adds a decision for parents and may keep some families away. If the shop later wants to charge, an accountant should advise on the tax treatment. This is not that kind of advice.\n\n## After week 4\n\nIf the shop continues, one named reader should run each session and keep the tally, with a second person who can cover absences. That person needs about 2–3 hours a week, including setting up and recording. The shop must confirm those hours are available before sessions continue. If they are not, the sessions should stop at week 4 rather than run unevenly.\n\n## Needs a professional\n\nSupervision, safeguarding and insurance for sessions with children may need a qualified adviser, such as a safeguarding specialist or an insurer. The shop should get that advice before the first session. This is not that kind of advice.\n\n## Open questions for the shop\n\n- Where is the shop, and what currency and staff rate should we use?\n- Is there room for a reader and children without blocking the shop floor?\n- Does it already host events?\n- Who could be the named reader, and who would cover them?\n\nThe call would move to go if the shop confirms a local weekday slot and a named reader who has the hours. It would move to no if the shop has no room for a reader and children without blocking the shop floor.\n\nCall: maybe\n\n## Needs approval\n\n- Prepare a draft door sign, window card and short social post for the shop to review. Nothing goes to parents, schools or the mailing list until the shop approves the wording.\n"
+  },
+  {
+   "file": "work/design/2026-12-11-story-hour-door-sign-window-card-and-social-post-d.md",
+   "team": "design",
+   "title": "Story hour door sign, window card and social post: drafts",
+   "status": "done",
+   "markdown": "---\ntitle: \"Story hour door sign, window card and social post: drafts\"\nteam: design\njob: 20261211-150339-a-second-hand-bookshop-w\ndate: 2026-12-11\nlead: \"Saskia\"\nchecked_by: \"Marguerite\"\nstatus: done\n---\n\n# Story hour door sign, window card and social post: drafts\n\nThree short pieces, drafted for the shop to review. All are descriptions of layout and wording, not final artwork. Anything that depends on the shop or on advice still to come stays in [brackets] until confirmed.\n\n## Door sign (A4 portrait)\n\n- **Idea:** A story hour runs here after school on a weekday.\n- **Illustration:** An open book with a few simple loops of line above it.\n- **Text:**\n  STORY HOUR\n  [Day], [time]\n  [Free], 30 minutes, [all ages]\n  Come in, sit down, stay for a browse.\n\n## Window card (A5 landscape)\n\n- **Idea:** Come in, listen, then browse.\n- **Illustration:** A row of book spines drawn as simple shapes.\n- **Text:**\n  After-school stories\n  [Day], [time], [shop name]\n  Ask at the till.\n\n## Social post (draft, for the shop to review)\n\n[Shop name] is trying a story hour after school on [day], [time]. [Free], 30 minutes, [all ages]. Come in, listen to a picture book, then have a browse.\n\n## Style\n\nOriginal hand-drawn line illustration in two colours on paper, with plain sans-serif type. No real brands, logos or characters.\n\n## Before these go anywhere\n\n- The shop confirms the day, time, shop name and whether sessions are free. If they are not free, \"Free\" comes off the door sign and the social post.\n- The age range stays in brackets until the shop has safeguarding and supervision advice for sessions with children. That advice is needed before the first session.\n- Neither draft names the reader yet. The shop decides whether a name goes on the sign.\n- These pieces describe what is offered. They do not promise attendance, sales or any other outcome.\n- Nothing goes to parents, schools, the mailing list or social media until the shop approves the wording.\n\n## Images\n\n- [image 3:4] Door sign illustration: an open book drawn in two-colour hand-drawn line on off-white paper, with a few simple loops of line rising above the pages. Plain, uncluttered, no text, no real brands, logos or characters.\n\n  ![Door sign illustration: an open book drawn in two-colour hand-drawn line on off-white paper, with a few simple loops of line rising above the pages. Plain, uncluttered, no text, no real brands, logos or characters.](<./20261211-150650-design-image-1.png>)\n- [image 4:3] Window card illustration: a row of book spines drawn as simple shapes in two-colour hand-drawn line on off-white paper, with no text, no real brands, logos or characters.\n\nThe social post is text only and needs no image.\n\n## Needs approval\n\n- [send] Draft door sign, window card and social post, with the open questions on day, time, shop name, free sessions and age range, to the bookshop for review. All three go together, and none is shared until the shop approves it.\n"
+  },
+  {
+   "file": "work/writing/2026-12-11-story-hour-maybe-as-a-four-week-test.md",
+   "team": "writing",
+   "title": "Story hour: maybe, as a four-week test",
+   "status": "done",
+   "markdown": "---\ntitle: \"Story hour: maybe, as a four-week test\"\nteam: writing\njob: 20261211-150339-a-second-hand-bookshop-w\ndate: 2026-12-11\nlead: \"Imani\"\nchecked_by: \"Colette\"\nstatus: done\n---\n\n# Story hour: maybe, as a four-week test\n\nA weekly after-school story hour is a reasonable small test for a second-hand bookshop. The evidence that it brings weekday visitors is thin, so treat the four weeks as a way to see what happens in the shop's own space, not as a plan to grow footfall.\n\n## What we know\n\n- Some bookshops run weekly story times, mostly on weekday mornings or Saturdays. We have no count of how many, so this is a lead, not a finding.\n- WTVM, a news outlet, reported a Wednesday 11am bookshop session with more than 20 parents and children ([WTVM](https://www.wtvm.com/2026/06/24/weekly-storytime-draws-families-columbus-bound-bookshop/)). The shop supplied that figure. It was not an independent count, and it comes from a single event.\n- Hoboken Library lists a 30-minute session for children of all ages at 3:30pm ([Hoboken Library](https://hobokenlibrary.libnet.info/event/17137316)). That is one listing, not a pattern.\n- Edge Research surveyed 30,515 US parents for the Afterschool Alliance, and estimated that parents of 29.6 million children want afterschool programmes ([Afterschool Alliance, national release](https://afterschoolalliance.org/documents/AA3PM-2025/National-AA3PM-2025-NR.pdf)). The Afterschool Alliance is an advocacy group that commissioned the survey ([Afterschool Alliance, Texas release](https://afterschoolalliance.org/press_archives/AA3PM-2025/TX-AA3PM-2025-NR.pdf)). The survey measures what parents say they want, not who attends, and it covers US parents, not this area.\n- We found no footfall results from bookshop story hours and no local cost data.\n\n## First month\n\n- **Week 0:** Get local school finishing times and nearby after-school clubs from the shop. Pick one weekday and a 30-minute slot.\n- **Week 1:** Choose six to eight picture books from the shop's own stock. Name one reader, staff or volunteer. We will prepare a draft door sign, window card and short social post for the shop to review.\n- **Weeks 2–3:** Run the sessions. Keep a paper tally of children, adults and families who then browse.\n- **Week 4:** Review the tally and decide whether to continue.\n\n## Cost (assumed, £12 an hour)\n\nWe don't yet know the shop's location or staff rate, so these figures are an example. The shop should replace them with its own.\n\n- Staff time, 8–12 hours over the month (about 2–3 hours a week): £96–£144. This is the largest cost and the easiest to underestimate.\n- Printing: £10–£15.\n- Books from own stock: no purchase cost, but any sales of those copies are given up.\n\n**Total: £106–£159.** Keep sessions free for the first month. A fee adds a decision for parents and may keep some families away. If the shop later wants to charge, an accountant should advise on the tax treatment.\n\n## Before the first session\n\nSupervision, safeguarding and insurance for sessions with children need advice from a qualified adviser, such as a safeguarding specialist or an insurer. This is not that kind of advice, so the shop should get it before the first session.\n\n## After week 4\n\nIf the shop continues, one named reader runs each session and keeps the tally. A second person should be named to cover absences. Together they need about 2–3 hours a week, including setting up and recording. The shop must confirm those hours are available before sessions continue. If they are not, the sessions stop at week 4 rather than run unevenly.\n\n## Call: maybe\n\nWe would move to go if the shop confirms a local weekday slot and a named reader with the hours.\n\nWe would move to no if the shop has no room for a reader and children without blocking the shop floor.\n\n## Open questions for the shop\n\n- Where is the shop, and what currency and staff rate should we use?\n- Is there room for a reader and children without blocking the shop floor?\n- Does the shop already host events?\n- Who could be the named reader, and who would cover them?\n\n## Needs approval\n\n- Prepare a draft door sign, window card and short social post for the shop to review. Nothing goes to parents, schools or the mailing list until the shop approves the wording.\n"
+  },
+  {
+   "file": "work/development/2026-12-11-story-hour-for-the-bookshop-draft-page-and-first-m.md",
+   "team": "development",
+   "title": "Story hour for the bookshop: draft page and first-month plan",
+   "status": "done",
+   "markdown": "---\ntitle: \"Story hour for the bookshop: draft page and first-month plan\"\nteam: development\njob: 20261211-150339-a-second-hand-bookshop-w\ndate: 2026-12-11\nlead: \"Emeka\"\nchecked_by: \"Baptiste\"\nstatus: done\n---\n\n# Story hour for the bookshop: draft page and first-month plan\n\nStrategy's call is \"maybe\". A weekly story hour is a reasonable small test, but the evidence that it brings weekday visitors is thin. Treat the first month as a four-week trial that shows what happens in this shop, not as a plan to grow footfall.\n\n## Evidence behind \"maybe\"\n\nThe evidence is thinner than it looks:\n\n- **One news-reported session.** WTVM reported a Wednesday 11am bookshop session with more than 20 parents and children. The shop supplied that figure. It was not an independent count, and it covers one event. Source: https://www.wtvm.com/2026/06/24/weekly-storytime-draws-families-columbus-bound-bookshop/\n- **One library listing.** Hoboken Library runs a 30-minute session at 3:30pm for children of all ages. This is a single listing, not a pattern across libraries. Source: https://hobokenlibrary.libnet.info/event/17137316\n- **A US survey commissioned by an advocacy group.** The Afterschool Alliance, an advocacy group, commissioned a 2025 survey by Edge Research of 30,515 US parents. It estimated that parents of 29.6 million children want afterschool programmes. The survey measures stated wants, not attendance, and it does not cover this shop's area. Sources: https://afterschoolalliance.org/documents/AA3PM-2025/National-AA3PM-2025-NR.pdf (survey release) and https://afterschoolalliance.org/press_archives/AA3PM-2025/TX-AA3PM-2025-NR.pdf (Afterschool Alliance release identifying it as an advocacy group)\n- **No gaps filled yet.** We found no footfall results from bookshop story hours and no local cost data.\n\n## What we made\n\nA draft HTML page for the session. It has placeholders for the shop name, address, weekday slot, reader, age range and currency. It is marked unpublished and set to `noindex`. It has no sign-up form, no tracking and no claimed outcomes. The language tag is a generic `en` because the shop's location is not yet known.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<!-- Assumption: the shop's location, language and currency are not yet confirmed. Set lang to the shop's locale once known. -->\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"robots\" content=\"noindex, nofollow\">\n<title>Story hour at [SHOP NAME]</title>\n</head>\n<body>\n<main>\n<p><strong>DRAFT: not approved for publication</strong></p>\n<h1>Story hour at [SHOP NAME]</h1>\n<p>A short picture-book session at [SHOP NAME], [SHOP ADDRESS].</p>\n<h2>When</h2>\n<p>[WEEKDAY], [START TIME] to [END TIME], after school. [Confirm: free to attend]</p>\n<h2>Who reads</h2>\n<p>[READER NAME] reads a selection of picture books from the shop's own stock.</p>\n<h2>Practical notes</h2>\n<ul>\n<li>[Confirm: age range]</li>\n<li>[Confirm: drop-in or booking]</li>\n<li>[Confirm: accessibility and where to find the shop]</li>\n</ul>\n</main>\n</body>\n</html>\n```\n\n## First month: the default trial\n\nStrategy's default is a four-week trial, ending with a review at week 4. This plan keeps that default.\n\n- **Week 0:** Get local school finishing times and nearby clubs. Pick one weekday and a 30-minute slot.\n- **Week 1:** Choose six to eight picture books from the shop's stock. Name a reader and a cover. Draft a door sign and window card.\n- **Weeks 2–3:** Run two sessions. Keep a paper tally of children, adults and families who then browse.\n- **Week 4:** Review the tally and decide whether to continue or stop.\n\n## Extending beyond four weeks\n\nRunning on past week 4 is a change from Strategy's four-week trial. It is not part of the default plan, and it needs the shop's decision. If the shop chooses to continue, the sessions would run weeks 2 to 7, with a review at week 8. That gives six sessions, enough for a fuller look at whether a weekly hour brings weekday visitors. Each extra week costs about 2–3 hours of staff time, or £24–£36 at the assumed rate. Without that decision, the trial stops at week 4.\n\n## Cost (assumed GBP at £12 an hour)\n\nThese figures are an assumed example. The shop should replace them with its own currency and staff rate.\n\n- Staff time, £96–£144 for the four-week trial (8–12 hours). This is the largest line and the one most likely to be underestimated.\n- Printing, £10–£15.\n- Books come from the shop's own stock at no purchase cost. Any sales of those copies are given up.\n- Refreshments are left out of the first month.\n\n**Total (assumed GBP):** £106–£159 without refreshments.\n\nSessions stay free in the first month. A fee adds a decision for parents and may keep some families away. If the shop later wants to charge, an accountant should advise on the tax treatment. This is not that kind of advice.\n\n## Before anything goes live\n\n- The shop confirms a weekday slot, a named reader with the hours, and someone who can cover absences.\n- A qualified adviser, such as a safeguarding specialist or an insurer, covers supervision, safeguarding and insurance before the first session. This is not our advice.\n- If the shop has no room for a reader and children without blocking the shop floor, the call moves to no.\n\nStatus: not run\n\n## Needs approval\n\n- The shop approves the wording of the door sign, window card and short social post before they are used. Nothing goes to parents, schools, social media or the mailing list until then.\n- The shop approves any email before it is sent to parents, schools or the mailing list.\n- The open questions go to the shop contact for answers: location, currency, staff rate, named reader and cover, and existing events.\n"
+  },
+  {
+   "file": "work/operations/2026-12-11-story-hour-first-month-plan-for-the-bookshop.md",
+   "team": "operations",
+   "title": "Story hour: first-month plan for the bookshop",
+   "status": "done",
+   "markdown": "---\ntitle: \"Story hour: first-month plan for the bookshop\"\nteam: operations\njob: 20261211-150339-a-second-hand-bookshop-w\ndate: 2026-12-11\nlead: \"Viktor\"\nchecked_by: \"Aiko\"\nstatus: done\n---\n\n# Story hour: first-month plan for the bookshop\n\n**Answer: maybe.** A weekly after-school story hour is a small, low-cost test, but the evidence that it brings weekday visitors is thin. The evidence is three sources, none of which shows that a story hour brings weekday visitors to a shop:\n\n- **WTVM, a news outlet** reported a Wednesday 11am bookshop session with more than 20 parents and children. The shop supplied that figure. It was not independently counted, and it covers one event. ([WTVM article](https://www.wtvm.com/2026/06/24/weekly-storytime-draws-families-columbus-bound-bookshop/))\n- **Hoboken Library** lists a 30-minute session at 3:30pm for children of all ages. It is one listing, not a pattern. ([Hoboken Library listing](https://hobokenlibrary.libnet.info/event/17137316))\n- **Afterschool Alliance survey.** Edge Research surveyed 30,515 US parents for the Afterschool Alliance, and estimated that parents of 29.6 million children want afterschool programmes. The Afterschool Alliance is an advocacy group that commissioned the survey. The survey measures what parents say they want, not who attends, and it does not cover this shop's area. ([national release](https://afterschoolalliance.org/documents/AA3PM-2025/National-AA3PM-2025-NR.pdf); [Texas release identifying the Alliance as an advocacy group](https://afterschoolalliance.org/press_archives/AA3PM-2025/TX-AA3PM-2025-NR.pdf))\n\nWe found no footfall results from bookshop story hours and no local cost data. Treat the four weeks as a look at this shop, not a plan to grow footfall.\n\n- **Go** if the shop confirms a weekday slot and a named reader with the hours.\n- **No** if there is no room for a reader and children without blocking the shop floor.\n\n## First month\n\n- **Week 0:** The shop supplies school finishing times, nearby clubs, a weekday and a 30-minute slot. 1–2 hours.\n- **Week 1:** Choose 6–8 picture books from the shop's stock. Name a reader and a cover. Print only after the shop approves the drafts. 2–3 hours.\n- **Weeks 2–3:** Two sessions. Keep a paper tally of children, adults and families who then browse. 4–5 hours.\n- **Week 4:** Review the tally and decide whether to continue or stop. No session runs this week. 1–2 hours.\n\n**Total: 8–12 hours.**\n\n**Sessions in the trial: two** (weeks 2–3).\n\n## Cost (assumed GBP at £12 an hour, for the shop to replace)\n\nTrial, weeks 0–4:\n\n- Staff time: £96–£144\n- Printing: £10–£15\n- Books from own stock: no purchase cost, but sales of those copies are given up\n- **Trial total: £106–£159**\n\nRefreshments, room costs and advice are left out.\n\n## Extension: the shop's decision, and which session count we use\n\nStrategy's default is a four-week trial. Running past week 4 changes that, and it only happens if the shop decides to continue.\n\nIf the shop continues, weeks 5–7 would run three more sessions, making **five sessions in total** across the run. We use this figure throughout.\n\nA separate plan in our team's work gives six sessions, by running weeks 2–7 with a session every week. That plan puts a session in week 4, which is the review week in this trial. We have kept week 4 free of sessions so the review is a clean look at the first two sessions before anyone decides on more. Five is therefore the figure that matches the trial as set out here.\n\n- Each extension week is 2–3 hours of staff time, £24–£36.\n- Three weeks: 6–9 hours, **£72–£108**.\n- The week 8 review is not included in this figure.\n- **Full run with extension: £178–£267** (trial plus extension).\n\nWithout the shop's decision, the trial stops at week 4. Two sessions is a thin sample, and five is still small. The shop should decide on continuing with that in mind.\n\n## Free sessions\n\n[Sessions stay free in the first month.] This is the proposed default until the shop confirms it. A fee adds a decision for parents and may keep some families away. If the shop later wants to charge, an accountant should advise on the tax treatment.\n\n## Before the first session\n\n- The shop arranges supervision, safeguarding and insurance advice from a qualified adviser, such as a safeguarding specialist or an insurer. This is not our advice.\n- A named reader and a named cover are confirmed, with the hours.\n- Door sign, window card and social post wording is confirmed. Day, time, shop name, \"free\" and age range stay bracketed until the shop answers.\n- The draft HTML page stays unpublished and `noindex` until approved.\n\n## Needs approval\n\n- [send] The draft door sign, window card, social post and HTML page, with the open questions (location, currency, staff rate, free sessions, age range, reader and cover, existing events), to the bookshop contact for review. Nothing goes to parents, schools, social media or the mailing list until the shop approves it.\n"
+  },
+  {
+   "file": "work/front-desk/2026-12-11-story-hour-for-the-bookshop-maybe-as-a-four-week-t.md",
+   "team": "front-desk",
+   "title": "Story hour for the bookshop: maybe, as a four-week test",
+   "status": "done",
+   "markdown": "---\ntitle: \"Story hour for the bookshop: maybe, as a four-week test\"\nteam: front-desk\njob: 20261211-150339-a-second-hand-bookshop-w\ndate: 2026-12-11\nlead: \"Greta\"\nchecked_by: \"Greta\"\nstatus: done\n---\n\n# Story hour for the bookshop: maybe, as a four-week test\n\n**A weekly after-school story hour is a reasonable small test, but nothing we found shows it brings weekday visitors, so the four weeks look at this shop rather than aim to grow footfall.**\n\n## Why\n- The one attendance figure is a news-reported Wednesday session with over 20 people. The shop supplied it and it was not independently counted. *(Insight, Strategy)*\n- A 2025 Afterschool Alliance survey found parents of 29.6 million US children want afterschool programmes. It measures stated wants, not attendance, and the Alliance is an advocacy group. *(Strategy)*\n- The trial costs an assumed £106–£159 at £12 an hour, mostly staff time. The shop should replace the rate with its own. *(Production)*\n\n## What is ready\n- **Insight:** research note. Done.\n- **Strategy:** \"maybe\" recommendation and four-week plan. Done.\n- **Creative:** door sign, window card and social post drafts. Draft, not approved.\n- **Digital:** draft HTML page, unpublished and set to noindex. Not run.\n- **Copy:** write-up. Done, not sent.\n- **Production:** first-month plan and costs. Done.\n\n## What we do not know\n- Footfall from bookshop story hours, and any local costs.\n- The shop's location, currency, staff rate and whether it already hosts events.\n- Whether sessions after week 4 make five or six in total. Digital and Production disagree.\n\n## Waiting for you\n1. Approve sending the draft door sign, window card, social post and HTML page to the bookshop for review. Nothing reaches parents, schools or social media before the shop approves it.\n2. Ask the shop for its location, currency, staff rate, free-session choice, age range, named reader and cover, and existing events.\n3. Arrange supervision, safeguarding and insurance advice from a qualified adviser before the first session.\n4. Decide with the shop whether to continue beyond week 4.\n"
+  }
+ ],
+ "assets": [
+  {
+   "team": "design",
+   "name": "20261211-150650-design-image-1.png",
+   "file": "marketing-studio--bookshop-afternoons/20261211-150650-design-image-1.png"
+  }
+ ],
+ "costs": [
+  {
+   "at": "2026-12-11T20:03:40.697Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "research",
+   "member": "Amara",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 645,
+   "outputTokens": 67,
+   "usd": 0.000098,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:03:52.925Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "research",
+   "member": "Felix",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 29757,
+   "outputTokens": 2092,
+   "searches": 3,
+   "usd": 0.0340217,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:04:12.879Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "research",
+   "member": "Amara",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 53162,
+   "outputTokens": 3497,
+   "searches": 3,
+   "usd": 0.0370647,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:04:24.130Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "research",
+   "member": "Priya",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1658,
+   "outputTokens": 2237,
+   "usd": 0.0012843,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:04:43.682Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "research",
+   "member": "Amara",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 24824,
+   "outputTokens": 4187,
+   "searches": 2,
+   "usd": 0.0245759,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:04:51.214Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "grade",
+   "about": "research",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2136,
+   "outputTokens": 1473,
+   "usd": 0.0009501000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:04:59.766Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "research",
+   "member": "Amara",
+   "phase": "redo",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2608,
+   "outputTokens": 2059,
+   "usd": 0.0012902999999999999,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:05:03.177Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "strategy",
+   "member": "Cormac",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2065,
+   "outputTokens": 524,
+   "usd": 0.0004685,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:05:10.602Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "strategy",
+   "member": "Leila",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2143,
+   "outputTokens": 1341,
+   "usd": 0.0008847999999999999,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:05:17.584Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "strategy",
+   "member": "Cormac",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2592,
+   "outputTokens": 1455,
+   "usd": 0.0009867,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:05:26.083Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "strategy",
+   "member": "Otis",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2977,
+   "outputTokens": 1699,
+   "usd": 0.0011472000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:05:33.973Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "strategy",
+   "member": "Cormac",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3354,
+   "outputTokens": 1886,
+   "usd": 0.0012784,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:05:41.192Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "grade",
+   "about": "strategy",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3196,
+   "outputTokens": 1393,
+   "usd": 0.0010161,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:05:49.947Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "strategy",
+   "member": "Cormac",
+   "phase": "redo",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3518,
+   "outputTokens": 2382,
+   "usd": 0.0015428,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:05:52.502Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "design",
+   "member": "Saskia",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2238,
+   "outputTokens": 417,
+   "usd": 0.0004323,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:05:58.069Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "design",
+   "member": "Deniz",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2328,
+   "outputTokens": 1110,
+   "usd": 0.0007878,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:06:05.917Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "design",
+   "member": "Saskia",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2832,
+   "outputTokens": 1776,
+   "usd": 0.0011712,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:06:12.173Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "design",
+   "member": "Marguerite",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2922,
+   "outputTokens": 1231,
+   "usd": 0.0009077,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:06:17.898Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "design",
+   "member": "Saskia",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3159,
+   "outputTokens": 1275,
+   "usd": 0.0009534000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:06:22.150Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "grade",
+   "about": "design",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3177,
+   "outputTokens": 738,
+   "usd": 0.0006867,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:06:50.449Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "design",
+   "member": "Deniz",
+   "phase": "image",
+   "model": "higgsfield marketing-studio/image",
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "usd": 0.1,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:06:54.149Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "writing",
+   "member": "Imani",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2226,
+   "outputTokens": 585,
+   "usd": 0.0005151,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:07:00.396Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "writing",
+   "member": "Rafa",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2288,
+   "outputTokens": 1141,
+   "usd": 0.0007993,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:07:08.078Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "writing",
+   "member": "Imani",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2735,
+   "outputTokens": 1667,
+   "usd": 0.001107,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:07:17.498Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "writing",
+   "member": "Colette",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3115,
+   "outputTokens": 1995,
+   "usd": 0.001309,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:07:24.149Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "writing",
+   "member": "Imani",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3490,
+   "outputTokens": 1712,
+   "usd": 0.001205,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:07:30.812Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "grade",
+   "about": "writing",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3445,
+   "outputTokens": 1216,
+   "usd": 0.0009525,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:07:37.891Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "writing",
+   "member": "Imani",
+   "phase": "redo",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3572,
+   "outputTokens": 2067,
+   "usd": 0.0013907000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:07:41.972Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "development",
+   "member": "Emeka",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2301,
+   "outputTokens": 608,
+   "usd": 0.0005341,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:07:47.909Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "development",
+   "member": "Linnea",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2384,
+   "outputTokens": 1429,
+   "usd": 0.0009529,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:07:58.447Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "development",
+   "member": "Emeka",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2950,
+   "outputTokens": 2451,
+   "usd": 0.0015205,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:08:11.308Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "development",
+   "member": "Baptiste",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3345,
+   "outputTokens": 2500,
+   "usd": 0.0015845,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:08:24.296Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "development",
+   "member": "Baptiste",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3345,
+   "outputTokens": 2475,
+   "usd": 0.001572,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:08:37.986Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "development",
+   "member": "Emeka",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3704,
+   "outputTokens": 3155,
+   "usd": 0.0019479,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:08:46.076Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "grade",
+   "about": "development",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4068,
+   "outputTokens": 1551,
+   "usd": 0.0011823,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:08:56.113Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "development",
+   "member": "Emeka",
+   "phase": "redo",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 4276,
+   "outputTokens": 2895,
+   "usd": 0.0018751,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:08:57.645Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "operations",
+   "member": "Viktor",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 5104,
+   "outputTokens": 132,
+   "usd": 0.0005764000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:09:05.226Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "operations",
+   "member": "Nell",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 5231,
+   "outputTokens": 1526,
+   "usd": 0.0012860999999999999,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:09:17.640Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "operations",
+   "member": "Viktor",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 5716,
+   "outputTokens": 2905,
+   "usd": 0.0020241,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:09:29.289Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "operations",
+   "member": "Aiko",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 6042,
+   "outputTokens": 2500,
+   "usd": 0.0018542,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:09:41.988Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "operations",
+   "member": "Aiko",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 6042,
+   "outputTokens": 2726,
+   "usd": 0.0019672,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:09:56.537Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "operations",
+   "member": "Viktor",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 6371,
+   "outputTokens": 3481,
+   "usd": 0.0023776,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:10:06.357Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "grade",
+   "about": "operations",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 6347,
+   "outputTokens": 2182,
+   "usd": 0.0017257000000000002,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:10:17.109Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "operations",
+   "member": "Viktor",
+   "phase": "redo",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 6531,
+   "outputTokens": 2709,
+   "usd": 0.0020076,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:10:27.522Z",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "summary",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 10041,
+   "outputTokens": 2487,
+   "usd": 0.0022475999999999998,
+   "billing": "real"
+  }
+ ],
+ "approvals": [
+  {
+   "id": "A21",
+   "kind": "run",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "what": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
+   "usd": 0.25,
+   "status": "approved",
+   "askedAt": "2026-12-11T20:03:39.673Z",
+   "decidedAt": "2026-12-11T20:03:39.673Z",
+   "decidedBy": "command line (record --real --yes)"
+  },
+  {
+   "id": "A22",
+   "kind": "send",
+   "what": "Draft door sign, window card and social post, with the open questions on day, time, shop name, free sessions and age range, to the bookshop for review. All three go together, and none is shared until the shop approves it.",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "design",
+   "status": "pending",
+   "askedAt": "2026-12-11T20:06:50.456Z"
+  },
+  {
+   "id": "A23",
+   "kind": "send",
+   "what": "The draft door sign, window card, social post and HTML page, with the open questions (location, currency, staff rate, free sessions, age range, reader and cover, existing events), to the bookshop contact for review. Nothing goes to parents, schools, social media or the mailing list until the shop approves it.",
+   "job": "20261211-150339-a-second-hand-bookshop-w",
+   "team": "operations",
+   "status": "pending",
+   "askedAt": "2026-12-11T20:10:17.115Z"
+  }
+ ]
+}

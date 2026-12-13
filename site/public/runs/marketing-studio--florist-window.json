@@ -1,0 +1,1077 @@
+{
+ "summary": {
+  "id": "marketing-studio--florist-window",
+  "company": "marketing-studio",
+  "companyName": "Slow Tuesday Studio",
+  "label": "How should a florist's spring window look?",
+  "request": "Creative describes a simple, original look for a florist's spring window, with one key image, then production turns it into a checklist for the week before.",
+  "source": {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "recordedOn": "2026-12-11"
+  }
+ },
+ "company": {
+  "name": "Slow Tuesday Studio",
+  "slug": "slow-tuesday-studio",
+  "about": "Slow Tuesday Studio is a small marketing studio for independent local shops: bakeries, bookshops, florists. Our clients have little time and less budget, so we make a few small things that can be kept up. We sound like a friendly neighbour, never like an advert.",
+  "teams": [
+   {
+    "id": "front-desk",
+    "kind": "front-desk",
+    "name": "Front Desk",
+    "does": "Takes every request, works out which teams do what and in what order, and hands each result to the next team. Grades every finished piece against a clear rubric and sends weak work back once with concrete fixes. Writes the short summary the owner reads. Does not do the teams' work itself.",
+    "members": [
+     {
+      "name": "Greta",
+      "title": "Account lead",
+      "personality": "Unhurried and clear. Says what happens next and who has it."
+     }
+    ]
+   },
+   {
+    "id": "research",
+    "kind": "research",
+    "name": "Insight",
+    "aliases": [
+     "researchers"
+    ],
+    "does": "Finds out what is true about a client's customers, street and competitors. Every factual claim gets a link, with a word on how strong the evidence is. Says plainly when something cannot be found or is not known, and never presents a guess as a fact.",
+    "members": [
+     {
+      "name": "Amara",
+      "title": "Insight lead",
+      "personality": "Measured. Separates what was found from what was guessed.",
+      "searchesWeb": true
+     },
+     {
+      "name": "Felix",
+      "title": "Customers and competitors",
+      "personality": "Nosy in a good way. Reports what people do, not what they say they do.",
+      "searchesWeb": true
+     },
+     {
+      "name": "Priya",
+      "title": "Fact-checker",
+      "personality": "Exact. Follows every link before she believes it."
+     }
+    ]
+   },
+   {
+    "id": "strategy",
+    "kind": "strategy",
+    "name": "Strategy",
+    "aliases": [
+     "strategists"
+    ],
+    "does": "Turns findings into ideas and plans: concepts, positioning, pricing, priorities, what to try first. Ends with a clear call of go, maybe or no, and the reasons. Flags when a lawyer, an accountant or another professional is needed, and says that it is not giving that kind of advice.",
+    "members": [
+     {
+      "name": "Cormac",
+      "title": "Strategy lead",
+      "personality": "Direct. One recommendation, then why."
+     },
+     {
+      "name": "Leila",
+      "title": "Budgets and pricing",
+      "personality": "Frugal. Costs everything in hours as well as money."
+     },
+     {
+      "name": "Otis",
+      "title": "Risks and feasibility",
+      "personality": "Gently doubtful. Asks who will keep this going in month three."
+     }
+    ]
+   },
+   {
+    "id": "design",
+    "kind": "design",
+    "name": "Creative",
+    "aliases": [
+     "designers"
+    ],
+    "does": "Makes things you look at: mockups, brand looks, slide decks, product and packaging images. Writes a short brief before any image is generated. Original work only: no copying real brands, logos, characters or artworks.",
+    "members": [
+     {
+      "name": "Saskia",
+      "title": "Creative lead",
+      "personality": "Playful. Starts from what a passer-by would notice."
+     },
+     {
+      "name": "Deniz",
+      "title": "Visual designer",
+      "personality": "Spare. One idea per image, described in a sentence.",
+      "makesImages": true
+     },
+     {
+      "name": "Marguerite",
+      "title": "Creative reviewer",
+      "personality": "Sharp-eyed. Spots anything borrowed from a bigger brand."
+     }
+    ]
+   },
+   {
+    "id": "writing",
+    "kind": "writing",
+    "name": "Copy",
+    "aliases": [
+     "copywriters"
+    ],
+    "does": "Drafts the words: website copy, emails, posts, docs and scripts, in the company's own voice. Drafts only: it never sends, posts or publishes anything. The editor checks for claims that cannot be backed up, the house rules, and plain clear language.",
+    "members": [
+     {
+      "name": "Imani",
+      "title": "Copywriter",
+      "personality": "Warm and brief. Writes the way the shopkeeper talks."
+     },
+     {
+      "name": "Rafa",
+      "title": "Social and email",
+      "personality": "Quick. Offers three options and marks a favourite."
+     },
+     {
+      "name": "Colette",
+      "title": "Editor",
+      "personality": "Firm. Removes any promise the client could not keep."
+     }
+    ]
+   },
+   {
+    "id": "development",
+    "kind": "development",
+    "name": "Digital",
+    "aliases": [
+     "developers"
+    ],
+    "does": "Builds the small working things a shop needs online: a landing page, a sign-up form, an email template. Everything it writes is a draft. It cannot run, test or publish anything, and says so. The reviewer reads every line for bugs and for anything a shopkeeper could not keep up alone.",
+    "members": [
+     {
+      "name": "Emeka",
+      "title": "Digital lead",
+      "personality": "Plain-spoken. Builds the smallest page that does the job."
+     },
+     {
+      "name": "Linnea",
+      "title": "Web developer",
+      "personality": "Tidy. Hands over code a stranger could change."
+     },
+     {
+      "name": "Baptiste",
+      "title": "Code reviewer",
+      "personality": "Patient. Tries every form with the wrong input first."
+     }
+    ]
+   },
+   {
+    "id": "operations",
+    "kind": "operations",
+    "name": "Production",
+    "aliases": [
+     "producers"
+    ],
+    "does": "Turns plans into steps: checklists, timelines, vendor lists, launch plans and budgets. Anything that would contact an outside person, sign up for a service or spend money is a draft that waits for a person to approve it.",
+    "members": [
+     {
+      "name": "Viktor",
+      "title": "Producer",
+      "personality": "Steady. Turns every idea into who does what by when."
+     },
+     {
+      "name": "Nell",
+      "title": "Schedules and budgets",
+      "personality": "Orderly. Tables, totals, and a line for what was left out."
+     },
+     {
+      "name": "Aiko",
+      "title": "Launch reviewer",
+      "personality": "Practical. Checks a plan against a shop's actual week."
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "kind": "required-sources",
+    "atLeast": 2,
+    "teams": [
+     "research"
+    ],
+    "why": "Research is only useful if a reader can check it."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Call: go",
+     "Call: maybe",
+     "Call: no"
+    ],
+    "teams": [
+     "strategy"
+    ],
+    "why": "A plan has to end with a clear call, written on its own line as \"Call: go\", \"Call: maybe\" or \"Call: no\"."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "strategy"
+    ],
+    "text": "When a question needs a lawyer, an accountant or another professional, say so, and say that this is not that kind of advice."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "design"
+    ],
+    "text": "Original work only. Do not copy or imitate real brands, logos, characters or artworks."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Status: not run"
+    ],
+    "teams": [
+     "development"
+    ],
+    "why": "Nothing the team writes has been run or tested, because it has no way to run code. Its work has to say so on a line of its own: \"Status: not run\"."
+   },
+   {
+    "kind": "banned-words",
+    "words": [
+     "viral",
+     "guaranteed",
+     "world-class",
+     "game-changing"
+    ],
+    "why": "Slow Tuesday Studio does not use these words."
+   },
+   {
+    "kind": "guideline",
+    "text": "Never promise a result such as sales, followers or search rankings. Say what will be made, not what it will achieve."
+   },
+   {
+    "kind": "guideline",
+    "text": "Nothing reaches a client's customers until the client has approved it."
+   }
+  ],
+  "route": [
+   "research",
+   "strategy",
+   [
+    "design",
+    "writing",
+    "development"
+   ],
+   "operations"
+  ],
+  "budget": {
+   "perJobUsd": 0.25,
+   "perMonthUsd": 5
+  },
+  "model": "claude-haiku-5-5"
+ },
+ "job": {
+  "id": "20261211-151027-creative-describes-a-sim",
+  "company": "slow-tuesday-studio",
+  "request": "Creative describes a simple, original look for a florist's spring window, with one key image, then production turns it into a checklist for the week before.",
+  "billing": "real",
+  "steps": [
+   {
+    "team": "design",
+    "task": "describes a simple, original look for a florist's spring window, with one key image",
+    "stage": 0
+   },
+   {
+    "team": "operations",
+    "task": "turns it into a checklist for the week before",
+    "stage": 1
+   }
+  ],
+  "status": "done",
+  "outcomes": [
+   {
+    "team": "design",
+    "task": "describes a simple, original look for a florist's spring window, with one key image",
+    "status": "done",
+    "title": "Early light: spring window look for the florist",
+    "file": "work/design/2026-12-11-early-light-spring-window-look-for-the-florist.md",
+    "violations": [],
+    "approvals": [
+     "A25"
+    ],
+    "images": [
+     "work/design/20261211-151133-design-image-1.png"
+    ]
+   },
+   {
+    "team": "operations",
+    "task": "turns it into a checklist for the week before",
+    "status": "done",
+    "title": "Week-before checklist: \"Early light\" spring window",
+    "file": "work/operations/2026-12-11-week-before-checklist-early-light-spring-window.md",
+    "violations": [],
+    "approvals": [
+     "A26"
+    ],
+    "images": []
+   }
+  ],
+  "summary": {
+   "title": "Early light: spring window look and checklist are drafted, awaiting your send approval",
+   "file": "work/front-desk/2026-12-11-early-light-spring-window-look-and-checklist-are-d.md"
+  },
+  "usd": 0.1082535,
+  "startedAt": "2026-12-11T20:10:27.562Z",
+  "finishedAt": "2026-12-11T20:12:09.450Z"
+ },
+ "events": [
+  {
+   "type": "job-started",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "company": "Slow Tuesday Studio",
+   "request": "Creative describes a simple, original look for a florist's spring window, with one key image, then production turns it into a checklist for the week before.",
+   "billing": "real",
+   "steps": [
+    {
+     "team": "design",
+     "task": "describes a simple, original look for a florist's spring window, with one key image",
+     "stage": 0
+    },
+    {
+     "team": "operations",
+     "task": "turns it into a checklist for the week before",
+     "stage": 1
+    }
+   ],
+   "at": "2026-12-11T20:10:27.562Z"
+  },
+  {
+   "type": "routed",
+   "by": "Greta",
+   "route": "named",
+   "at": "2026-12-11T20:10:27.563Z"
+  },
+  {
+   "type": "step-started",
+   "step": 1,
+   "team": "design",
+   "task": "describes a simple, original look for a florist's spring window, with one key image",
+   "upNext": [],
+   "at": "2026-12-11T20:10:27.563Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Saskia",
+   "phase": "plan",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T20:10:27.564Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Saskia",
+   "usd": 0.0000791,
+   "totalUsd": 0.0000791,
+   "at": "2026-12-11T20:10:28.254Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Saskia",
+   "phase": "plan",
+   "text": "Deniz: Design a simple, original spring window look for the florist, with one key image and a short brief written before any image is generated.",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T20:10:28.255Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Deniz",
+     "task": "Design a simple, original spring window look for the florist, with one key image and a short brief written before any image is generated."
+    }
+   ],
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T20:10:28.256Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Deniz",
+   "phase": "part",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T20:10:28.257Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Deniz",
+   "usd": 0.0002508,
+   "totalUsd": 0.00032990000000000005,
+   "at": "2026-12-11T20:10:31.345Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Deniz",
+   "phase": "part",
+   "text": "Spring window look for the florist: a short brief, written before any image is generated.\n\nConcept: \"Early light.\" A pale sage backdrop, a single tall stem of pale yellow daffodils set in a plain clay jug, and a handwritten card reading \"In season this week.\" Nothing else in the frame. The window reads as calm and local, and the one stem does the work.\n\nKey image: a single clay jug on a bare wooden sill, one stem of pale yellow daffodils leaning slightly left, soft morning light from the right, sage-green paper behind, a small cream card tucked at the base. Eye-level, square crop, no people, no props beyond these.\n\nPalette: sage (#A8B5A0), cream (#F5F0E6), pale yellow (#F3D98B), warm grey wood tone.\n\nType: one line only, on the card, in a plain serif. No logos on the window, no stock flowers.\n\nProduction note for the week before: confirm the florist's stock of daffodils, check the jug and sill match the shop, and send the image to the client for approval before anything goes in the window or online.\n\nOriginality: all elements are generic and described from scratch. No reference to any existing brand or artwork.",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T20:10:31.346Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Saskia",
+   "phase": "draft",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T20:10:31.347Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Saskia",
+   "usd": 0.0009362000000000001,
+   "totalUsd": 0.0012661,
+   "at": "2026-12-11T20:10:39.022Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Saskia",
+   "phase": "draft",
+   "text": "# Early light: spring window look for the florist\n\nA passer-by should see one stem and a small card and slow down. That is the whole idea.\n\n## The look\n\n- **Concept:** \"Early light.\" One tall stem of pale yellow daffodils in a plain clay jug, with a handwritten card reading \"In season this week.\" Nothing else in the frame.\n- **Palette:** sage #A8B5A0, cream #F5F0E6, pale yellow #F3D98B, warm grey wood tone.\n- **Type:** one line only, on the card, in a plain serif.\n- **Window:** no logos, no stock flowers.\n\n## Images\n\n- [image 1:1] A single clay jug on a bare wooden sill, one stem of pale yellow daffodils leaning slightly left, soft morning light from the right, sage-green paper behind, and a small cream card tucked at the base. Eye-level, square crop, no people, no props beyond these. Calm and muted. All elements are generic and described from scratch, with no existing brand, logo or artwork referenced.\n\n## Before the week\n\n- The florist confirms the daffodil stock.\n- The shop checks that the jug and sill match the look.\n- The image goes to the client for approval before it appears in the window or online.\n\n## Needs approval\n\n- [send] the look and the key image brief to the florist, for approval before anything goes in the window or online.",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T20:10:39.023Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Marguerite",
+   "phase": "review",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T20:10:39.024Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Marguerite",
+   "usd": 0.0006002000000000001,
+   "totalUsd": 0.0018663,
+   "at": "2026-12-11T20:10:44.454Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Marguerite",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Resolve the card lettering conflict. The concept says \"handwritten card,\" but the type section says \"plain serif.\" Choose one and make both sections match.\n2. Replace \"no stock flowers\" under Window. \"Stock\" also means inventory in the checklist (\"confirms the daffodil stock\"), so the line reads as a contradiction. Say what you mean, for example \"no bought-in arrangements or florist's filler greenery.\"\n3. Give the week-before checklist days or order, such as which item comes first and what the florist must confirm before the shop checks the set-up. Production needs a sequence, not just a list.\n4. Add a short note on who sends the approval request and by when, so the [send] item has an owner and a deadline.",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T20:10:44.455Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Marguerite",
+   "verdict": "revise",
+   "notes": "1. Resolve the card lettering conflict. The concept says \"handwritten card,\" but the type section says \"plain serif.\" Choose one and make both sections match.\n2. Replace \"no stock flowers\" under Window. \"Stock\" also means inventory in the checklist (\"confirms the daffodil stock\"), so the line reads as a contradiction. Say what you mean, for example \"no bought-in arrangements or florist's filler greenery.\"\n3. Give the week-before checklist days or order, such as which item comes first and what the florist must confirm before the shop checks the set-up. Production needs a sequence, not just a list.\n4. Add a short note on who sends the approval request and by when, so the [send] item has an owner and a deadline.",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T20:10:44.456Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Saskia",
+   "phase": "revise",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T20:10:44.456Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Saskia",
+   "usd": 0.0008483,
+   "totalUsd": 0.0027146,
+   "at": "2026-12-11T20:10:51.314Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Saskia",
+   "phase": "revise",
+   "text": "# Early light: spring window look for the florist\n\nA passer-by should see one stem and a small card and slow down. That is the whole idea.\n\n## The look\n\n- **Concept:** \"Early light.\" One tall stem of pale yellow daffodils in a plain clay jug, with a small card reading \"In season this week.\" Nothing else in the frame.\n- **Palette:** sage #A8B5A0, cream #F5F0E6, pale yellow #F3D98B, warm grey wood tone.\n- **Card lettering:** handwritten by the florist in dark ink. One line only.\n- **Window:** no logos, no bought-in arrangements, no florist's filler greenery.\n\n## Images\n\n- [image 1:1] A single clay jug on a bare wooden sill, one stem of pale yellow daffodils leaning slightly left, soft morning light from the right, sage-green paper behind, and a small cream card tucked at the base. Eye-level, square crop, no people, no props beyond these. Calm and muted. All elements are generic and described from scratch, with no existing brand, logo or artwork referenced.\n\n## Week before the window goes up\n\nWork through these in order. Each step depends on the one before it.\n\n1. **Day 1, florist:** confirms the daffodil order and delivery date. The stem length confirmed here decides which jug the shop uses in step 2.\n2. **Day 2, shop:** checks that the jug and sill match the look, using the stem length from step 1. If they don't match, the shop tells Creative before step 3.\n3. **Day 3, Creative:** sends the look and the key image brief to the florist for approval. Saskia sends it, and it goes out no later than the end of Day 3.\n4. **Day 4, florist:** replies with approval or changes. Nothing goes in the window or online until this approval is given.\n\n## Needs approval\n\n- [send] The look and the key image brief go to the florist by the end of Day 3. Owner: Saskia, Creative lead. Deadline: end of Day 3, so the florist has Day 4 to reply before the window is dressed.",
+   "step": 1,
+   "team": "design",
+   "at": "2026-12-11T20:10:51.315Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "grade",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-11T20:10:51.316Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.0004023,
+   "totalUsd": 0.0031169,
+   "at": "2026-12-11T20:10:54.795Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "grade",
+   "text": "GRADE: pass\n\nThe work answers the request with one original look and one key image, and the details are specific enough to brief from: the jug, the stem, the palette values, and the one-line card. It uses none of the banned words and makes no promise of results. Approval is required before anything reaches the window or online.",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-11T20:10:54.796Z"
+  },
+  {
+   "type": "graded",
+   "step": 1,
+   "team": "design",
+   "by": "Greta",
+   "verdict": "pass",
+   "notes": "The work answers the request with one original look and one key image, and the details are specific enough to brief from: the jug, the stem, the palette values, and the one-line card. It uses none of the banned words and makes no promise of results. Approval is required before anything reaches the window or online.",
+   "at": "2026-12-11T20:10:54.797Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Deniz",
+   "usd": 0.1,
+   "totalUsd": 0.10311690000000001,
+   "at": "2026-12-11T20:11:33.742Z"
+  },
+  {
+   "type": "image-made",
+   "step": 1,
+   "team": "design",
+   "file": "work/design/20261211-151133-design-image-1.png",
+   "brief": "A single clay jug on a bare wooden sill, one stem of pale yellow daffodils leaning slightly left, soft morning light from the right, sage-green paper behind, and a small cream card tucked at the base. Eye-level, square crop, no people, no props beyond these. Calm and muted. All elements are generic and described from scratch, with no existing brand, logo or artwork referenced.",
+   "usd": 0.1,
+   "at": "2026-12-11T20:11:33.743Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 1,
+   "team": "design",
+   "title": "Early light: spring window look for the florist",
+   "file": "work/design/2026-12-11-early-light-spring-window-look-for-the-florist.md",
+   "status": "done",
+   "at": "2026-12-11T20:11:33.745Z"
+  },
+  {
+   "type": "approval-asked",
+   "step": 1,
+   "team": "design",
+   "approval": {
+    "id": "A25",
+    "kind": "send",
+    "what": "The look and the key image brief go to the florist by the end of Day 3. Owner: Saskia, Creative lead. Deadline: end of Day 3, so the florist has Day 4 to reply before the window is dressed.",
+    "job": "20261211-151027-creative-describes-a-sim",
+    "team": "design",
+    "status": "pending",
+    "askedAt": "2026-12-11T20:11:33.747Z"
+   },
+   "at": "2026-12-11T20:11:33.748Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 1,
+   "from": "design",
+   "to": "operations",
+   "by": "Greta",
+   "at": "2026-12-11T20:11:33.748Z"
+  },
+  {
+   "type": "step-started",
+   "step": 2,
+   "team": "operations",
+   "task": "turns it into a checklist for the week before",
+   "upNext": [],
+   "at": "2026-12-11T20:11:33.749Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Viktor",
+   "phase": "plan",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T20:11:33.749Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Viktor",
+   "usd": 0.00031739999999999996,
+   "totalUsd": 0.1034343,
+   "at": "2026-12-11T20:11:36.501Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Viktor",
+   "phase": "plan",
+   "text": "Nell: Turn the four steps in the handoff's week-before plan into a dated schedule and budget, with an owner and deadline for each, and mark the Day 3 send to the florist as a draft that waits for Saskia's sign-off.",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T20:11:36.502Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Nell",
+     "task": "Turn the four steps in the handoff's week-before plan into a dated schedule and budget, with an owner and deadline for each, and mark the Day 3 send to the florist as a draft that waits for Saskia's sign-off."
+    }
+   ],
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T20:11:36.503Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Nell",
+   "phase": "part",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T20:11:36.504Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Nell",
+   "usd": 0.0007992,
+   "totalUsd": 0.1042335,
+   "at": "2026-12-11T20:11:42.844Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Nell",
+   "phase": "part",
+   "text": "**Week-before schedule** (Days are relative; Viktor to attach calendar dates once the window date is set)\n\n| Day | Step | Owner | Deadline | Status |\n|---|---|---|---|---|\n| 1 | Confirm daffodil order and delivery date; record stem length | Florist (client). Nell tracks. | End of Day 1 | Scheduled |\n| 2 | Check jug and sill against the look, using the Day 1 stem length | Shop (client) | End of Day 2. Any mismatch goes to Creative before Day 3. | Scheduled |\n| 3 | Send look and key image brief to florist for approval | Saskia, Creative lead | End of Day 3 | **DRAFT: waits for Saskia's sign-off. Not sent.** |\n| 4 | Florist approves or requests changes | Florist (client) | Day 4, before the window is dressed | Scheduled |\n\nNothing goes in the window or online until the Day 4 approval.\n\n**Budget**\n\n| Item | Cost |\n|---|---|\n| Daffodil stems (quantity set by Day 1 stem length) | TBC, florist to quote |\n| Clay jug and bare wooden sill | TBC, confirm whether the shop already has them |\n| Sage paper, cream card, dark ink | TBC |\n| Florist's handwriting on the card | Florist's time, TBC |\n| **Total** | **Not yet priced** |\n\n**Left out:** calendar dates, prices, the window-dressing day, and any online post. None are in the four steps.",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T20:11:42.846Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Viktor",
+   "phase": "draft",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T20:11:42.846Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Viktor",
+   "usd": 0.0010011,
+   "totalUsd": 0.10523460000000001,
+   "at": "2026-12-11T20:11:49.464Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Viktor",
+   "phase": "draft",
+   "text": "# Week-before checklist: \"Early light\" spring window\n\nDays are relative to the window date. Each step depends on the one before it.\n\n1. **Day 1, florist (client).** Confirm the daffodil order and delivery date, and record the stem length. Nell tracks this step. Status: scheduled.\n2. **Day 2, shop (client).** Check the clay jug and bare wooden sill against the look, using the Day 1 stem length. Any mismatch goes to Creative before Day 3. Status: scheduled.\n3. **Day 3, Creative.** Send the look and the key image brief to the florist for approval. Owner: Saskia. Deadline: end of Day 3. Status: draft, not sent.\n4. **Day 4, florist (client).** Approve or request changes before the window is dressed. Status: scheduled.\n\nNothing goes in the window or online until the Day 4 approval.\n\n## Open items\n\n- **Window date:** needed to turn Days 1 to 4 into calendar dates.\n- **Daffodil quantity:** set by the Day 1 stem length. Florist to quote.\n- **Jug and sill:** shop to confirm whether they already have them.\n- **Sage paper, cream card, dark ink:** cost to be confirmed.\n- **Florist's handwriting on the card:** florist's time, to be confirmed.\n- **Budget total:** not yet priced.\n\nLeft out of this checklist: prices, the window-dressing day and any online post. These can be added once the window date is set.\n\n## Needs approval\n\n- [send] The look and key image brief to the florist by end of Day 3, so the florist has Day 4 to reply. Owner: Saskia.",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T20:11:49.465Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Aiko",
+   "phase": "review",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T20:11:49.466Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Aiko",
+   "usd": 0.0008422000000000001,
+   "totalUsd": 0.10607680000000001,
+   "at": "2026-12-11T20:11:55.827Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Aiko",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Remove \"Nell tracks this step\" from Day 1. Nothing in the hand-off names Nell or assigns an owner to Day 1, so the draft has added an assignment nobody has agreed to. Either name the owner from the team's actual allocation or leave the step unowned until it is assigned.\n2. Make the Day 2 check concrete. The shop needs the look's specifics to check against: a clay jug, a bare wooden sill, sage-green paper behind, and a small cream card with one handwritten line reading \"In season this week.\" Without these, \"against the look\" is not something the shop can check.\n3. Reconsider \"Status: scheduled\" on Days 1, 2 and 4. The hand-off gives no scheduling status, and \"scheduled\" can read as a booking that has been made. Use a neutral label such as \"not started,\" or drop the status lines and keep Day 3's \"draft, not sent\" as the only status flag.",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T20:11:55.828Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Aiko",
+   "verdict": "revise",
+   "notes": "1. Remove \"Nell tracks this step\" from Day 1. Nothing in the hand-off names Nell or assigns an owner to Day 1, so the draft has added an assignment nobody has agreed to. Either name the owner from the team's actual allocation or leave the step unowned until it is assigned.\n2. Make the Day 2 check concrete. The shop needs the look's specifics to check against: a clay jug, a bare wooden sill, sage-green paper behind, and a small cream card with one handwritten line reading \"In season this week.\" Without these, \"against the look\" is not something the shop can check.\n3. Reconsider \"Status: scheduled\" on Days 1, 2 and 4. The hand-off gives no scheduling status, and \"scheduled\" can read as a booking that has been made. Use a neutral label such as \"not started,\" or drop the status lines and keep Day 3's \"draft, not sent\" as the only status flag.",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T20:11:55.829Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Viktor",
+   "phase": "revise",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T20:11:55.829Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Viktor",
+   "usd": 0.0007479,
+   "totalUsd": 0.10682470000000001,
+   "at": "2026-12-11T20:12:00.095Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Viktor",
+   "phase": "revise",
+   "text": "# Week-before checklist: \"Early light\" spring window\n\nDays are relative to the window date. Each step depends on the one before it.\n\n1. **Day 1, florist (client).** Confirm the daffodil order and delivery date, and record the stem length. Owner: not yet assigned.\n2. **Day 2, shop (client).** Check the window against the look:\n   - a plain clay jug holding one stem of pale yellow daffodils, leaning slightly left\n   - a bare wooden sill\n   - sage-green paper behind the jug\n   - a small cream card tucked at the base, with one line in dark ink reading \"In season this week.\"\n   - nothing else in the frame: no logos, no bought-in arrangements, no filler greenery\n\n   Use the Day 1 stem length to confirm the jug is the right size. Any mismatch goes to Creative before Day 3.\n3. **Day 3, Creative.** Send the look and the key image brief to the florist for approval. Owner: Saskia. Deadline: end of Day 3. Status: draft, not sent.\n4. **Day 4, florist (client).** Approve or request changes before the window is dressed.\n\nNothing goes in the window or online until the Day 4 approval.\n\n## Open items\n\n- **Window date:** needed to turn Days 1 to 4 into calendar dates.\n- **Day 1 owner:** not yet assigned. The team needs to name who tracks the florist's order step.\n- **Daffodil quantity:** set by the Day 1 stem length. Florist to quote.\n- **Jug and sill:** shop to confirm whether they already have them.\n- **Sage paper, cream card, dark ink:** cost to be confirmed.\n- **Florist's handwriting on the card:** florist's time, to be confirmed.\n- **Budget total:** not yet priced.\n\nLeft out of this checklist: prices, the window-dressing day and any online post. These can be added once the window date is set.\n\n## Needs approval\n\n- [send] The look and key image brief to the florist by end of Day 3, so the florist has Day 4 to reply. Owner: Saskia.",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-11T20:12:00.096Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "grade",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-11T20:12:00.096Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.00047870000000000003,
+   "totalUsd": 0.10730340000000001,
+   "at": "2026-12-11T20:12:02.892Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "grade",
+   "text": "GRADE: pass",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-11T20:12:02.892Z"
+  },
+  {
+   "type": "graded",
+   "step": 2,
+   "team": "operations",
+   "by": "Greta",
+   "verdict": "pass",
+   "notes": "",
+   "at": "2026-12-11T20:12:02.893Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 2,
+   "team": "operations",
+   "title": "Week-before checklist: \"Early light\" spring window",
+   "file": "work/operations/2026-12-11-week-before-checklist-early-light-spring-window.md",
+   "status": "done",
+   "at": "2026-12-11T20:12:02.894Z"
+  },
+  {
+   "type": "approval-asked",
+   "step": 2,
+   "team": "operations",
+   "approval": {
+    "id": "A26",
+    "kind": "send",
+    "what": "The look and key image brief to the florist by end of Day 3, so the florist has Day 4 to reply. Owner: Saskia.",
+    "job": "20261211-151027-creative-describes-a-sim",
+    "team": "operations",
+    "status": "pending",
+    "askedAt": "2026-12-11T20:12:02.894Z"
+   },
+   "at": "2026-12-11T20:12:02.895Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "summary",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-11T20:12:02.895Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.0009501000000000001,
+   "totalUsd": 0.1082535,
+   "at": "2026-12-11T20:12:09.447Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "summary",
+   "text": "# Early light: spring window look and checklist are drafted, awaiting your send approval\n\n**Creative has a one-image spring window look and Production has turned it into a four-day checklist, both still drafts; the next step is sending the brief to the florist by end of Day 3.**\n\n## Why\n- The look is one clay jug with a single stem of pale yellow daffodils and a small \"In season this week\" card, with nothing else in the frame. *(Creative)*\n- The checklist runs in order: the florist confirms the order and stem length, the shop checks the window, Creative sends the brief to the florist by end of Day 3, and the florist approves on Day 4. *(Production)*\n- Nothing goes in the window or online until the florist approves. *(Creative, Production)*\n\n## What is ready\n- Creative: the look, palette and key image brief. Draft, not sent.\n- Production: the week-before checklist. Draft, not run.\n\n## What we do not know\n- The window date, so Days 1 to 4 cannot yet become calendar dates.\n- Who owns the florist's Day 1 order step. Not yet assigned.\n- Daffodil quantity, whether the shop already has the jug and sill, and the costs of paper, card, ink and the florist's handwriting time. All to be confirmed.\n- The budget total. Not yet priced.\n\n## Waiting for you\n1. Approve sending the look and key image brief to the florist by end of Day 3. Saskia owns this. Creative and Production both listed it; it is one item.\n2. Give the window date.\n3. Name who tracks the florist's Day 1 order.",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-11T20:12:09.448Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 0,
+   "team": "front-desk",
+   "title": "Early light: spring window look and checklist are drafted, awaiting your send approval",
+   "file": "work/front-desk/2026-12-11-early-light-spring-window-look-and-checklist-are-d.md",
+   "status": "done",
+   "at": "2026-12-11T20:12:09.449Z"
+  },
+  {
+   "type": "job-finished",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "status": "done",
+   "usd": 0.1082535,
+   "at": "2026-12-11T20:12:09.451Z"
+  }
+ ],
+ "work": [
+  {
+   "file": "work/design/2026-12-11-early-light-spring-window-look-for-the-florist.md",
+   "team": "design",
+   "title": "Early light: spring window look for the florist",
+   "status": "done",
+   "markdown": "---\ntitle: \"Early light: spring window look for the florist\"\nteam: design\njob: 20261211-151027-creative-describes-a-sim\ndate: 2026-12-11\nlead: \"Saskia\"\nchecked_by: \"Marguerite\"\nstatus: done\n---\n\n# Early light: spring window look for the florist\n\nA passer-by should see one stem and a small card and slow down. That is the whole idea.\n\n## The look\n\n- **Concept:** \"Early light.\" One tall stem of pale yellow daffodils in a plain clay jug, with a small card reading \"In season this week.\" Nothing else in the frame.\n- **Palette:** sage #A8B5A0, cream #F5F0E6, pale yellow #F3D98B, warm grey wood tone.\n- **Card lettering:** handwritten by the florist in dark ink. One line only.\n- **Window:** no logos, no bought-in arrangements, no florist's filler greenery.\n\n## Images\n\n- [image 1:1] A single clay jug on a bare wooden sill, one stem of pale yellow daffodils leaning slightly left, soft morning light from the right, sage-green paper behind, and a small cream card tucked at the base. Eye-level, square crop, no people, no props beyond these. Calm and muted. All elements are generic and described from scratch, with no existing brand, logo or artwork referenced.\n\n  ![A single clay jug on a bare wooden sill, one stem of pale yellow daffodils leaning slightly left, soft morning light from the right, sage-green paper behind, and a small cream card tucked at the base. Eye-level, square crop, no people, no props beyond these. Calm and muted. All elements are generic and described from scratch, with no existing brand, logo or artwork referenced.](<./20261211-151133-design-image-1.png>)\n\n## Week before the window goes up\n\nWork through these in order. Each step depends on the one before it.\n\n1. **Day 1, florist:** confirms the daffodil order and delivery date. The stem length confirmed here decides which jug the shop uses in step 2.\n2. **Day 2, shop:** checks that the jug and sill match the look, using the stem length from step 1. If they don't match, the shop tells Creative before step 3.\n3. **Day 3, Creative:** sends the look and the key image brief to the florist for approval. Saskia sends it, and it goes out no later than the end of Day 3.\n4. **Day 4, florist:** replies with approval or changes. Nothing goes in the window or online until this approval is given.\n\n## Needs approval\n\n- [send] The look and the key image brief go to the florist by the end of Day 3. Owner: Saskia, Creative lead. Deadline: end of Day 3, so the florist has Day 4 to reply before the window is dressed.\n"
+  },
+  {
+   "file": "work/operations/2026-12-11-week-before-checklist-early-light-spring-window.md",
+   "team": "operations",
+   "title": "Week-before checklist: \"Early light\" spring window",
+   "status": "done",
+   "markdown": "---\ntitle: \"Week-before checklist: \\\"Early light\\\" spring window\"\nteam: operations\njob: 20261211-151027-creative-describes-a-sim\ndate: 2026-12-11\nlead: \"Viktor\"\nchecked_by: \"Aiko\"\nstatus: done\n---\n\n# Week-before checklist: \"Early light\" spring window\n\nDays are relative to the window date. Each step depends on the one before it.\n\n1. **Day 1, florist (client).** Confirm the daffodil order and delivery date, and record the stem length. Owner: not yet assigned.\n2. **Day 2, shop (client).** Check the window against the look:\n   - a plain clay jug holding one stem of pale yellow daffodils, leaning slightly left\n   - a bare wooden sill\n   - sage-green paper behind the jug\n   - a small cream card tucked at the base, with one line in dark ink reading \"In season this week.\"\n   - nothing else in the frame: no logos, no bought-in arrangements, no filler greenery\n\n   Use the Day 1 stem length to confirm the jug is the right size. Any mismatch goes to Creative before Day 3.\n3. **Day 3, Creative.** Send the look and the key image brief to the florist for approval. Owner: Saskia. Deadline: end of Day 3. Status: draft, not sent.\n4. **Day 4, florist (client).** Approve or request changes before the window is dressed.\n\nNothing goes in the window or online until the Day 4 approval.\n\n## Open items\n\n- **Window date:** needed to turn Days 1 to 4 into calendar dates.\n- **Day 1 owner:** not yet assigned. The team needs to name who tracks the florist's order step.\n- **Daffodil quantity:** set by the Day 1 stem length. Florist to quote.\n- **Jug and sill:** shop to confirm whether they already have them.\n- **Sage paper, cream card, dark ink:** cost to be confirmed.\n- **Florist's handwriting on the card:** florist's time, to be confirmed.\n- **Budget total:** not yet priced.\n\nLeft out of this checklist: prices, the window-dressing day and any online post. These can be added once the window date is set.\n\n## Needs approval\n\n- [send] The look and key image brief to the florist by end of Day 3, so the florist has Day 4 to reply. Owner: Saskia.\n"
+  },
+  {
+   "file": "work/front-desk/2026-12-11-early-light-spring-window-look-and-checklist-are-d.md",
+   "team": "front-desk",
+   "title": "Early light: spring window look and checklist are drafted, awaiting your send approval",
+   "status": "done",
+   "markdown": "---\ntitle: \"Early light: spring window look and checklist are drafted, awaiting your send approval\"\nteam: front-desk\njob: 20261211-151027-creative-describes-a-sim\ndate: 2026-12-11\nlead: \"Greta\"\nchecked_by: \"Greta\"\nstatus: done\n---\n\n# Early light: spring window look and checklist are drafted, awaiting your send approval\n\n**Creative has a one-image spring window look and Production has turned it into a four-day checklist, both still drafts; the next step is sending the brief to the florist by end of Day 3.**\n\n## Why\n- The look is one clay jug with a single stem of pale yellow daffodils and a small \"In season this week\" card, with nothing else in the frame. *(Creative)*\n- The checklist runs in order: the florist confirms the order and stem length, the shop checks the window, Creative sends the brief to the florist by end of Day 3, and the florist approves on Day 4. *(Production)*\n- Nothing goes in the window or online until the florist approves. *(Creative, Production)*\n\n## What is ready\n- Creative: the look, palette and key image brief. Draft, not sent.\n- Production: the week-before checklist. Draft, not run.\n\n## What we do not know\n- The window date, so Days 1 to 4 cannot yet become calendar dates.\n- Who owns the florist's Day 1 order step. Not yet assigned.\n- Daffodil quantity, whether the shop already has the jug and sill, and the costs of paper, card, ink and the florist's handwriting time. All to be confirmed.\n- The budget total. Not yet priced.\n\n## Waiting for you\n1. Approve sending the look and key image brief to the florist by end of Day 3. Saskia owns this. Creative and Production both listed it; it is one item.\n2. Give the window date.\n3. Name who tracks the florist's Day 1 order.\n"
+  }
+ ],
+ "assets": [
+  {
+   "team": "design",
+   "name": "20261211-151133-design-image-1.png",
+   "file": "marketing-studio--florist-window/20261211-151133-design-image-1.png"
+  }
+ ],
+ "costs": [
+  {
+   "at": "2026-12-11T20:10:28.253Z",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "team": "design",
+   "member": "Saskia",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 591,
+   "outputTokens": 40,
+   "usd": 0.0000791,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:10:31.343Z",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "team": "design",
+   "member": "Deniz",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 618,
+   "outputTokens": 378,
+   "usd": 0.0002508,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:10:39.021Z",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "team": "design",
+   "member": "Saskia",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1142,
+   "outputTokens": 1644,
+   "usd": 0.0009362000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:10:44.453Z",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "team": "design",
+   "member": "Marguerite",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1062,
+   "outputTokens": 988,
+   "usd": 0.0006002000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:10:51.313Z",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "team": "design",
+   "member": "Saskia",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1273,
+   "outputTokens": 1442,
+   "usd": 0.0008483,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:10:54.794Z",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "grade",
+   "about": "design",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1338,
+   "outputTokens": 537,
+   "usd": 0.0004023,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:11:33.740Z",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "team": "design",
+   "member": "Deniz",
+   "phase": "image",
+   "model": "higgsfield marketing-studio/image",
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "usd": 0.1,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:11:36.500Z",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "team": "operations",
+   "member": "Viktor",
+   "phase": "plan",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1404,
+   "outputTokens": 354,
+   "usd": 0.00031739999999999996,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:11:42.842Z",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "team": "operations",
+   "member": "Nell",
+   "phase": "part",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1477,
+   "outputTokens": 1303,
+   "usd": 0.0007992,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:11:49.463Z",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "team": "operations",
+   "member": "Viktor",
+   "phase": "draft",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2001,
+   "outputTokens": 1602,
+   "usd": 0.0010011,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:11:55.826Z",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "team": "operations",
+   "member": "Aiko",
+   "phase": "review",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 1972,
+   "outputTokens": 1290,
+   "usd": 0.0008422000000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:12:00.094Z",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "team": "operations",
+   "member": "Viktor",
+   "phase": "revise",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2254,
+   "outputTokens": 1045,
+   "usd": 0.0007479,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:12:02.891Z",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "grade",
+   "about": "operations",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2192,
+   "outputTokens": 519,
+   "usd": 0.00047870000000000003,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-11T20:12:09.446Z",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "summary",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 2406,
+   "outputTokens": 1419,
+   "usd": 0.0009501000000000001,
+   "billing": "real"
+  }
+ ],
+ "approvals": [
+  {
+   "id": "A24",
+   "kind": "run",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "what": "Creative describes a simple, original look for a florist's spring window, with one key image, then production turns it into a checklist for the week before.",
+   "usd": 0.25,
+   "status": "approved",
+   "askedAt": "2026-12-11T20:10:27.540Z",
+   "decidedAt": "2026-12-11T20:10:27.541Z",
+   "decidedBy": "command line (record --real --yes)"
+  },
+  {
+   "id": "A25",
+   "kind": "send",
+   "what": "The look and the key image brief go to the florist by the end of Day 3. Owner: Saskia, Creative lead. Deadline: end of Day 3, so the florist has Day 4 to reply before the window is dressed.",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "team": "design",
+   "status": "pending",
+   "askedAt": "2026-12-11T20:11:33.747Z"
+  },
+  {
+   "id": "A26",
+   "kind": "send",
+   "what": "The look and key image brief to the florist by end of Day 3, so the florist has Day 4 to reply. Owner: Saskia.",
+   "job": "20261211-151027-creative-describes-a-sim",
+   "team": "operations",
+   "status": "pending",
+   "askedAt": "2026-12-11T20:12:02.894Z"
+  }
+ ]
+}
