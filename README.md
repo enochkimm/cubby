@@ -104,6 +104,12 @@ The Design team's visual designer writes a brief for any picture the work needs.
 
 The API does not report what a picture cost, so cubby counts each at an expected price: $0.10 unless you set `CUBBY_IMAGE_USD`. Check that figure against Higgsfield's pricing for the quality and size in use (medium, 1k) before relying on the caps for images.
 
+### Another provider's models (not yet run for real)
+
+A company file names its model. One whose name starts `gpt-` is OpenAI's, and a run from the command line then asks OpenAI, using `OPENAI_API_KEY` from `.env`, with the same cost caps, searches and house rules. Prices are listed for `gpt-6-luna`, `gpt-6.1-terra`, `gpt-6.2-sol` and `gpt-6.3-astra`.
+
+This has been tested against a stand-in for OpenAI's API built from its documentation and its SDK's types, and has never been run with a real key. Treat the first real run as the test, with a low cap. The local app and the recordings on the website use Anthropic's models only.
+
 ## Define your own company
 
 A company is one TypeScript file. Copy one of the examples, change it, and point cubby at it with `--company path/to/company.ts`.
@@ -193,7 +199,7 @@ A team can also be named by naming someone on it ("Ask Mara to..."), by joining 
 | how work is handed from team to team | [`src/job/run.ts`](src/job/run.ts) |
 | where the cost caps are checked | [`src/cost/meter.ts`](src/cost/meter.ts) |
 | the approval gate | [`src/approvals/gate.ts`](src/approvals/gate.ts) |
-| the only place a real model is called | [`src/model/anthropic.ts`](src/model/anthropic.ts) |
+| the only places a real model is called | [`src/model/anthropic.ts`](src/model/anthropic.ts), [`src/model/openai.ts`](src/model/openai.ts) |
 | the only place an image is requested | [`src/images/higgsfield.ts`](src/images/higgsfield.ts) |
 | the local app, and what it refuses | [`src/local/server.ts`](src/local/server.ts), [`src/local/guard.ts`](src/local/guard.ts) |
 
