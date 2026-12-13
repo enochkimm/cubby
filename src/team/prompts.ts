@@ -133,7 +133,11 @@ export function revisePrompt(brief: Brief, from: string | undefined, draft: stri
   if (violations.length > 0) {
     parts.push(`It breaks house rules that are checked automatically. Work that still breaks them will not be accepted:\n${violations.map((v) => `- ${v.message}`).join('\n')}`);
   }
-  parts.push('Rewrite it with every point dealt with. Reply with the complete revised work and nothing else, starting with the `# ` title line.');
+  parts.push(
+    'Rewrite it with every point dealt with. Reply with the complete revised work and nothing else, starting with the `# ` title line. ' +
+      'Its reader will see only this version and never the draft, so write it as the finished piece: say what was found and how sure it is, ' +
+      'and leave out any mention of drafts, rounds, reviews or what was changed.',
+  );
   return parts.join('\n\n');
 }
 
@@ -182,7 +186,9 @@ export function summaryPrompt(request: string, results: { team: string; title: s
       '`## What is ready`, one line for each team that made something, saying what it is and what state it is in (a draft, not run, not published); ' +
       '`## What we do not know`, what the teams said they could not find or did not guess; ' +
       '`## Waiting for you`, a numbered list of what needs the owner. ' +
-      'Add nothing the teams did not say, and no number they did not give.',
+      'Add nothing the teams did not say, and no number they did not give. ' +
+      'Each piece has already been checked by its team and, where its status says so, graded by you. That is finished: report the work as it stands, ' +
+      'do not grade or measure it again here, and do not describe steps that have yet to happen unless they are listed as waiting for the owner.',
     leftOut.length > 0 && chosen
       ? `The request named no team, so you chose which teams it needed. ${listOf(leftOut)} did not work on it. ` +
         'End the report with one line in italics that says so: which teams you chose for this request, and which were not needed.'

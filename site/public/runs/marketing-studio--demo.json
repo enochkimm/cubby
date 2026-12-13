@@ -295,7 +295,8 @@
     "file": "work/research/2026-01-05-what-brings-people-back-to-a-neighbourhood-bakery.md",
     "violations": [],
     "approvals": [],
-    "images": []
+    "images": [],
+    "grade": "pass"
    },
    {
     "team": "writing",
@@ -307,14 +308,15 @@
     "approvals": [
      "A1"
     ],
-    "images": []
+    "images": [],
+    "grade": "pass"
    }
   ],
   "summary": {
    "title": "Summary: the bakery's first newsletter",
    "file": "work/front-desk/2026-01-05-summary-the-bakery-s-first-newsletter.md"
   },
-  "usd": 0.0015106,
+  "usd": 0.0015233999999999998,
   "startedAt": "2026-01-05T12:00:02.000Z",
   "finishedAt": "2026-01-05T12:02:44.000Z"
  },
@@ -679,8 +681,8 @@
    "type": "cost",
    "team": "writing",
    "member": "Imani",
-   "usd": 0.0001629,
-   "totalUsd": 0.0011426000000000001,
+   "usd": 0.000168,
+   "totalUsd": 0.0011477,
    "at": "2026-01-05T12:02:06.000Z"
   },
   {
@@ -705,7 +707,7 @@
    "team": "front-desk",
    "member": "Greta",
    "usd": 0.00010630000000000001,
-   "totalUsd": 0.0012489,
+   "totalUsd": 0.001254,
    "at": "2026-01-05T12:02:16.000Z"
   },
   {
@@ -762,8 +764,8 @@
    "type": "cost",
    "team": "front-desk",
    "member": "Greta",
-   "usd": 0.00026169999999999996,
-   "totalUsd": 0.0015106,
+   "usd": 0.0002694,
+   "totalUsd": 0.0015233999999999998,
    "at": "2026-01-05T12:02:36.000Z"
   },
   {
@@ -788,7 +790,7 @@
    "type": "job-finished",
    "job": "demo-marketing-studio",
    "status": "done",
-   "usd": 0.0015106,
+   "usd": 0.0015233999999999998,
    "at": "2026-01-05T12:02:46.000Z"
   }
  ],
@@ -933,9 +935,9 @@
    "member": "Imani",
    "phase": "revise",
    "model": "claude-haiku-5-5",
-   "inputTokens": 949,
+   "inputTokens": 1000,
    "outputTokens": 136,
-   "usd": 0.0001629,
+   "usd": 0.000168,
    "billing": "simulated"
   },
   {
@@ -958,9 +960,9 @@
    "member": "Greta",
    "phase": "summary",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1107,
+   "inputTokens": 1184,
    "outputTokens": 302,
-   "usd": 0.00026169999999999996,
+   "usd": 0.0002694,
    "billing": "simulated"
   }
  ],

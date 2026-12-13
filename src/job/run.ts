@@ -62,6 +62,8 @@ export interface StepOutcome {
   approvals: string[];
   /** Paths of the pictures made for this work. */
   images: string[];
+  /** How the coordinator graded it, when there is a coordinator and the work was not blocked. A redo was reworked once and stands. */
+  grade?: 'pass' | 'redo';
 }
 
 /** The saved summary of a job. */
@@ -221,9 +223,11 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
 
       // The coordinator grades work that passed the house rules, and may send it back once.
       const coordinator = coordinatorAt(stepNumber);
+      let graded: 'pass' | 'redo' | undefined;
       if (coordinator && result.violations.length === 0) {
         const grade = await gradeWork(coordinator, team, brief, result.text);
         emit({ type: 'graded', step: stepNumber, team: team.id, by: coordinator.member.name, ...grade });
+        graded = grade.verdict;
         if (grade.verdict === 'redo') result = { ...result, ...(await redoWork(teamRun, coordinator.member.name, result.text, grade.notes)) };
       }
 
@@ -251,7 +255,7 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
             return approval.id;
           });
 
-      outcomes.push({ team: team.id, task: step.task, status: blocked ? 'blocked' : 'done', title: result.title, file, violations: result.violations, approvals, images: made.files });
+      outcomes.push({ team: team.id, task: step.task, status: blocked ? 'blocked' : 'done', title: result.title, file, violations: result.violations, approvals, images: made.files, ...(graded ? { grade: graded } : {}) });
 
       if (blocked) {
         status = 'blocked';
@@ -293,7 +297,13 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
   } else if (coordinator && outcomes.length > 0 && status !== 'failed') {
     try {
       const waiting = gate.list().filter((a) => a.job === id && a.status === 'pending' && a.kind !== 'run').map((a) => `${a.kind}${a.usd !== undefined ? ` $${a.usd}` : ''}: ${a.what}`);
-      const results = outcomes.map((o) => ({ team: company.teams.find((t) => t.id === o.team)?.name ?? o.team, title: o.title, status: o.status, text: finished.find((f) => f.team.id === o.team)?.text ?? notHandedOn(o.violations) }));
+      const results = outcomes.map((o) => ({
+        team: company.teams.find((t) => t.id === o.team)?.name ?? o.team,
+        title: o.title,
+        // What has already happened to the piece, so the summary does not guess at it.
+        status: o.status === 'blocked' ? 'blocked' : o.grade === 'redo' ? 'done, graded and reworked once' : o.grade === 'pass' ? 'done, graded: pass' : 'done',
+        text: finished.find((f) => f.team.id === o.team)?.text ?? notHandedOn(o.violations),
+      }));
       // Teams the request did not name, or the coordinator left out. A team the job never reached because it stopped early is not one of these.
       const leftOut = company.teams.filter((t) => t.kind !== 'front-desk' && !steps.some((s) => s.team === t.id)).map((t) => t.name);
       const text = await summarise(coordinator, request, results, waiting, leftOut, route === 'chosen');
