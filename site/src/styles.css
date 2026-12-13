@@ -200,6 +200,18 @@ button:focus-visible {
   line-height: 1.45;
 }
 
+/* The clock on a run being made: the time so far in figures that do not shift as they change. */
+.clock {
+  margin: 0 0 0.9rem;
+  color: var(--quiet);
+  font-size: 0.9rem;
+}
+
+.clock b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
 /* What the cost is made of, set under the total as two columns: what, and how much. */
 .cost:has(+ .split) {
   margin-bottom: 0.35rem;
@@ -1948,6 +1960,14 @@ button:disabled {
   color: var(--quiet);
   font-size: 0.82rem;
   line-height: 1.4;
+}
+
+/* How long the run is likely to take, set as quietly as the hints it follows. */
+.start .wait {
+  margin: 0;
+  color: var(--quiet);
+  font-size: 0.85rem;
+  line-height: 1.5;
 }
 
 .start .hint.problem {

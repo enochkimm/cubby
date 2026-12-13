@@ -1,4 +1,5 @@
 import type { RunSummary } from '../../src/recording.ts';
+import { aboutMinutes } from '../../src/words.ts';
 
 interface Props {
   runs: RunSummary[];
@@ -15,7 +16,9 @@ function madeBy(run: RunSummary): string {
 function notesOn(run: RunSummary): string[] {
   const ending = { done: '', blocked: 'stopped by a house rule', stopped: 'stopped at its spending limit', failed: 'did not finish' }[run.status ?? 'done'];
   const count = (n: number | undefined, one: string, many: string) => (n ? `${n} ${n === 1 ? one : many}` : '');
-  return [madeBy(run), count(run.teams, 'team', 'teams'), count(run.searches, 'web search', 'web searches'), count(run.pictures, 'picture', 'pictures'), ending].filter(Boolean);
+  // How long the job really took. A replay is shorter or longer, as the visitor likes.
+  const took = run.seconds ? `took ${aboutMinutes(run.seconds).replace('about ', '')}` : '';
+  return [madeBy(run), count(run.teams, 'team', 'teams'), count(run.searches, 'web search', 'web searches'), count(run.pictures, 'picture', 'pictures'), took, ending].filter(Boolean);
 }
 
 /**

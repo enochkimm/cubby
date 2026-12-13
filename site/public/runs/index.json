@@ -14,6 +14,7 @@
   "status": "done",
   "teams": 6,
   "searches": 6,
+  "seconds": 404,
   "pictures": 1
  },
  {
@@ -31,6 +32,7 @@
   "status": "done",
   "teams": 2,
   "searches": 7,
+  "seconds": 119,
   "pictures": 0
  },
  {
@@ -48,6 +50,7 @@
   "status": "done",
   "teams": 2,
   "searches": 0,
+  "seconds": 68,
   "pictures": 1
  },
  {
@@ -65,6 +68,7 @@
   "status": "done",
   "teams": 2,
   "searches": 10,
+  "seconds": 171,
   "pictures": 0
  },
  {
@@ -82,6 +86,7 @@
   "status": "done",
   "teams": 6,
   "searches": 8,
+  "seconds": 408,
   "pictures": 1
  },
  {
@@ -99,6 +104,7 @@
   "status": "done",
   "teams": 2,
   "searches": 0,
+  "seconds": 102,
   "pictures": 1
  },
  {

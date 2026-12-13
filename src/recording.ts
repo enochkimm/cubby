@@ -52,6 +52,8 @@ export interface RunSummary {
   status?: JobStatus;
   teams?: number;
   searches?: number;
+  /** How long the job took when it was run, in seconds. A replay goes at its own pace. */
+  seconds?: number;
   pictures?: number;
 }
 
