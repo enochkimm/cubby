@@ -7,7 +7,7 @@ import { checkRules } from '../rules/check.ts';
 import type { KnownSources, Violation } from '../rules/check.ts';
 import { linksIn } from '../rules/required-sources.ts';
 import type { SearchLedger, Source } from '../search/ledger.ts';
-import { parseAssignments, parseReview, titleOf } from './parse.ts';
+import { parseAssignments, parseReview, tidyWork, titleOf } from './parse.ts';
 import { KEEP_LINKS, draftPrompt, partPrompt, planPrompt, reviewPrompt, revisePrompt, searchNote, systemFor } from './prompts.ts';
 import type { Brief } from './prompts.ts';
 
@@ -52,6 +52,8 @@ export interface TeamResult {
 
 /** The moments when a member who may search does: writing something, not planning or judging it. */
 const SEARCHING: ReadonlySet<Phase> = new Set(['part', 'draft', 'revise', 'redo']);
+/** The phases whose reply is a whole piece of work, as against a plan, a review or a grade. */
+const WRITES_WORK: ReadonlySet<Phase> = new Set(['draft', 'revise', 'redo', 'summary']);
 
 /** Has one member say one thing, and tells whoever is watching before and after. */
 export async function say(
@@ -77,7 +79,8 @@ export async function say(
     search.record(reply.searches, reply.searchesCharged ?? 0);
     notify({ type: 'searched', member: member.name, queries: reply.searches.map((s) => s.query), found: reply.searches.reduce((n, s) => n + s.found.length, 0) });
   }
-  const text = reply.text.trim();
+  // A finished piece is saved and handed on, so wrapping a model adds around it is taken off.
+  const text = WRITES_WORK.has(phase) ? tidyWork(reply.text) : reply.text.trim();
   if (!text) throw new Error(`${member.name} on the ${team.name} team returned an empty reply.`);
   notify({ type: 'spoke', member: member.name, phase, text });
   return text;

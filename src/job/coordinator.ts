@@ -1,4 +1,5 @@
 import type { Member, Team } from '../company/types.ts';
+import { parseRuling } from '../team/parse.ts';
 import { gradePrompt, summaryPrompt } from '../team/prompts.ts';
 import type { Brief } from '../team/prompts.ts';
 import { say } from '../team/run.ts';
@@ -14,14 +15,12 @@ export interface Grade {
 }
 
 /**
- * Reads the coordinator's grade from the first line of the reply. A reply with no readable
+ * Reads the coordinator's grade from the top of the reply. A reply with no readable
  * grade counts as "redo": when in doubt the work gets another pass, never a free one.
  */
 export function parseGrade(reply: string): Grade {
-  const lines = reply.trim().split('\n');
-  const match = /grade\s*:\s*\**\s*(pass|redo)/iu.exec(lines[0] ?? '');
-  if (!match) return { verdict: 'redo', notes: reply.trim() };
-  return { verdict: match[1]?.toLowerCase() === 'pass' ? 'pass' : 'redo', notes: lines.slice(1).join('\n').trim() };
+  const { passed, notes } = parseRuling(reply, 'grade', 'pass');
+  return { verdict: passed ? 'pass' : 'redo', notes };
 }
 
 /**

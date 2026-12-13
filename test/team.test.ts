@@ -123,7 +123,11 @@ describe('reading what a model wrote', () => {
   });
 
   it('ignores lines about people who are not teammates', () => {
-    expect(parseAssignments('Zed: do everything\nBen: dig', teammates)).toEqual([{ member: 'Ben', task: 'dig' }]);
+    // Zed is not on the team. Jean-Luc is, and has no line, so he gets the general instruction.
+    expect(parseAssignments('Zed: do everything\nBen: dig', teammates)).toEqual([
+      { member: 'Ben', task: 'dig' },
+      { member: 'Jean-Luc', task: expect.stringContaining('best fits your focus') as string },
+    ]);
   });
 
   it('gives everyone a general instruction when the split cannot be read', () => {
