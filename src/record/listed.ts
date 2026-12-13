@@ -18,5 +18,6 @@ export function listed(recording: Recording, companyIs: string | undefined = rec
     // A scripted run takes no time worth telling: its replies come from a file and its clock is fixed.
     ...(recording.summary.source.kind === 'model' ? { seconds: Math.round((Date.parse(recording.job.finishedAt) - Date.parse(recording.job.startedAt)) / 1000) } : {}),
     pictures: recording.assets.length,
+    usd: recording.job.usd,
   };
 }

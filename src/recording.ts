@@ -40,6 +40,11 @@ export interface RunSummary {
   label: string;
   request: string;
   source: RunSource;
+  /**
+   * Set on runs of one request that differ in one thing, such as the model that wrote them,
+   * so a list can set them side by side under one heading in place of their company's.
+   */
+  series?: { title: string; about: string };
   /** What kind of company the run belongs to, in a few words. Filled in for a list of runs, like the counts below. */
   companyIs?: string;
   /** True for a run the local app made and keeps on this computer, as opposed to one that ships with the site. */
@@ -54,6 +59,8 @@ export interface RunSummary {
   searches?: number;
   /** How long the job took when it was run, in seconds. A replay goes at its own pace. */
   seconds?: number;
+  /** What the job cost, by cubby's count. */
+  usd?: number;
   pictures?: number;
 }
 

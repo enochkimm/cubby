@@ -218,7 +218,7 @@ The site replays files in `site/public/runs/`.
 - **On a phone** the office sits above the words. Swiping up or down scrolls the page, even from on top of the office; swiping sideways turns it. Every room button is named, since a finger cannot hover, and the tour's buttons stay within reach of a thumb. A tablet gets two columns under the office.
 - **Sized to the screen.** Controls that sit on the office shrink with it, and buttons that start something are larger than those that only change the view. Name tags never drop below a size that can be read, and where two would cover each other one is lifted clear.
 - **Names.** Everyone in the room being looked at wears a name tag, and so does whoever is working. Tags are the same size on screen however far away their owner is.
-- **A replay says it is one.** The card's tab reads "Real run, replayed" or "Scripted demo", and the panel gives the date it was made. A replay can be watched at two or four times its usual speed, and the people in the office walk faster to match.
+- **A replay says it is one.** The card's tab reads "Real run, replayed" or "Scripted demo", and the panel gives the date it was made and how long the job took then. A replay can be watched at two or four times its usual speed, and the people in the office walk faster to match.
 - **The rest.** A run can be paused. Each kind of team has a room laid out for it and unlike the others: a library with a wall of books, a meeting room round one table, a studio with an easel and no desk, a study with a typewriter, a two-screen desk beside a row of racks, a packing room with a bench and a pallet. Each member has a face of their own. "How it works" explains the engine in six steps.
 - **Nothing on the public site spends money.** It only replays recordings, and the browser is told to refuse any connection from the page to another address. Starting a request is for the copy on your own computer.
 
@@ -230,7 +230,11 @@ npm run record -- --real --yes --images 4    # the same, and make at most 4 imag
 npm run record -- --real --yes --only store-page   # redo one run, by part of its id
 npm run try                                  # how a list of very different requests would be read. Free
 npm run try -- --yes                         # run them with a real model, and say what became of each
+npm run compare                              # one request, once with each model: what it would cost. Free
+npm run compare -- --yes --limit 3           # run it, spending at most $3 in all
 ```
+
+`npm run compare` records the same two-team request once with each model, cheapest first, so the site can set them side by side: what each wrote, how long it took and what it cost. Each run may spend up to twice its estimate and no more than is left of the limit, and a model whose usual cost would not fit in what is left is not started.
 
 Real recordings are made by hand, within the company's cost caps, and committed; that is what visitors see. A key in `.env` is not enough to make images: the number allowed has to be given each time. Pictures are copied into `site/public/runs/<recording>/`, so the site serves its own files. Nothing on the site can start a model call on anyone's money but the visitor's own.
 

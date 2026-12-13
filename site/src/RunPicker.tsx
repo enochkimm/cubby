@@ -1,4 +1,5 @@
 import type { RunSummary } from '../../src/recording.ts';
+import { groupsOf } from './groups.ts';
 
 interface Props {
   runs: RunSummary[];
@@ -9,28 +10,25 @@ interface Props {
 }
 
 /**
- * The recorded runs a visitor can watch next, grouped by company, on the card of a run that
+ * The recorded runs a visitor can watch next, grouped as the list of requests groups them, on the card of a run that
  * is over or held. Picking one plays it. It is a plain menu so that it stays the same size
  * however many runs there are, and works the same with a mouse, a keyboard or a phone.
  */
 export function RunPicker({ runs, current, disabled, onPick }: Props) {
   if (runs.length < 2) return null;
-  const companies = [...new Set(runs.map((run) => run.companyName))];
   return (
     <div className="runs">
       <label htmlFor="run">Watch another request</label>
       <select id="run" value={current ?? ''} disabled={disabled} onChange={(event) => onPick(event.target.value)}>
         {/* Shown only while a live run is on screen, when none of the recordings is the current one. */}
         {current === null && <option value="">Your own run</option>}
-        {companies.map((company) => (
-          <optgroup key={company} label={company}>
-            {runs
-              .filter((run) => run.companyName === company)
-              .map((run) => (
-                <option key={run.id} value={run.id}>
-                  {run.label}
-                </option>
-              ))}
+        {groupsOf(runs).map((group) => (
+          <optgroup key={group.key} label={group.title}>
+            {group.runs.map((run) => (
+              <option key={run.id} value={run.id}>
+                {run.label}
+              </option>
+            ))}
           </optgroup>
         ))}
       </select>

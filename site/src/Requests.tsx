@@ -1,5 +1,6 @@
 import type { RunSummary } from '../../src/recording.ts';
-import { aboutMinutes } from '../../src/words.ts';
+import { aboutMinutes, minutesAndSeconds } from '../../src/words.ts';
+import { groupsOf } from './groups.ts';
 
 interface Props {
   runs: RunSummary[];
@@ -17,8 +18,11 @@ function notesOn(run: RunSummary): string[] {
   const ending = { done: '', blocked: 'stopped by a house rule', stopped: 'stopped at its spending limit', failed: 'did not finish' }[run.status ?? 'done'];
   const count = (n: number | undefined, one: string, many: string) => (n ? `${n} ${n === 1 ? one : many}` : '');
   // How long the job really took. A replay is shorter or longer, as the visitor likes.
-  const took = run.seconds ? `took ${aboutMinutes(run.seconds).replace('about ', '')}` : '';
-  return [madeBy(run), count(run.teams, 'team', 'teams'), count(run.searches, 'web search', 'web searches'), count(run.pictures, 'picture', 'pictures'), took, ending].filter(Boolean);
+  // In a series the runs are compared on time and cost, so the time is exact and the cost is said too.
+  // Its heading says they are real runs.
+  const took = !run.seconds ? '' : run.series ? `took ${minutesAndSeconds(run.seconds)}` : `took ${aboutMinutes(run.seconds).replace('about ', '')}`;
+  const cost = !run.series || run.usd === undefined ? '' : run.usd < 0.01 ? 'cost under $0.01' : `cost $${run.usd.toFixed(2)}`;
+  return [run.series ? '' : madeBy(run), count(run.teams, 'team', 'teams'), count(run.searches, 'web search', 'web searches'), count(run.pictures, 'picture', 'pictures'), took, cost, ending].filter(Boolean);
 }
 
 /**
@@ -32,24 +36,22 @@ function notesOn(run: RunSummary): string[] {
  * by hand for a demo, or by the visitor in the local app.
  */
 export function Requests({ runs, onPick }: Props) {
-  const companies = [...new Set(runs.map((run) => run.company))];
+  const groups = groupsOf(runs);
   const models = [...new Set(runs.flatMap((run) => (run.source.kind === 'model' && !run.local ? [run.source.model] : [])))];
   return (
     <div className="requests">
-      {companies.map((company, group) => {
-        const theirs = runs.filter((run) => run.company === company);
-        const about = theirs.find((run) => run.companyIs)?.companyIs;
+      {groups.map((group, at) => {
         return (
-          <section key={company} aria-labelledby={`requests-${group}`}>
-            <h2 id={`requests-${group}`}>
-              {theirs[0]?.companyName}
-              {about && <small>{about}</small>}
+          <section key={group.key} aria-labelledby={`requests-${at}`}>
+            <h2 id={`requests-${at}`}>
+              {group.title}
+              {group.about && <small>{group.about}</small>}
             </h2>
             <ul>
-              {theirs.map((run) => (
+              {group.runs.map((run) => (
                 <li key={run.id}>
                   {/* The list takes the place of the button that opened it, so focus moves to its first choice. */}
-                  <button type="button" autoFocus={run.id === runs[0]?.id} onClick={() => onPick(run.id)}>
+                  <button type="button" autoFocus={run.id === groups[0]?.runs[0]?.id} onClick={() => onPick(run.id)}>
                     <b>{run.label}</b>
                     <small>{notesOn(run).join(', ')}</small>
                   </button>
@@ -60,7 +62,8 @@ export function Requests({ runs, onPick }: Props) {
         );
       })}
       <p className="key">
-        {models.length > 0 && `A real run was written by a model (${models.join(', ')}) earlier and is replayed here. `}A scripted demo was written by hand.
+        {/* With one model its name fits here. With several, each run's own page says which wrote it. */}
+        {models.length > 0 && `A real run was written by a model${models.length === 1 ? ` (${models[0]})` : ''} earlier and is replayed here. `}A scripted demo was written by hand.
       </p>
     </div>
   );
