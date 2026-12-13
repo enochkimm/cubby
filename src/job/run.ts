@@ -88,6 +88,16 @@ export function newJobId(request: string, now: Date): string {
 }
 
 /**
+ * What the coordinator is given in place of work that was blocked. The work itself is
+ * withheld, since it broke a rule, but the reason is passed on so the summary can tell the
+ * owner why a team produced nothing instead of reporting that no reason was given.
+ */
+function notHandedOn(violations: Violation[]): string {
+  const why = violations.map((v) => `- ${v.message}`).join('\n');
+  return `(Blocked, and not handed on. It still broke ${violations.length === 1 ? 'this house rule' : 'these house rules'} after revision:\n${why})`;
+}
+
+/**
  * Runs a request from first step to last.
  *
  * Steps are grouped into stages. Each team works on its part; what it produces is graded by
@@ -228,7 +238,7 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
   if (coordinator && outcomes.length > 0 && status !== 'failed') {
     try {
       const waiting = gate.list().filter((a) => a.job === id && a.status === 'pending' && a.kind !== 'run').map((a) => `${a.kind}${a.usd !== undefined ? ` $${a.usd}` : ''}: ${a.what}`);
-      const results = outcomes.map((o) => ({ team: company.teams.find((t) => t.id === o.team)?.name ?? o.team, title: o.title, status: o.status, text: finished.find((f) => f.team.id === o.team)?.text ?? '(blocked, not handed on)' }));
+      const results = outcomes.map((o) => ({ team: company.teams.find((t) => t.id === o.team)?.name ?? o.team, title: o.title, status: o.status, text: finished.find((f) => f.team.id === o.team)?.text ?? notHandedOn(o.violations) }));
       const text = await summarise(coordinator, request, results, waiting);
       const title = titleOf(text, 'Summary');
       const file = store.saveWork({ team: coordinator.team.id, job: id, title, text, status: 'done', lead: coordinator.member.name, checker: coordinator.member.name, date: now(), simulated });

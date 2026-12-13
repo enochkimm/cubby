@@ -97,7 +97,8 @@ function askingFor(team: Team): string {
   if (imageMaker) {
     lines.push(
       `If the work needs a generated image, include ${imageMaker.name}'s brief for it in an \`## Images\` section, one list item per image, ` +
-        'written as `- [image 4:3] a full description of the picture`. A brief is all that is needed; whether an image is made from it depends on the budget.',
+        'written as `- [image 4:3] a full description of the picture`, with the marker plain at the start of the item. ' +
+        'A brief is all that is needed. The image is made from it after the work is checked, if the budget allows, so the work does not say whether an image exists.',
     );
   }
   return lines.join('\n\n');

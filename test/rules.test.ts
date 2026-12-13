@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Rule } from '../src/company/types.ts';
 import { findBannedWords } from '../src/rules/banned-words.ts';
 import { checkRules, describeRules } from '../src/rules/check.ts';
-import { countSources } from '../src/rules/required-sources.ts';
+import { countSources, sameLink } from '../src/rules/required-sources.ts';
 
 describe('banned words', () => {
   it('finds a word whatever its capitalisation', () => {
@@ -27,6 +27,11 @@ describe('required sources', () => {
   it('counts distinct links, ignoring trailing punctuation and repeats', () => {
     const text = 'See https://example.org/a. Also (https://example.org/a) and https://example.org/b, twice: https://EXAMPLE.org/b/';
     expect(countSources(text)).toBe(2);
+  });
+
+  it('reads one page given as http and as https as one source', () => {
+    expect(countSources('First http://example.org/study/index.html and later https://example.org/study/index.html.')).toBe(1);
+    expect(sameLink('http://Example.org/study/')).toBe(sameLink('https://example.org/study'));
   });
 
   it('counts nothing when there are no links', () => {
