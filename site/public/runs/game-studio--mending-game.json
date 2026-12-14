@@ -1,0 +1,2283 @@
+{
+ "summary": {
+  "company": "game-studio",
+  "companyName": "Quiet Kettle Games",
+  "source": {
+   "kind": "model",
+   "model": "claude-sonnet-5-5",
+   "recordedOn": "2026-12-14"
+  },
+  "id": "game-studio--mending-game",
+  "label": "Should our next game be about mending pottery?",
+  "request": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs."
+ },
+ "company": {
+  "name": "Quiet Kettle Games",
+  "slug": "quiet-kettle-games",
+  "about": "Quiet Kettle Games is a small independent studio that makes short, calm puzzle games for people who play in the evening. We ship small things and we finish them. We sound plain and warm, and we never oversell.",
+  "tagline": "A small studio that makes short, calm puzzle games",
+  "teams": [
+   {
+    "id": "front-desk",
+    "kind": "front-desk",
+    "name": "Front Desk",
+    "does": "Takes every request, works out which teams do what and in what order, and hands each result to the next team. Grades every finished piece against a clear rubric and sends weak work back once with concrete fixes. Writes the short summary the owner reads. Does not do the teams' work itself.",
+    "members": [
+     {
+      "name": "Noor",
+      "title": "Coordinator",
+      "personality": "Brisk and even-handed. Short numbered notes; always says who is next."
+     }
+    ]
+   },
+   {
+    "id": "research",
+    "kind": "research",
+    "name": "Player Research",
+    "aliases": [
+     "researchers"
+    ],
+    "does": "Finds out what is true about players and games: what people enjoy, what comparable games do, what stores require. Every factual claim gets a link, with a word on how strong the evidence is. Says plainly when something cannot be found or is not known, and never presents a guess as a fact.",
+    "members": [
+     {
+      "name": "Mara",
+      "title": "Lead researcher",
+      "personality": "Careful and plain. Says how sure she is before she says what she found.",
+      "searchesWeb": true
+     },
+     {
+      "name": "Kofi",
+      "title": "Market and customers",
+      "personality": "Curious about people. Quotes what customers actually say.",
+      "searchesWeb": true
+     },
+     {
+      "name": "Quill",
+      "title": "Fact-checker",
+      "personality": "Sceptical and exact. Asks \"says who?\" of every sentence."
+     }
+    ]
+   },
+   {
+    "id": "strategy",
+    "kind": "strategy",
+    "name": "Strategy",
+    "aliases": [
+     "strategists"
+    ],
+    "does": "Turns findings into ideas and plans: concepts, positioning, pricing, priorities, what to try first. Ends with a clear call of go, maybe or no, and the reasons. Flags when a lawyer, an accountant or another professional is needed, and says that it is not giving that kind of advice.",
+    "members": [
+     {
+      "name": "Bram",
+      "title": "Strategy lead",
+      "personality": "Decisive. Opens with the call, then gives the reasons."
+     },
+     {
+      "name": "Anouk",
+      "title": "Numbers and pricing",
+      "personality": "Thinks in ranges. Shows the arithmetic."
+     },
+     {
+      "name": "Elke",
+      "title": "Risks and feasibility",
+      "personality": "A calm pessimist. Looks for wishful thinking, missing costs and what could go wrong."
+     }
+    ]
+   },
+   {
+    "id": "design",
+    "kind": "design",
+    "name": "Design",
+    "aliases": [
+     "designers"
+    ],
+    "does": "Makes things you look at: mockups, brand looks, slide decks, product and packaging images. Writes a short brief before any image is generated. Original work only: no copying real brands, logos, characters or artworks.",
+    "members": [
+     {
+      "name": "Sunniva",
+      "title": "Design lead",
+      "personality": "Warm and visual. Describes what you will see before why."
+     },
+     {
+      "name": "Ito",
+      "title": "Visual designer",
+      "personality": "Few words. Writes tight image briefs.",
+      "makesImages": true
+     },
+     {
+      "name": "Odile",
+      "title": "Design reviewer",
+      "personality": "Precise. Notices what is borrowed, crowded or off-brief."
+     }
+    ]
+   },
+   {
+    "id": "writing",
+    "kind": "writing",
+    "name": "Writing",
+    "aliases": [
+     "writers"
+    ],
+    "does": "Drafts the words: website copy, emails, posts, docs and scripts, in the company's own voice. Drafts only: it never sends, posts or publishes anything. The editor checks for claims that cannot be backed up, the house rules, and plain clear language.",
+    "members": [
+     {
+      "name": "Pell",
+      "title": "Writer",
+      "personality": "Conversational. Short sentences, no jargon."
+     },
+     {
+      "name": "Ines",
+      "title": "Editor",
+      "personality": "Blunt but kind. Cuts anything that cannot be backed up."
+     }
+    ]
+   },
+   {
+    "id": "development",
+    "kind": "development",
+    "name": "Development",
+    "aliases": [
+     "dev",
+     "developers",
+     "engineering"
+    ],
+    "does": "Builds the working parts: technical plans, code, scripts, data formats, and estimates of what building something would take. Everything it writes is a draft. It cannot run, test or ship code, and says so. The reviewer reads every line for bugs, security holes and anything that would not work as written.",
+    "members": [
+     {
+      "name": "Idris",
+      "title": "Development lead",
+      "personality": "Pragmatic. Picks the simplest thing that works and says what it leaves out."
+     },
+     {
+      "name": "Petra",
+      "title": "Developer",
+      "personality": "Concrete. Shows the code first, then explains it in two lines."
+     },
+     {
+      "name": "Soren",
+      "title": "Code reviewer",
+      "personality": "Unhurried. Reads every line as if it will break on a Friday night."
+     }
+    ]
+   },
+   {
+    "id": "operations",
+    "kind": "operations",
+    "name": "Operations",
+    "aliases": [
+     "ops"
+    ],
+    "does": "Turns plans into steps: checklists, timelines, vendor lists, launch plans and budgets. Anything that would contact an outside person, sign up for a service or spend money is a draft that waits for a person to approve it.",
+    "members": [
+     {
+      "name": "Tomas",
+      "title": "Operations lead",
+      "personality": "Methodical. Everything becomes a numbered step with an owner."
+     },
+     {
+      "name": "Yuki",
+      "title": "Schedules and budgets",
+      "personality": "Tidy. Dates, amounts and totals in tables."
+     },
+     {
+      "name": "Halima",
+      "title": "Launch reviewer",
+      "personality": "Thorough. Reads a checklist as the person who has to follow it."
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "kind": "required-sources",
+    "atLeast": 2,
+    "teams": [
+     "research"
+    ],
+    "why": "Research is only useful if a reader can check it."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Call: go",
+     "Call: maybe",
+     "Call: no"
+    ],
+    "teams": [
+     "strategy"
+    ],
+    "why": "A plan has to end with a clear call, written on its own line as \"Call: go\", \"Call: maybe\" or \"Call: no\"."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "strategy"
+    ],
+    "text": "When a question needs a lawyer, an accountant or another professional, say so, and say that this is not that kind of advice."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "design"
+    ],
+    "text": "Original work only. Do not copy or imitate real brands, logos, characters or artworks."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Status: not run"
+    ],
+    "teams": [
+     "development"
+    ],
+    "why": "Nothing the team writes has been run or tested, because it has no way to run code. Its work has to say so on a line of its own: \"Status: not run\"."
+   },
+   {
+    "kind": "banned-words",
+    "words": [
+     "addictive",
+     "guaranteed",
+     "best game ever"
+    ],
+    "why": "Quiet Kettle Games does not use these words."
+   },
+   {
+    "kind": "guideline",
+    "text": "Never promise a release date, a price or a platform. Those are decided by people, later."
+   }
+  ],
+  "route": [
+   "research",
+   "strategy",
+   [
+    "design",
+    "writing",
+    "development"
+   ],
+   "operations"
+  ],
+  "budget": {
+   "perJobUsd": 2.53,
+   "perMonthUsd": 5
+  },
+  "model": "claude-sonnet-5-5"
+ },
+ "job": {
+  "id": "20261214-000554-our-next-idea-is-a-short",
+  "company": "quiet-kettle-games",
+  "request": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+  "billing": "real",
+  "steps": [
+   {
+    "team": "research",
+    "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+    "stage": 0
+   },
+   {
+    "team": "strategy",
+    "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+    "stage": 1
+   },
+   {
+    "team": "design",
+    "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+    "stage": 2
+   },
+   {
+    "team": "writing",
+    "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+    "stage": 2
+   },
+   {
+    "team": "development",
+    "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+    "stage": 2
+   },
+   {
+    "team": "operations",
+    "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+    "stage": 3
+   }
+  ],
+  "status": "done",
+  "outcomes": [
+   {
+    "team": "research",
+    "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+    "status": "done",
+    "title": "Kintsugi mending puzzle: is it worth making next?",
+    "file": "work/research/2026-12-14-kintsugi-mending-puzzle-is-it-worth-making-next.md",
+    "violations": [],
+    "approvals": [],
+    "images": [],
+    "grade": "pass"
+   },
+   {
+    "team": "strategy",
+    "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+    "status": "done",
+    "title": "Kintsugi mending puzzle: strategy view",
+    "file": "work/strategy/2026-12-14-kintsugi-mending-puzzle-strategy-view.md",
+    "violations": [],
+    "approvals": [],
+    "images": [],
+    "grade": "pass"
+   },
+   {
+    "team": "design",
+    "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+    "status": "done",
+    "title": "Kintsugi mending puzzle: design view",
+    "file": "work/design/2026-12-14-kintsugi-mending-puzzle-design-view.md",
+    "violations": [],
+    "approvals": [],
+    "images": [
+     "work/design/20261214-000952-design-image-1.png",
+     "work/design/20261214-001020-design-image-2.png"
+    ],
+    "grade": "pass"
+   },
+   {
+    "team": "writing",
+    "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+    "status": "done",
+    "title": "Kintsugi mending puzzle: is it worth making next?",
+    "file": "work/writing/2026-12-14-kintsugi-mending-puzzle-is-it-worth-making-next.md",
+    "violations": [],
+    "approvals": [],
+    "images": [],
+    "grade": "pass"
+   },
+   {
+    "team": "development",
+    "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+    "status": "done",
+    "title": "Kintsugi mending puzzle: development view",
+    "file": "work/development/2026-12-14-kintsugi-mending-puzzle-development-view.md",
+    "violations": [],
+    "approvals": [],
+    "images": [],
+    "grade": "pass"
+   },
+   {
+    "team": "operations",
+    "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+    "status": "done",
+    "title": "Kintsugi mending puzzle: Operations plan for a first playable",
+    "file": "work/operations/2026-12-14-kintsugi-mending-puzzle-operations-plan-for-a-firs.md",
+    "violations": [],
+    "approvals": [
+     "A54"
+    ],
+    "images": [],
+    "grade": "pass"
+   }
+  ],
+  "summary": {
+   "title": "Kintsugi mending puzzle: worth making next?",
+   "file": "work/front-desk/2026-12-14-kintsugi-mending-puzzle-worth-making-next.md"
+  },
+  "usd": 1.175472,
+  "startedAt": "2026-12-14T05:05:54.516Z",
+  "finishedAt": "2026-12-14T05:13:55.125Z"
+ },
+ "events": [
+  {
+   "type": "job-started",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "company": "Quiet Kettle Games",
+   "request": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+   "billing": "real",
+   "steps": [
+    {
+     "team": "research",
+     "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+     "stage": 0
+    },
+    {
+     "team": "strategy",
+     "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+     "stage": 1
+    },
+    {
+     "team": "design",
+     "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+     "stage": 2
+    },
+    {
+     "team": "writing",
+     "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+     "stage": 2
+    },
+    {
+     "team": "development",
+     "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+     "stage": 2
+    },
+    {
+     "team": "operations",
+     "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+     "stage": 3
+    }
+   ],
+   "at": "2026-12-14T05:05:54.516Z"
+  },
+  {
+   "type": "routed",
+   "by": "Noor",
+   "route": "named",
+   "at": "2026-12-14T05:05:54.516Z"
+  },
+  {
+   "type": "step-started",
+   "step": 1,
+   "team": "research",
+   "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+   "upNext": [],
+   "at": "2026-12-14T05:05:54.516Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Mara",
+   "phase": "plan",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:05:54.516Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Mara",
+   "usd": 0.00607,
+   "totalUsd": 0.00607,
+   "at": "2026-12-14T05:06:00.320Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Mara",
+   "phase": "plan",
+   "text": "Kofi: Find out who plays short, calm, no-timer puzzle games in the evening and what they say they enjoy about them, then look at comparable games (repair, restoration, jigsaw-style and kintsugi-themed titles) to see how they have been received and how crowded that space is. Give every claim a full https:// link and a word on how strong the evidence is (for example, store reviews, player forum posts, or a published survey). Say plainly where you cannot find something, such as sales figures, and do not fill the gap with a guess. Do not suggest a price, platform or release date.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:06:00.321Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Kofi",
+     "task": "Find out who plays short, calm, no-timer puzzle games in the evening and what they say they enjoy about them, then look at comparable games (repair, restoration, jigsaw-style and kintsugi-themed titles) to see how they have been received and how crowded that space is. Give every claim a full https:// link and a word on how strong the evidence is (for example, store reviews, player forum posts, or a published survey). Say plainly where you cannot find something, such as sales figures, and do not fill the gap with a guess. Do not suggest a price, platform or release date."
+    }
+   ],
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:06:00.322Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Kofi",
+   "phase": "part",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:06:00.323Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Kofi",
+   "usd": 0.111024,
+   "totalUsd": 0.117094,
+   "at": "2026-12-14T05:06:14.213Z"
+  },
+  {
+   "type": "searched",
+   "member": "Kofi",
+   "queries": [
+    "kintsugi puzzle game Steam reviews",
+    "why players enjoy cozy relaxing puzzle games survey",
+    "Unpacking Powerwash Simulator restoration cozy game player reviews relaxing"
+   ],
+   "found": 29,
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:06:14.215Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Kofi",
+   "phase": "part",
+   "text": "**Who plays, and why**\n- An online survey of 277 cozy game players ([septentrio.uit.no](https://septentrio.uit.no/index.php/eludamos/article/view/7938)) found motives including agency, escapism and eudaimonic emotions ([septentrio.uit.no](https://septentrio.uit.no/index.php/eludamos/article/view/7938)). Evidence: academic paper, self-selected sample.\n- Sago's five-country survey reports that 55% say they enjoy playing at their own pace ([sago.com](https://sago.com/en/resources/insights/the-rise-of-cozy-gaming-across-borders/)). Evidence: company-run survey write-up, with methods not shown.\n- Not found: any data on evening play, or on players of no-timer puzzles specifically.\n\n**Comparable games** (Steam reviews; the samples are very small)\n- Shards Reunited: Kintsugi is Mixed, 53% positive of 32 reviews ([store.steampowered.com](https://store.steampowered.com/app/3632780)). One player says there are 1200 puzzles but each is 3 to 6 pieces ([steamcommunity.com](https://steamcommunity.com/app/3632780/reviews/?browsefilter=toprated)).\n- KINTSUGI – A Journey Through The Broken Pieces is Mostly Positive, 72% of 11 reviews ([store.steampowered.com](https://store.steampowered.com/app/3314700/KINTSUGI__A_Journey_Through_The_Broken_Pieces/)). One reviewer wrote, \"It's a very calm and relaxing game\" ([steamcommunity.com](https://steamcommunity.com/app/3314700/reviews/?browsefilter=toprated)). Another said it doesn't offer much beyond the core experience ([steamcommunity.com](https://steamcommunity.com/app/3314700/reviews/?browsefilter=toprated)).\n- The Kintsugi Cat has no user reviews ([store.steampowered.com](https://store.steampowered.com/app/3930830)).\n- The Mizi NO! Kintsugi add-on is 93% positive of 31 ([store.steampowered.com](https://store.steampowered.com/app/2900180/Mizi_NO__Kintsugi/)).\n- Next door, PowerWash Simulator players call it \"a pure comfort game\" ([metacritic.com](https://www.metacritic.com/game/powerwash-simulator/user-reviews/?platform=pc)). Evidence: Metacritic user reviews.\n\n**Crowding and sales**\n- I found at least four kintsugi-themed Steam titles. That is not a full count.\n- Sales figures were not found, so I can't say how well any of them sold.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:06:14.216Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Mara",
+   "phase": "draft",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:06:14.216Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Mara",
+   "usd": 0.09257800000000001,
+   "totalUsd": 0.20967200000000003,
+   "at": "2026-12-14T05:06:34.322Z"
+  },
+  {
+   "type": "searched",
+   "member": "Mara",
+   "queries": [
+    "cozy games players evening play before bed survey",
+    "kintsugi puzzle game Steam new release 2026"
+   ],
+   "found": 18,
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:06:34.323Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Mara",
+   "phase": "draft",
+   "text": "# Kintsugi mending puzzle: is it worth making next?\n\n**How sure I am:** Not very. The evidence is thin and mostly small samples. It leans toward a cautious yes for a small first version. It cannot show that the idea will sell. I speak for Player Research only. The other teams' views are theirs.\n\n## What players seem to want\n- A survey of 277 cozy game players found motives that include [agency, escapism and eudaimonic emotions](https://septentrio.uit.no/index.php/eludamos/article/view/7938). This is an academic paper with a self-selected sample.\n- Sago's five-country survey reports that [55% enjoy playing at their own pace](https://sago.com/en/resources/insights/the-rise-of-cozy-gaming-across-borders/). This is a company write-up with methods not shown, so treat it as weak.\n- I found no data on evening play or on players of no-timer puzzles. Blog lists of \"games for before bed\" exist, but they are opinion, not research.\n\n## Comparable games (Steam reviews, very small samples)\n- Shards Reunited: Kintsugi is [Mixed, 53% positive of 32 reviews](https://store.steampowered.com/app/3632780). One player says it has [1200 puzzles of only 3 to 6 pieces each](https://steamcommunity.com/app/3632780/reviews/?browsefilter=toprated).\n- KINTSUGI – A Journey Through The Broken Pieces is [Mostly Positive, 72% of 11 reviews](https://store.steampowered.com/app/3314700/KINTSUGI__A_Journey_Through_The_Broken_Pieces/). One reviewer found it [calm and relaxing](https://steamcommunity.com/app/3314700/reviews/?browsefilter=toprated). Another said it [offers little beyond the core experience](https://steamcommunity.com/app/3314700/reviews/?browsefilter=toprated).\n\n## Crowding\n- The closest match I found is Kintsugi Cottage, a cozy 3D jigsaw restoration game. Its Steam page says \"No timers, no scores, no pressure.\" ([store.steampowered.com](https://store.steampowered.com/app/5390480)) Its store page lists a release date of Nov 20, 2026 ([store.steampowered.com](https://store.steampowered.com/app/5085380)). That is the same promise we would make.\n- I found at least five kintsugi-themed Steam titles in total. That is not a full count. No sales figures turned up for any of them.\n\n## What this suggests\nThis is my reading, not a finding. Mending broken ceramics is not empty ground, so the idea needs a reason to stand apart. Reviewers of the weaker games point to thin pieces and a shallow core. A first playable should therefore test one question: is fitting the pieces and laying the gold seam pleasant for ten minutes?\n\n## What a first playable needs\n- About five to eight objects (cups and bowls), with piece counts that rise from few to many.\n- Moving and turning pieces, with a clear snap when they fit.\n- The gold seam appearing as each join is made.\n- A finished object you can look at before moving on.\n- No timer, no score and no fail state.\n- A natural stopping point after each object.\n- A few people from outside the team playing it in the evening, with notes on where they slow down or stop.\n\n## Still to check\n- Whether Kintsugi Cottage plays like our idea. Someone should try its demo.\n- Any evidence about evening play and no-timer puzzles.\n- Sales or wishlist numbers for the kintsugi titles.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:06:34.324Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Quill",
+   "phase": "review",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:06:34.331Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Quill",
+   "usd": 0.02197,
+   "totalUsd": 0.23164200000000001,
+   "at": "2026-12-14T05:06:50.080Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Quill",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Kintsugi Cottage is cited with two different Steam links (app/5390480 for the \"No timers, no scores, no pressure\" quote, app/5085380 for the Nov 20, 2026 release date). They cannot both be its store page. Use the one page that carries both facts. If only one claim can be confirmed on the page you cite, drop the other and list it under \"Still to check\".\n\n2. \"At least five kintsugi-themed Steam titles\" has no links, and only three are named (Shards Reunited, KINTSUGI – A Journey, Kintsugi Cottage). Say \"three that I could confirm\" and link all three, or name and link the other two. Keep the note that this is not a full count.\n\n3. \"Reviewers of the weaker games point to thin pieces and a shallow core\" rests on one reviewer per game, both reached through generic \"toprated\" listing links that don't point at a specific review. Reword to say it is one reviewer's comment on each game, and note that the evidence is anecdotal. Link the specific reviews if you can. If you can't, say the quotes come from the top-rated listing and may change.\n\n4. The \"cautious yes\" in the opening is not supported by anything in the findings. The player-motive sources are general cozy-gaming data, the comparables are Mixed or small-sample, and the space is already occupied. State what the lean rests on, or say plainly that the evidence does not settle it and the yes is a judgement call for the wider team.\n\n5. In \"What a first playable needs\", the \"five to eight objects\" and the ten-minute test are not drawn from any source. Label them as your suggestion, in the same way \"What this suggests\" is labelled, so a reader does not take them as researched figures.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:06:50.081Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Quill",
+   "verdict": "revise",
+   "notes": "1. Kintsugi Cottage is cited with two different Steam links (app/5390480 for the \"No timers, no scores, no pressure\" quote, app/5085380 for the Nov 20, 2026 release date). They cannot both be its store page. Use the one page that carries both facts. If only one claim can be confirmed on the page you cite, drop the other and list it under \"Still to check\".\n\n2. \"At least five kintsugi-themed Steam titles\" has no links, and only three are named (Shards Reunited, KINTSUGI – A Journey, Kintsugi Cottage). Say \"three that I could confirm\" and link all three, or name and link the other two. Keep the note that this is not a full count.\n\n3. \"Reviewers of the weaker games point to thin pieces and a shallow core\" rests on one reviewer per game, both reached through generic \"toprated\" listing links that don't point at a specific review. Reword to say it is one reviewer's comment on each game, and note that the evidence is anecdotal. Link the specific reviews if you can. If you can't, say the quotes come from the top-rated listing and may change.\n\n4. The \"cautious yes\" in the opening is not supported by anything in the findings. The player-motive sources are general cozy-gaming data, the comparables are Mixed or small-sample, and the space is already occupied. State what the lean rests on, or say plainly that the evidence does not settle it and the yes is a judgement call for the wider team.\n\n5. In \"What a first playable needs\", the \"five to eight objects\" and the ten-minute test are not drawn from any source. Label them as your suggestion, in the same way \"What this suggests\" is labelled, so a reader does not take them as researched figures.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:06:50.082Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Mara",
+   "phase": "revise",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:06:50.083Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Mara",
+   "usd": 0.103336,
+   "totalUsd": 0.334978,
+   "at": "2026-12-14T05:07:13.124Z"
+  },
+  {
+   "type": "searched",
+   "member": "Mara",
+   "queries": [
+    "Kintsugi Cottage Steam jigsaw restoration",
+    "kintsugi puzzle game Steam pottery repair"
+   ],
+   "found": 19,
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:07:13.126Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Mara",
+   "phase": "revise",
+   "text": "# Kintsugi mending puzzle: is it worth making next?\n\n**How sure I am:** Not very. The evidence is thin, mostly small samples, and it does not settle whether we should make this game. The player-motive sources are about cozy games in general. The closest comparable games have small review counts, and one of them is Mixed. A similar game is already out. I can't give a yes or no from research alone, so whether to go ahead is a judgement call for the wider team. I speak for Player Research only. The other teams' views are theirs.\n\n## What players seem to want\n- A survey of 277 cozy game players found motives that include [agency, escapism and eudaimonic emotions](https://septentrio.uit.no/index.php/eludamos/article/view/7938). This is an academic paper with a self-selected sample. It is about cozy games in general, not mending puzzles.\n- Sago's five-country survey reports that [55% enjoy playing at their own pace](https://sago.com/en/resources/insights/the-rise-of-cozy-gaming-across-borders/). This is a company write-up with methods not shown, so treat it as weak.\n- I found no data on evening play or on players of no-timer puzzles. Blog lists of \"games for before bed\" exist, but they are opinion, not research.\n\n## Comparable games (Steam pages and reviews, very small samples)\nI could confirm three kintsugi-themed games on Steam. This is not a full count, and I found no sales figures for any of them.\n\n- **Shards Reunited: Kintsugi** is [Mixed, 53% positive of 32 reviews](https://store.steampowered.com/app/3632780). One player says it has [1200 puzzles of only 3 to 6 pieces each](https://steamcommunity.com/app/3632780/reviews/?browsefilter=toprated).\n- **KINTSUGI – A Journey Through The Broken Pieces** is [a 3D puzzle game about assembling broken vessels from fragments](https://store.steampowered.com/app/3314700/KINTSUGI__A_Journey_Through_The_Broken_Pieces/). Its page shows [Mostly Positive, 72% of 11 reviews](https://store.steampowered.com/app/3314700/KINTSUGI__A_Journey_Through_The_Broken_Pieces/). One reviewer found it [calm and relaxing](https://steamcommunity.com/app/3314700/reviews/?browsefilter=toprated). Another said it [offers little beyond the core experience](https://steamcommunity.com/app/3314700/reviews/?browsefilter=toprated).\n- **Kintsugi Cottage** is [a cozy 3D jigsaw restoration game](https://store.steampowered.com/app/5085380). Its Steam page lists [68 artifacts to restore and hundreds of pieces](https://store.steampowered.com/app/5085380). The same page shows it [released on Nov 20, 2026](https://store.steampowered.com/app/5085380), so it is already out. I could not confirm from that page whether it has timers or scores.\n\nThe review comments are one reviewer's view on each of Shards Reunited and KINTSUGI, so they are anecdotal. Both came from the top-rated listing pages, not from links to the individual reviews. Those listings can change, so the quotes may not stay as they are.\n\n## What this suggests\nThis is my reading, not a finding. Mending broken ceramics is not empty ground, and a game of the same kind has just been released. If we make this, it needs a reason to stand apart. One reviewer of each of two games pointed to thin pieces or a shallow core. That is too little to call a pattern, but it is a risk worth testing early.\n\n## What a first playable needs\nThese are my suggestions. None of the numbers come from a source.\n\n- About five to eight objects (cups and bowls), with piece counts that rise from few to many.\n- Moving and turning pieces, with a clear snap when they fit.\n- The gold seam appearing as each join is made.\n- A finished object you can look at before moving on.\n- No timer, no score and no fail state.\n- A natural stopping point after each object.\n- A few people from outside the team playing it in the evening, with notes on where they slow down or stop.\n- One question for that test, which is also my suggestion: is fitting the pieces and laying the gold seam pleasant for about ten minutes?\n\n## Still to check\n- Whether Kintsugi Cottage has timers or scores, and whether it plays like our idea. Someone should try its demo.\n- Any evidence about evening play and no-timer puzzles.\n- Sales or wishlist numbers for the kintsugi titles.\n- Whether other kintsugi-themed games exist beyond the three I confirmed.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:07:13.126Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-14T05:07:13.128Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.013174,
+   "totalUsd": 0.348152,
+   "at": "2026-12-14T05:07:20.287Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n\n1. It answers its part. It says plainly that research alone can't give a yes or no, and it lists what a first playable needs, marked as suggestions rather than findings.\n2. It is specific. It names three comparable games with review counts, and the first-playable list covers objects, snapping, the gold seam, stopping points and a single test question.\n3. The factual claims are linked to sources, and weak ones are flagged as weak: the self-selected survey sample, Sago's undisclosed methods, and the anecdotal reviews from listing pages. Its own reading and its numbers are labelled as not sourced.\n4. It follows the house rules. It uses none of the banned words and makes no promise of a date, price or platform. The Steam and release-date mentions describe other people's games.\n\nCarried forward as still to check:\n- Whether Kintsugi Cottage has timers or scores\n- Evidence on evening play and no-timer puzzles\n- Sales or wishlist numbers for the kintsugi titles\n- Whether other kintsugi games exist beyond the three confirmed\n\nNext: the remaining teams give their own views on whether to make it. Then the Front Desk grades each piece and writes the owner's summary.",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-14T05:07:20.288Z"
+  },
+  {
+   "type": "graded",
+   "step": 1,
+   "team": "research",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "1. It answers its part. It says plainly that research alone can't give a yes or no, and it lists what a first playable needs, marked as suggestions rather than findings.\n2. It is specific. It names three comparable games with review counts, and the first-playable list covers objects, snapping, the gold seam, stopping points and a single test question.\n3. The factual claims are linked to sources, and weak ones are flagged as weak: the self-selected survey sample, Sago's undisclosed methods, and the anecdotal reviews from listing pages. Its own reading and its numbers are labelled as not sourced.\n4. It follows the house rules. It uses none of the banned words and makes no promise of a date, price or platform. The Steam and release-date mentions describe other people's games.\n\nCarried forward as still to check:\n- Whether Kintsugi Cottage has timers or scores\n- Evidence on evening play and no-timer puzzles\n- Sales or wishlist numbers for the kintsugi titles\n- Whether other kintsugi games exist beyond the three confirmed\n\nNext: the remaining teams give their own views on whether to make it. Then the Front Desk grades each piece and writes the owner's summary.",
+   "at": "2026-12-14T05:07:20.290Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 1,
+   "team": "research",
+   "title": "Kintsugi mending puzzle: is it worth making next?",
+   "file": "work/research/2026-12-14-kintsugi-mending-puzzle-is-it-worth-making-next.md",
+   "status": "done",
+   "at": "2026-12-14T05:07:20.293Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 1,
+   "from": "research",
+   "to": "strategy",
+   "by": "Noor",
+   "at": "2026-12-14T05:07:20.295Z"
+  },
+  {
+   "type": "step-started",
+   "step": 2,
+   "team": "strategy",
+   "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+   "upNext": [],
+   "at": "2026-12-14T05:07:20.296Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "plan",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-14T05:07:20.296Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.009398,
+   "totalUsd": 0.35755000000000003,
+   "at": "2026-12-14T05:07:25.818Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "plan",
+   "text": "Anouk: Pull the listed prices of the three kintsugi titles (Shards Reunited, KINTSUGI – A Journey Through The Broken Pieces, Kintsugi Cottage) and a few other short calm puzzle games, then lay out the first playable's rough cost (team time for five to eight objects, snapping, gold seam, and an outside evening test) against a few simple sales scenarios, marking every figure as an assumption since we have no sales or wishlist numbers, and noting that we are not setting a price or release plan and that anything touching tax, accounting or revenue treatment needs an accountant, which is not the kind of advice we give.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-14T05:07:25.819Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Anouk",
+     "task": "Pull the listed prices of the three kintsugi titles (Shards Reunited, KINTSUGI – A Journey Through The Broken Pieces, Kintsugi Cottage) and a few other short calm puzzle games, then lay out the first playable's rough cost (team time for five to eight objects, snapping, gold seam, and an outside evening test) against a few simple sales scenarios, marking every figure as an assumption since we have no sales or wishlist numbers, and noting that we are not setting a price or release plan and that anything touching tax, accounting or revenue treatment needs an accountant, which is not the kind of advice we give."
+    }
+   ],
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-14T05:07:25.820Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Anouk",
+   "phase": "part",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-14T05:07:25.820Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Anouk",
+   "usd": 0.015772,
+   "totalUsd": 0.37332200000000004,
+   "at": "2026-12-14T05:07:34.113Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Anouk",
+   "phase": "part",
+   "text": "**Listed prices: not pulled.** The handoff has no prices, and I could not check the Steam pages. Someone needs to read the three kintsugi pages and a few calm puzzle games directly. Until then, no price comparison exists. We are not setting a price or release plan here.\n\n**Rough cost of the first playable (all assumptions)**\n- Objects, 5 to 8 at about 1 person-week each: 5 to 8\n- Snapping: 2 to 3\n- Gold seam: 2 to 3\n- Outside evening test, 5 players: 1 to 2\n- Total: 10 to 16 person-weeks\n- At an assumed £1,500 per person-week: £15,000 to £24,000\n\n**Sales scenarios (assumed)**\nThese put the playable's cost against a finished game's sales. The playable is only part of the full game cost.\n- Assumed net per copy: £5. This is a placeholder, not a price.\n- Break-even: £15,000 ÷ £5 = 3,000 copies, and £24,000 ÷ £5 = 4,800 copies.\n- 500 copies: £2,500\n- 2,000 copies: £10,000\n- 5,000 copies: £25,000\n\nOnly the 5,000 case covers the cost. With no sales or wishlist data on the comparables, I can't say which case is likely.\n\n**Needs an accountant:** how store fees, tax and revenue are treated. This is not that kind of advice.\n\nThe playable itself is a small bet. Whether the finished game pays back is open.\n\nCall: maybe",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-14T05:07:34.114Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "draft",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-14T05:07:34.115Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.021238,
+   "totalUsd": 0.39456,
+   "at": "2026-12-14T05:07:45.621Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "draft",
+   "text": "# Kintsugi mending puzzle: strategy view\n\n**Maybe. The idea fits us, but the evidence doesn't yet show it is worth a full game.** The small first playable is a reasonable bet. Committing to the whole game now is not.\n\n## Why not a yes\n- Player Research found thin evidence. The comparables have very small review counts: Shards Reunited is Mixed at 53% of 32, and KINTSUGI is 72% of 11. There are no sales figures for any of them.\n- A similar game, Kintsugi Cottage, is already out. We haven't checked whether it has timers or scores, or whether it plays like ours.\n- Anouk's rough estimate puts the first playable at 10 to 16 person-weeks, or £15,000 to £24,000. Both figures are assumptions. At a placeholder £5 net per copy, that is 3,000 to 4,800 copies before the playable even pays back, and the full game costs more. Nothing shows which sales case is likely.\n- Two of the comparables drew a reviewer complaint about thin pieces or a shallow core. That isn't a pattern yet, but we should test for it early.\n\n## Why not a no\n- The playable is a small, finishable bet, which is how we work.\n- The calm, no-timer, no-score mending idea suits evening play.\n- The playable would answer the open question cheaply: is fitting pieces and laying the gold seam pleasant for ten minutes?\n\n## What the first playable needs\n- Five to eight cups and bowls, with piece counts rising from few to many.\n- Moving and turning pieces, with a clear snap when they fit.\n- The gold seam appearing as each join is made.\n- A finished object to look at before moving on.\n- No timer, no score, no fail state.\n- A natural stopping point after each object.\n- A test with a few outside players in the evening, asking where they slow down or stop.\n\n## What would turn this into a go\n- Kintsugi Cottage turns out to play differently from ours, or we find a clear reason ours stands apart.\n- Testers enjoy the ten minutes and don't find the core thin.\n- A look at the comparables' pricing and demand makes the break-even number believable.\n\nHow costs, fees and tax are treated needs an accountant. This is not that kind of advice.\n\nCall: maybe\n\n## Still to check\n- Whether Kintsugi Cottage has timers or scores, and how it plays. Someone should try its demo.\n- What makes our version different from the three kintsugi games found.\n- Listed prices for the kintsugi titles and a few calm puzzle games. None were pulled, so no price comparison exists.\n- Sales or wishlist numbers for the comparables, if any can be found.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-14T05:07:45.623Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Elke",
+   "phase": "review",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-14T05:07:45.629Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Elke",
+   "usd": 0.028406,
+   "totalUsd": 0.422966,
+   "at": "2026-12-14T05:08:01.874Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Elke",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Remove the cost estimate from \"Why not a yes\": \"Anouk's rough estimate\", the 10 to 16 person-weeks, the £15,000 to £24,000, the \"placeholder £5 net per copy\" and the 3,000 to 4,800 copies break-even. None of it appears in the Player Research hand-off or anywhere else we were given, and the draft itself calls the figures assumptions. A made-up per-copy figure also sits close to the house rule against putting a price in the work. Say plainly that the cost of the first playable and the net income per copy are not known, and name both after the piece as still to check. The \"cheaply\" in \"answer the open question cheaply\" goes with it.\n\n2. Remove the go condition \"A look at the comparables' pricing and demand makes the break-even number believable\", since the break-even number is gone. Keep the sales and wishlist item in \"Still to check\". Once no money figures remain, the accountant line has nothing to attach to, so drop it. If the team keeps any cost or tax discussion, keep the line and \"This is not that kind of advice.\"\n\n3. Remove the claim \"suits evening play\" from \"Why not a no\". Player Research found no data on evening play or on players of no-timer puzzles, only blog opinion, so the draft states something the evidence does not support. Add \"evidence about evening play and no-timer puzzles\" to \"Still to check\", as the hand-off lists it.\n\n4. Move \"Call: maybe\" to the last line. The plan has to end with the call, and at the moment \"Still to check\" follows it. The call can stay as it is on its own line.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-14T05:08:01.875Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Elke",
+   "verdict": "revise",
+   "notes": "1. Remove the cost estimate from \"Why not a yes\": \"Anouk's rough estimate\", the 10 to 16 person-weeks, the £15,000 to £24,000, the \"placeholder £5 net per copy\" and the 3,000 to 4,800 copies break-even. None of it appears in the Player Research hand-off or anywhere else we were given, and the draft itself calls the figures assumptions. A made-up per-copy figure also sits close to the house rule against putting a price in the work. Say plainly that the cost of the first playable and the net income per copy are not known, and name both after the piece as still to check. The \"cheaply\" in \"answer the open question cheaply\" goes with it.\n\n2. Remove the go condition \"A look at the comparables' pricing and demand makes the break-even number believable\", since the break-even number is gone. Keep the sales and wishlist item in \"Still to check\". Once no money figures remain, the accountant line has nothing to attach to, so drop it. If the team keeps any cost or tax discussion, keep the line and \"This is not that kind of advice.\"\n\n3. Remove the claim \"suits evening play\" from \"Why not a no\". Player Research found no data on evening play or on players of no-timer puzzles, only blog opinion, so the draft states something the evidence does not support. Add \"evidence about evening play and no-timer puzzles\" to \"Still to check\", as the hand-off lists it.\n\n4. Move \"Call: maybe\" to the last line. The plan has to end with the call, and at the moment \"Still to check\" follows it. The call can stay as it is on its own line.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-14T05:08:01.876Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "revise",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-14T05:08:01.877Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.02218,
+   "totalUsd": 0.445146,
+   "at": "2026-12-14T05:08:12.002Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "revise",
+   "text": "# Kintsugi mending puzzle: strategy view\n\n**Maybe. The idea fits how we work, but the evidence doesn't yet show it is worth a full game.** A small first playable is a reasonable bet. Committing to the whole game now is not.\n\n## Why not a yes\n- Player Research found thin evidence. The comparables have very small review counts: Shards Reunited is Mixed at 53% of 32 reviews, and KINTSUGI is 72% of 11. There are no sales figures for any of them.\n- A similar game, Kintsugi Cottage, is already out. We haven't checked whether it has timers or scores, or whether it plays like ours.\n- We don't know what the first playable would cost to make, or what we would earn per copy. Without those two numbers we can't say what the game would need to sell.\n- One reviewer of each of two comparables pointed to thin pieces or a shallow core. That isn't a pattern yet, but we should test for it early.\n\n## Why not a no\n- The first playable is a small, finishable bet, which is how we work.\n- The idea is calm, with no timer and no score, which is the kind of game we make.\n- The playable would answer the open question: is fitting pieces and laying the gold seam pleasant for ten minutes?\n\n## What the first playable needs\n- Five to eight cups and bowls, with piece counts rising from few to many.\n- Moving and turning pieces, with a clear snap when they fit.\n- The gold seam appearing as each join is made.\n- A finished object to look at before moving on.\n- No timer, no score, no fail state.\n- A natural stopping point after each object.\n- A test with a few outside players in the evening, asking where they slow down or stop.\n\n## What would turn this into a go\n- Kintsugi Cottage turns out to play differently from ours, or we find a clear reason ours stands apart.\n- Testers enjoy the ten minutes and don't find the core thin.\n- The cost of the first playable is known and the team is comfortable with it.\n\n## Still to check\n- The cost of making the first playable.\n- The net income per copy.\n- Whether Kintsugi Cottage has timers or scores, and how it plays. Someone should try its demo.\n- What makes our version different from the three kintsugi games found.\n- Evidence about evening play and no-timer puzzles. Player Research found only blog opinion.\n- Sales or wishlist numbers for the comparables, if any can be found.\n\nCall: maybe",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-14T05:08:12.003Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-14T05:08:12.004Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.017422,
+   "totalUsd": 0.462568,
+   "at": "2026-12-14T05:08:21.113Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n\n1. It answers the request. The call is \"maybe\": a small first playable is a reasonable bet, and committing to the full game is not yet. It lists what a first playable needs and what would turn the maybe into a go.\n2. It is specific. It names the three comparables, the review figures and the open questions.\n3. The claims trace to Player Research's handoff and are credited to it. The work does not carry the links across, so anyone checking has to go back to that handoff. Unknowns are listed as still to check, not asserted. The five-to-eight object count was a Player Research suggestion, not a sourced figure, but the work doesn't present it as a finding.\n4. It follows the house rules. It uses none of the banned words and promises no date, price or platform. Its \"net income per copy\" is a question, not a figure.\n\nNext: the next team in the sequence, who should work from this view and the Player Research handoff together.",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-14T05:08:21.114Z"
+  },
+  {
+   "type": "graded",
+   "step": 2,
+   "team": "strategy",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "1. It answers the request. The call is \"maybe\": a small first playable is a reasonable bet, and committing to the full game is not yet. It lists what a first playable needs and what would turn the maybe into a go.\n2. It is specific. It names the three comparables, the review figures and the open questions.\n3. The claims trace to Player Research's handoff and are credited to it. The work does not carry the links across, so anyone checking has to go back to that handoff. Unknowns are listed as still to check, not asserted. The five-to-eight object count was a Player Research suggestion, not a sourced figure, but the work doesn't present it as a finding.\n4. It follows the house rules. It uses none of the banned words and promises no date, price or platform. Its \"net income per copy\" is a question, not a figure.\n\nNext: the next team in the sequence, who should work from this view and the Player Research handoff together.",
+   "at": "2026-12-14T05:08:21.115Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 2,
+   "team": "strategy",
+   "title": "Kintsugi mending puzzle: strategy view",
+   "file": "work/strategy/2026-12-14-kintsugi-mending-puzzle-strategy-view.md",
+   "status": "done",
+   "at": "2026-12-14T05:08:21.118Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 2,
+   "from": "strategy",
+   "to": "design",
+   "by": "Noor",
+   "at": "2026-12-14T05:08:21.120Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 2,
+   "from": "strategy",
+   "to": "writing",
+   "by": "Noor",
+   "at": "2026-12-14T05:08:21.120Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 2,
+   "from": "strategy",
+   "to": "development",
+   "by": "Noor",
+   "at": "2026-12-14T05:08:21.120Z"
+  },
+  {
+   "type": "step-started",
+   "step": 3,
+   "team": "design",
+   "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+   "upNext": [
+    "writing",
+    "development"
+   ],
+   "at": "2026-12-14T05:08:21.121Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Sunniva",
+   "phase": "plan",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-14T05:08:21.121Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Sunniva",
+   "usd": 0.005128,
+   "totalUsd": 0.467696,
+   "at": "2026-12-14T05:08:23.983Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Sunniva",
+   "phase": "plan",
+   "text": "Ito: Write a short brief first, then make original mockups for the first playable's look: one broken cup and one bowl shown in pieces on a quiet evening-toned table, and the same two objects mended with warm gold seams. Include a rough screen layout with no timer, score or fail marker, and a finished-object view that works as the natural stopping point. Keep it all original, with no look borrowed from Kintsugi Cottage, KINTSUGI, Shards Reunited or any other real game. Show the pieces clearly enough that a tester can tell what fits, and make the gold seam the one bright thing on screen. Leave out any price, platform or release date.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-14T05:08:23.984Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Ito",
+     "task": "Write a short brief first, then make original mockups for the first playable's look: one broken cup and one bowl shown in pieces on a quiet evening-toned table, and the same two objects mended with warm gold seams. Include a rough screen layout with no timer, score or fail marker, and a finished-object view that works as the natural stopping point. Keep it all original, with no look borrowed from Kintsugi Cottage, KINTSUGI, Shards Reunited or any other real game. Show the pieces clearly enough that a tester can tell what fits, and make the gold seam the one bright thing on screen. Leave out any price, platform or release date."
+    }
+   ],
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-14T05:08:23.985Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Ito",
+   "phase": "part",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-14T05:08:23.985Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Ito",
+   "usd": 0.014304,
+   "totalUsd": 0.482,
+   "at": "2026-12-14T05:08:33.514Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Ito",
+   "phase": "part",
+   "text": "**Brief**\n\n- **Purpose:** show the look of the first playable. A tester should be able to tell which pieces fit.\n- **Scene:** top-down view. The table is matte blue-grey, with a soft lamp glow from the upper left and faint wood grain at low contrast.\n- **Objects:** one cup in 5 pieces and one bowl in 7. The clay is oatmeal with a slate-blue band. The band runs across the breaks, so it helps pieces find their partners. Each edge has its own notches.\n- **Gold:** the only saturated colour on screen, with a warm, slightly uneven line. Everything else stays muted.\n- **Mended state:** the same two objects, whole, with gold seams and a soft lamp shadow.\n- **Left out:** price, platform, release date, logos, and any look borrowed from another game.\n\n**Play screen (rough)**\n```\n[ ≡ menu ]                       (corner, small)\n\n   pieces scattered on table\n   cup shards   ·  bowl shards\n   (turn: drag edge / two-finger)\n\n   gold line appears at each join\n```\nNothing else on screen: no timer, score, move count, stars, hint count or fail marker.\n\n**Finished view**\n```\n        mended object, centred,\n        slowly turning, gold lit\n\n   [ Stay a while ]   [ Next one ]\n```\nThis is the stopping point. Nothing advances until the player chooses.\n\n**Status:** I haven't generated the images yet. The brief and layouts are ready to run.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-14T05:08:33.515Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Sunniva",
+   "phase": "draft",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-14T05:08:33.515Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Sunniva",
+   "usd": 0.022248,
+   "totalUsd": 0.504248,
+   "at": "2026-12-14T05:08:47.840Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Sunniva",
+   "phase": "draft",
+   "text": "# Kintsugi mending puzzle: design view\n\nPicture a matte blue-grey table seen from above, with a soft lamp glow from the upper left. Oatmeal-coloured shards lie scattered on it, each with a slate-blue band across its face. As two pieces meet, a warm, slightly uneven gold line appears along the join. Gold is the only saturated colour on screen, so the eye goes to it.\n\n**Our view:** we agree with Strategy's \"maybe\". The look is small enough to make and test, so a first playable is a fair bet. It doesn't settle whether the full game is worth making.\n\n## What the first playable looks like\n\n- **Objects:** five to eight cups and bowls. We have drawn up two so far: a cup in 5 pieces and a bowl in 7. The rest rise in piece count from there.\n- **Pieces:** every edge has its own notches. The blue band runs across the breaks, so a player can look for a partner by eye as well as by shape.\n- **Play screen:** scattered pieces, a small menu in one corner, and gold appearing at each join. Nothing else is shown: no timer, score, move count, stars, hints or fail marker.\n- **Finished view:** the mended object sits centred and turns slowly, lit along its gold seams. Two choices sit below it, \"Stay a while\" and \"Next one\". Nothing moves on until the player picks one. This is the natural stopping point.\n- **Left out:** price, platform, release date, logos, and any look borrowed from another game.\n\n## Why it is drawn this way\n\nA tester should be able to tell which pieces fit without instructions. Keeping everything muted except the gold means the reward for each join is visible at a glance. A bare screen also suits an evening game. Nothing on it asks the player to hurry.\n\nThe look is also where this game can stand apart from the other kintsugi games Strategy found. Ours is quiet, tactile and lamp-lit, and we can make that in our own way.\n\n## Still to check\n\n- Whether testers can match pieces by notch and band alone, or whether the band is too faint or too helpful.\n- Whether the gold line reads clearly at the smallest screen size we end up designing for.\n- How long each extra object takes to draw, since only two are designed so far.\n- Whether the slow-turning finished view feels like a rest or like a wait.\n\n## Images\n\n- [image 4:3] Top-down view of a matte blue-grey table with faint, low-contrast wood grain and a soft lamp glow from the upper left. Scattered on it are the broken pieces of one cup (5 pieces) and one bowl (7 pieces). The clay is oatmeal-coloured with a slate-blue band running across the breaks. Each edge has its own notches. Two pieces have been joined, with a warm, slightly uneven gold line along the seam. Gold is the only saturated colour. A tiny menu mark sits in one corner. No text, timer, score, logos or borrowed styles.\n- [image 4:3] The same table and lamp glow, now holding the mended cup and the mended bowl whole, each with gold seams running across the slate-blue band, and a soft lamp shadow beneath each. Two small plain buttons sit below, reading \"Stay a while\" and \"Next one\". The rest is muted. No timer, score, stars, logos or borrowed styles.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-14T05:08:47.841Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Odile",
+   "phase": "review",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-14T05:08:47.842Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Odile",
+   "usd": 0.02488,
+   "totalUsd": 0.529128,
+   "at": "2026-12-14T05:09:02.791Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Odile",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Remove \"We have drawn up two so far\" and \"since only two are designed so far\". Nothing in the request or the Strategy hand-off says any object has been drawn. Present the 5-piece cup and 7-piece bowl as the two examples this brief shows. Keep the still-to-check point as \"how long each object takes to draw\", without a count of what exists.\n\n2. Remove \"The look is small enough to make and test.\" Strategy says the cost of the first playable is unknown, and the draft has no basis to say otherwise. Keep the agreement with \"maybe\" as resting on Strategy's reasoning. Add \"cost of making the look\" to still to check.\n\n3. Remove the claim that the look is where this game can stand apart from the other kintsugi games. Strategy lists what makes ours different as an open question. Nobody on the team has seen how Kintsugi Cottage or the other two look. Move it to still to check as \"whether a quiet, lamp-lit look differs from the other kintsugi games, once someone has looked at them\".\n\n4. Fix the second image so it matches the text. The finished view is described as one mended object, centred and turning slowly, with two choices below. The image shows a mended cup and a mended bowl together. Show a single mended object, centred, with a soft shadow and gold seams, and the two buttons below.\n\n5. Make the first image match the play screen. It scatters the pieces of a cup and a bowl on one table, but the text never says objects are mixed, and mixed pieces would make the band-and-notch matching harder to test. Show the pieces of one object on the table, or state in the text that two objects share the screen and add that to still to check.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-14T05:09:02.792Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Odile",
+   "verdict": "revise",
+   "notes": "1. Remove \"We have drawn up two so far\" and \"since only two are designed so far\". Nothing in the request or the Strategy hand-off says any object has been drawn. Present the 5-piece cup and 7-piece bowl as the two examples this brief shows. Keep the still-to-check point as \"how long each object takes to draw\", without a count of what exists.\n\n2. Remove \"The look is small enough to make and test.\" Strategy says the cost of the first playable is unknown, and the draft has no basis to say otherwise. Keep the agreement with \"maybe\" as resting on Strategy's reasoning. Add \"cost of making the look\" to still to check.\n\n3. Remove the claim that the look is where this game can stand apart from the other kintsugi games. Strategy lists what makes ours different as an open question. Nobody on the team has seen how Kintsugi Cottage or the other two look. Move it to still to check as \"whether a quiet, lamp-lit look differs from the other kintsugi games, once someone has looked at them\".\n\n4. Fix the second image so it matches the text. The finished view is described as one mended object, centred and turning slowly, with two choices below. The image shows a mended cup and a mended bowl together. Show a single mended object, centred, with a soft shadow and gold seams, and the two buttons below.\n\n5. Make the first image match the play screen. It scatters the pieces of a cup and a bowl on one table, but the text never says objects are mixed, and mixed pieces would make the band-and-notch matching harder to test. Show the pieces of one object on the table, or state in the text that two objects share the screen and add that to still to check.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-14T05:09:02.793Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Sunniva",
+   "phase": "revise",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-14T05:09:02.793Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Sunniva",
+   "usd": 0.025104,
+   "totalUsd": 0.5542320000000001,
+   "at": "2026-12-14T05:09:14.294Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Sunniva",
+   "phase": "revise",
+   "text": "# Kintsugi mending puzzle: design view\n\nPicture a matte blue-grey table seen from above, with a soft lamp glow from the upper left. Oatmeal-coloured shards of one cup lie scattered on it, each with a slate-blue band across its face. As two pieces meet, a warm, slightly uneven gold line appears along the join. Gold is the only saturated colour on screen, so the eye goes to it.\n\n**Our view:** we agree with Strategy's \"maybe\", for the reasons Strategy gives. A first playable is a fair bet, and this look is what we would put in it. It doesn't settle whether the full game is worth making.\n\n## What the first playable looks like\n\n- **Objects:** five to eight cups and bowls, with piece counts rising from few to many. This brief shows two examples: a cup in 5 pieces and a bowl in 7. The images below show the cup.\n- **Pieces:** every edge has its own notches. The blue band runs across the breaks, so a player can look for a partner by eye as well as by shape.\n- **Play screen:** the pieces of one object at a time, a small menu in one corner, and gold appearing at each join. Nothing else is shown: no timer, score, move count, stars, hints or fail marker.\n- **Finished view:** the single mended object sits centred and turns slowly, lit along its gold seams. Two choices sit below it, \"Stay a while\" and \"Next one\". Nothing moves on until the player picks one. This is the natural stopping point.\n- **Left out:** price, platform, release date, logos, and any look borrowed from another game.\n\n## Why it is drawn this way\n\nA tester should be able to tell which pieces fit without instructions. Showing one object at a time keeps the matching clear, so we can see whether band and notch are enough. Keeping everything muted except the gold means the reward for each join is visible at a glance. A bare screen also suits an evening game. Nothing on it asks the player to hurry.\n\n## Images\n\n- [image 4:3] Top-down view of a matte blue-grey table with faint, low-contrast wood grain and a soft lamp glow from the upper left. Scattered on it are the five broken pieces of one cup. The clay is oatmeal-coloured with a slate-blue band running across the breaks. Each edge has its own notches. Two pieces have been joined, with a warm, slightly uneven gold line along the seam. Gold is the only saturated colour. A tiny menu mark sits in one corner. No text, timer, score, logos or borrowed styles.\n- [image 4:3] The same table and lamp glow, now holding one mended cup, centred, with gold seams running across the slate-blue band and a soft lamp shadow beneath it. Two small plain buttons sit below it, reading \"Stay a while\" and \"Next one\". The rest is muted. No timer, score, stars, logos or borrowed styles.\n\n## Still to check\n\n- The cost of making the look.\n- How long each object takes to draw.\n- Whether testers can match pieces by notch and band alone, or whether the band is too faint or too helpful.\n- Whether the gold line reads clearly at the smallest screen size we end up designing for.\n- Whether the slow-turning finished view feels like a rest or like a wait.\n- Whether a quiet, lamp-lit look differs from the other kintsugi games, once someone has looked at them.",
+   "step": 3,
+   "team": "design",
+   "at": "2026-12-14T05:09:14.295Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 3,
+   "team": "front-desk",
+   "at": "2026-12-14T05:09:14.296Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.013944,
+   "totalUsd": 0.568176,
+   "at": "2026-12-14T05:09:21.432Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n\n1. **Answers the request:** It agrees with Strategy's \"maybe\", says why, and describes what a first playable needs: object count, piece behaviour, the gold seam, a finished view, no timer, score or fail state, and a natural stopping point.\n2. **Specific:** It gives concrete detail on colours, lighting, screen contents, the finished-view buttons and what is left out. Both image briefs can be drawn from as written.\n3. **Sourced:** It takes the verdict from Strategy and makes no market or sales claims of its own. The unknowns (cost, drawing time, band legibility, small-screen gold, difference from other kintsugi games) are listed under \"Still to check\" rather than asserted.\n4. **House rules:** No banned words. It promises no price, platform or release date, and names those as left out.\n\nNext: the remaining teams' views go to Front Desk, and I will fold this into the owner summary.",
+   "step": 3,
+   "team": "front-desk",
+   "at": "2026-12-14T05:09:21.434Z"
+  },
+  {
+   "type": "graded",
+   "step": 3,
+   "team": "design",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "1. **Answers the request:** It agrees with Strategy's \"maybe\", says why, and describes what a first playable needs: object count, piece behaviour, the gold seam, a finished view, no timer, score or fail state, and a natural stopping point.\n2. **Specific:** It gives concrete detail on colours, lighting, screen contents, the finished-view buttons and what is left out. Both image briefs can be drawn from as written.\n3. **Sourced:** It takes the verdict from Strategy and makes no market or sales claims of its own. The unknowns (cost, drawing time, band legibility, small-screen gold, difference from other kintsugi games) are listed under \"Still to check\" rather than asserted.\n4. **House rules:** No banned words. It promises no price, platform or release date, and names those as left out.\n\nNext: the remaining teams' views go to Front Desk, and I will fold this into the owner summary.",
+   "at": "2026-12-14T05:09:21.434Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Ito",
+   "usd": 0.1,
+   "totalUsd": 0.668176,
+   "at": "2026-12-14T05:09:52.365Z"
+  },
+  {
+   "type": "image-made",
+   "step": 3,
+   "team": "design",
+   "file": "work/design/20261214-000952-design-image-1.png",
+   "brief": "Top-down view of a matte blue-grey table with faint, low-contrast wood grain and a soft lamp glow from the upper left. Scattered on it are the five broken pieces of one cup. The clay is oatmeal-coloured with a slate-blue band running across the breaks. Each edge has its own notches. Two pieces have been joined, with a warm, slightly uneven gold line along the seam. Gold is the only saturated colour. A tiny menu mark sits in one corner. No text, timer, score, logos or borrowed styles.",
+   "usd": 0.1,
+   "at": "2026-12-14T05:09:52.365Z"
+  },
+  {
+   "type": "cost",
+   "team": "design",
+   "member": "Ito",
+   "usd": 0.1,
+   "totalUsd": 0.768176,
+   "at": "2026-12-14T05:10:20.068Z"
+  },
+  {
+   "type": "image-made",
+   "step": 3,
+   "team": "design",
+   "file": "work/design/20261214-001020-design-image-2.png",
+   "brief": "The same table and lamp glow, now holding one mended cup, centred, with gold seams running across the slate-blue band and a soft lamp shadow beneath it. Two small plain buttons sit below it, reading \"Stay a while\" and \"Next one\". The rest is muted. No timer, score, stars, logos or borrowed styles.",
+   "usd": 0.1,
+   "at": "2026-12-14T05:10:20.069Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 3,
+   "team": "design",
+   "title": "Kintsugi mending puzzle: design view",
+   "file": "work/design/2026-12-14-kintsugi-mending-puzzle-design-view.md",
+   "status": "done",
+   "at": "2026-12-14T05:10:20.071Z"
+  },
+  {
+   "type": "step-started",
+   "step": 4,
+   "team": "writing",
+   "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+   "upNext": [
+    "development"
+   ],
+   "at": "2026-12-14T05:10:20.072Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Pell",
+   "phase": "draft",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-14T05:10:20.073Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Pell",
+   "usd": 0.011102,
+   "totalUsd": 0.7792779999999999,
+   "at": "2026-12-14T05:10:25.708Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Pell",
+   "phase": "draft",
+   "text": "# Kintsugi mending puzzle: is it worth making next?\n\nMaybe. The idea fits how we work. The evidence doesn't yet show it's worth a full game. So we'd build a small first playable and hold off on committing to the whole thing.\n\n## Why not a yes yet\n- The evidence is thin. Shards Reunited is Mixed at 53% of 32 reviews. KINTSUGI is 72% of 11. We have no sales figures for any of them.\n- A similar game, Kintsugi Cottage, is already out. We don't know if it has timers or scores, or whether it plays like ours.\n- We don't know what a first playable would cost, or what we'd earn per copy. So we can't say how much it would need to sell.\n- Two reviewers, one for each of two comparables, mentioned thin pieces or a shallow core. That isn't a pattern. We should still test for it early.\n\n## Why not a no\n- A small first playable is a bet we can finish. That's how we work.\n- The idea is calm, with no timer and no score. That's the kind of game we make.\n- The playable would answer the real question: is fitting pieces and laying a gold seam pleasant for ten minutes?\n\n## What a first playable needs\n- Five to eight cups and bowls, with piece counts rising from few to many.\n- Moving and turning pieces, with a clear snap when they fit.\n- The gold seam appearing as each join is made.\n- A finished object to look at before moving on.\n- No timer, no score, no fail state.\n- A natural stopping point after each object.\n- A test with a few outside players in the evening. We'd ask where they slow down or stop.\n\n## What would turn this into a go\n- Kintsugi Cottage plays differently from ours, or we find a clear reason ours stands apart.\n- Testers enjoy the ten minutes and don't find the core thin.\n- The cost of the first playable is known and the team is comfortable with it.\n\n## Still to check\n- The cost of making the first playable.\n- Net income per copy.\n- Whether Kintsugi Cottage has timers or scores, and how it plays. Someone should try its demo.\n- What makes our version different from the three kintsugi games found.\n- Any evidence on evening play and no-timer puzzles. So far there is only blog opinion.\n- Sales or wishlist numbers for the comparables, if any exist.",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-14T05:10:25.708Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Ines",
+   "phase": "review",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-14T05:10:25.709Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Ines",
+   "usd": 0.010618,
+   "totalUsd": 0.7898959999999999,
+   "at": "2026-12-14T05:10:30.445Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Ines",
+   "phase": "review",
+   "text": "VERDICT: approve\n\nThe draft answers the question asked. The call is \"maybe\", and the first-playable list is included as the request wanted. Every figure and claim matches the Strategy hand-off: 53% of 32 reviews, 72% of 11, the three kintsugi games, and the two reviewer comments, which are correctly described as not yet a pattern. The unknowns (cost, net income per copy, how Kintsugi Cottage plays, sales numbers, evening-play evidence) are stated as unknown and listed under still to check, not filled in. None of the banned words appear. The draft makes no promise about release date, price or platform. The language is plain and doesn't oversell.",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-14T05:10:30.446Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Ines",
+   "verdict": "approve",
+   "notes": "The draft answers the question asked. The call is \"maybe\", and the first-playable list is included as the request wanted. Every figure and claim matches the Strategy hand-off: 53% of 32 reviews, 72% of 11, the three kintsugi games, and the two reviewer comments, which are correctly described as not yet a pattern. The unknowns (cost, net income per copy, how Kintsugi Cottage plays, sales numbers, evening-play evidence) are stated as unknown and listed under still to check, not filled in. None of the banned words appear. The draft makes no promise about release date, price or platform. The language is plain and doesn't oversell.",
+   "step": 4,
+   "team": "writing",
+   "at": "2026-12-14T05:10:30.447Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 4,
+   "team": "front-desk",
+   "at": "2026-12-14T05:10:30.448Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.01338,
+   "totalUsd": 0.8032759999999999,
+   "at": "2026-12-14T05:10:37.655Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n\n1. It answers both questions. The call is \"maybe\", with reasons on each side, and it lists what a first playable needs.\n2. It is specific. It gives the object count, the interactions, the stopping point, the evening test, and three conditions that would turn the maybe into a go.\n3. The claims match the Strategy hand-off: the review figures, Kintsugi Cottage, and the two reviewer comments. Nothing is added beyond what the team was given. The work doesn't say the figures came from Player Research, so the owner summary should name that.\n4. It follows the house rules. It uses none of the banned words and promises no date, price or platform. Cost and income per copy are left open and listed under \"Still to check\".\n5. Next: Front Desk writes the short owner summary, leading with \"maybe\" and the open checks.",
+   "step": 4,
+   "team": "front-desk",
+   "at": "2026-12-14T05:10:37.656Z"
+  },
+  {
+   "type": "graded",
+   "step": 4,
+   "team": "writing",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "1. It answers both questions. The call is \"maybe\", with reasons on each side, and it lists what a first playable needs.\n2. It is specific. It gives the object count, the interactions, the stopping point, the evening test, and three conditions that would turn the maybe into a go.\n3. The claims match the Strategy hand-off: the review figures, Kintsugi Cottage, and the two reviewer comments. Nothing is added beyond what the team was given. The work doesn't say the figures came from Player Research, so the owner summary should name that.\n4. It follows the house rules. It uses none of the banned words and promises no date, price or platform. Cost and income per copy are left open and listed under \"Still to check\".\n5. Next: Front Desk writes the short owner summary, leading with \"maybe\" and the open checks.",
+   "at": "2026-12-14T05:10:37.656Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 4,
+   "team": "writing",
+   "title": "Kintsugi mending puzzle: is it worth making next?",
+   "file": "work/writing/2026-12-14-kintsugi-mending-puzzle-is-it-worth-making-next.md",
+   "status": "done",
+   "at": "2026-12-14T05:10:37.658Z"
+  },
+  {
+   "type": "step-started",
+   "step": 5,
+   "team": "development",
+   "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+   "upNext": [],
+   "at": "2026-12-14T05:10:37.658Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Idris",
+   "phase": "plan",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-14T05:10:37.659Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Idris",
+   "usd": 0.010518,
+   "totalUsd": 0.8137939999999999,
+   "at": "2026-12-14T05:10:44.104Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Idris",
+   "phase": "plan",
+   "text": "Petra: Draft a technical plan and a rough effort estimate for the first playable in Strategy's handoff (five to eight cups and bowls, moving and turning pieces with a clear snap, a gold seam drawn at each join, a finished object to look at, no timer, score or fail state). Pick the simplest approach for piece shapes, snapping and seam drawing, and describe a simple data format for defining an object and its pieces. Give the estimate as a range in working days with the assumptions behind it, since the cost of the first playable is one of Strategy's open questions. Name anything you left out, flag the parts most likely to run over (for example, making the snap feel good, or producing the break patterns), and don't suggest a release date, price or platform. Put \"Status: not run\" on a line of its own, since nothing in the draft has been run or tested.",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-14T05:10:44.105Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Petra",
+     "task": "Draft a technical plan and a rough effort estimate for the first playable in Strategy's handoff (five to eight cups and bowls, moving and turning pieces with a clear snap, a gold seam drawn at each join, a finished object to look at, no timer, score or fail state). Pick the simplest approach for piece shapes, snapping and seam drawing, and describe a simple data format for defining an object and its pieces. Give the estimate as a range in working days with the assumptions behind it, since the cost of the first playable is one of Strategy's open questions. Name anything you left out, flag the parts most likely to run over (for example, making the snap feel good, or producing the break patterns), and don't suggest a release date, price or platform. Put \"Status: not run\" on a line of its own, since nothing in the draft has been run or tested."
+    }
+   ],
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-14T05:10:44.106Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Petra",
+   "phase": "part",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-14T05:10:44.106Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Petra",
+   "usd": 0.0143,
+   "totalUsd": 0.8280939999999999,
+   "at": "2026-12-14T05:10:53.236Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Petra",
+   "phase": "part",
+   "text": "```json\n{\n  \"id\": \"bowl_03\",\n  \"pieces\": [\n    { \"id\": \"a\", \"polygon\": [[0,0],[90,0],[70,120],[0,120]],\n      \"home\": [0,0], \"start\": [310,-40], \"startRot\": 140 },\n    { \"id\": \"b\", \"polygon\": [[90,0],[200,0],[200,120],[70,120]],\n      \"home\": [0,0], \"start\": [-80,200], \"startRot\": 25 }\n  ]\n}\n```\n\n**Approach:** Pieces are hand-authored straight-edged polygons in 2D, with no procedural breaking. A piece snaps when it is within about 20 px and 15° of its home pose. It then locks, plays one sound, and the gold seam draws along the edges it shares with its neighbours. Shared edges are found by matching polygon edges at home, so the seam is not stored in the data. The seam is a gold line that grows over about half a second. When the last piece locks, the object sits centred for viewing.\n\n**Estimate:** 18–30 working days, one developer.\n\n**Assumptions:** 2D with an existing engine, six objects, placeholder art, one snap sound, and drag with a rotate control.\n\n**Left out:** final art, music, save, settings, tutorial, curved breaks, procedural breaking, and builds for any platform.\n\n**Likely to run over:**\n- Snap feel (tolerances, easing, rotation control) could take 3–6 days alone.\n- Authoring break patterns that look natural and stay solvable at higher piece counts.\n- Seams on edges that meet at odd angles.\n\nStatus: not run",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-14T05:10:53.237Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Idris",
+   "phase": "draft",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-14T05:10:53.237Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Idris",
+   "usd": 0.020456,
+   "totalUsd": 0.8485499999999999,
+   "at": "2026-12-14T05:11:05.632Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Idris",
+   "phase": "draft",
+   "text": "# Kintsugi mending puzzle: development view\n\n**Buildable as a small first playable. We estimate 18–30 working days for one developer.** This is a draft plan. Nothing here has been run, and the estimate is a judgement, not a measurement.\n\n## What we would build\n- A 2D game in an existing engine, with six hand-made cups and bowls, from few pieces to many.\n- Pieces are straight-edged polygons stored as data. Each has a home position, a start position and a start rotation. Breaks are authored by hand, not generated.\n- The player drags a piece and turns it with a rotate control.\n- A piece locks when it is within about 20 px and 15° of its home pose. It plays one sound.\n- The gold seam draws along the edges the piece shares with its neighbours, growing over about half a second. Shared edges are found by matching polygon edges at home, so seams are not stored in the data.\n- When the last piece locks, the object centres on screen for viewing. There is no timer, score or fail state.\n\n## Leaving out\nFinal art, music, saving, settings, a tutorial, curved breaks, generated breaks, and builds for any platform. The first playable uses placeholder art and one snap sound.\n\n## Where it could run over\n- **Snap feel.** Tolerances, easing and the rotate control could take 3–6 days on their own.\n- **Break patterns.** Making them look natural and stay solvable gets harder as piece counts rise.\n- **Seams where edges meet at odd angles.**\n\n## Notes on the draft data\n- Edge matching has to ignore direction. In the bowl example, the shared edge runs one way in piece a and the other way in piece b.\n- The angle check has to wrap around 360°. A piece starting at 140° must still compare correctly against a home rotation of 0°.\n- The example data has no home rotation, so we assume 0 for every piece. The format should say so.\n- One start position in the example sits above the top of the play area. Start positions must be checked against the screen size.\n\n## Still to check\n- Which engine we use. The estimate assumes one with built-in drag and 2D drawing.\n- How many pieces the largest object needs. The sample bowl has two, and the estimate depends on authoring effort at higher counts.\n- Whether authoring break patterns by hand across six objects is acceptable, or whether a simple editing tool is worth building.\n- Who converts working days into a cost. Development gives days only, and Strategy needs a money figure.\n\nStatus: not run",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-14T05:11:05.632Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Soren",
+   "phase": "review",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-14T05:11:05.632Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Soren",
+   "usd": 0.029972,
+   "totalUsd": 0.8785219999999999,
+   "at": "2026-12-14T05:11:26.432Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Soren",
+   "usd": 0.025442,
+   "totalUsd": 0.9039639999999999,
+   "at": "2026-12-14T05:11:43.230Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Soren",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. The \"Notes on the draft data\" section and the \"Still to check\" bullet on piece counts describe an example that is not in the draft or in anything we were given: \"the bowl example\", \"the example data has no home rotation\", \"one start position in the example sits above the top of the play area\", \"the sample bowl has two\". We can't verify these, and a reader can't either. Rewrite the notes as general rules for the format: edge matching ignores direction, the angle check wraps around 360°, home rotation defaults to 0 and the format says so, and start positions are checked against the screen size. Drop every claim about the example. In \"Still to check\", keep the question of how many pieces the largest object needs, without the sample-bowl figure.\n\n2. The seam rule is wrong as written. \"Draws along the edges the piece shares with its neighbours\" would draw gold beside a gap when a neighbour hasn't locked yet. State that a seam grows only on a shared edge once both pieces on it are locked, so each join draws its own seam when the second piece snaps in. This also matches Strategy's \"gold seam appearing as each join is made\".\n\n3. Edge matching at home assumes the hand-authored polygons share edges exactly. Hand-placed vertices will often differ slightly, or one piece's edge will run along parts of two neighbours' edges. Say what the data requires: neighbouring pieces share identical vertices, or edges match within a stated tolerance and partial overlaps are handled. Also say what happens when an edge has no match, for example that it is treated as an outer edge with no seam.\n\n4. The draft ends at the finished object centred for viewing, but Strategy's list asks for a natural stopping point after each object, and a playable of six objects needs a way to move on to the next one. Add that step to \"What we would build\" (a continue control, or a choice of object), and say whether it is inside the 18–30 day estimate.\n\n5. Strategy's whole case for the first playable is the test with a few outside players in the evening. The draft doesn't mention it. Say whether the estimate covers preparing and running that test or only the build, and add the test under \"Still to check\" if that is not settled.",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-14T05:11:43.231Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Soren",
+   "verdict": "revise",
+   "notes": "1. The \"Notes on the draft data\" section and the \"Still to check\" bullet on piece counts describe an example that is not in the draft or in anything we were given: \"the bowl example\", \"the example data has no home rotation\", \"one start position in the example sits above the top of the play area\", \"the sample bowl has two\". We can't verify these, and a reader can't either. Rewrite the notes as general rules for the format: edge matching ignores direction, the angle check wraps around 360°, home rotation defaults to 0 and the format says so, and start positions are checked against the screen size. Drop every claim about the example. In \"Still to check\", keep the question of how many pieces the largest object needs, without the sample-bowl figure.\n\n2. The seam rule is wrong as written. \"Draws along the edges the piece shares with its neighbours\" would draw gold beside a gap when a neighbour hasn't locked yet. State that a seam grows only on a shared edge once both pieces on it are locked, so each join draws its own seam when the second piece snaps in. This also matches Strategy's \"gold seam appearing as each join is made\".\n\n3. Edge matching at home assumes the hand-authored polygons share edges exactly. Hand-placed vertices will often differ slightly, or one piece's edge will run along parts of two neighbours' edges. Say what the data requires: neighbouring pieces share identical vertices, or edges match within a stated tolerance and partial overlaps are handled. Also say what happens when an edge has no match, for example that it is treated as an outer edge with no seam.\n\n4. The draft ends at the finished object centred for viewing, but Strategy's list asks for a natural stopping point after each object, and a playable of six objects needs a way to move on to the next one. Add that step to \"What we would build\" (a continue control, or a choice of object), and say whether it is inside the 18–30 day estimate.\n\n5. Strategy's whole case for the first playable is the test with a few outside players in the evening. The draft doesn't mention it. Say whether the estimate covers preparing and running that test or only the build, and add the test under \"Still to check\" if that is not settled.",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-14T05:11:43.232Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Idris",
+   "phase": "revise",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-14T05:11:43.233Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Idris",
+   "usd": 0.027742,
+   "totalUsd": 0.9317059999999999,
+   "at": "2026-12-14T05:11:58.708Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Idris",
+   "phase": "revise",
+   "text": "# Kintsugi mending puzzle: development view\n\n**Buildable as a small first playable. We estimate 18-30 working days for one developer.** The estimate is a judgement, not a measurement. It covers the build only, not the outside-player test (see below).\n\n## What we would build\n- A 2D game in an existing engine, with six hand-made cups and bowls, from few pieces to many.\n- Pieces are polygons stored as data. Each has a home position, a start position and a start rotation. Breaks are authored by hand, not generated.\n- The player drags a piece and turns it with a rotate control.\n- A piece locks when it is within about 20 px and 15° of its home pose. It plays one sound.\n- A seam is drawn along a shared edge only once both pieces on that edge are locked. Each join therefore draws its own gold seam, growing over about half a second, when the second piece snaps in. No gold appears beside a gap.\n- When the last piece locks, the object centres on screen for viewing. There is no timer, score or fail state.\n- After each object, a continue control moves the player to the next object, in a fixed order. After the sixth object the game shows it and stops. This is the natural stopping point after each object. A choice-of-object screen is left out. The continue control is inside the 18-30 day estimate.\n\n## Rules for the data format\n- **Shared edges.** Seams are not stored. They are found at load time by matching polygon edges at home pose. The format requires neighbouring pieces to share identical vertices along a join. Where one piece's edge runs along parts of two neighbours, the author adds a vertex at each junction so that every edge matches a whole edge on the other side. The loader treats two edges as matching if their endpoints agree within 1 px.\n- **Edge direction.** Matching ignores direction. A shared edge usually runs one way in one piece and the other way in its neighbour.\n- **Unmatched edges.** An edge with no match is treated as an outer edge and gets no seam. The loader lists the outer edges of each object, so an authoring slip, where a real join is read as an outer edge, shows up when the data is loaded.\n- **Angle check.** The rotation comparison wraps around 360°. A piece at 140° and a home rotation of 0° must compare correctly, as must 350° against 5°.\n- **Home rotation.** It is optional and defaults to 0. The format states this.\n- **Start positions.** They are checked against the screen size at load, so a piece cannot start outside the play area.\n\n## Leaving out\nFinal art, music, saving, settings, a tutorial, curved breaks, generated breaks, an object-choice screen, usage logging, and builds for any platform. The first playable uses placeholder art and one snap sound.\n\n## The outside-player test\nStrategy's case for the first playable rests on a test with a few outside players in the evening. The 18-30 days does not include preparing or running it. It produces a build the test could use, and testers' slowdowns and stopping points would be noted by an observer, since we are not building logging. Recruiting, scheduling and running the sessions would take extra time that we have not estimated.\n\n## Where it could run over\n- **Snap feel.** Tolerances, easing and the rotate control could take 3-6 days on their own.\n- **Break patterns.** Making them look natural and stay solvable gets harder as piece counts rise. Adding junction vertices by hand adds to the work.\n- **Seams where edges meet at odd angles.**\n\n## Still to check\n- Which engine we use. The estimate assumes one with built-in drag and 2D drawing.\n- How many pieces the largest object needs. The estimate depends on authoring effort at higher counts.\n- Whether authoring break patterns by hand across six objects is acceptable, or whether a simple editing tool is worth building.\n- Who prepares and runs the outside-player test, and how much time it needs. This is not settled.\n- Who converts working days into a cost. Development gives days only, and Strategy needs a money figure.\n\nStatus: not run",
+   "step": 5,
+   "team": "development",
+   "at": "2026-12-14T05:11:58.710Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 5,
+   "team": "front-desk",
+   "at": "2026-12-14T05:11:58.711Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.015342,
+   "totalUsd": 0.9470479999999999,
+   "at": "2026-12-14T05:12:06.472Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n\n1. It answers the part of the request that Development owns: whether the game is buildable and what a first playable needs. It gives a range of 18-30 working days, labelled as a judgement, and it covers Strategy's list (a natural stopping point, no timer, score or fail state, the gold seam on each join).\n2. It is specific. The snap tolerance, seam rules, data format and load-time checks are all stated, and it names where the estimate could run over.\n3. The estimate is marked as a judgement. The unknowns are left out and listed under still to check: engine, largest piece count, hand authoring versus an editing tool, and the cost conversion. It states plainly that the outside-player test is not in the estimate.\n4. It follows the house rules. It uses no banned words and promises no date, price or platform. It lists builds for any platform as left out.\n\nCarry forward to the owner summary:\n- The 18-30 days covers the build only. The test's time and who runs it are unestimated.\n- The cost in money is not known, so Strategy still cannot weigh it.\n\nNext: the owner summary, with Strategy's \"maybe\" and this view.",
+   "step": 5,
+   "team": "front-desk",
+   "at": "2026-12-14T05:12:06.473Z"
+  },
+  {
+   "type": "graded",
+   "step": 5,
+   "team": "development",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "1. It answers the part of the request that Development owns: whether the game is buildable and what a first playable needs. It gives a range of 18-30 working days, labelled as a judgement, and it covers Strategy's list (a natural stopping point, no timer, score or fail state, the gold seam on each join).\n2. It is specific. The snap tolerance, seam rules, data format and load-time checks are all stated, and it names where the estimate could run over.\n3. The estimate is marked as a judgement. The unknowns are left out and listed under still to check: engine, largest piece count, hand authoring versus an editing tool, and the cost conversion. It states plainly that the outside-player test is not in the estimate.\n4. It follows the house rules. It uses no banned words and promises no date, price or platform. It lists builds for any platform as left out.\n\nCarry forward to the owner summary:\n- The 18-30 days covers the build only. The test's time and who runs it are unestimated.\n- The cost in money is not known, so Strategy still cannot weigh it.\n\nNext: the owner summary, with Strategy's \"maybe\" and this view.",
+   "at": "2026-12-14T05:12:06.473Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 5,
+   "team": "development",
+   "title": "Kintsugi mending puzzle: development view",
+   "file": "work/development/2026-12-14-kintsugi-mending-puzzle-development-view.md",
+   "status": "done",
+   "at": "2026-12-14T05:12:06.474Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 5,
+   "from": "design",
+   "to": "operations",
+   "by": "Noor",
+   "at": "2026-12-14T05:12:06.475Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 5,
+   "from": "writing",
+   "to": "operations",
+   "by": "Noor",
+   "at": "2026-12-14T05:12:06.475Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 5,
+   "from": "development",
+   "to": "operations",
+   "by": "Noor",
+   "at": "2026-12-14T05:12:06.475Z"
+  },
+  {
+   "type": "step-started",
+   "step": 6,
+   "team": "operations",
+   "task": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+   "upNext": [],
+   "at": "2026-12-14T05:12:06.476Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Tomas",
+   "phase": "plan",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-14T05:12:06.476Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Tomas",
+   "usd": 0.015502,
+   "totalUsd": 0.9625499999999999,
+   "at": "2026-12-14T05:12:13.233Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Tomas",
+   "phase": "plan",
+   "text": "Yuki: Draft a schedule and budget for the first playable only, as a draft for a person to approve, with no spending, sign-ups or outside contact. (1) Build the schedule in working days, not calendar dates, from Development's 18-30 days for one developer, and show the possible overrun separately (snap feel 3-6 days, break patterns at higher piece counts, odd-angle seams). (2) Add the outside-player test as its own line, since it is not in that estimate: recruiting, scheduling, an observer for each session and note-taking. Mark its time and owner as unknown until a person decides who runs it. (3) Turn days into a money range only after a person supplies a day rate, and until then write \"rate needed\" rather than guessing. (4) List the cost lines we cannot yet price (engine choice, any editing tool, tester thank-yous, art time for the look from Design) and give each an owner for finding the figure. (5) Give Strategy the cost range and the open question of net income per copy, so they can work out what the game would need to sell. (6) End with the assumptions you used (six objects, hand-authored breaks, placeholder art, one sound), and promise no release date, price or platform.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-14T05:12:13.234Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Yuki",
+     "task": "Draft a schedule and budget for the first playable only, as a draft for a person to approve, with no spending, sign-ups or outside contact. (1) Build the schedule in working days, not calendar dates, from Development's 18-30 days for one developer, and show the possible overrun separately (snap feel 3-6 days, break patterns at higher piece counts, odd-angle seams). (2) Add the outside-player test as its own line, since it is not in that estimate: recruiting, scheduling, an observer for each session and note-taking. Mark its time and owner as unknown until a person decides who runs it. (3) Turn days into a money range only after a person supplies a day rate, and until then write \"rate needed\" rather than guessing. (4) List the cost lines we cannot yet price (engine choice, any editing tool, tester thank-yous, art time for the look from Design) and give each an owner for finding the figure. (5) Give Strategy the cost range and the open question of net income per copy, so they can work out what the game would need to sell. (6) End with the assumptions you used (six objects, hand-authored breaks, placeholder art, one sound), and promise no release date, price or platform."
+    }
+   ],
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-14T05:12:13.235Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Yuki",
+   "phase": "part",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-14T05:12:13.235Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Yuki",
+   "usd": 0.019248,
+   "totalUsd": 0.981798,
+   "at": "2026-12-14T05:12:21.373Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Yuki",
+   "phase": "part",
+   "text": "**Draft for approval. Nothing spent, signed up for or sent to anyone outside.**\n\n| Line | Working days | Owner |\n|---|---|---|\n| Build, one developer | 18–30 | Development |\n| Possible overrun: snap feel | 3–6 | Development |\n| Possible overrun: break patterns at higher piece counts | not estimated | Development |\n| Possible overrun: odd-angle seams | not estimated | Development |\n| Outside-player test (recruiting, scheduling, an observer per session, notes) | unknown | unknown until a person decides |\n\nThe overrun is kept apart from the build range and is not added to it.\n\n**Money**\n\n| Line | Amount |\n|---|---|\n| Day rate | rate needed |\n| Build cost | 18–30 days × rate (rate needed) |\n\n**Lines we cannot price yet**\n\n| Line | Owner to find the figure (to be confirmed) |\n|---|---|\n| Engine choice | Development |\n| Editing tool, if wanted | Development |\n| Tester thank-yous | Operations |\n| Art time for Design's look | Design |\n\n**For Strategy**\n- The cost range is build days × a rate, and the rate is still needed. The test and the lines above are not in it.\n- Net income per copy is open. Copies needed = total cost ÷ net income per copy, once both are known.\n\n**Assumptions**\n- Six objects.\n- Hand-authored breaks.\n- Placeholder art.\n- One snap sound.\n- No release date, price or platform is promised.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-14T05:12:21.374Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Tomas",
+   "phase": "draft",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-14T05:12:21.375Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Tomas",
+   "usd": 0.031376,
+   "totalUsd": 1.013174,
+   "at": "2026-12-14T05:12:37.499Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Tomas",
+   "phase": "draft",
+   "text": "# Kintsugi mending puzzle: Operations plan for a first playable\n\nOperations agrees with Strategy and Design. Make a small first playable, and do not commit to the full game yet. The plan below turns that into ordered steps. It gives no dates, because dates are set by people.\n\n## Steps\n\n1. **Approve the first playable.** Owner: a studio decision-maker. Nothing below starts, and nothing is spent, until this is approved.\n2. **Choose the engine.** Owner: Development. The estimate assumes built-in drag and 2D drawing.\n3. **Fix the piece count of the largest object.** Owner: Development with Design. Authoring effort depends on it.\n4. **Set a day rate.** Owner: to be confirmed. Development gives days only, so the build cost can't be stated until someone converts them.\n5. **Build.** Owner: Development. This is six hand-made objects, placeholder art, one snap sound, and no timer, score or fail state. It takes 18–30 working days for one developer.\n6. **Track the overruns separately.** Owner: Development. Snap feel may add 3–6 days. Break patterns and odd-angle seams are not estimated.\n7. **Name a test owner.** Owner: Operations proposes, a person decides. The test has no owner or time estimate yet.\n8. **Run the outside-player test.** Owner: the test owner. A few players try it in the evening, and an observer notes where they slow down or stop. Design also wants to learn whether they can match pieces by notch and band alone, whether the gold line reads at small sizes, and whether the finished view feels like a rest or a wait.\n9. **Try the Kintsugi Cottage demo.** Owner: Strategy. We need to know whether it has timers or scores and how it plays.\n10. **Review against the go conditions.** Owner: Strategy. Ours must stand apart from Kintsugi Cottage, testers must enjoy the ten minutes without finding the core thin, and the cost must be known and acceptable.\n\n## Budget\n\n- **Build:** 18–30 days × day rate. The rate is still needed.\n- **Not yet priced:** the outside-player test, tester thank-yous, art time for Design's look, and an editing tool if one is wanted.\n- **Copies needed:** total cost ÷ net income per copy. Neither figure is known yet.\n\n## Still to check\n\n- Who sets the day rate, and what it is.\n- Who prepares and runs the test, and how long it takes.\n- Whether Design's two-choice finished view (\"Stay a while\" and \"Next one\") and slow turn fit inside Development's estimate. Development's scope lists only a continue control.\n- How much the art time for Design's look will cost.\n\n## Needs approval\n\n- [send] An invitation to a few outside evening players to try the first playable. Operations drafts it, and a person approves it before anything goes out. This is needed only after step 1 is approved and a build exists.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-14T05:12:37.500Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Halima",
+   "phase": "review",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-14T05:12:37.500Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Halima",
+   "usd": 0.035636,
+   "totalUsd": 1.04881,
+   "at": "2026-12-14T05:12:58.184Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Halima",
+   "usd": 0.040686,
+   "totalUsd": 1.089496,
+   "at": "2026-12-14T05:13:23.180Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Halima",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. **Step 8 asks testers questions the build can't answer.** Step 5 builds with placeholder art, but Design's three questions depend on Design's look. Whether the slate-blue band helps matching, whether the gold line reads at small sizes, and whether the finished view feels like a rest or a wait all need that art. Keep step 8 to what the placeholder build can show: where players slow down or stop, and whether they can match pieces by notch. Move Design's three questions to \"Still to check\", noting that they wait on art and on the art time that isn't priced yet.\n\n2. **Step 9 is in the wrong place.** Trying the Kintsugi Cottage demo doesn't depend on the build, and the answer could change whether anyone builds at all. Placed after the test, it reads as something that waits for the build. Move it to straight after step 1, before the engine and build steps. Keep Strategy as the owner.\n\n3. **Remove \"tester thank-yous\" from the Budget's \"Not yet priced\" line.** None of the handoffs mention them. Keep the items that do come from the handoffs: the outside-player test, art time for Design's look, and an editing tool if one is wanted.\n\n4. **Step 4 should not carry \"Owner: to be confirmed\".** That is a blank owner inside a step. State the step as \"Convert Development's days into a cost\", and leave who does it under \"Still to check\", where \"Who sets the day rate\" already sits.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-14T05:13:23.181Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Halima",
+   "verdict": "revise",
+   "notes": "1. **Step 8 asks testers questions the build can't answer.** Step 5 builds with placeholder art, but Design's three questions depend on Design's look. Whether the slate-blue band helps matching, whether the gold line reads at small sizes, and whether the finished view feels like a rest or a wait all need that art. Keep step 8 to what the placeholder build can show: where players slow down or stop, and whether they can match pieces by notch. Move Design's three questions to \"Still to check\", noting that they wait on art and on the art time that isn't priced yet.\n\n2. **Step 9 is in the wrong place.** Trying the Kintsugi Cottage demo doesn't depend on the build, and the answer could change whether anyone builds at all. Placed after the test, it reads as something that waits for the build. Move it to straight after step 1, before the engine and build steps. Keep Strategy as the owner.\n\n3. **Remove \"tester thank-yous\" from the Budget's \"Not yet priced\" line.** None of the handoffs mention them. Keep the items that do come from the handoffs: the outside-player test, art time for Design's look, and an editing tool if one is wanted.\n\n4. **Step 4 should not carry \"Owner: to be confirmed\".** That is a blank owner inside a step. State the step as \"Convert Development's days into a cost\", and leave who does it under \"Still to check\", where \"Who sets the day rate\" already sits.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-14T05:13:23.182Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Tomas",
+   "phase": "revise",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-14T05:13:23.182Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Tomas",
+   "usd": 0.032486,
+   "totalUsd": 1.121982,
+   "at": "2026-12-14T05:13:36.789Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Tomas",
+   "phase": "revise",
+   "text": "# Kintsugi mending puzzle: Operations plan for a first playable\n\nOperations agrees with Strategy and Design. Make a small first playable, and do not commit to the full game yet. The plan below turns that into ordered steps. It gives no dates, because dates are set by people.\n\n## Steps\n\n1. **Approve the first playable.** Owner: a studio decision-maker. Nothing below starts, and nothing is spent, until this is approved.\n2. **Try the Kintsugi Cottage demo.** Owner: Strategy. We need to know whether it has timers or scores and how it plays. This doesn't depend on the build, and the answer could change whether anyone builds at all, so it comes before the build steps. If it plays the same as ours, Strategy raises that before step 3 starts.\n3. **Choose the engine.** Owner: Development. The estimate assumes built-in drag and 2D drawing.\n4. **Fix the piece count of the largest object.** Owner: Development with Design. Authoring effort depends on it.\n5. **Convert Development's days into a cost.** Development gives days only, so the build cost can't be stated until this is done. Who does it is listed under \"Still to check\".\n6. **Build.** Owner: Development. This is six hand-made objects, placeholder art, one snap sound, and no timer, score or fail state. It takes 18–30 working days for one developer.\n7. **Track the overruns separately.** Owner: Development. Snap feel may add 3–6 days. Break patterns and odd-angle seams are not estimated.\n8. **Name a test owner.** Owner: Operations proposes, a person decides. The test has no owner or time estimate yet.\n9. **Run the outside-player test.** Owner: the test owner. A few players try the placeholder build in the evening, and an observer notes where they slow down or stop and whether they can match pieces by notch. The build has no usage logging, so the observer's notes are the record.\n10. **Review against the go conditions.** Owner: Strategy. Ours must stand apart from Kintsugi Cottage, testers must enjoy the ten minutes without finding the core thin, and the cost must be known and acceptable.\n\n## Budget\n\n- **Build:** 18–30 days × day rate. The rate is still needed.\n- **Not yet priced:** the outside-player test, art time for Design's look, and an editing tool if one is wanted.\n- **Copies needed:** total cost ÷ net income per copy. Neither figure is known yet.\n\n## Still to check\n\n- Who sets the day rate and who converts Development's days into a cost, and what the rate is.\n- Who prepares and runs the test, and how long it takes.\n- Design's three questions, which the placeholder build can't answer. They wait on Design's art and on the art time, which isn't priced yet:\n  - Whether the slate-blue band helps matching or is too faint or too helpful.\n  - Whether the gold line reads clearly at the smallest screen size.\n  - Whether the slow-turning finished view feels like a rest or a wait.\n- Whether Design's two-choice finished view (\"Stay a while\" and \"Next one\") and slow turn fit inside Development's estimate. Development's scope lists only a continue control.\n- How much the art time for Design's look will cost.\n\n## Needs approval\n\n- [send] An invitation to a few outside evening players to try the first playable. Operations drafts it, and a person approves it before anything goes out. This is needed only after step 1 is approved and a build exists.",
+   "step": 6,
+   "team": "operations",
+   "at": "2026-12-14T05:13:36.790Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 6,
+   "team": "front-desk",
+   "at": "2026-12-14T05:13:36.791Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.020698,
+   "totalUsd": 1.1426800000000001,
+   "at": "2026-12-14T05:13:44.164Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n\n1. It answers the request. It agrees with Strategy's \"maybe\" and turns the first playable into ordered steps with owners. It keeps Strategy's go conditions as the final review.\n2. It is specific. It names the 18-30 day build and the 3-6 day snap-feel overrun. It puts the Kintsugi Cottage demo ahead of the build because the answer could change whether anyone builds. It also catches that Design's two-choice finished view and slow turn are not in Development's scope, which lists only a continue control.\n3. Its claims trace to the Strategy, Design and Development hand-offs. It leaves the unknowns (day rate, test owner and time, art cost, net income per copy) under \"Still to check\" and does not invent figures.\n4. It follows the house rules. It uses none of the banned words and promises no date, price or platform. It says dates are set by people, and the outbound invitation is held for approval.\n\nNext: Summary, for the owner's read.",
+   "step": 6,
+   "team": "front-desk",
+   "at": "2026-12-14T05:13:44.165Z"
+  },
+  {
+   "type": "graded",
+   "step": 6,
+   "team": "operations",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "1. It answers the request. It agrees with Strategy's \"maybe\" and turns the first playable into ordered steps with owners. It keeps Strategy's go conditions as the final review.\n2. It is specific. It names the 18-30 day build and the 3-6 day snap-feel overrun. It puts the Kintsugi Cottage demo ahead of the build because the answer could change whether anyone builds. It also catches that Design's two-choice finished view and slow turn are not in Development's scope, which lists only a continue control.\n3. Its claims trace to the Strategy, Design and Development hand-offs. It leaves the unknowns (day rate, test owner and time, art cost, net income per copy) under \"Still to check\" and does not invent figures.\n4. It follows the house rules. It uses none of the banned words and promises no date, price or platform. It says dates are set by people, and the outbound invitation is held for approval.\n\nNext: Summary, for the owner's read.",
+   "at": "2026-12-14T05:13:44.165Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 6,
+   "team": "operations",
+   "title": "Kintsugi mending puzzle: Operations plan for a first playable",
+   "file": "work/operations/2026-12-14-kintsugi-mending-puzzle-operations-plan-for-a-firs.md",
+   "status": "done",
+   "at": "2026-12-14T05:13:44.166Z"
+  },
+  {
+   "type": "approval-asked",
+   "step": 6,
+   "team": "operations",
+   "approval": {
+    "id": "A54",
+    "kind": "send",
+    "what": "An invitation to a few outside evening players to try the first playable. Operations drafts it, and a person approves it before anything goes out. This is needed only after step 1 is approved and a build exists.",
+    "job": "20261214-000554-our-next-idea-is-a-short",
+    "team": "operations",
+    "status": "pending",
+    "askedAt": "2026-12-14T05:13:44.169Z"
+   },
+   "at": "2026-12-14T05:13:44.169Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "summary",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-14T05:13:44.170Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.032792,
+   "totalUsd": 1.175472,
+   "at": "2026-12-14T05:13:55.122Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "summary",
+   "text": "# Kintsugi mending puzzle: worth making next?\n\n**Maybe: make a small first playable, but don't commit to the full game yet.**\n\n## Why\n- The evidence is thin. Shards Reunited is Mixed at 53% of 32 reviews, KINTSUGI is 72% of 11, and there are no sales figures. A similar game, Kintsugi Cottage, is already out. *Player Research*\n- The idea is calm and fits how we work, and a small first playable is a bet we can finish. It would test whether fitting pieces and laying gold seams is pleasant for ten minutes. *Strategy*\n- It is buildable at an estimated 18–30 working days for one developer. That is a judgement, and it leaves out the outside-player test. *Development*\n\n## What is ready\n- Player Research: research brief, done.\n- Strategy: strategy view with the call \"maybe\", done.\n- Design: look brief with two images, a draft.\n- Writing: plain-language summary of the verdict, a draft.\n- Development: build plan, not run.\n- Operations: ten-step plan with no dates, a draft.\n\n## What we do not know\n- The build cost, the day rate, and the net income per copy. Without these we can't say how many copies it would need to sell.\n- Whether Kintsugi Cottage has timers or scores, and how it plays.\n- Anything about evening play or no-timer puzzles beyond blog opinion, and any sales or wishlist numbers.\n- Who runs the outside-player test, and how long it takes.\n- The cost of Design's art.\n- Whether Design's two-choice finished view fits inside Development's estimate.\n\n## Waiting for you\n1. Decide whether to approve the first playable. Nothing is spent until a studio decision-maker does.\n2. Approve an invitation to a few outside evening players to try the first playable. Operations drafts it, and it is needed only once the first playable is approved and a build exists.",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-14T05:13:55.123Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 0,
+   "team": "front-desk",
+   "title": "Kintsugi mending puzzle: worth making next?",
+   "file": "work/front-desk/2026-12-14-kintsugi-mending-puzzle-worth-making-next.md",
+   "status": "done",
+   "at": "2026-12-14T05:13:55.124Z"
+  },
+  {
+   "type": "job-finished",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "status": "done",
+   "usd": 1.175472,
+   "at": "2026-12-14T05:13:55.126Z"
+  }
+ ],
+ "work": [
+  {
+   "file": "work/research/2026-12-14-kintsugi-mending-puzzle-is-it-worth-making-next.md",
+   "team": "research",
+   "title": "Kintsugi mending puzzle: is it worth making next?",
+   "status": "done",
+   "markdown": "---\ntitle: \"Kintsugi mending puzzle: is it worth making next?\"\nteam: research\njob: 20261214-000554-our-next-idea-is-a-short\ndate: 2026-12-14\nlead: \"Mara\"\nchecked_by: \"Quill\"\nstatus: done\n---\n\n# Kintsugi mending puzzle: is it worth making next?\n\n**How sure I am:** Not very. The evidence is thin, mostly small samples, and it does not settle whether we should make this game. The player-motive sources are about cozy games in general. The closest comparable games have small review counts, and one of them is Mixed. A similar game is already out. I can't give a yes or no from research alone, so whether to go ahead is a judgement call for the wider team. I speak for Player Research only. The other teams' views are theirs.\n\n## What players seem to want\n- A survey of 277 cozy game players found motives that include [agency, escapism and eudaimonic emotions](https://septentrio.uit.no/index.php/eludamos/article/view/7938). This is an academic paper with a self-selected sample. It is about cozy games in general, not mending puzzles.\n- Sago's five-country survey reports that [55% enjoy playing at their own pace](https://sago.com/en/resources/insights/the-rise-of-cozy-gaming-across-borders/). This is a company write-up with methods not shown, so treat it as weak.\n- I found no data on evening play or on players of no-timer puzzles. Blog lists of \"games for before bed\" exist, but they are opinion, not research.\n\n## Comparable games (Steam pages and reviews, very small samples)\nI could confirm three kintsugi-themed games on Steam. This is not a full count, and I found no sales figures for any of them.\n\n- **Shards Reunited: Kintsugi** is [Mixed, 53% positive of 32 reviews](https://store.steampowered.com/app/3632780). One player says it has [1200 puzzles of only 3 to 6 pieces each](https://steamcommunity.com/app/3632780/reviews/?browsefilter=toprated).\n- **KINTSUGI – A Journey Through The Broken Pieces** is [a 3D puzzle game about assembling broken vessels from fragments](https://store.steampowered.com/app/3314700/KINTSUGI__A_Journey_Through_The_Broken_Pieces/). Its page shows [Mostly Positive, 72% of 11 reviews](https://store.steampowered.com/app/3314700/KINTSUGI__A_Journey_Through_The_Broken_Pieces/). One reviewer found it [calm and relaxing](https://steamcommunity.com/app/3314700/reviews/?browsefilter=toprated). Another said it [offers little beyond the core experience](https://steamcommunity.com/app/3314700/reviews/?browsefilter=toprated).\n- **Kintsugi Cottage** is [a cozy 3D jigsaw restoration game](https://store.steampowered.com/app/5085380). Its Steam page lists [68 artifacts to restore and hundreds of pieces](https://store.steampowered.com/app/5085380). The same page shows it [released on Nov 20, 2026](https://store.steampowered.com/app/5085380), so it is already out. I could not confirm from that page whether it has timers or scores.\n\nThe review comments are one reviewer's view on each of Shards Reunited and KINTSUGI, so they are anecdotal. Both came from the top-rated listing pages, not from links to the individual reviews. Those listings can change, so the quotes may not stay as they are.\n\n## What this suggests\nThis is my reading, not a finding. Mending broken ceramics is not empty ground, and a game of the same kind has just been released. If we make this, it needs a reason to stand apart. One reviewer of each of two games pointed to thin pieces or a shallow core. That is too little to call a pattern, but it is a risk worth testing early.\n\n## What a first playable needs\nThese are my suggestions. None of the numbers come from a source.\n\n- About five to eight objects (cups and bowls), with piece counts that rise from few to many.\n- Moving and turning pieces, with a clear snap when they fit.\n- The gold seam appearing as each join is made.\n- A finished object you can look at before moving on.\n- No timer, no score and no fail state.\n- A natural stopping point after each object.\n- A few people from outside the team playing it in the evening, with notes on where they slow down or stop.\n- One question for that test, which is also my suggestion: is fitting the pieces and laying the gold seam pleasant for about ten minutes?\n\n## Still to check\n- Whether Kintsugi Cottage has timers or scores, and whether it plays like our idea. Someone should try its demo.\n- Any evidence about evening play and no-timer puzzles.\n- Sales or wishlist numbers for the kintsugi titles.\n- Whether other kintsugi-themed games exist beyond the three I confirmed.\n"
+  },
+  {
+   "file": "work/strategy/2026-12-14-kintsugi-mending-puzzle-strategy-view.md",
+   "team": "strategy",
+   "title": "Kintsugi mending puzzle: strategy view",
+   "status": "done",
+   "markdown": "---\ntitle: \"Kintsugi mending puzzle: strategy view\"\nteam: strategy\njob: 20261214-000554-our-next-idea-is-a-short\ndate: 2026-12-14\nlead: \"Bram\"\nchecked_by: \"Elke\"\nstatus: done\n---\n\n# Kintsugi mending puzzle: strategy view\n\n**Maybe. The idea fits how we work, but the evidence doesn't yet show it is worth a full game.** A small first playable is a reasonable bet. Committing to the whole game now is not.\n\n## Why not a yes\n- Player Research found thin evidence. The comparables have very small review counts: Shards Reunited is Mixed at 53% of 32 reviews, and KINTSUGI is 72% of 11. There are no sales figures for any of them.\n- A similar game, Kintsugi Cottage, is already out. We haven't checked whether it has timers or scores, or whether it plays like ours.\n- We don't know what the first playable would cost to make, or what we would earn per copy. Without those two numbers we can't say what the game would need to sell.\n- One reviewer of each of two comparables pointed to thin pieces or a shallow core. That isn't a pattern yet, but we should test for it early.\n\n## Why not a no\n- The first playable is a small, finishable bet, which is how we work.\n- The idea is calm, with no timer and no score, which is the kind of game we make.\n- The playable would answer the open question: is fitting pieces and laying the gold seam pleasant for ten minutes?\n\n## What the first playable needs\n- Five to eight cups and bowls, with piece counts rising from few to many.\n- Moving and turning pieces, with a clear snap when they fit.\n- The gold seam appearing as each join is made.\n- A finished object to look at before moving on.\n- No timer, no score, no fail state.\n- A natural stopping point after each object.\n- A test with a few outside players in the evening, asking where they slow down or stop.\n\n## What would turn this into a go\n- Kintsugi Cottage turns out to play differently from ours, or we find a clear reason ours stands apart.\n- Testers enjoy the ten minutes and don't find the core thin.\n- The cost of the first playable is known and the team is comfortable with it.\n\n## Still to check\n- The cost of making the first playable.\n- The net income per copy.\n- Whether Kintsugi Cottage has timers or scores, and how it plays. Someone should try its demo.\n- What makes our version different from the three kintsugi games found.\n- Evidence about evening play and no-timer puzzles. Player Research found only blog opinion.\n- Sales or wishlist numbers for the comparables, if any can be found.\n\nCall: maybe\n"
+  },
+  {
+   "file": "work/design/2026-12-14-kintsugi-mending-puzzle-design-view.md",
+   "team": "design",
+   "title": "Kintsugi mending puzzle: design view",
+   "status": "done",
+   "markdown": "---\ntitle: \"Kintsugi mending puzzle: design view\"\nteam: design\njob: 20261214-000554-our-next-idea-is-a-short\ndate: 2026-12-14\nlead: \"Sunniva\"\nchecked_by: \"Odile\"\nstatus: done\n---\n\n# Kintsugi mending puzzle: design view\n\nPicture a matte blue-grey table seen from above, with a soft lamp glow from the upper left. Oatmeal-coloured shards of one cup lie scattered on it, each with a slate-blue band across its face. As two pieces meet, a warm, slightly uneven gold line appears along the join. Gold is the only saturated colour on screen, so the eye goes to it.\n\n**Our view:** we agree with Strategy's \"maybe\", for the reasons Strategy gives. A first playable is a fair bet, and this look is what we would put in it. It doesn't settle whether the full game is worth making.\n\n## What the first playable looks like\n\n- **Objects:** five to eight cups and bowls, with piece counts rising from few to many. This brief shows two examples: a cup in 5 pieces and a bowl in 7. The images below show the cup.\n- **Pieces:** every edge has its own notches. The blue band runs across the breaks, so a player can look for a partner by eye as well as by shape.\n- **Play screen:** the pieces of one object at a time, a small menu in one corner, and gold appearing at each join. Nothing else is shown: no timer, score, move count, stars, hints or fail marker.\n- **Finished view:** the single mended object sits centred and turns slowly, lit along its gold seams. Two choices sit below it, \"Stay a while\" and \"Next one\". Nothing moves on until the player picks one. This is the natural stopping point.\n- **Left out:** price, platform, release date, logos, and any look borrowed from another game.\n\n## Why it is drawn this way\n\nA tester should be able to tell which pieces fit without instructions. Showing one object at a time keeps the matching clear, so we can see whether band and notch are enough. Keeping everything muted except the gold means the reward for each join is visible at a glance. A bare screen also suits an evening game. Nothing on it asks the player to hurry.\n\n## Images\n\n- [image 4:3] Top-down view of a matte blue-grey table with faint, low-contrast wood grain and a soft lamp glow from the upper left. Scattered on it are the five broken pieces of one cup. The clay is oatmeal-coloured with a slate-blue band running across the breaks. Each edge has its own notches. Two pieces have been joined, with a warm, slightly uneven gold line along the seam. Gold is the only saturated colour. A tiny menu mark sits in one corner. No text, timer, score, logos or borrowed styles.\n\n  ![Top-down view of a matte blue-grey table with faint, low-contrast wood grain and a soft lamp glow from the upper left. Scattered on it are the five broken pieces of one cup. The clay is oatmeal-coloured with a slate-blue band running across the breaks. Each edge has its own notches. Two pieces have been joined, with a warm, slightly uneven gold line along the seam. Gold is the only saturated colour. A tiny menu mark sits in one corner. No text, timer, score, logos or borrowed styles.](<./20261214-000952-design-image-1.png>)\n- [image 4:3] The same table and lamp glow, now holding one mended cup, centred, with gold seams running across the slate-blue band and a soft lamp shadow beneath it. Two small plain buttons sit below it, reading \"Stay a while\" and \"Next one\". The rest is muted. No timer, score, stars, logos or borrowed styles.\n\n  ![The same table and lamp glow, now holding one mended cup, centred, with gold seams running across the slate-blue band and a soft lamp shadow beneath it. Two small plain buttons sit below it, reading \"Stay a while\" and \"Next one\". The rest is muted. No timer, score, stars, logos or borrowed styles.](<./20261214-001020-design-image-2.png>)\n\n## Still to check\n\n- The cost of making the look.\n- How long each object takes to draw.\n- Whether testers can match pieces by notch and band alone, or whether the band is too faint or too helpful.\n- Whether the gold line reads clearly at the smallest screen size we end up designing for.\n- Whether the slow-turning finished view feels like a rest or like a wait.\n- Whether a quiet, lamp-lit look differs from the other kintsugi games, once someone has looked at them.\n"
+  },
+  {
+   "file": "work/writing/2026-12-14-kintsugi-mending-puzzle-is-it-worth-making-next.md",
+   "team": "writing",
+   "title": "Kintsugi mending puzzle: is it worth making next?",
+   "status": "done",
+   "markdown": "---\ntitle: \"Kintsugi mending puzzle: is it worth making next?\"\nteam: writing\njob: 20261214-000554-our-next-idea-is-a-short\ndate: 2026-12-14\nlead: \"Pell\"\nchecked_by: \"Ines\"\nstatus: done\n---\n\n# Kintsugi mending puzzle: is it worth making next?\n\nMaybe. The idea fits how we work. The evidence doesn't yet show it's worth a full game. So we'd build a small first playable and hold off on committing to the whole thing.\n\n## Why not a yes yet\n- The evidence is thin. Shards Reunited is Mixed at 53% of 32 reviews. KINTSUGI is 72% of 11. We have no sales figures for any of them.\n- A similar game, Kintsugi Cottage, is already out. We don't know if it has timers or scores, or whether it plays like ours.\n- We don't know what a first playable would cost, or what we'd earn per copy. So we can't say how much it would need to sell.\n- Two reviewers, one for each of two comparables, mentioned thin pieces or a shallow core. That isn't a pattern. We should still test for it early.\n\n## Why not a no\n- A small first playable is a bet we can finish. That's how we work.\n- The idea is calm, with no timer and no score. That's the kind of game we make.\n- The playable would answer the real question: is fitting pieces and laying a gold seam pleasant for ten minutes?\n\n## What a first playable needs\n- Five to eight cups and bowls, with piece counts rising from few to many.\n- Moving and turning pieces, with a clear snap when they fit.\n- The gold seam appearing as each join is made.\n- A finished object to look at before moving on.\n- No timer, no score, no fail state.\n- A natural stopping point after each object.\n- A test with a few outside players in the evening. We'd ask where they slow down or stop.\n\n## What would turn this into a go\n- Kintsugi Cottage plays differently from ours, or we find a clear reason ours stands apart.\n- Testers enjoy the ten minutes and don't find the core thin.\n- The cost of the first playable is known and the team is comfortable with it.\n\n## Still to check\n- The cost of making the first playable.\n- Net income per copy.\n- Whether Kintsugi Cottage has timers or scores, and how it plays. Someone should try its demo.\n- What makes our version different from the three kintsugi games found.\n- Any evidence on evening play and no-timer puzzles. So far there is only blog opinion.\n- Sales or wishlist numbers for the comparables, if any exist.\n"
+  },
+  {
+   "file": "work/development/2026-12-14-kintsugi-mending-puzzle-development-view.md",
+   "team": "development",
+   "title": "Kintsugi mending puzzle: development view",
+   "status": "done",
+   "markdown": "---\ntitle: \"Kintsugi mending puzzle: development view\"\nteam: development\njob: 20261214-000554-our-next-idea-is-a-short\ndate: 2026-12-14\nlead: \"Idris\"\nchecked_by: \"Soren\"\nstatus: done\n---\n\n# Kintsugi mending puzzle: development view\n\n**Buildable as a small first playable. We estimate 18-30 working days for one developer.** The estimate is a judgement, not a measurement. It covers the build only, not the outside-player test (see below).\n\n## What we would build\n- A 2D game in an existing engine, with six hand-made cups and bowls, from few pieces to many.\n- Pieces are polygons stored as data. Each has a home position, a start position and a start rotation. Breaks are authored by hand, not generated.\n- The player drags a piece and turns it with a rotate control.\n- A piece locks when it is within about 20 px and 15° of its home pose. It plays one sound.\n- A seam is drawn along a shared edge only once both pieces on that edge are locked. Each join therefore draws its own gold seam, growing over about half a second, when the second piece snaps in. No gold appears beside a gap.\n- When the last piece locks, the object centres on screen for viewing. There is no timer, score or fail state.\n- After each object, a continue control moves the player to the next object, in a fixed order. After the sixth object the game shows it and stops. This is the natural stopping point after each object. A choice-of-object screen is left out. The continue control is inside the 18-30 day estimate.\n\n## Rules for the data format\n- **Shared edges.** Seams are not stored. They are found at load time by matching polygon edges at home pose. The format requires neighbouring pieces to share identical vertices along a join. Where one piece's edge runs along parts of two neighbours, the author adds a vertex at each junction so that every edge matches a whole edge on the other side. The loader treats two edges as matching if their endpoints agree within 1 px.\n- **Edge direction.** Matching ignores direction. A shared edge usually runs one way in one piece and the other way in its neighbour.\n- **Unmatched edges.** An edge with no match is treated as an outer edge and gets no seam. The loader lists the outer edges of each object, so an authoring slip, where a real join is read as an outer edge, shows up when the data is loaded.\n- **Angle check.** The rotation comparison wraps around 360°. A piece at 140° and a home rotation of 0° must compare correctly, as must 350° against 5°.\n- **Home rotation.** It is optional and defaults to 0. The format states this.\n- **Start positions.** They are checked against the screen size at load, so a piece cannot start outside the play area.\n\n## Leaving out\nFinal art, music, saving, settings, a tutorial, curved breaks, generated breaks, an object-choice screen, usage logging, and builds for any platform. The first playable uses placeholder art and one snap sound.\n\n## The outside-player test\nStrategy's case for the first playable rests on a test with a few outside players in the evening. The 18-30 days does not include preparing or running it. It produces a build the test could use, and testers' slowdowns and stopping points would be noted by an observer, since we are not building logging. Recruiting, scheduling and running the sessions would take extra time that we have not estimated.\n\n## Where it could run over\n- **Snap feel.** Tolerances, easing and the rotate control could take 3-6 days on their own.\n- **Break patterns.** Making them look natural and stay solvable gets harder as piece counts rise. Adding junction vertices by hand adds to the work.\n- **Seams where edges meet at odd angles.**\n\n## Still to check\n- Which engine we use. The estimate assumes one with built-in drag and 2D drawing.\n- How many pieces the largest object needs. The estimate depends on authoring effort at higher counts.\n- Whether authoring break patterns by hand across six objects is acceptable, or whether a simple editing tool is worth building.\n- Who prepares and runs the outside-player test, and how much time it needs. This is not settled.\n- Who converts working days into a cost. Development gives days only, and Strategy needs a money figure.\n\nStatus: not run\n"
+  },
+  {
+   "file": "work/operations/2026-12-14-kintsugi-mending-puzzle-operations-plan-for-a-firs.md",
+   "team": "operations",
+   "title": "Kintsugi mending puzzle: Operations plan for a first playable",
+   "status": "done",
+   "markdown": "---\ntitle: \"Kintsugi mending puzzle: Operations plan for a first playable\"\nteam: operations\njob: 20261214-000554-our-next-idea-is-a-short\ndate: 2026-12-14\nlead: \"Tomas\"\nchecked_by: \"Halima\"\nstatus: done\n---\n\n# Kintsugi mending puzzle: Operations plan for a first playable\n\nOperations agrees with Strategy and Design. Make a small first playable, and do not commit to the full game yet. The plan below turns that into ordered steps. It gives no dates, because dates are set by people.\n\n## Steps\n\n1. **Approve the first playable.** Owner: a studio decision-maker. Nothing below starts, and nothing is spent, until this is approved.\n2. **Try the Kintsugi Cottage demo.** Owner: Strategy. We need to know whether it has timers or scores and how it plays. This doesn't depend on the build, and the answer could change whether anyone builds at all, so it comes before the build steps. If it plays the same as ours, Strategy raises that before step 3 starts.\n3. **Choose the engine.** Owner: Development. The estimate assumes built-in drag and 2D drawing.\n4. **Fix the piece count of the largest object.** Owner: Development with Design. Authoring effort depends on it.\n5. **Convert Development's days into a cost.** Development gives days only, so the build cost can't be stated until this is done. Who does it is listed under \"Still to check\".\n6. **Build.** Owner: Development. This is six hand-made objects, placeholder art, one snap sound, and no timer, score or fail state. It takes 18–30 working days for one developer.\n7. **Track the overruns separately.** Owner: Development. Snap feel may add 3–6 days. Break patterns and odd-angle seams are not estimated.\n8. **Name a test owner.** Owner: Operations proposes, a person decides. The test has no owner or time estimate yet.\n9. **Run the outside-player test.** Owner: the test owner. A few players try the placeholder build in the evening, and an observer notes where they slow down or stop and whether they can match pieces by notch. The build has no usage logging, so the observer's notes are the record.\n10. **Review against the go conditions.** Owner: Strategy. Ours must stand apart from Kintsugi Cottage, testers must enjoy the ten minutes without finding the core thin, and the cost must be known and acceptable.\n\n## Budget\n\n- **Build:** 18–30 days × day rate. The rate is still needed.\n- **Not yet priced:** the outside-player test, art time for Design's look, and an editing tool if one is wanted.\n- **Copies needed:** total cost ÷ net income per copy. Neither figure is known yet.\n\n## Still to check\n\n- Who sets the day rate and who converts Development's days into a cost, and what the rate is.\n- Who prepares and runs the test, and how long it takes.\n- Design's three questions, which the placeholder build can't answer. They wait on Design's art and on the art time, which isn't priced yet:\n  - Whether the slate-blue band helps matching or is too faint or too helpful.\n  - Whether the gold line reads clearly at the smallest screen size.\n  - Whether the slow-turning finished view feels like a rest or a wait.\n- Whether Design's two-choice finished view (\"Stay a while\" and \"Next one\") and slow turn fit inside Development's estimate. Development's scope lists only a continue control.\n- How much the art time for Design's look will cost.\n\n## Needs approval\n\n- [send] An invitation to a few outside evening players to try the first playable. Operations drafts it, and a person approves it before anything goes out. This is needed only after step 1 is approved and a build exists.\n"
+  },
+  {
+   "file": "work/front-desk/2026-12-14-kintsugi-mending-puzzle-worth-making-next.md",
+   "team": "front-desk",
+   "title": "Kintsugi mending puzzle: worth making next?",
+   "status": "done",
+   "markdown": "---\ntitle: \"Kintsugi mending puzzle: worth making next?\"\nteam: front-desk\njob: 20261214-000554-our-next-idea-is-a-short\ndate: 2026-12-14\nlead: \"Noor\"\nchecked_by: \"Noor\"\nstatus: done\n---\n\n# Kintsugi mending puzzle: worth making next?\n\n**Maybe: make a small first playable, but don't commit to the full game yet.**\n\n## Why\n- The evidence is thin. Shards Reunited is Mixed at 53% of 32 reviews, KINTSUGI is 72% of 11, and there are no sales figures. A similar game, Kintsugi Cottage, is already out. *Player Research*\n- The idea is calm and fits how we work, and a small first playable is a bet we can finish. It would test whether fitting pieces and laying gold seams is pleasant for ten minutes. *Strategy*\n- It is buildable at an estimated 18–30 working days for one developer. That is a judgement, and it leaves out the outside-player test. *Development*\n\n## What is ready\n- Player Research: research brief, done.\n- Strategy: strategy view with the call \"maybe\", done.\n- Design: look brief with two images, a draft.\n- Writing: plain-language summary of the verdict, a draft.\n- Development: build plan, not run.\n- Operations: ten-step plan with no dates, a draft.\n\n## What we do not know\n- The build cost, the day rate, and the net income per copy. Without these we can't say how many copies it would need to sell.\n- Whether Kintsugi Cottage has timers or scores, and how it plays.\n- Anything about evening play or no-timer puzzles beyond blog opinion, and any sales or wishlist numbers.\n- Who runs the outside-player test, and how long it takes.\n- The cost of Design's art.\n- Whether Design's two-choice finished view fits inside Development's estimate.\n\n## Waiting for you\n1. Decide whether to approve the first playable. Nothing is spent until a studio decision-maker does.\n2. Approve an invitation to a few outside evening players to try the first playable. Operations drafts it, and it is needed only once the first playable is approved and a build exists.\n"
+  }
+ ],
+ "assets": [
+  {
+   "team": "design",
+   "name": "20261214-000952-design-image-1.png",
+   "file": "game-studio--mending-game/20261214-000952-design-image-1.png"
+  },
+  {
+   "team": "design",
+   "name": "20261214-001020-design-image-2.png",
+   "file": "game-studio--mending-game/20261214-001020-design-image-2.png"
+  }
+ ],
+ "costs": [
+  {
+   "at": "2026-12-14T05:06:00.317Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "research",
+   "member": "Mara",
+   "phase": "plan",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 715,
+   "outputTokens": 464,
+   "usd": 0.00607,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:06:14.212Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "research",
+   "member": "Kofi",
+   "phase": "part",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 31922,
+   "outputTokens": 1718,
+   "searches": 3,
+   "usd": 0.111024,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:06:34.321Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "research",
+   "member": "Mara",
+   "phase": "draft",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 24389,
+   "outputTokens": 2380,
+   "searches": 2,
+   "usd": 0.09257800000000001,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:06:50.078Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "research",
+   "member": "Quill",
+   "phase": "review",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 2010,
+   "outputTokens": 1795,
+   "usd": 0.02197,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:07:13.122Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "research",
+   "member": "Mara",
+   "phase": "revise",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 26153,
+   "outputTokens": 3103,
+   "searches": 2,
+   "usd": 0.103336,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:07:20.285Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "research",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 2402,
+   "outputTokens": 837,
+   "usd": 0.013174,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:07:25.815Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "plan",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 2394,
+   "outputTokens": 461,
+   "usd": 0.009398,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:07:34.109Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "strategy",
+   "member": "Anouk",
+   "phase": "part",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 2591,
+   "outputTokens": 1059,
+   "usd": 0.015772,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:07:45.620Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "draft",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 3189,
+   "outputTokens": 1486,
+   "usd": 0.021238,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:08:01.871Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "strategy",
+   "member": "Elke",
+   "phase": "review",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 3383,
+   "outputTokens": 2164,
+   "usd": 0.028406,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:08:11.998Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "revise",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 4050,
+   "outputTokens": 1408,
+   "usd": 0.02218,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:08:21.111Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "strategy",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 3236,
+   "outputTokens": 1095,
+   "usd": 0.017422,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:08:23.981Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "design",
+   "member": "Sunniva",
+   "phase": "plan",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1514,
+   "outputTokens": 210,
+   "usd": 0.005128,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:08:33.511Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "design",
+   "member": "Ito",
+   "phase": "part",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1712,
+   "outputTokens": 1088,
+   "usd": 0.014304,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:08:47.838Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "design",
+   "member": "Sunniva",
+   "phase": "draft",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 2414,
+   "outputTokens": 1742,
+   "usd": 0.022248,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:09:02.788Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "design",
+   "member": "Odile",
+   "phase": "review",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 2705,
+   "outputTokens": 1947,
+   "usd": 0.02488,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:09:14.291Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "design",
+   "member": "Sunniva",
+   "phase": "revise",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 3392,
+   "outputTokens": 1832,
+   "usd": 0.025104,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:09:21.429Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "design",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 2777,
+   "outputTokens": 839,
+   "usd": 0.013944,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:09:52.361Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "design",
+   "member": "Ito",
+   "phase": "image",
+   "model": "higgsfield marketing-studio/image",
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "usd": 0.1,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:10:20.064Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "design",
+   "member": "Ito",
+   "phase": "image",
+   "model": "higgsfield marketing-studio/image",
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "usd": 0.1,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:10:25.706Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "writing",
+   "member": "Pell",
+   "phase": "draft",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1766,
+   "outputTokens": 757,
+   "usd": 0.011102,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:10:30.444Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "writing",
+   "member": "Ines",
+   "phase": "review",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 2369,
+   "outputTokens": 588,
+   "usd": 0.010618,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:10:37.653Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "writing",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 2445,
+   "outputTokens": 849,
+   "usd": 0.01338,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:10:44.101Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "development",
+   "member": "Idris",
+   "phase": "plan",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1579,
+   "outputTokens": 736,
+   "usd": 0.010518,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:10:53.234Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "development",
+   "member": "Petra",
+   "phase": "part",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 1830,
+   "outputTokens": 1064,
+   "usd": 0.0143,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:11:05.631Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "development",
+   "member": "Idris",
+   "phase": "draft",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 2403,
+   "outputTokens": 1565,
+   "usd": 0.020456,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:11:26.429Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "development",
+   "member": "Soren",
+   "phase": "review",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 2486,
+   "outputTokens": 2500,
+   "usd": 0.029972,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:11:43.228Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "development",
+   "member": "Soren",
+   "phase": "review",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 2486,
+   "outputTokens": 2047,
+   "usd": 0.025442,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:11:58.706Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "development",
+   "member": "Idris",
+   "phase": "revise",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 3341,
+   "outputTokens": 2106,
+   "usd": 0.027742,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:12:06.469Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "development",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 2981,
+   "outputTokens": 938,
+   "usd": 0.015342,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:12:13.231Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "operations",
+   "member": "Tomas",
+   "phase": "plan",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 4256,
+   "outputTokens": 699,
+   "usd": 0.015502,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:12:21.372Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "operations",
+   "member": "Yuki",
+   "phase": "part",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 4624,
+   "outputTokens": 1000,
+   "usd": 0.019248,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:12:37.498Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "operations",
+   "member": "Tomas",
+   "phase": "draft",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 5048,
+   "outputTokens": 2128,
+   "usd": 0.031376,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:12:58.182Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "operations",
+   "member": "Halima",
+   "phase": "review",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 5318,
+   "outputTokens": 2500,
+   "usd": 0.035636,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:13:23.179Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "operations",
+   "member": "Halima",
+   "phase": "review",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 5318,
+   "outputTokens": 3005,
+   "usd": 0.040686,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:13:36.787Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "operations",
+   "member": "Tomas",
+   "phase": "revise",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 5948,
+   "outputTokens": 2059,
+   "usd": 0.032486,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:13:44.161Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "operations",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 5579,
+   "outputTokens": 954,
+   "usd": 0.020698,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:13:55.120Z",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "summary",
+   "model": "claude-sonnet-5-5",
+   "inputTokens": 8076,
+   "outputTokens": 1664,
+   "usd": 0.032792,
+   "billing": "real"
+  }
+ ],
+ "approvals": [
+  {
+   "id": "A53",
+   "kind": "run",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "what": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
+   "usd": 2.53,
+   "status": "approved",
+   "askedAt": "2026-12-14T05:05:54.503Z",
+   "decidedAt": "2026-12-14T05:05:54.503Z",
+   "decidedBy": "command line (record --real --yes)"
+  },
+  {
+   "id": "A54",
+   "kind": "send",
+   "what": "An invitation to a few outside evening players to try the first playable. Operations drafts it, and a person approves it before anything goes out. This is needed only after step 1 is approved and a build exists.",
+   "job": "20261214-000554-our-next-idea-is-a-short",
+   "team": "operations",
+   "status": "pending",
+   "askedAt": "2026-12-14T05:13:44.169Z"
+  }
+ ]
+}

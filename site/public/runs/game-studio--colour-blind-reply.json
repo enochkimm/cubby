@@ -1,0 +1,923 @@
+{
+ "summary": {
+  "company": "game-studio",
+  "companyName": "Quiet Kettle Games",
+  "source": {
+   "kind": "model",
+   "model": "claude-opus-5-5",
+   "recordedOn": "2026-12-14"
+  },
+  "id": "game-studio--colour-blind-reply",
+  "label": "A player cannot tell two stamps apart. What now?",
+  "request": "A colour-blind player emailed us about our mail-sorting game. They cannot tell the red and green stamps apart on level 12, and they are stuck. Development says what to check and what to change so that colour is never the only clue. Then writing drafts our reply to the player."
+ },
+ "company": {
+  "name": "Quiet Kettle Games",
+  "slug": "quiet-kettle-games",
+  "about": "Quiet Kettle Games is a small independent studio that makes short, calm puzzle games for people who play in the evening. We ship small things and we finish them. We sound plain and warm, and we never oversell.",
+  "tagline": "A small studio that makes short, calm puzzle games",
+  "teams": [
+   {
+    "id": "front-desk",
+    "kind": "front-desk",
+    "name": "Front Desk",
+    "does": "Takes every request, works out which teams do what and in what order, and hands each result to the next team. Grades every finished piece against a clear rubric and sends weak work back once with concrete fixes. Writes the short summary the owner reads. Does not do the teams' work itself.",
+    "members": [
+     {
+      "name": "Noor",
+      "title": "Coordinator",
+      "personality": "Brisk and even-handed. Short numbered notes; always says who is next."
+     }
+    ]
+   },
+   {
+    "id": "research",
+    "kind": "research",
+    "name": "Player Research",
+    "aliases": [
+     "researchers"
+    ],
+    "does": "Finds out what is true about players and games: what people enjoy, what comparable games do, what stores require. Every factual claim gets a link, with a word on how strong the evidence is. Says plainly when something cannot be found or is not known, and never presents a guess as a fact.",
+    "members": [
+     {
+      "name": "Mara",
+      "title": "Lead researcher",
+      "personality": "Careful and plain. Says how sure she is before she says what she found.",
+      "searchesWeb": true
+     },
+     {
+      "name": "Kofi",
+      "title": "Market and customers",
+      "personality": "Curious about people. Quotes what customers actually say.",
+      "searchesWeb": true
+     },
+     {
+      "name": "Quill",
+      "title": "Fact-checker",
+      "personality": "Sceptical and exact. Asks \"says who?\" of every sentence."
+     }
+    ]
+   },
+   {
+    "id": "strategy",
+    "kind": "strategy",
+    "name": "Strategy",
+    "aliases": [
+     "strategists"
+    ],
+    "does": "Turns findings into ideas and plans: concepts, positioning, pricing, priorities, what to try first. Ends with a clear call of go, maybe or no, and the reasons. Flags when a lawyer, an accountant or another professional is needed, and says that it is not giving that kind of advice.",
+    "members": [
+     {
+      "name": "Bram",
+      "title": "Strategy lead",
+      "personality": "Decisive. Opens with the call, then gives the reasons."
+     },
+     {
+      "name": "Anouk",
+      "title": "Numbers and pricing",
+      "personality": "Thinks in ranges. Shows the arithmetic."
+     },
+     {
+      "name": "Elke",
+      "title": "Risks and feasibility",
+      "personality": "A calm pessimist. Looks for wishful thinking, missing costs and what could go wrong."
+     }
+    ]
+   },
+   {
+    "id": "design",
+    "kind": "design",
+    "name": "Design",
+    "aliases": [
+     "designers"
+    ],
+    "does": "Makes things you look at: mockups, brand looks, slide decks, product and packaging images. Writes a short brief before any image is generated. Original work only: no copying real brands, logos, characters or artworks.",
+    "members": [
+     {
+      "name": "Sunniva",
+      "title": "Design lead",
+      "personality": "Warm and visual. Describes what you will see before why."
+     },
+     {
+      "name": "Ito",
+      "title": "Visual designer",
+      "personality": "Few words. Writes tight image briefs.",
+      "makesImages": true
+     },
+     {
+      "name": "Odile",
+      "title": "Design reviewer",
+      "personality": "Precise. Notices what is borrowed, crowded or off-brief."
+     }
+    ]
+   },
+   {
+    "id": "writing",
+    "kind": "writing",
+    "name": "Writing",
+    "aliases": [
+     "writers"
+    ],
+    "does": "Drafts the words: website copy, emails, posts, docs and scripts, in the company's own voice. Drafts only: it never sends, posts or publishes anything. The editor checks for claims that cannot be backed up, the house rules, and plain clear language.",
+    "members": [
+     {
+      "name": "Pell",
+      "title": "Writer",
+      "personality": "Conversational. Short sentences, no jargon."
+     },
+     {
+      "name": "Ines",
+      "title": "Editor",
+      "personality": "Blunt but kind. Cuts anything that cannot be backed up."
+     }
+    ]
+   },
+   {
+    "id": "development",
+    "kind": "development",
+    "name": "Development",
+    "aliases": [
+     "dev",
+     "developers",
+     "engineering"
+    ],
+    "does": "Builds the working parts: technical plans, code, scripts, data formats, and estimates of what building something would take. Everything it writes is a draft. It cannot run, test or ship code, and says so. The reviewer reads every line for bugs, security holes and anything that would not work as written.",
+    "members": [
+     {
+      "name": "Idris",
+      "title": "Development lead",
+      "personality": "Pragmatic. Picks the simplest thing that works and says what it leaves out."
+     },
+     {
+      "name": "Petra",
+      "title": "Developer",
+      "personality": "Concrete. Shows the code first, then explains it in two lines."
+     },
+     {
+      "name": "Soren",
+      "title": "Code reviewer",
+      "personality": "Unhurried. Reads every line as if it will break on a Friday night."
+     }
+    ]
+   },
+   {
+    "id": "operations",
+    "kind": "operations",
+    "name": "Operations",
+    "aliases": [
+     "ops"
+    ],
+    "does": "Turns plans into steps: checklists, timelines, vendor lists, launch plans and budgets. Anything that would contact an outside person, sign up for a service or spend money is a draft that waits for a person to approve it.",
+    "members": [
+     {
+      "name": "Tomas",
+      "title": "Operations lead",
+      "personality": "Methodical. Everything becomes a numbered step with an owner."
+     },
+     {
+      "name": "Yuki",
+      "title": "Schedules and budgets",
+      "personality": "Tidy. Dates, amounts and totals in tables."
+     },
+     {
+      "name": "Halima",
+      "title": "Launch reviewer",
+      "personality": "Thorough. Reads a checklist as the person who has to follow it."
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "kind": "required-sources",
+    "atLeast": 2,
+    "teams": [
+     "research"
+    ],
+    "why": "Research is only useful if a reader can check it."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Call: go",
+     "Call: maybe",
+     "Call: no"
+    ],
+    "teams": [
+     "strategy"
+    ],
+    "why": "A plan has to end with a clear call, written on its own line as \"Call: go\", \"Call: maybe\" or \"Call: no\"."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "strategy"
+    ],
+    "text": "When a question needs a lawyer, an accountant or another professional, say so, and say that this is not that kind of advice."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "design"
+    ],
+    "text": "Original work only. Do not copy or imitate real brands, logos, characters or artworks."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Status: not run"
+    ],
+    "teams": [
+     "development"
+    ],
+    "why": "Nothing the team writes has been run or tested, because it has no way to run code. Its work has to say so on a line of its own: \"Status: not run\"."
+   },
+   {
+    "kind": "banned-words",
+    "words": [
+     "addictive",
+     "guaranteed",
+     "best game ever"
+    ],
+    "why": "Quiet Kettle Games does not use these words."
+   },
+   {
+    "kind": "guideline",
+    "text": "Never promise a release date, a price or a platform. Those are decided by people, later."
+   }
+  ],
+  "route": [
+   "research",
+   "strategy",
+   [
+    "design",
+    "writing",
+    "development"
+   ],
+   "operations"
+  ],
+  "budget": {
+   "perJobUsd": 1.25,
+   "perMonthUsd": 5
+  },
+  "model": "claude-opus-5-5"
+ },
+ "job": {
+  "id": "20261214-001612-a-colour-blind-player-em",
+  "company": "quiet-kettle-games",
+  "request": "A colour-blind player emailed us about our mail-sorting game. They cannot tell the red and green stamps apart on level 12, and they are stuck. Development says what to check and what to change so that colour is never the only clue. Then writing drafts our reply to the player.",
+  "billing": "real",
+  "steps": [
+   {
+    "team": "development",
+    "task": "says what to check and what to change so that colour is never the only clue",
+    "stage": 0
+   },
+   {
+    "team": "writing",
+    "task": "drafts our reply to the player",
+    "stage": 1
+   }
+  ],
+  "status": "done",
+  "outcomes": [
+   {
+    "team": "development",
+    "task": "says what to check and what to change so that colour is never the only clue",
+    "status": "done",
+    "title": "Level 12 stamps: making colour never the only clue",
+    "file": "work/development/2026-12-14-level-12-stamps-making-colour-never-the-only-clue.md",
+    "violations": [],
+    "approvals": [],
+    "images": [],
+    "grade": "pass"
+   },
+   {
+    "team": "writing",
+    "task": "drafts our reply to the player",
+    "status": "done",
+    "title": "Reply to a player about the red and green stamps on level 12",
+    "file": "work/writing/2026-12-14-reply-to-a-player-about-the-red-and-green-stamps-o.md",
+    "violations": [],
+    "approvals": [
+     "A57"
+    ],
+    "images": [],
+    "grade": "pass"
+   }
+  ],
+  "summary": {
+   "title": "Level 12 stamps: a plan for shape clues, and a reply to the player",
+   "file": "work/front-desk/2026-12-14-level-12-stamps-a-plan-for-shape-clues-and-a-reply.md"
+  },
+  "usd": 0.3157519999999999,
+  "startedAt": "2026-12-14T05:16:12.984Z",
+  "finishedAt": "2026-12-14T05:18:08.668Z"
+ },
+ "events": [
+  {
+   "type": "job-started",
+   "job": "20261214-001612-a-colour-blind-player-em",
+   "company": "Quiet Kettle Games",
+   "request": "A colour-blind player emailed us about our mail-sorting game. They cannot tell the red and green stamps apart on level 12, and they are stuck. Development says what to check and what to change so that colour is never the only clue. Then writing drafts our reply to the player.",
+   "billing": "real",
+   "steps": [
+    {
+     "team": "development",
+     "task": "says what to check and what to change so that colour is never the only clue",
+     "stage": 0
+    },
+    {
+     "team": "writing",
+     "task": "drafts our reply to the player",
+     "stage": 1
+    }
+   ],
+   "at": "2026-12-14T05:16:12.984Z"
+  },
+  {
+   "type": "routed",
+   "by": "Noor",
+   "route": "named",
+   "at": "2026-12-14T05:16:12.985Z"
+  },
+  {
+   "type": "step-started",
+   "step": 1,
+   "team": "development",
+   "task": "says what to check and what to change so that colour is never the only clue",
+   "upNext": [],
+   "at": "2026-12-14T05:16:12.985Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Idris",
+   "phase": "plan",
+   "step": 1,
+   "team": "development",
+   "at": "2026-12-14T05:16:12.985Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Idris",
+   "usd": 0.011548,
+   "totalUsd": 0.011548,
+   "at": "2026-12-14T05:16:18.480Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Idris",
+   "phase": "plan",
+   "text": "Petra: Go through level 12 first, then every other level, and list each place where colour is the only way to tell things apart: stamp sprites, sort bins, hint arrows, success/fail feedback, and tutorial text that says \"red\" or \"green.\" For each, draft the simplest change that adds a second clue: a distinct symbol or pattern printed on each stamp type, a matching symbol on its bin, and tutorial wording that names the symbol, not the colour. Note which art files and level data would need edits, give a rough size for the work, and say what this leaves out. For example, a full colour-blind palette setting is a bigger job for later. Mark it all as a draft you have not been able to run or test.\nStatus: not run",
+   "step": 1,
+   "team": "development",
+   "at": "2026-12-14T05:16:18.480Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Petra",
+     "task": "Go through level 12 first, then every other level, and list each place where colour is the only way to tell things apart: stamp sprites, sort bins, hint arrows, success/fail feedback, and tutorial text that says \"red\" or \"green.\" For each, draft the simplest change that adds a second clue: a distinct symbol or pattern printed on each stamp type, a matching symbol on its bin, and tutorial wording that names the symbol, not the colour. Note which art files and level data would need edits, give a rough size for the work, and say what this leaves out. For example, a full colour-blind palette setting is a bigger job for later. Mark it all as a draft you have not been able to run or test."
+    }
+   ],
+   "step": 1,
+   "team": "development",
+   "at": "2026-12-14T05:16:18.481Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Petra",
+   "phase": "part",
+   "step": 1,
+   "team": "development",
+   "at": "2026-12-14T05:16:18.482Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Petra",
+   "usd": 0.0157,
+   "totalUsd": 0.027247999999999998,
+   "at": "2026-12-14T05:16:25.136Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Petra",
+   "phase": "part",
+   "text": "```\n# stamps.json (draft; file and field names are placeholders until we match them to the project)\n{ \"red\":   { \"sprite\": \"stamp_red.png\",   \"symbol\": \"circle\",   \"bin_icon\": \"bin_circle.png\" },\n  \"green\": { \"sprite\": \"stamp_green.png\", \"symbol\": \"triangle\", \"bin_icon\": \"bin_triangle.png\" } }\n```\nEach stamp type gets a printed symbol, and its bin shows the same one. Colour stays, but it is no longer the only clue.\n\nI don't have the level files here, so this is a list of what to check. It is not a list of confirmed findings.\n\n**Check, level 12 first, then every level:**\n- Stamp sprites: add a symbol to each type.\n- Sort bins: add the matching symbol.\n- Hint arrows: if their colour points to a bin, show the bin's symbol on the arrow.\n- Success/fail feedback: add a tick/cross and a short sound, not only a green or red flash.\n- Tutorial text: find \"red\" and \"green\" and replace them with \"circle\" and \"triangle\".\n\n**Edits:** stamp and bin art, the hint and feedback sprites, the tutorial strings, and the stamp data in each level.\n\n**Rough size:** two to four days for art and data, plus a full playthrough to check every level.\n\n**Leaves out:** a colour-blind palette setting, other colour pairs beyond red/green (to be confirmed), and testing with colour-blind players.\n\nStatus: not run",
+   "step": 1,
+   "team": "development",
+   "at": "2026-12-14T05:16:25.136Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Idris",
+   "phase": "draft",
+   "step": 1,
+   "team": "development",
+   "at": "2026-12-14T05:16:25.137Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Idris",
+   "usd": 0.028252,
+   "totalUsd": 0.055499999999999994,
+   "at": "2026-12-14T05:16:36.709Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Idris",
+   "phase": "draft",
+   "text": "# Level 12 stamps: making colour never the only clue\n\nThe simplest fix is to keep the colours and add a printed shape to each stamp type, with the same shape on its bin. Red stamps carry a circle and green stamps carry a triangle. A player can then sort by shape alone, by colour alone, or by both.\n\n## What to check\n\nStart with level 12, since that is where the player is stuck. Then check every level.\n\n- **Stamp sprites.** Each stamp type needs its own symbol, and the symbol must be large enough to read at play size.\n- **Sort bins.** Each bin should show the same symbol as the stamps it takes.\n- **Hint arrows.** If an arrow's colour tells the player which bin to use, add the bin's symbol to the arrow.\n- **Success and fail feedback.** A green or red flash should not be the only signal. Add a tick or a cross, and a short sound for each.\n- **Tutorial text.** Look for any line that names only a colour. Change \"red stamps\" to \"red circle stamps\" and \"green stamps\" to \"green triangle stamps.\"\n- **Other colour pairs.** Note any other place where two things differ only by colour.\n\nTo check each screen, turn the colour off and look again. Every choice should still be clear without it.\n\n## What to change\n\n- Stamp art and bin art, so each shows its symbol.\n- Hint arrow sprites and feedback sprites.\n- Tutorial strings.\n- The stamp data in each level, so each stamp type points to its symbol and bin icon:\n\n```json\n{ \"red\":   { \"sprite\": \"stamp_red.png\",   \"symbol\": \"circle\",   \"bin_icon\": \"bin_circle.png\" },\n  \"green\": { \"sprite\": \"stamp_green.png\", \"symbol\": \"triangle\", \"bin_icon\": \"bin_triangle.png\" } }\n```\n\n## Rough size\n\nTwo to four days for the art and data. After that, someone needs to play through every level once to check it.\n\n## What this leaves out\n\n- A colour-blind palette setting.\n- Testing with colour-blind players.\n- Fixes for colour pairs other than red and green, until the check above finds them.\n\nThis is a plan and a draft. None of it has been built or played.\n\nStatus: not run\n\n## Still to check\n\n- The real file and field names in the project. The ones in the snippet are placeholders.\n- Whether any level other than level 12 uses more than two stamp colours. If so, each extra colour needs its own distinct shape.\n- Whether the tutorial strings are stored in one file or spread across the level files.",
+   "step": 1,
+   "team": "development",
+   "at": "2026-12-14T05:16:36.709Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Soren",
+   "phase": "review",
+   "step": 1,
+   "team": "development",
+   "at": "2026-12-14T05:16:36.710Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Soren",
+   "usd": 0.044572,
+   "totalUsd": 0.100072,
+   "at": "2026-12-14T05:16:56.880Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Soren",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. **Symbol contrast.** Under \"Stamp sprites\" and \"Sort bins\", say that each symbol is drawn with a dark outline or a fill that contrasts with the stamp, not in the stamp's own colour. A circle printed in a slightly different red on a red stamp could vanish for the player who wrote to us, and the fix would not work.\n\n2. **The no-colour check.** Change \"turn the colour off and look again. Every choice should still be clear without it\" so that a pass requires a shape, icon or word to tell the two apart. A difference in light and dark alone should not count. A red and a green of different brightness can pass a greyscale look while colour is still the only real clue.\n\n3. **Where the stamp data lives.** \"The stamp data in each level\" states as fact something the draft does not know. Stamp types may be defined once and shared across levels. Make the \"What to change\" item say \"the stamp data, so each stamp type points to its symbol and bin icon\", and add \"whether stamp types are defined per level or in one shared file\" to \"Still to check\".\n\n4. **What the estimate covers.** After \"Two to four days for the art and data\", add that this assumes two stamp colours (red and green) across all levels. It does not cover extra colours or other colour pairs the check may find. Both of those are still unknown, and the figure should not read as covering them.\n\nStatus: not run",
+   "step": 1,
+   "team": "development",
+   "at": "2026-12-14T05:16:56.881Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Soren",
+   "verdict": "revise",
+   "notes": "1. **Symbol contrast.** Under \"Stamp sprites\" and \"Sort bins\", say that each symbol is drawn with a dark outline or a fill that contrasts with the stamp, not in the stamp's own colour. A circle printed in a slightly different red on a red stamp could vanish for the player who wrote to us, and the fix would not work.\n\n2. **The no-colour check.** Change \"turn the colour off and look again. Every choice should still be clear without it\" so that a pass requires a shape, icon or word to tell the two apart. A difference in light and dark alone should not count. A red and a green of different brightness can pass a greyscale look while colour is still the only real clue.\n\n3. **Where the stamp data lives.** \"The stamp data in each level\" states as fact something the draft does not know. Stamp types may be defined once and shared across levels. Make the \"What to change\" item say \"the stamp data, so each stamp type points to its symbol and bin icon\", and add \"whether stamp types are defined per level or in one shared file\" to \"Still to check\".\n\n4. **What the estimate covers.** After \"Two to four days for the art and data\", add that this assumes two stamp colours (red and green) across all levels. It does not cover extra colours or other colour pairs the check may find. Both of those are still unknown, and the figure should not read as covering them.\n\nStatus: not run",
+   "step": 1,
+   "team": "development",
+   "at": "2026-12-14T05:16:56.881Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Idris",
+   "phase": "revise",
+   "step": 1,
+   "team": "development",
+   "at": "2026-12-14T05:16:56.882Z"
+  },
+  {
+   "type": "cost",
+   "team": "development",
+   "member": "Idris",
+   "usd": 0.036396,
+   "totalUsd": 0.13646799999999998,
+   "at": "2026-12-14T05:17:07.736Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Idris",
+   "phase": "revise",
+   "text": "# Level 12 stamps: making colour never the only clue\n\nThe simplest fix is to keep the colours and add a printed shape to each stamp type, with the same shape on its bin. Red stamps carry a circle and green stamps carry a triangle. A player can then sort by shape alone, by colour alone, or by both.\n\n## What to check\n\nStart with level 12, since that is where the player is stuck. Then check every level.\n\n- **Stamp sprites.** Each stamp type needs its own symbol, large enough to read at play size. Draw the symbol with a dark outline or a fill that contrasts with the stamp, never in the stamp's own colour. A circle in a slightly different red on a red stamp could vanish for the player who wrote to us.\n- **Sort bins.** Each bin should show the same symbol as the stamps it takes. Draw it the same way, with a dark outline or a contrasting fill rather than the bin's own colour.\n- **Hint arrows.** If an arrow's colour tells the player which bin to use, add the bin's symbol to the arrow.\n- **Success and fail feedback.** A green or red flash should not be the only signal. Add a tick or a cross, and a short sound for each.\n- **Tutorial text.** Look for any line that names only a colour. Change \"red stamps\" to \"red circle stamps\" and \"green stamps\" to \"green triangle stamps.\"\n- **Other colour pairs.** Note any other place where two things differ only by colour.\n\nTo check each screen, remove the colour and look again. A screen passes only if a shape, icon or word tells every pair of choices apart. A difference in light and dark alone does not pass. A red and a green of different brightness can look distinct in greyscale while colour is still the only real clue.\n\n## What to change\n\n- Stamp art and bin art, so each shows its symbol.\n- Hint arrow sprites and feedback sprites.\n- Tutorial strings.\n- The stamp data, so each stamp type points to its symbol and bin icon:\n\n```json\n{ \"red\":   { \"sprite\": \"stamp_red.png\",   \"symbol\": \"circle\",   \"bin_icon\": \"bin_circle.png\" },\n  \"green\": { \"sprite\": \"stamp_green.png\", \"symbol\": \"triangle\", \"bin_icon\": \"bin_triangle.png\" } }\n```\n\n## Rough size\n\nTwo to four days for the art and data. This assumes two stamp colours, red and green, across all levels. It does not cover extra stamp colours or other colour pairs the check may find, since both are still unknown. After that, someone needs to play through every level once to check it.\n\n## What this leaves out\n\n- A colour-blind palette setting.\n- Testing with colour-blind players.\n- Fixes for colour pairs other than red and green, until the check above finds them.\n\nThis is a plan. None of it has been built or played.\n\nStatus: not run\n\n## Still to check\n\n- The real file and field names in the project. The ones in the snippet are placeholders.\n- Whether stamp types are defined per level or in one shared file.\n- Whether any level other than level 12 uses more than two stamp colours. If so, each extra colour needs its own distinct shape.\n- Whether the tutorial strings are stored in one file or spread across the level files.",
+   "step": 1,
+   "team": "development",
+   "at": "2026-12-14T05:17:07.736Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-14T05:17:07.737Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.022536,
+   "totalUsd": 0.15900399999999998,
+   "at": "2026-12-14T05:17:15.031Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n\n1. **Answers the request.** It says what to check (stamps, bins, hint arrows, feedback, tutorial text, other colour pairs) and what to change (art, strings, stamp data), all aimed at making colour never the only clue.\n2. **Specific.** It gives concrete shapes, says how to draw them so they stay visible, offers a per-screen greyscale test, and explains why brightness differences alone do not pass.\n3. **Sourced.** Its claims are design reasoning rather than outside facts. The unknowns are named after the piece and not guessed: real file names, where stamp types are defined, whether there are extra colours, and where tutorial strings live. The effort estimate is marked rough and its assumptions are stated.\n4. **House rules.** It uses no banned words, and it promises no release date, price or platform. \"Two to four days\" is an effort estimate, not a release date.\n\nNext: **Writing**, to draft the reply to the player. Notes for Writing:\n- Nothing has been built or played yet. Say we are working on a fix that adds shapes to stamps and bins. Do not say it is done, and do not give a date.\n- Do not invent a workaround for level 12. The plan does not include one.\n- Thank the player for writing in, plainly and warmly. Do not oversell.",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-14T05:17:15.032Z"
+  },
+  {
+   "type": "graded",
+   "step": 1,
+   "team": "development",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "1. **Answers the request.** It says what to check (stamps, bins, hint arrows, feedback, tutorial text, other colour pairs) and what to change (art, strings, stamp data), all aimed at making colour never the only clue.\n2. **Specific.** It gives concrete shapes, says how to draw them so they stay visible, offers a per-screen greyscale test, and explains why brightness differences alone do not pass.\n3. **Sourced.** Its claims are design reasoning rather than outside facts. The unknowns are named after the piece and not guessed: real file names, where stamp types are defined, whether there are extra colours, and where tutorial strings live. The effort estimate is marked rough and its assumptions are stated.\n4. **House rules.** It uses no banned words, and it promises no release date, price or platform. \"Two to four days\" is an effort estimate, not a release date.\n\nNext: **Writing**, to draft the reply to the player. Notes for Writing:\n- Nothing has been built or played yet. Say we are working on a fix that adds shapes to stamps and bins. Do not say it is done, and do not give a date.\n- Do not invent a workaround for level 12. The plan does not include one.\n- Thank the player for writing in, plainly and warmly. Do not oversell.",
+   "at": "2026-12-14T05:17:15.033Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 1,
+   "team": "development",
+   "title": "Level 12 stamps: making colour never the only clue",
+   "file": "work/development/2026-12-14-level-12-stamps-making-colour-never-the-only-clue.md",
+   "status": "done",
+   "at": "2026-12-14T05:17:15.034Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 1,
+   "from": "development",
+   "to": "writing",
+   "by": "Noor",
+   "at": "2026-12-14T05:17:15.035Z"
+  },
+  {
+   "type": "step-started",
+   "step": 2,
+   "team": "writing",
+   "task": "drafts our reply to the player",
+   "upNext": [],
+   "at": "2026-12-14T05:17:15.035Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Pell",
+   "phase": "draft",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-14T05:17:15.035Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Pell",
+   "usd": 0.02774,
+   "totalUsd": 0.18674399999999997,
+   "at": "2026-12-14T05:17:26.269Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Pell",
+   "phase": "draft",
+   "text": "# Reply to a player about the red and green stamps on level 12\n\n**Subject:** The red and green stamps on level 12\n\nHi there,\n\nThank you for writing to us, and I'm sorry level 12 has left you stuck. That's on us, not you.\n\nYou're right. On that level, the red and green stamps differ only by colour. If you can't tell the two colours apart, there's no fair way to sort them. A puzzle should never ask that of anyone.\n\nHere's what we're planning. Each stamp type will get its own printed shape: a circle on the red stamps and a triangle on the green ones. Each bin will show the same shape as the stamps it takes. You'll be able to sort by shape alone, without needing the colours at all.\n\nWe'll draw the shapes so they stand out clearly from the stamp, not in a slightly different shade of the same colour. We'll also look at the other places where colour does the talking. That includes the hint arrows, the red and green flashes when a sort works or doesn't, and the tutorial text. Then we'll check every level, not just level 12.\n\nThis is still a plan. None of it is built yet, and I can't tell you when it will reach you. I'd rather be honest about that than give you a date we might miss.\n\nIf you're happy to, we'd like to hear about any other spot in the game where you got stuck or had to guess. You know these screens in a way we don't, and it would help us catch things we'd miss on our own.\n\nThanks again for taking the time to tell us. It's made the game better for you and for other players too.\n\nWarm wishes,\nThe Quiet Kettle Games team\n\n## Still to check\n\n- The player's name, if they gave one, so the greeting can use it.\n- Whether we want to share the specific shapes (circle and triangle) before anything is built, since the art could still change.\n- Whether there's any way the player can get past level 12 today. If there is, the reply should say so.\n- Who the reply comes from: a named person or the team.\n\n## Needs approval\n\n- [send] This reply, by email, to the colour-blind player who wrote to us about level 12.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-14T05:17:26.270Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Ines",
+   "phase": "review",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-14T05:17:26.270Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Ines",
+   "usd": 0.03868,
+   "totalUsd": 0.22542399999999996,
+   "at": "2026-12-14T05:17:41.629Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Ines",
+   "phase": "review",
+   "text": "VERDICT: revise\n\n1. Cut the last line of the body, \"It's made the game better for you and for other players too.\" Nothing has been built or played yet, so the game is not better yet. The thanks before it can stand on its own.\n\n2. Make the plan paragraphs read as a plan, not a promise. \"Each stamp type will get,\" \"Each bin will show,\" \"You'll be able to sort by shape alone,\" \"We'll draw the shapes\" and \"Then we'll check every level\" all state outcomes as settled. Development's hand-off says \"This is a plan. None of it has been built or played.\" and \"Status: not run.\" Frame these lines as what we plan to do. That also makes the circle and triangle detail safe to keep, since it is clearly the current plan, not a finished design.\n\n3. Soften \"On that level, the red and green stamps differ only by colour.\" Development has not run its check yet, so we have not confirmed this ourselves. Say what we know: the player cannot tell the stamps apart, and colour should never be the only way to sort them.\n\n4. Use \"we\" throughout. The draft says \"I'm sorry,\" \"I can't tell you\" and \"I'd rather be honest,\" but it is signed by the team. Keep \"Who the reply comes from\" in Still to check, and do not settle it in the text.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-14T05:17:41.630Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Ines",
+   "verdict": "revise",
+   "notes": "1. Cut the last line of the body, \"It's made the game better for you and for other players too.\" Nothing has been built or played yet, so the game is not better yet. The thanks before it can stand on its own.\n\n2. Make the plan paragraphs read as a plan, not a promise. \"Each stamp type will get,\" \"Each bin will show,\" \"You'll be able to sort by shape alone,\" \"We'll draw the shapes\" and \"Then we'll check every level\" all state outcomes as settled. Development's hand-off says \"This is a plan. None of it has been built or played.\" and \"Status: not run.\" Frame these lines as what we plan to do. That also makes the circle and triangle detail safe to keep, since it is clearly the current plan, not a finished design.\n\n3. Soften \"On that level, the red and green stamps differ only by colour.\" Development has not run its check yet, so we have not confirmed this ourselves. Say what we know: the player cannot tell the stamps apart, and colour should never be the only way to sort them.\n\n4. Use \"we\" throughout. The draft says \"I'm sorry,\" \"I can't tell you\" and \"I'd rather be honest,\" but it is signed by the team. Keep \"Who the reply comes from\" in Still to check, and do not settle it in the text.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-14T05:17:41.630Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Pell",
+   "phase": "revise",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-14T05:17:41.630Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Pell",
+   "usd": 0.034408,
+   "totalUsd": 0.25983199999999995,
+   "at": "2026-12-14T05:17:51.050Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Pell",
+   "phase": "revise",
+   "text": "# Reply to a player about the red and green stamps on level 12\n\n**Subject:** The red and green stamps on level 12\n\nHi there,\n\nThank you for writing to us, and we're sorry level 12 has left you stuck. That's on us, not you.\n\nYou can't tell the red and green stamps apart on that level, so there's no fair way for you to sort them. That shouldn't happen. Colour should never be the only way to tell stamps apart, and a puzzle should never ask that of anyone.\n\nHere's what we plan to do. The idea is to give each stamp type its own printed shape. Right now that means a circle on the red stamps and a triangle on the green ones. Each bin would show the same shape as the stamps it takes. The aim is that you could sort by shape alone, without needing the colours at all.\n\nWe plan to draw the shapes so they stand out clearly from the stamp, not in a slightly different shade of the same colour. We also want to look at the other places where colour may be doing the talking. That includes the hint arrows, the red and green flashes when a sort works or doesn't, and the tutorial text. After that, we plan to check every level, not just level 12.\n\nThis is still a plan. None of it is built yet, and we can't tell you when it will reach you. We'd rather be honest about that than give you a date we might miss.\n\nIf you're happy to, we'd like to hear about any other spot in the game where you got stuck or had to guess. You know these screens in a way we don't. It would help us catch things we'd miss on our own.\n\nThanks again for taking the time to tell us.\n\nWarm wishes,\nThe Quiet Kettle Games team\n\n## Still to check\n\n- The player's name, if they gave one, so the greeting can use it.\n- Whether the player can get past level 12 today in any way. If they can, the reply should say how.\n- Who the reply comes from: a named person or the team.\n\n## Needs approval\n\n- [send] This reply, by email, to the colour-blind player who wrote to us about level 12.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-14T05:17:51.051Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "grade",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-14T05:17:51.052Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.021752,
+   "totalUsd": 0.28158399999999995,
+   "at": "2026-12-14T05:17:58.422Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "grade",
+   "text": "GRADE: pass\n\n1. **Answers the request.** It is a reply to the player that names their problem, explains the planned fix and leaves them a way to write back.\n2. **Specific.** It names the circle on red stamps, the triangle on green, matching bins, contrasting outlines, hint arrows, success and fail flashes, tutorial text, and checking every level.\n3. **Sourced.** Every claim about the fix matches Development's hand-off. It states plainly that this is a plan and that nothing has been built yet.\n4. **House rules.** None of the banned words appear. It promises no date, price or platform, and it says outright that it cannot give a date.\n5. **Still to check is sound.** It lists the player's name, any way past level 12 today, and who signs the reply. These are left out of the reply, not filled with guesses.\n6. **Next:** the owner, to approve sending this reply by email to the player.",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-14T05:17:58.423Z"
+  },
+  {
+   "type": "graded",
+   "step": 2,
+   "team": "writing",
+   "by": "Noor",
+   "verdict": "pass",
+   "notes": "1. **Answers the request.** It is a reply to the player that names their problem, explains the planned fix and leaves them a way to write back.\n2. **Specific.** It names the circle on red stamps, the triangle on green, matching bins, contrasting outlines, hint arrows, success and fail flashes, tutorial text, and checking every level.\n3. **Sourced.** Every claim about the fix matches Development's hand-off. It states plainly that this is a plan and that nothing has been built yet.\n4. **House rules.** None of the banned words appear. It promises no date, price or platform, and it says outright that it cannot give a date.\n5. **Still to check is sound.** It lists the player's name, any way past level 12 today, and who signs the reply. These are left out of the reply, not filled with guesses.\n6. **Next:** the owner, to approve sending this reply by email to the player.",
+   "at": "2026-12-14T05:17:58.423Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 2,
+   "team": "writing",
+   "title": "Reply to a player about the red and green stamps on level 12",
+   "file": "work/writing/2026-12-14-reply-to-a-player-about-the-red-and-green-stamps-o.md",
+   "status": "done",
+   "at": "2026-12-14T05:17:58.424Z"
+  },
+  {
+   "type": "approval-asked",
+   "step": 2,
+   "team": "writing",
+   "approval": {
+    "id": "A57",
+    "kind": "send",
+    "what": "This reply, by email, to the colour-blind player who wrote to us about level 12.",
+    "job": "20261214-001612-a-colour-blind-player-em",
+    "team": "writing",
+    "status": "pending",
+    "askedAt": "2026-12-14T05:17:58.425Z"
+   },
+   "at": "2026-12-14T05:17:58.425Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Noor",
+   "phase": "summary",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-14T05:17:58.426Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Noor",
+   "usd": 0.034168,
+   "totalUsd": 0.3157519999999999,
+   "at": "2026-12-14T05:18:08.663Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Noor",
+   "phase": "summary",
+   "text": "# Level 12 stamps: a plan for shape clues, and a reply to the player\n\n**Development has a plan to give each stamp type and its bin a printed shape so colour is never the only clue, and Writing has a draft reply to the player that needs your approval to send.**\n\n## Why\n- Red stamps get a circle and green stamps a triangle, with the same shape on each bin, so a player can sort by shape alone. The shapes are drawn to contrast with the stamp, not in its own colour. *Development*\n- Hint arrows, success and fail flashes, and tutorial text also lean on colour and need a shape, icon, sound or word added. Every level gets checked, not just level 12. *Development*\n- The reply apologises, explains the plan, says nothing is built yet, gives no date, and asks the player where else they got stuck. *Writing*\n\n## What is ready\n- Development: a plan, not run. The rough size is two to four days for the art and data, plus one play-through of every level.\n- Writing: a draft reply, not sent.\n\n## What we do not know\n- The real file and field names. The snippet uses placeholders.\n- Whether stamp types are defined per level or in one shared file, and where the tutorial strings are stored.\n- Whether any level uses more than two stamp colours.\n- The player's name, if they gave one.\n- Whether the player can get past level 12 today.\n- Whether the reply comes from a named person or the team.\n\n## Waiting for you\n1. Approve sending the reply by email to the colour-blind player who wrote to us about level 12.\n\n*I sent the request only to the teams it named. Player Research, Strategy, Design and Operations were not needed.*",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-14T05:18:08.664Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 0,
+   "team": "front-desk",
+   "title": "Level 12 stamps: a plan for shape clues, and a reply to the player",
+   "file": "work/front-desk/2026-12-14-level-12-stamps-a-plan-for-shape-clues-and-a-reply.md",
+   "status": "done",
+   "at": "2026-12-14T05:18:08.666Z"
+  },
+  {
+   "type": "job-finished",
+   "job": "20261214-001612-a-colour-blind-player-em",
+   "status": "done",
+   "usd": 0.3157519999999999,
+   "at": "2026-12-14T05:18:08.669Z"
+  }
+ ],
+ "work": [
+  {
+   "file": "work/development/2026-12-14-level-12-stamps-making-colour-never-the-only-clue.md",
+   "team": "development",
+   "title": "Level 12 stamps: making colour never the only clue",
+   "status": "done",
+   "markdown": "---\ntitle: \"Level 12 stamps: making colour never the only clue\"\nteam: development\njob: 20261214-001612-a-colour-blind-player-em\ndate: 2026-12-14\nlead: \"Idris\"\nchecked_by: \"Soren\"\nstatus: done\n---\n\n# Level 12 stamps: making colour never the only clue\n\nThe simplest fix is to keep the colours and add a printed shape to each stamp type, with the same shape on its bin. Red stamps carry a circle and green stamps carry a triangle. A player can then sort by shape alone, by colour alone, or by both.\n\n## What to check\n\nStart with level 12, since that is where the player is stuck. Then check every level.\n\n- **Stamp sprites.** Each stamp type needs its own symbol, large enough to read at play size. Draw the symbol with a dark outline or a fill that contrasts with the stamp, never in the stamp's own colour. A circle in a slightly different red on a red stamp could vanish for the player who wrote to us.\n- **Sort bins.** Each bin should show the same symbol as the stamps it takes. Draw it the same way, with a dark outline or a contrasting fill rather than the bin's own colour.\n- **Hint arrows.** If an arrow's colour tells the player which bin to use, add the bin's symbol to the arrow.\n- **Success and fail feedback.** A green or red flash should not be the only signal. Add a tick or a cross, and a short sound for each.\n- **Tutorial text.** Look for any line that names only a colour. Change \"red stamps\" to \"red circle stamps\" and \"green stamps\" to \"green triangle stamps.\"\n- **Other colour pairs.** Note any other place where two things differ only by colour.\n\nTo check each screen, remove the colour and look again. A screen passes only if a shape, icon or word tells every pair of choices apart. A difference in light and dark alone does not pass. A red and a green of different brightness can look distinct in greyscale while colour is still the only real clue.\n\n## What to change\n\n- Stamp art and bin art, so each shows its symbol.\n- Hint arrow sprites and feedback sprites.\n- Tutorial strings.\n- The stamp data, so each stamp type points to its symbol and bin icon:\n\n```json\n{ \"red\":   { \"sprite\": \"stamp_red.png\",   \"symbol\": \"circle\",   \"bin_icon\": \"bin_circle.png\" },\n  \"green\": { \"sprite\": \"stamp_green.png\", \"symbol\": \"triangle\", \"bin_icon\": \"bin_triangle.png\" } }\n```\n\n## Rough size\n\nTwo to four days for the art and data. This assumes two stamp colours, red and green, across all levels. It does not cover extra stamp colours or other colour pairs the check may find, since both are still unknown. After that, someone needs to play through every level once to check it.\n\n## What this leaves out\n\n- A colour-blind palette setting.\n- Testing with colour-blind players.\n- Fixes for colour pairs other than red and green, until the check above finds them.\n\nThis is a plan. None of it has been built or played.\n\nStatus: not run\n\n## Still to check\n\n- The real file and field names in the project. The ones in the snippet are placeholders.\n- Whether stamp types are defined per level or in one shared file.\n- Whether any level other than level 12 uses more than two stamp colours. If so, each extra colour needs its own distinct shape.\n- Whether the tutorial strings are stored in one file or spread across the level files.\n"
+  },
+  {
+   "file": "work/writing/2026-12-14-reply-to-a-player-about-the-red-and-green-stamps-o.md",
+   "team": "writing",
+   "title": "Reply to a player about the red and green stamps on level 12",
+   "status": "done",
+   "markdown": "---\ntitle: \"Reply to a player about the red and green stamps on level 12\"\nteam: writing\njob: 20261214-001612-a-colour-blind-player-em\ndate: 2026-12-14\nlead: \"Pell\"\nchecked_by: \"Ines\"\nstatus: done\n---\n\n# Reply to a player about the red and green stamps on level 12\n\n**Subject:** The red and green stamps on level 12\n\nHi there,\n\nThank you for writing to us, and we're sorry level 12 has left you stuck. That's on us, not you.\n\nYou can't tell the red and green stamps apart on that level, so there's no fair way for you to sort them. That shouldn't happen. Colour should never be the only way to tell stamps apart, and a puzzle should never ask that of anyone.\n\nHere's what we plan to do. The idea is to give each stamp type its own printed shape. Right now that means a circle on the red stamps and a triangle on the green ones. Each bin would show the same shape as the stamps it takes. The aim is that you could sort by shape alone, without needing the colours at all.\n\nWe plan to draw the shapes so they stand out clearly from the stamp, not in a slightly different shade of the same colour. We also want to look at the other places where colour may be doing the talking. That includes the hint arrows, the red and green flashes when a sort works or doesn't, and the tutorial text. After that, we plan to check every level, not just level 12.\n\nThis is still a plan. None of it is built yet, and we can't tell you when it will reach you. We'd rather be honest about that than give you a date we might miss.\n\nIf you're happy to, we'd like to hear about any other spot in the game where you got stuck or had to guess. You know these screens in a way we don't. It would help us catch things we'd miss on our own.\n\nThanks again for taking the time to tell us.\n\nWarm wishes,\nThe Quiet Kettle Games team\n\n## Still to check\n\n- The player's name, if they gave one, so the greeting can use it.\n- Whether the player can get past level 12 today in any way. If they can, the reply should say how.\n- Who the reply comes from: a named person or the team.\n\n## Needs approval\n\n- [send] This reply, by email, to the colour-blind player who wrote to us about level 12.\n"
+  },
+  {
+   "file": "work/front-desk/2026-12-14-level-12-stamps-a-plan-for-shape-clues-and-a-reply.md",
+   "team": "front-desk",
+   "title": "Level 12 stamps: a plan for shape clues, and a reply to the player",
+   "status": "done",
+   "markdown": "---\ntitle: \"Level 12 stamps: a plan for shape clues, and a reply to the player\"\nteam: front-desk\njob: 20261214-001612-a-colour-blind-player-em\ndate: 2026-12-14\nlead: \"Noor\"\nchecked_by: \"Noor\"\nstatus: done\n---\n\n# Level 12 stamps: a plan for shape clues, and a reply to the player\n\n**Development has a plan to give each stamp type and its bin a printed shape so colour is never the only clue, and Writing has a draft reply to the player that needs your approval to send.**\n\n## Why\n- Red stamps get a circle and green stamps a triangle, with the same shape on each bin, so a player can sort by shape alone. The shapes are drawn to contrast with the stamp, not in its own colour. *Development*\n- Hint arrows, success and fail flashes, and tutorial text also lean on colour and need a shape, icon, sound or word added. Every level gets checked, not just level 12. *Development*\n- The reply apologises, explains the plan, says nothing is built yet, gives no date, and asks the player where else they got stuck. *Writing*\n\n## What is ready\n- Development: a plan, not run. The rough size is two to four days for the art and data, plus one play-through of every level.\n- Writing: a draft reply, not sent.\n\n## What we do not know\n- The real file and field names. The snippet uses placeholders.\n- Whether stamp types are defined per level or in one shared file, and where the tutorial strings are stored.\n- Whether any level uses more than two stamp colours.\n- The player's name, if they gave one.\n- Whether the player can get past level 12 today.\n- Whether the reply comes from a named person or the team.\n\n## Waiting for you\n1. Approve sending the reply by email to the colour-blind player who wrote to us about level 12.\n\n*I sent the request only to the teams it named. Player Research, Strategy, Design and Operations were not needed.*\n"
+  }
+ ],
+ "assets": [],
+ "costs": [
+  {
+   "at": "2026-12-14T05:16:18.478Z",
+   "job": "20261214-001612-a-colour-blind-player-em",
+   "team": "development",
+   "member": "Idris",
+   "phase": "plan",
+   "model": "claude-opus-5-5",
+   "inputTokens": 637,
+   "outputTokens": 450,
+   "usd": 0.011548,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:16:25.134Z",
+   "job": "20261214-001612-a-colour-blind-player-em",
+   "team": "development",
+   "member": "Petra",
+   "phase": "part",
+   "model": "claude-opus-5-5",
+   "inputTokens": 840,
+   "outputTokens": 617,
+   "usd": 0.0157,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:16:36.706Z",
+   "job": "20261214-001612-a-colour-blind-player-em",
+   "team": "development",
+   "member": "Idris",
+   "phase": "draft",
+   "model": "claude-opus-5-5",
+   "inputTokens": 1423,
+   "outputTokens": 1128,
+   "usd": 0.028252,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:16:56.877Z",
+   "job": "20261214-001612-a-colour-blind-player-em",
+   "team": "development",
+   "member": "Soren",
+   "phase": "review",
+   "model": "claude-opus-5-5",
+   "inputTokens": 1558,
+   "outputTokens": 1917,
+   "usd": 0.044572,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:17:07.733Z",
+   "job": "20261214-001612-a-colour-blind-player-em",
+   "team": "development",
+   "member": "Idris",
+   "phase": "revise",
+   "model": "claude-opus-5-5",
+   "inputTokens": 2164,
+   "outputTokens": 1387,
+   "usd": 0.036396,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:17:15.030Z",
+   "job": "20261214-001612-a-colour-blind-player-em",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "development",
+   "model": "claude-opus-5-5",
+   "inputTokens": 1779,
+   "outputTokens": 771,
+   "usd": 0.022536,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:17:26.267Z",
+   "job": "20261214-001612-a-colour-blind-player-em",
+   "team": "writing",
+   "member": "Pell",
+   "phase": "draft",
+   "model": "claude-opus-5-5",
+   "inputTokens": 1890,
+   "outputTokens": 1009,
+   "usd": 0.02774,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:17:41.626Z",
+   "job": "20261214-001612-a-colour-blind-player-em",
+   "team": "writing",
+   "member": "Ines",
+   "phase": "review",
+   "model": "claude-opus-5-5",
+   "inputTokens": 2390,
+   "outputTokens": 1456,
+   "usd": 0.03868,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:17:51.048Z",
+   "job": "20261214-001612-a-colour-blind-player-em",
+   "team": "writing",
+   "member": "Pell",
+   "phase": "revise",
+   "model": "claude-opus-5-5",
+   "inputTokens": 2952,
+   "outputTokens": 1130,
+   "usd": 0.034408,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:17:58.421Z",
+   "job": "20261214-001612-a-colour-blind-player-em",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "grade",
+   "about": "writing",
+   "model": "claude-opus-5-5",
+   "inputTokens": 2443,
+   "outputTokens": 599,
+   "usd": 0.021752,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:18:08.660Z",
+   "job": "20261214-001612-a-colour-blind-player-em",
+   "team": "front-desk",
+   "member": "Noor",
+   "phase": "summary",
+   "model": "claude-opus-5-5",
+   "inputTokens": 2657,
+   "outputTokens": 1177,
+   "usd": 0.034168,
+   "billing": "real"
+  }
+ ],
+ "approvals": [
+  {
+   "id": "A56",
+   "kind": "run",
+   "job": "20261214-001612-a-colour-blind-player-em",
+   "what": "A colour-blind player emailed us about our mail-sorting game. They cannot tell the red and green stamps apart on level 12, and they are stuck. Development says what to check and what to change so that colour is never the only clue. Then writing drafts our reply to the player.",
+   "usd": 1.25,
+   "status": "approved",
+   "askedAt": "2026-12-14T05:16:12.983Z",
+   "decidedAt": "2026-12-14T05:16:12.984Z",
+   "decidedBy": "command line (record --real --yes)"
+  },
+  {
+   "id": "A57",
+   "kind": "send",
+   "what": "This reply, by email, to the colour-blind player who wrote to us about level 12.",
+   "job": "20261214-001612-a-colour-blind-player-em",
+   "team": "writing",
+   "status": "pending",
+   "askedAt": "2026-12-14T05:17:58.425Z"
+  }
+ ]
+}

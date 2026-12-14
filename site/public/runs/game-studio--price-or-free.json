@@ -1,20 +1,21 @@
 {
  "summary": {
-  "id": "game-studio--price-or-free",
   "company": "game-studio",
   "companyName": "Quiet Kettle Games",
-  "label": "Charge up front, or free with a paid upgrade?",
-  "request": "Research looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version, then strategy makes the call for our mail-sorting game.",
   "source": {
    "kind": "model",
    "model": "claude-haiku-5-5",
-   "recordedOn": "2026-12-12"
-  }
+   "recordedOn": "2026-12-14"
+  },
+  "id": "game-studio--price-or-free",
+  "label": "Charge up front, or free with a paid upgrade?",
+  "request": "We are close to finishing a puzzle game with 40 hand-made levels and no in-game purchases. Research looks into whether short puzzle games on Steam do better sold at a low fixed price or free with a paid full version, with sources. Then strategy makes the call for ours."
  },
  "company": {
   "name": "Quiet Kettle Games",
   "slug": "quiet-kettle-games",
   "about": "Quiet Kettle Games is a small independent studio that makes short, calm puzzle games for people who play in the evening. We ship small things and we finish them. We sound plain and warm, and we never oversell.",
+  "tagline": "A small studio that makes short, calm puzzle games",
   "teams": [
    {
     "id": "front-desk",
@@ -256,25 +257,25 @@
    "operations"
   ],
   "budget": {
-   "perJobUsd": 0.25,
+   "perJobUsd": 0.22,
    "perMonthUsd": 5
   },
   "model": "claude-haiku-5-5"
  },
  "job": {
-  "id": "20261212-214623-research-looks-into-whet",
+  "id": "20261214-001355-we-are-close-to-finishin",
   "company": "quiet-kettle-games",
-  "request": "Research looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version, then strategy makes the call for our mail-sorting game.",
+  "request": "We are close to finishing a puzzle game with 40 hand-made levels and no in-game purchases. Research looks into whether short puzzle games on Steam do better sold at a low fixed price or free with a paid full version, with sources. Then strategy makes the call for ours.",
   "billing": "real",
   "steps": [
    {
     "team": "research",
-    "task": "looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version",
+    "task": "looks into whether short puzzle games on Steam do better sold at a low fixed price or free with a paid full version, with sources",
     "stage": 0
    },
    {
     "team": "strategy",
-    "task": "makes the call for our mail-sorting game",
+    "task": "makes the call for ours",
     "stage": 1
    }
   ],
@@ -282,71 +283,69 @@
   "outcomes": [
    {
     "team": "research",
-    "task": "looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version",
+    "task": "looks into whether short puzzle games on Steam do better sold at a low fixed price or free with a paid full version, with sources",
     "status": "done",
-    "title": "Short puzzle games: fixed low price or free with a paid full version?",
-    "file": "work/research/2026-12-12-short-puzzle-games-fixed-low-price-or-free-with-a.md",
+    "title": "Short Steam puzzle games: fixed price or free with a paid full version?",
+    "file": "work/research/2026-12-14-short-steam-puzzle-games-fixed-price-or-free-with.md",
     "violations": [],
-    "approvals": [
-     "A19"
-    ],
-    "images": []
+    "approvals": [],
+    "images": [],
+    "grade": "pass"
    },
    {
     "team": "strategy",
-    "task": "makes the call for our mail-sorting game",
+    "task": "makes the call for ours",
     "status": "done",
-    "title": "Mail-sorting game: fixed price or free with paid unlock",
-    "file": "work/strategy/2026-12-12-mail-sorting-game-fixed-price-or-free-with-paid-un.md",
+    "title": "Strategy call: fixed price or free with a paid full version",
+    "file": "work/strategy/2026-12-14-strategy-call-fixed-price-or-free-with-a-paid-full.md",
     "violations": [],
-    "approvals": [
-     "A20"
-    ],
-    "images": []
+    "approvals": [],
+    "images": [],
+    "grade": "redo"
    }
   ],
   "summary": {
-   "title": "Mail-sorting game: no evidence yet, so ask a store partner first",
-   "file": "work/front-desk/2026-12-12-mail-sorting-game-no-evidence-yet-so-ask-a-store-p.md"
+   "title": "Evidence does not yet favour a fixed price or a free version, so the call is maybe",
+   "file": "work/front-desk/2026-12-14-evidence-does-not-yet-favour-a-fixed-price-or-a-fr.md"
   },
-  "usd": 0.09446630000000002,
-  "startedAt": "2026-12-13T02:46:23.905Z",
-  "finishedAt": "2026-12-13T02:48:23.176Z"
+  "usd": 0.10578,
+  "startedAt": "2026-12-14T05:13:55.188Z",
+  "finishedAt": "2026-12-14T05:16:12.979Z"
  },
  "events": [
   {
    "type": "job-started",
-   "job": "20261212-214623-research-looks-into-whet",
+   "job": "20261214-001355-we-are-close-to-finishin",
    "company": "Quiet Kettle Games",
-   "request": "Research looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version, then strategy makes the call for our mail-sorting game.",
+   "request": "We are close to finishing a puzzle game with 40 hand-made levels and no in-game purchases. Research looks into whether short puzzle games on Steam do better sold at a low fixed price or free with a paid full version, with sources. Then strategy makes the call for ours.",
    "billing": "real",
    "steps": [
     {
      "team": "research",
-     "task": "looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version",
+     "task": "looks into whether short puzzle games on Steam do better sold at a low fixed price or free with a paid full version, with sources",
      "stage": 0
     },
     {
      "team": "strategy",
-     "task": "makes the call for our mail-sorting game",
+     "task": "makes the call for ours",
      "stage": 1
     }
    ],
-   "at": "2026-12-13T02:46:23.905Z"
+   "at": "2026-12-14T05:13:55.188Z"
   },
   {
    "type": "routed",
    "by": "Noor",
    "route": "named",
-   "at": "2026-12-13T02:46:23.905Z"
+   "at": "2026-12-14T05:13:55.188Z"
   },
   {
    "type": "step-started",
    "step": 1,
    "team": "research",
-   "task": "looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version",
+   "task": "looks into whether short puzzle games on Steam do better sold at a low fixed price or free with a paid full version, with sources",
    "upNext": [],
-   "at": "2026-12-13T02:46:23.905Z"
+   "at": "2026-12-14T05:13:55.188Z"
   },
   {
    "type": "speaking",
@@ -354,36 +353,36 @@
    "phase": "plan",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:46:23.905Z"
+   "at": "2026-12-14T05:13:55.189Z"
   },
   {
    "type": "cost",
    "team": "research",
    "member": "Mara",
-   "usd": 0.00008840000000000001,
-   "totalUsd": 0.00008840000000000001,
-   "at": "2026-12-13T02:46:25.083Z"
+   "usd": 0.0001087,
+   "totalUsd": 0.0001087,
+   "at": "2026-12-14T05:13:56.150Z"
   },
   {
    "type": "spoke",
    "member": "Mara",
    "phase": "plan",
-   "text": "Kofi: Find out what players and store data show about short puzzle games sold at a low fixed price versus free with a paid full version, with links to each source and a note on how strong the evidence is.",
+   "text": "Kofi: Gather sourced data on Steam short puzzle games priced at a low fixed price versus those using free-to-play or free demo with a paid full version, focusing on player reviews, store listings, and public sales estimates, and link each claim with a note on how strong the evidence is.",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:46:25.083Z"
+   "at": "2026-12-14T05:13:56.151Z"
   },
   {
    "type": "assigned",
    "assignments": [
     {
      "member": "Kofi",
-     "task": "Find out what players and store data show about short puzzle games sold at a low fixed price versus free with a paid full version, with links to each source and a note on how strong the evidence is."
+     "task": "Gather sourced data on Steam short puzzle games priced at a low fixed price versus those using free-to-play or free demo with a paid full version, focusing on player reviews, store listings, and public sales estimates, and link each claim with a note on how strong the evidence is."
     }
    ],
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:46:25.084Z"
+   "at": "2026-12-14T05:13:56.152Z"
   },
   {
    "type": "speaking",
@@ -391,73 +390,75 @@
    "phase": "part",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:46:25.084Z"
+   "at": "2026-12-14T05:13:56.152Z"
   },
   {
    "type": "cost",
    "team": "research",
    "member": "Kofi",
-   "usd": 0.0361028,
-   "totalUsd": 0.0361912,
-   "at": "2026-12-13T02:46:38.061Z"
+   "usd": 0.0343329,
+   "totalUsd": 0.0344416,
+   "at": "2026-12-14T05:14:09.015Z"
   },
   {
    "type": "searched",
    "member": "Kofi",
    "queries": [
-    "short puzzle games premium price vs free to play with paid full version data",
-    "free demo vs paid full game sales conversion puzzle indie",
-    "paid vs free-to-play puzzle game revenue study data"
+    "Steam short puzzle games premium price vs free demo sales data",
+    "Steam free-to-play puzzle game paid full version sales comparison",
+    "Steam short indie puzzle game price point reviews study"
+   ],
+   "found": 29,
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:14:09.016Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Kofi",
+   "phase": "part",
+   "text": "I did not find a study or dataset that compares fixed-price and free-with-paid-full-version short puzzle games on Steam. The evidence below is scattered, mostly anecdotal, and needs checking before strategy relies on it.\n\n- **Fixed price, short, well reviewed:** A Little to the Left has 10,462 user reviews, 92% of them positive. ([store.steampowered.com](https://store.steampowered.com/app/1629520/A_Little_to_the_Left/)) Strength: moderate for reception. It is a store snapshot, with no sales figures.\n- **Player comments on cheap short puzzlers:** One curator note calls a short mystery game a satisfying little mystery for a couple of bucks. ([store.steampowered.com](https://store.steampowered.com/curator/32732116-IndieGems/)) Strength: weak. It is one curated comment.\n- **A demo-led sales claim:** One blog reports a game with a campaign of 30 handcrafted levels ([recognizingpatterns.substack.com](https://recognizingpatterns.substack.com/p/a-guide-to-steam-demos)) that sold one million copies in ten days at $7.99. ([recognizingpatterns.substack.com](https://recognizingpatterns.substack.com/p/a-guide-to-steam-demos)) Strength: weak. It is one unverified post, and the game name is unclear in the text I saw.\n- **Free-to-play sales estimates:** A third-party ranking lists free puzzle games with gross revenue figures, such as Poco Poco at 131.3K copies sold$12.57 gross revenue ([steamdata.ai](https://steamdata.ai/best/puzzle)). Strength: weak. These are estimates, and I could not confirm their method.\n\n**Not found:** matched comparisons of price against free-plus-paid within the genre, verified Steam sales, or review sentiment split by pricing model.",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:14:09.016Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Mara",
+   "phase": "draft",
+   "step": 1,
+   "team": "research",
+   "at": "2026-12-14T05:14:09.016Z"
+  },
+  {
+   "type": "cost",
+   "team": "research",
+   "member": "Mara",
+   "usd": 0.035092399999999996,
+   "totalUsd": 0.069534,
+   "at": "2026-12-14T05:14:28.010Z"
+  },
+  {
+   "type": "searched",
+   "member": "Mara",
+   "queries": [
+    "short puzzle games Steam free demo versus fixed price sales",
+    "Steam free to play puzzle game with paid full version pricing",
+    "Steam demo effect on sales indie game study"
    ],
    "found": 28,
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:46:38.063Z"
-  },
-  {
-   "type": "spoke",
-   "member": "Kofi",
-   "phase": "part",
-   "text": "**What I looked for:** store or sales data comparing short puzzle games sold at a low fixed price with free games that sell a paid full version. I did not find any. The material below is thin, mostly blogs and forum posts.\n\n**What the listings show:** Both models are on sale. Gorogoa is a $5 premium game with no ads or in-app purchases. ([minireview.io](https://minireview.io/top-mobile-games/best-puzzle-games-on-mobile)) Another puzzle game is free to try, with a $3.99 in-app purchase unlocking the full game. ([minireview.io](https://minireview.io/top-mobile-games/best-puzzle-games-on-mobile)) These are listings, not sales figures, so they show what exists, not what sells.\n\n**Conversion:** A monetization blog recommends a high-quality free demo (1-3 hours), premium full game ($10-25) ([gtstu.com](https://gtstu.com/2026/05/09/indie-game-monetization-models/)) for unknown studios, but gives no data. A claim of 25% higher conversion rate from demo play to full game purchase ([appscalelab.com](https://appscalelab.com/indie-game-failures-2026-strategy-overhaul-needed/)) is attributed to Gamasutra. I could not find the original report, so I treat it as unverified. A 2026 analytics guide notes that demo downloads without a base-game purchase don't count as conversions in Steamworks reporting ([immutable.com](https://www.immutable.com/guides/game-analytics-for-indie-developers)), which makes demo results hard to compare.\n\n**Academic:** A thesis comparing freemium, paid and mixed games found ambiguous results ([thesis.eur.nl](https://thesis.eur.nl/pub/73245/Research-report.pdf)). It is not about short puzzle games.\n\n**Anecdote:** One itch.io developer saw far more free-demo downloads than paid sales when the price was lowered from $3 to $1. This is one person's experience.\n\n**Strength of evidence:** Weak. There is no controlled comparison and no public store data for this genre. Testing both models with a small price change, or asking the store for sales by model, would give a better answer.",
-   "step": 1,
-   "team": "research",
-   "at": "2026-12-13T02:46:38.063Z"
-  },
-  {
-   "type": "speaking",
-   "member": "Mara",
-   "phase": "draft",
-   "step": 1,
-   "team": "research",
-   "at": "2026-12-13T02:46:38.064Z"
-  },
-  {
-   "type": "cost",
-   "team": "research",
-   "member": "Mara",
-   "usd": 0.0127256,
-   "totalUsd": 0.048916799999999996,
-   "at": "2026-12-13T02:46:49.066Z"
-  },
-  {
-   "type": "searched",
-   "member": "Mara",
-   "queries": [
-    "free demo versus paid puzzle game sales conversion data"
-   ],
-   "found": 9,
-   "step": 1,
-   "team": "research",
-   "at": "2026-12-13T02:46:49.067Z"
+   "at": "2026-12-14T05:14:28.011Z"
   },
   {
    "type": "spoke",
    "member": "Mara",
    "phase": "draft",
-   "text": "# Short puzzle games: fixed low price or free with a paid full version?\n\n**Short answer:** We could not find evidence that settles this for short puzzle games. Our confidence is low.\n\n**What we looked for:** Sales or store data that compares short puzzle games sold at a low fixed price with free games that sell a paid full version. We found none for this genre.\n\n**What exists:** Both models are on sale. [Gorogoa is a $5 premium game with no ads or in-app purchases](https://minireview.io/top-mobile-games/best-puzzle-games-on-mobile). [Another puzzle game is free to try, with a $3.99 in-app purchase that unlocks the full game](https://minireview.io/top-mobile-games/best-puzzle-games-on-mobile). These are listings. They show what is offered, not what sells.\n\n**The closest case we found:** A 2013 developer blog reports one puzzle game released in both a $1.99 paid edition and a free-to-play edition. [Free downloads on the first day only exceeded paid first-day sales by one, and the free edition appeared to reduce paid sales.](https://blog.gamecraft.org/tag/free-to-play/) This is one game, from a decade ago, on iOS. It is a single anecdote.\n\n**Claims we could not verify:**\n- A [monetization blog recommends a free demo and a $10–25 full game for unknown studios](https://gtstu.com/2026/05/09/indie-game-monetization-models/), but gives no data.\n- A [claim of 25% higher conversion from demo play to purchase](https://appscalelab.com/indie-game-failures-2026-strategy-overhaul-needed/) is attributed to Gamasutra. We could not find the original report, so we treat it as unverified.\n- One itch.io developer saw far more free-demo downloads than paid sales after cutting the price from $3 to $1. This is one person's experience.\n\n**Related but not the same:** Steam demo data shows that [demos generate wishlists](https://www.steampageanalyzer.com/blog/do-steam-demos-increase-sales), and one [developer reported that demo players made up only 1% of recent sales](https://www.gamedeveloper.com/business/the-demo-is-dead-part-2). Both concern Steam demos for other genres, not free games with a paid unlock. A [2026 analytics guide](https://www.immutable.com/guides/game-analytics-for-indie-developers) notes that Steamworks does not count demo downloads as conversions unless a base-game purchase follows, which makes demo results hard to compare. An [academic thesis comparing freemium, paid and mixed games](https://thesis.eur.nl/pub/73245/Research-report.pdf) found ambiguous results, and it does not cover short puzzle games.\n\n**What this means:** Nothing we found tells us which model sells better for a short puzzle game. Any answer now would be a guess, and strategy should not treat it as evidence.\n\n**Ways to get a real answer:**\n- Run a small test of both models, with a fixed price on one and a free version with a paid unlock on the other, and measure sales and downloads.\n- Ask a store for sales broken down by pricing model.\n\n## Needs approval\n- [send] Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists.",
+   "text": "# Short Steam puzzle games: fixed price or free with a paid full version?\n\nWe found no study or dataset that compares the two models for short puzzle games on Steam, so this piece cannot say which one sells better. Confidence is low. What follows is a handful of single cases and industry benchmarks that do not answer the question directly.\n\n**Free-then-paid and paid-then-free cases (anecdotal)**\n- Developer Jepfore Games announced that its 2025 puzzler would switch from a paid title to a free-to-play game on Steam. According to SteamDB data, Ellingboy House originally launched with a $13.99 price tag before dropping to $4.99 and eventually becoming completely free. ([gamerant.com](https://gamerant.com/steam-free-games-today-ellingboy-house/)) The developer's stated reason was \"to bring in more players and get more reviews.\" ([gamerant.com](https://gamerant.com/steam-free-games-today-ellingboy-house/)) That is the developer's intent, not a measured result.\n- A developer of a different puzzle game wrote that due to the pitiful low sales after the game was released, and not even a single comment, they decided to let more people play the game. ([steamraw.com](https://steamraw.com/app/2353790/jump-puzzle)) This is self-reported, and we could not check its sales.\n- The reverse also happens. Tumble Type's developer said the game \"has been free on Steam since it launched in June,\" and with the 3.0 update it becomes a paid game. ([demokratis.co.id](https://demokratis.co.id/en/steam-free-games-december-releases)) No outcome data was published for either change.\n\n**Demo benchmarks (industry estimates, secondhand)**\n- One analysis puts the median week-one conversion at about 10.5% of launch wishlists ([steampageanalyzer.com](https://www.steampageanalyzer.com/blog/do-steam-demos-increase-sales)), and cites GameDiscoverCo for it. This is about wishlists, not free versus paid.\n- A separate analysis of 2,569 games with demos found a median demo-to-game peak concurrent user multiplier of 3.01x. ([gameindustrylibrary.com](https://gameindustrylibrary.com/documents/does-your-steam-demo-ccu-predict-your-game-s-success)) That sample only includes demos above 50 concurrent users, so it is skewed toward games that already did well.\n- On demo engagement, one writer notes that the available sources document the correlation; they do not establish that longer demo playtime causes higher revenue. ([zebonastic.substack.com](https://zebonastic.substack.com/p/why-most-independent-games-dont-make))\n\n**Reception (store snapshot)**\n- A Little to the Left is a fixed-price short puzzler, and its store page shows 10,462 user reviews, 92% of them positive. This is a snapshot. It has no sales figures and no pricing comparison.\n\n**What we did not find**\n- Matched comparisons of fixed price against free-plus-paid within short puzzle games.\n- Verified Steam sales for either model in this genre.\n- Review sentiment split by pricing model.\n\n**What this means for the decision**\nThe evidence does not show that either model sells better for a 40-level, no-purchase puzzle game. The clearest signal is that demos and free trials are common on Steam, and that developers who moved to free did so mainly to gain players and reviews. Strategy should treat the choice between models as an open question, not as something research has settled.\n\n## Still to check\n- The 92% review figure for A Little to the Left comes from Kofi's store check. We have not re-read the page against the figure.\n- The 10.5% and 3.01x figures were read in secondary posts. We have not confirmed them against the original GameDiscoverCo material.\n- Whether any public source reports sales for a fixed-price puzzle game with around 40 levels.\n- Kofi's one-million-copies claim and the steamdata.ai revenue estimates are left out. We could not verify them.",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:46:49.067Z"
+   "at": "2026-12-14T05:14:28.011Z"
   },
   {
    "type": "speaking",
@@ -465,33 +466,33 @@
    "phase": "review",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:46:49.075Z"
+   "at": "2026-12-14T05:14:28.012Z"
   },
   {
    "type": "cost",
    "team": "research",
    "member": "Quill",
-   "usd": 0.0010121,
-   "totalUsd": 0.0499289,
-   "at": "2026-12-13T02:46:58.080Z"
+   "usd": 0.001035,
+   "totalUsd": 0.07056899999999999,
+   "at": "2026-12-14T05:14:36.183Z"
   },
   {
    "type": "spoke",
    "member": "Quill",
    "phase": "review",
-   "text": "VERDICT: revise\n\n1. Replace the minireview.io listing with the Gorogoa and other game store pages, or label the listing as a secondary aggregator. Check the $5 and $3.99 prices on the store pages, and name the second game, since \"another puzzle game\" cannot be checked.\n2. Link the 2013 claim to the actual blog post, not the tag page. Check the \"exceeded by one\" figure against the post, and label it as the developer's own report.\n3. Describe what \"we found none\" covers: which sources and stores were searched, which search terms were used, and the date range. Without this, the \"no evidence\" finding cannot be checked.\n4. Add an evidence-strength word to each claim, such as \"listing,\" \"single developer report,\" \"blog with no data,\" or \"academic thesis,\" as the team standard requires.\n5. Support or remove \"both concern Steam demos for other genres.\" Attribute the 1% figure to its developer, and quote the thesis's wording on \"ambiguous\" results instead of paraphrasing.",
+   "text": "VERDICT: revise\n\n1. The Jepfore Games and Ellingboy House sentence mixes two developers and two games. Separate them, name which developer announced which change, and attribute the price history clearly to SteamDB via the gamerant link. If the Jepfore announcement has no link, leave it out.\n2. The A Little to the Left figures (10,462 reviews, 92% positive, fixed-price) have no link at all, and the house rules require one for every factual claim. Add the store page link, or leave the figures and the \"fixed-price\" description out.\n3. The \"clearest signal\" paragraph states that demos and free trials are common on Steam, and that developers who moved to free did so \"mainly to gain players and reviews.\" Neither claim is linked. The second generalises from one developer's stated reason. Link the first, and reword the second as \"one developer said it wanted more players and reviews.\"\n4. The Tumble Type quote rests on an Indonesian listicle (demokratis.co.id), which is a weak source for a developer statement. Either link the developer's own Steam announcement or mark the quote as secondhand and say so.\n5. The zebonastic.substack.com sentence is vague about which sources it means and is an opinion post. Either name the sources it refers to, or leave the sentence out.",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:46:58.081Z"
+   "at": "2026-12-14T05:14:36.183Z"
   },
   {
    "type": "reviewed",
    "member": "Quill",
    "verdict": "revise",
-   "notes": "1. Replace the minireview.io listing with the Gorogoa and other game store pages, or label the listing as a secondary aggregator. Check the $5 and $3.99 prices on the store pages, and name the second game, since \"another puzzle game\" cannot be checked.\n2. Link the 2013 claim to the actual blog post, not the tag page. Check the \"exceeded by one\" figure against the post, and label it as the developer's own report.\n3. Describe what \"we found none\" covers: which sources and stores were searched, which search terms were used, and the date range. Without this, the \"no evidence\" finding cannot be checked.\n4. Add an evidence-strength word to each claim, such as \"listing,\" \"single developer report,\" \"blog with no data,\" or \"academic thesis,\" as the team standard requires.\n5. Support or remove \"both concern Steam demos for other genres.\" Attribute the 1% figure to its developer, and quote the thesis's wording on \"ambiguous\" results instead of paraphrasing.",
+   "notes": "1. The Jepfore Games and Ellingboy House sentence mixes two developers and two games. Separate them, name which developer announced which change, and attribute the price history clearly to SteamDB via the gamerant link. If the Jepfore announcement has no link, leave it out.\n2. The A Little to the Left figures (10,462 reviews, 92% positive, fixed-price) have no link at all, and the house rules require one for every factual claim. Add the store page link, or leave the figures and the \"fixed-price\" description out.\n3. The \"clearest signal\" paragraph states that demos and free trials are common on Steam, and that developers who moved to free did so \"mainly to gain players and reviews.\" Neither claim is linked. The second generalises from one developer's stated reason. Link the first, and reword the second as \"one developer said it wanted more players and reviews.\"\n4. The Tumble Type quote rests on an Indonesian listicle (demokratis.co.id), which is a weak source for a developer statement. Either link the developer's own Steam announcement or mark the quote as secondhand and say so.\n5. The zebonastic.substack.com sentence is vague about which sources it means and is an opinion post. Either name the sources it refers to, or leave the sentence out.",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:46:58.082Z"
+   "at": "2026-12-14T05:14:36.184Z"
   },
   {
    "type": "speaking",
@@ -499,37 +500,36 @@
    "phase": "revise",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:46:58.082Z"
+   "at": "2026-12-14T05:14:36.184Z"
   },
   {
    "type": "cost",
    "team": "research",
    "member": "Mara",
-   "usd": 0.0373335,
-   "totalUsd": 0.08726239999999999,
-   "at": "2026-12-13T02:47:35.788Z"
+   "usd": 0.0258561,
+   "totalUsd": 0.09642509999999999,
+   "at": "2026-12-14T05:15:07.313Z"
   },
   {
    "type": "searched",
    "member": "Mara",
    "queries": [
-    "Gorogoa price no ads no in-app purchases",
-    "free-to-play puzzle game paid edition first day downloads blog",
-    "indie game demo versus free download paid unlock sales data"
+    "Ellingboy House free Steam price history",
+    "A Little to the Left Steam reviews"
    ],
-   "found": 28,
+   "found": 18,
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:47:35.790Z"
+   "at": "2026-12-14T05:15:07.313Z"
   },
   {
    "type": "spoke",
    "member": "Mara",
    "phase": "revise",
-   "text": "# Short puzzle games: fixed low price or free with a paid full version?\n\n**Short answer:** We found no evidence that settles this for short puzzle games. Our confidence in that finding is low, because the search was small.\n\n**What we searched:** We ran three general web searches on 13 December 2026. One covered Gorogoa's store pricing. One covered free puzzle games with a paid edition. One covered indie demos and sales data. We did not search store databases, Steam or App Store sales data directly, or paid analytics tools. We did not filter by date, so the sources range from a 2013 blog post to 2026 pages. We were looking for sales or store data comparing short puzzle games sold at a low fixed price with free games that sell a paid full version. We found none for this genre. That means none turned up in these three searches. It does not mean none exists.\n\n**What exists (listings only):** Both models are on sale, but the listings tell us what is offered, not what sells.\n- Gorogoa is sold at a fixed price with no ads or in-app purchases. Listings say it has no in-app purchases, loot boxes, adverts or subscription costs. ([familygamingdatabase.com](https://www.familygamingdatabase.com/en-us/game/Gorogoa)) Its price is $4.99 on Android ([appbrain.com](https://www.appbrain.com/app/gorogoa/unity.Annapurna.Gorogoa)) and $4.99 on iOS ([psprices.com](https://psprices.com/region-us/game/3779778/gorogoa)), while the Xbox store page lists $14.99 ([xbox.com](https://www.xbox.com/en-US/games/store/gorogoa/C41M2F4NWB2S)). Evidence: store and price-tracker pages. Strength: listing only.\n- We dropped the second listing from our earlier draft, a game described as free with a $3.99 unlock. We could not re-check it, so we do not use it.\n\n**The closest case we found:** A single developer's blog post from 2013. Evidence: one developer's own report, one game, no independent data. The developer released a paid puzzle game, Demolish!, and a free-to-play edition, Pairs FTP, and made the free edition available in the App Store. ([blog.gamecraft.org](https://blog.gamecraft.org/tag/free-to-play/)) The developer reported that free downloads on the first day only exceeded paid first-day sales at $1.99 by one. ([blog.gamecraft.org](https://blog.gamecraft.org/tag/free-to-play/)) The first day was partial, with all downloads from only two countries, the United States and Mexico. ([blog.gamecraft.org](https://blog.gamecraft.org/tag/free-to-play/)) We could only reach the blog's tag page, not the post itself, so please treat the figure as the developer's wording.\n\n**Free demo, not free with a paid unlock:** Evidence: one itch.io user's forum post about their own game. Strength: one person's experience. That developer reported no sales at $3, and a demo downloaded 1,000 times in a few hours, then moved the price back to $1. ([itch.io](https://itch.io/post/7024607)) This is a paid game with a free demo, so it is a related case, not the same model.\n\n**Steam demos (related, not the same model):**\n- A store analytics blog says demos generate wishlists, and about 10.5% of launch wishlists convert to sales in week one at the median. ([steampageanalyzer.com](https://www.steampageanalyzer.com/blog/do-steam-demos-increase-sales)) Evidence: vendor blog with its own data, not public data. The part we read does not say which genres its data covers.\n- The developer behind \"The Demo Is Dead, Part 2\" reports that in the last 12 months it sold 77,224 games, of which just 725 were demo conversions. ([gamedeveloper.com](https://www.gamedeveloper.com/business/the-demo-is-dead-part-2)) The developer says its demos were \"full\" versions of the games, which could be unlocked by registration ([gamedeveloper.com](https://www.gamedeveloper.com/business/the-demo-is-dead-part-2)). Evidence: one developer's own report. The article does not say the games were puzzle games, so we cannot say the case matches yours.\n- A 2026 analytics guide notes that demo or DLC downloads without a base-game purchase don't count as conversions in Steamworks reporting. ([immutable.com](https://www.immutable.com/guides/game-analytics-for-indie-developers)) Evidence: vendor guide, a reporting detail. This makes demo results hard to compare across sources.\n\n**Market context (blog, no data):** A monetization article says casual puzzle games tend to have the highest payer-conversion rate but lower ARPPU. ([makeanapplike.com](https://makeanapplike.com/article/gaming/indie-game-monetization-subscriptions-ads-premium)) Evidence: blog, no data cited for this point, so we do not rely on it.\n\n**Claims we did not re-check:** Two monetization blogs from the earlier draft, and a figure of 25% higher conversion from demo play attributed to Gamasutra, were not re-checked in this pass, so we leave them out. An academic thesis comparing freemium, paid and mixed games was in our results. We could not open it, so we report nothing from it.\n\n**What this means:** Nothing we found tells us which model sells better for a short puzzle game. Any answer now would be a guess, and strategy should not treat it as evidence.\n\n**Ways to get a real answer:**\n- Run a small test of both models, with a fixed price on one build and a free version with a paid unlock on the other. Measure downloads and purchases over the same period.\n- Ask a store partner for sales broken down by pricing model.\n\n## Needs approval\n- [send] Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists.",
+   "text": "# Short Steam puzzle games: fixed price or free with a paid full version?\n\n**Short answer:** We found no study, dataset, or set of matched cases that shows which model sells better for short puzzle games on Steam. Our confidence that either model is better is low. The cases below are single examples, and none of them includes sales data.\n\n## What we looked for\n\nWe searched for price histories and store figures for puzzle games that changed their pricing model, and for any comparison of fixed-price and free-with-paid-upgrade games in this genre. We found no comparison. We also found no example of a puzzle game offering a free version with a paid full version.\n\n## The one switch we could trace\n\nJepfore Games moved its first-person puzzle adventure, Ellingby House, from paid to free on Steam. The sources disagree on details. One article calls the game Ellingboy House and attributes a price history to SteamDB: it originally launched with a $13.99 price tag before dropping to $4.99 and eventually becoming completely free. ([nuclearcoffee.org](https://nuclearcoffee.org/steam-dev-makes-2025-puzzle-game-100-free/)) An OzBargain post gives a different last paid price, was $4.50 ([ozbargain.com.au](https://www.ozbargain.com.au/node/966578)), also citing SteamDB. The Steam page uses the name Ellingby House and lists the game as Free To Play. ([store.steampowered.com](https://store.steampowered.com/app/3247290/Ellingby_House/))\n\nThe developer's stated reason was to bring in more players and get more reviews. ([gamerant.com](https://gamerant.com/steam-free-games-today-ellingboy-house/)) That is what the developer said it wanted. We have no measured result for it.\n\nWe found one data point after the change. Indie Game Bundles reported that Steam currently lists the game with Very Positive reviews, with 92% of 54 user reviews positive. ([indiegamebundles.com](https://www.indiegamebundles.com/ellingby-house-is-now-free-on-steam/)) We found no review count from before the change, so we cannot say whether the change added reviews. A third-party tracker lists an all-time peak of 10 ([steamraw.com](https://steamraw.com/app/3247290/ellingby-house)) for the free game. We could not confirm the date of that snapshot.\n\nWe also came across a report that Tumble Type, another puzzle game, moved from free to paid with a later update. We could not open the developer's own announcement, so we leave that case out.\n\n## Reception of a fixed-price game (snapshot only)\n\nA Little to the Left is sold for a price, not free. Its store page lists Very Positive (9,568) - 92% of the 9,568 user reviews for this game are positive. ([store.steampowered.com](https://store.steampowered.com/app/1629520/A_Little_to_the_Left/?snr=1_1056_4_1056_curator-tabs&curator_clanid=38287879)) Other sites report different totals on different dates, for example 92% positive across 16,277 Steam reviews ([trendinggames.gg](https://trendinggames.gg/games/a-little-to-the-left)). One tracking site lists the price as $5.99 ([trendinggames.gg](https://trendinggames.gg/games/a-little-to-the-left)).\n\nThese figures describe reception at one moment. They do not give sales, and they do not compare the game with a free version.\n\n## What this means for the decision\n\nThe evidence does not show that either model sells better for a 40-level, no-purchase puzzle game. The one case we could trace went from paid to free, and the developer's stated aim was reach and reviews. That aim is plausible, but we have no result that shows it worked. Strategy should treat the choice between models as open.\n\n## Still to check\n\n- The Ellingby House name and last paid price differ across sources ($4.50 and $4.99). Confirm them against SteamDB before citing either.\n- Open Jepfore Games' own Steam announcement. We have only seen its wording quoted in secondary articles.\n- Whether any public source reports sales or pre-change review counts for a fixed-price puzzle game of around 40 levels. We did not find one.\n- Review totals for A Little to the Left differ by source and date. Check the live store page before using any figure.",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:47:35.790Z"
+   "at": "2026-12-14T05:15:07.313Z"
   },
   {
    "type": "speaking",
@@ -537,24 +537,24 @@
    "phase": "grade",
    "step": 1,
    "team": "front-desk",
-   "at": "2026-12-13T02:47:35.795Z"
+   "at": "2026-12-14T05:15:07.314Z"
   },
   {
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.0006836,
-   "totalUsd": 0.087946,
-   "at": "2026-12-13T02:47:40.460Z"
+   "usd": 0.0005288,
+   "totalUsd": 0.09695389999999998,
+   "at": "2026-12-14T05:15:10.642Z"
   },
   {
    "type": "spoke",
    "member": "Noor",
    "phase": "grade",
-   "text": "GRADE: pass\n\n1. It answers the research question directly: no evidence was found that settles fixed price against free-with-paid-unlock for short puzzle games, and it says so plainly.\n2. It is specific. It names the searches, dates, games, figures and sources, and it separates listings, single-developer reports and vendor claims by strength.\n3. Factual claims are sourced inline. Where the sourcing is weak (the 2013 blog tag page, the unopened thesis, the unverified earlier claims), the work says so and leaves those claims out or marks them.\n4. House rules hold. None of the banned words appear, and it makes no release date, price or platform promise for our game.\n\nNext: Strategy, with the caveat that the work finds no evidence either way and recommends a small test.",
+   "text": "GRADE: pass",
    "step": 1,
    "team": "front-desk",
-   "at": "2026-12-13T02:47:40.461Z"
+   "at": "2026-12-14T05:15:10.642Z"
   },
   {
    "type": "graded",
@@ -562,32 +562,17 @@
    "team": "research",
    "by": "Noor",
    "verdict": "pass",
-   "notes": "1. It answers the research question directly: no evidence was found that settles fixed price against free-with-paid-unlock for short puzzle games, and it says so plainly.\n2. It is specific. It names the searches, dates, games, figures and sources, and it separates listings, single-developer reports and vendor claims by strength.\n3. Factual claims are sourced inline. Where the sourcing is weak (the 2013 blog tag page, the unopened thesis, the unverified earlier claims), the work says so and leaves those claims out or marks them.\n4. House rules hold. None of the banned words appear, and it makes no release date, price or platform promise for our game.\n\nNext: Strategy, with the caveat that the work finds no evidence either way and recommends a small test.",
-   "at": "2026-12-13T02:47:40.462Z"
+   "notes": "",
+   "at": "2026-12-14T05:15:10.643Z"
   },
   {
    "type": "work-saved",
    "step": 1,
    "team": "research",
-   "title": "Short puzzle games: fixed low price or free with a paid full version?",
-   "file": "work/research/2026-12-12-short-puzzle-games-fixed-low-price-or-free-with-a.md",
+   "title": "Short Steam puzzle games: fixed price or free with a paid full version?",
+   "file": "work/research/2026-12-14-short-steam-puzzle-games-fixed-price-or-free-with.md",
    "status": "done",
-   "at": "2026-12-13T02:47:40.465Z"
-  },
-  {
-   "type": "approval-asked",
-   "step": 1,
-   "team": "research",
-   "approval": {
-    "id": "A19",
-    "kind": "send",
-    "what": "Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists.",
-    "job": "20261212-214623-research-looks-into-whet",
-    "team": "research",
-    "status": "pending",
-    "askedAt": "2026-12-13T02:47:40.467Z"
-   },
-   "at": "2026-12-13T02:47:40.467Z"
+   "at": "2026-12-14T05:15:10.644Z"
   },
   {
    "type": "handed-off",
@@ -595,15 +580,15 @@
    "from": "research",
    "to": "strategy",
    "by": "Noor",
-   "at": "2026-12-13T02:47:40.468Z"
+   "at": "2026-12-14T05:15:10.644Z"
   },
   {
    "type": "step-started",
    "step": 2,
    "team": "strategy",
-   "task": "makes the call for our mail-sorting game",
+   "task": "makes the call for ours",
    "upNext": [],
-   "at": "2026-12-13T02:47:40.468Z"
+   "at": "2026-12-14T05:15:10.645Z"
   },
   {
    "type": "speaking",
@@ -611,36 +596,36 @@
    "phase": "plan",
    "step": 2,
    "team": "strategy",
-   "at": "2026-12-13T02:47:40.468Z"
+   "at": "2026-12-14T05:15:10.645Z"
   },
   {
    "type": "cost",
    "team": "strategy",
    "member": "Bram",
-   "usd": 0.0003192,
-   "totalUsd": 0.0882652,
-   "at": "2026-12-13T02:47:41.495Z"
+   "usd": 0.0002708,
+   "totalUsd": 0.09722469999999998,
+   "at": "2026-12-14T05:15:11.658Z"
   },
   {
    "type": "spoke",
    "member": "Bram",
    "phase": "plan",
-   "text": "Anouk: Work out the price and unlock numbers for both models for our mail-sorting game, using the Gorogoa listings and the 2013 Demolish!/Pairs FTP figures as reference points only, and show what a fixed low price and a free-with-paid-unlock would each need to sell to match the other's revenue.",
+   "text": "Anouk: Build the pricing comparison for our 40-level, no-purchase game using only the handoff's figures. Set out the fixed low-price option against free-with-paid-full-version, marking every number as unverified until checked against SteamDB and the live store page, and list the inputs we would need (sales, pre-change review counts) that the research did not find.",
    "step": 2,
    "team": "strategy",
-   "at": "2026-12-13T02:47:41.496Z"
+   "at": "2026-12-14T05:15:11.659Z"
   },
   {
    "type": "assigned",
    "assignments": [
     {
      "member": "Anouk",
-     "task": "Work out the price and unlock numbers for both models for our mail-sorting game, using the Gorogoa listings and the 2013 Demolish!/Pairs FTP figures as reference points only, and show what a fixed low price and a free-with-paid-unlock would each need to sell to match the other's revenue."
+     "task": "Build the pricing comparison for our 40-level, no-purchase game using only the handoff's figures. Set out the fixed low-price option against free-with-paid-full-version, marking every number as unverified until checked against SteamDB and the live store page, and list the inputs we would need (sales, pre-change review counts) that the research did not find."
     }
    ],
    "step": 2,
    "team": "strategy",
-   "at": "2026-12-13T02:47:41.497Z"
+   "at": "2026-12-14T05:15:11.660Z"
   },
   {
    "type": "speaking",
@@ -648,24 +633,24 @@
    "phase": "part",
    "step": 2,
    "team": "strategy",
-   "at": "2026-12-13T02:47:41.498Z"
+   "at": "2026-12-14T05:15:11.660Z"
   },
   {
    "type": "cost",
    "team": "strategy",
    "member": "Anouk",
-   "usd": 0.0009027000000000001,
-   "totalUsd": 0.08916790000000001,
-   "at": "2026-12-13T02:47:47.783Z"
+   "usd": 0.0008066,
+   "totalUsd": 0.09803129999999999,
+   "at": "2026-12-14T05:15:17.142Z"
   },
   {
    "type": "spoke",
    "member": "Anouk",
    "phase": "part",
-   "text": "**Reference points only.** Gorogoa lists at $4.99 on mobile and $14.99 on Xbox, which gives us a price ceiling, not sales. The 2013 Demolish!/Pairs FTP report gives no usable conversion rate: one partial day, two countries, and free downloads only one ahead of paid sales at $1.99.\n\n**Illustrative numbers (not a price decision).** Fixed price $2.99. Free-with-paid-unlock at $2.99. Gross revenue, ignoring the store cut, which is the same for both models.\n\n- Fixed: 1,000 sales = $2,990.\n- Free + unlock: revenue = downloads × conversion × $2.99. To match $2,990 you need 1,000 unlocks.\n\n| Conversion (downloads → unlock) | Downloads needed |\n|---|---|\n| 1% | 100,000 |\n| 2% | 50,000 |\n| 5% | 20,000 |\n| 10% | 10,000 |\n\nIf the unlock is $1.99 instead, the free model needs 50% more downloads at each conversion rate (for example, 75,000 at 2%).\n\n**What this shows.** The free model only wins if conversion is high or the download pool is large, and we have no evidence for either range. The 1–10% conversion band is our assumption, not data.\n\nCall: maybe",
+   "text": "Pricing comparison: 40-level, no-purchase puzzle game\n\nAll figures come from the Player Research handoff. None is verified yet. Check each against SteamDB and the live store page before use.\n\n**Option A: low fixed price**\n- Reference price: A Little to the Left is listed at $5.99 by one tracker (unverified).\n- Reception: 92% positive from 9,568 reviews on the store page (snapshot). Other sites report 16,277 reviews.\n- Sales: none found.\n\n**Option B: free with paid full version**\n- Reference case: Ellingby House went from paid (last price $4.99 or $4.50, sources disagree) to fully free. This is free, not free-plus-paid. The developer's stated aim was reach and reviews. No result was measured.\n- After the change: 92% positive from 54 reviews. A tracker shows an all-time peak of 10, with an unconfirmed date.\n- Free-with-paid-full-version: no puzzle case found.\n\n**Inputs we still need**\n- Sales or revenue for a fixed-price puzzle game of about 40 levels\n- Review counts before the Ellingby House change\n- Free-to-paid conversion for any free-plus-paid case\n- Our own wishlist or demo numbers (not in the handoff)\n\nCall: maybe\n\nNeither option can be shown to earn more from these figures. The sales inputs are missing for both.",
    "step": 2,
    "team": "strategy",
-   "at": "2026-12-13T02:47:47.785Z"
+   "at": "2026-12-14T05:15:17.142Z"
   },
   {
    "type": "speaking",
@@ -673,24 +658,24 @@
    "phase": "draft",
    "step": 2,
    "team": "strategy",
-   "at": "2026-12-13T02:47:47.785Z"
+   "at": "2026-12-14T05:15:17.143Z"
   },
   {
    "type": "cost",
    "team": "strategy",
    "member": "Bram",
-   "usd": 0.001106,
-   "totalUsd": 0.0902739,
-   "at": "2026-12-13T02:47:56.168Z"
+   "usd": 0.0012545,
+   "totalUsd": 0.0992858,
+   "at": "2026-12-14T05:15:26.870Z"
   },
   {
    "type": "spoke",
    "member": "Bram",
    "phase": "draft",
-   "text": "# Mail-sorting game: fixed price or free with paid unlock\n\nCall: maybe\n\nWe don't have enough evidence to choose a pricing model yet, so we should not commit. The cheapest next step is to get real data, and if that isn't available, run a small test.\n\n**Why**\n\n- Player Research found no sales or store data comparing these two models for short puzzle games. The search was three general web searches, so confidence is low. The absence of data in those searches doesn't prove the data doesn't exist.\n- The closest case, the 2013 Demolish!/Pairs FTP report, is one developer's account of one partial day, in two countries, with free downloads only one ahead of paid sales at $1.99. It gives no usable conversion rate.\n- Listings show what competitors charge. Gorogoa lists at $4.99 on mobile and $14.99 on Xbox. That tells us a price range, not what sells.\n- The free model only comes out ahead if conversion is high or the download pool is large. Neither is supported by evidence. Anouk's illustrative table shows that at 1% conversion, a free build needs 100,000 downloads to match 1,000 fixed-price sales. The 1–10% conversion band is our assumption, not data, so we should treat it that way.\n\n**Plan**\n\n1. Ask a store partner for anonymised sales by pricing model for short puzzle games. If the data exists, it may settle the question faster than a test.\n2. If the data isn't available, run a two-arm test over the same period: a fixed-price build against a free build with a paid unlock. Measure downloads and purchases or unlocks for each.\n3. Make the decision from the test results and the partner data, not from the illustrative numbers.\n\nThe test needs a price and a build decision. Those are for the team to set later, and this plan does not set them.\n\n**What would change the call**\n\n- Partner data showing a clear pattern for short puzzle games would move us to go on one model.\n- A test showing both arms performing about the same would point toward the simpler fixed-price model, since it has fewer moving parts.\n- If we go with a free-with-unlock model, check the store's terms for it first. This is not legal or accounting advice, so ask a lawyer or accountant if the terms are unclear.\n\n## Needs approval\n\n- [send] Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists.",
+   "text": "# Strategy call: fixed price or free with paid full version\n\nCall: maybe\n\nWe cannot yet choose a model for our 40-level, no-purchase puzzle game. The research found no sales comparison for either model in short Steam puzzle games. The one case we could trace went from paid to fully free, not to free with a paid full version, so we have no evidence for the model we are weighing.\n\n## Why not go\n\nNeither model has a measured result behind it. A Little to the Left is well received (92% positive on about 9,568 reviews, per a store page snapshot), but we have no sales figures, and its price differs by source. Ellingby House's developer wanted more players and reviews. The one post-change figure is 92% positive from 54 reviews, and we have no before-change count to compare it with. Neither case shows that either model sells more.\n\n## Why not no\n\nNothing in the research says a low fixed price loses money or that free-to-play wins. The question is open, not settled against us.\n\n## What we do next\n\n1. Keep the fixed-price model as the working plan. It is the only one with a comparable live case.\n2. Pull our own wishlist and demo numbers before any price discussion. These are the only inputs we control.\n3. Look for sales or revenue estimates for puzzle games of around 40 levels. Without them, we cannot compare the models on money.\n4. Revisit this call when items 2 and 3 are in. If free with a paid full version remains the question, we need a real case for it first.\n\nPricing, platform and release timing are decisions for the people who own them, once we have the numbers.\n\n## Still to check\n\n- Ellingby House's last paid price ($4.99 or $4.50) against SteamDB.\n- A Little to the Left's current review count and price on the live store page.\n- Whether a before-change review count exists for Ellingby House.",
    "step": 2,
    "team": "strategy",
-   "at": "2026-12-13T02:47:56.169Z"
+   "at": "2026-12-14T05:15:26.871Z"
   },
   {
    "type": "speaking",
@@ -698,33 +683,33 @@
    "phase": "review",
    "step": 2,
    "team": "strategy",
-   "at": "2026-12-13T02:47:56.170Z"
+   "at": "2026-12-14T05:15:26.871Z"
   },
   {
    "type": "cost",
    "team": "strategy",
    "member": "Elke",
-   "usd": 0.0009857,
-   "totalUsd": 0.09125960000000001,
-   "at": "2026-12-13T02:48:02.989Z"
+   "usd": 0.0013855,
+   "totalUsd": 0.10067129999999999,
+   "at": "2026-12-14T05:15:37.009Z"
   },
   {
    "type": "spoke",
    "member": "Elke",
    "phase": "review",
-   "text": "VERDICT: revise\n\n1. Remove the reference to \"Anouk's illustrative table\" and the 1,000-sale, 100,000-download figures. Neither appears in the Player Research handoff, so the team cannot check them. If the arithmetic is useful, state it as a plain calculation: at 1% conversion, matching 1,000 paid sales takes 100,000 downloads.\n2. Remove \"The 1–10% conversion band is our assumption.\" No such band is in the handoff. If the team wants a conversion range, label it as an assumption in the plan, with the reason for choosing it.\n3. Add the costs of the two-arm test: building and maintaining two builds, splitting the audience so each arm is small, and the time before results are readable. Say what the test can and cannot tell the team, given a small studio and a short game.\n4. Name what could go wrong with the free-with-unlock route beyond store terms: a free build could cannibalise paid sales, a short test may run too small to show a real difference, and a \"no difference\" result could be read as a win for fixed price when the test was simply underpowered.\n5. Keep the call as \"Call: maybe\" on its own line, and state the decision the team is actually waiting for (whether to spend on the partner request now, and whether to commit build time to a test). The current draft says what to do next but not what it costs to do so.",
+   "text": "VERDICT: revise\n1. Remove \"Keep the fixed-price model as the working plan\" and the claim that it is \"the only one with a comparable live case.\" A Little to the Left is a reception snapshot with no sales data, and the handoff does not show it is a 40-level puzzle game. Those claims lean toward the model the draft is supposed to leave open.\n2. Leave the A Little to the Left review count out of the body, since the handoff gives 9,568 and 16,277 for different sources and dates. Keep it under \"Still to check.\"\n3. Remove \"Pull our own wishlist and demo numbers before any price discussion.\" The handoff does not say these numbers exist or are available to the team. Note that gap under \"Still to check\" instead.\n4. Remove \"Look for sales or revenue estimates for puzzle games of around 40 levels\" from the next steps, because the research already searched for these and found none. Note in the call that the gap remains unfilled.",
    "step": 2,
    "team": "strategy",
-   "at": "2026-12-13T02:48:02.990Z"
+   "at": "2026-12-14T05:15:37.009Z"
   },
   {
    "type": "reviewed",
    "member": "Elke",
    "verdict": "revise",
-   "notes": "1. Remove the reference to \"Anouk's illustrative table\" and the 1,000-sale, 100,000-download figures. Neither appears in the Player Research handoff, so the team cannot check them. If the arithmetic is useful, state it as a plain calculation: at 1% conversion, matching 1,000 paid sales takes 100,000 downloads.\n2. Remove \"The 1–10% conversion band is our assumption.\" No such band is in the handoff. If the team wants a conversion range, label it as an assumption in the plan, with the reason for choosing it.\n3. Add the costs of the two-arm test: building and maintaining two builds, splitting the audience so each arm is small, and the time before results are readable. Say what the test can and cannot tell the team, given a small studio and a short game.\n4. Name what could go wrong with the free-with-unlock route beyond store terms: a free build could cannibalise paid sales, a short test may run too small to show a real difference, and a \"no difference\" result could be read as a win for fixed price when the test was simply underpowered.\n5. Keep the call as \"Call: maybe\" on its own line, and state the decision the team is actually waiting for (whether to spend on the partner request now, and whether to commit build time to a test). The current draft says what to do next but not what it costs to do so.",
+   "notes": "1. Remove \"Keep the fixed-price model as the working plan\" and the claim that it is \"the only one with a comparable live case.\" A Little to the Left is a reception snapshot with no sales data, and the handoff does not show it is a 40-level puzzle game. Those claims lean toward the model the draft is supposed to leave open.\n2. Leave the A Little to the Left review count out of the body, since the handoff gives 9,568 and 16,277 for different sources and dates. Keep it under \"Still to check.\"\n3. Remove \"Pull our own wishlist and demo numbers before any price discussion.\" The handoff does not say these numbers exist or are available to the team. Note that gap under \"Still to check\" instead.\n4. Remove \"Look for sales or revenue estimates for puzzle games of around 40 levels\" from the next steps, because the research already searched for these and found none. Note in the call that the gap remains unfilled.",
    "step": 2,
    "team": "strategy",
-   "at": "2026-12-13T02:48:02.991Z"
+   "at": "2026-12-14T05:15:37.009Z"
   },
   {
    "type": "speaking",
@@ -732,24 +717,24 @@
    "phase": "revise",
    "step": 2,
    "team": "strategy",
-   "at": "2026-12-13T02:48:02.991Z"
+   "at": "2026-12-14T05:15:37.010Z"
   },
   {
    "type": "cost",
    "team": "strategy",
    "member": "Bram",
-   "usd": 0.0014885999999999999,
-   "totalUsd": 0.09274820000000002,
-   "at": "2026-12-13T02:48:14.056Z"
+   "usd": 0.0012774000000000001,
+   "totalUsd": 0.10194869999999999,
+   "at": "2026-12-14T05:15:45.002Z"
   },
   {
    "type": "spoke",
    "member": "Bram",
    "phase": "revise",
-   "text": "# Mail-sorting game: fixed price or free with paid unlock\n\nCall: maybe\n\nWe don't have enough evidence to choose a pricing model. We should not commit build time to either model yet. Spending on the partner request now is cheap and worth doing. Committing to a two-build test is a bigger decision, and we should make it once the partner reply is in or the team has agreed to pay for the test.\n\n**What the team is deciding**\n\n1. Whether to spend on the partner request now. The cost is one message and a little staff time. No build work is involved.\n2. Whether to commit build time to a two-arm test. This is the expensive decision, and it is the one the team is actually waiting on.\n\n**Why**\n\n- Player Research found no sales or store data comparing these two models for short puzzle games. It ran three general web searches, so confidence is low. Not finding data in those searches doesn't mean the data doesn't exist.\n- The closest case is a 2013 developer blog report on Demolish! and Pairs FTP. It covers one partial day, in two countries, where free downloads beat paid sales at $1.99 by only one. That is one developer's account, and it gives no usable conversion rate.\n- Listings show what competitors charge. Gorogoa lists at $4.99 on mobile and $14.99 on Xbox. That tells us a price range, not what sells.\n- The free-with-unlock model only comes out ahead if conversion is high or the download pool is large. We have no evidence for either. As plain arithmetic, at 1% conversion, matching 1,000 paid sales takes 100,000 downloads. We don't know our conversion rate, so this calculation shows the scale of the problem, not the answer.\n\n**Plan**\n\n1. Send the partner request now. Ask for anonymised sales by pricing model for short puzzle games. If the data exists, it may settle the question faster and more cheaply than a test. Cost: one message and staff time.\n2. Hold the test build decision until step 1 has replied, or until the team agrees to the test cost below.\n3. If the team goes ahead with a test, run two arms over the same period: a fixed-price build and a free build with a paid unlock. Measure downloads and purchases or unlocks for each.\n4. Make the decision from the partner data and the test results together.\n\n**What the test costs**\n\n- Build cost: two builds to create and maintain, with the same content and a different purchase flow. For a small studio, that is a real share of the team's time. It's not a quick side task.\n- Audience cost: splitting players between two arms makes each arm small. A small game with a small audience may not produce enough purchases in either arm to compare.\n- Time cost: results need enough days and enough players before they can be read. Expect weeks, not days. The exact time depends on how many players the game reaches, which we don't yet know.\n\n**What the test can and cannot tell us**\n\n- It can show which arm converts more players, in that period, with that audience.\n- It cannot show long-term revenue, retention after the first weeks, or the price the team should set later.\n- It cannot show whether a free build takes sales from the paid version. That needs a separate read.\n- It cannot be read as a yes or no on the model if the arms are too small. See the risks below.\n\n**Risks with the free-with-unlock route**\n\n- Cannibalisation: a free build can take players who would have paid for the fixed-price version. The test may not show this if it runs briefly.\n- An underpowered test: a short test on a small audience may not show a real difference. A \"no difference\" result then means \"we couldn't tell\", not \"both models are equal\".\n- Misreading \"no difference\": if the test shows no clear gap, the team should not read that as a win for fixed price. It means we need more data, or a bigger test.\n- Store terms: the store's rules for free-with-unlock sales may limit what we can do. This is not legal or accounting advice, so ask a lawyer or accountant if the terms are unclear before committing to that route.\n\n**What would change the call**\n\n- Partner data showing a clear pattern for short puzzle games would move us to go on one model, and the test might not be needed.\n- Partner data showing nothing useful, or none available, would make the test the only route. The team would then need to accept its costs and limits.\n- A test with enough players in both arms showing similar results would point toward fixed price, because it has fewer moving parts. It would not prove fixed price is better.\n\n## Needs approval\n\n- [send] Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists. Cost: one message and staff time, no build work.\n- [hold] Commit build time to a two-arm pricing test. Decide after the partner reply, or once the team has accepted the build, audience and time costs above.",
+   "text": "# Strategy call: fixed price or free with a paid full version\n\nCall: maybe\n\nWe cannot choose a model for our 40-level, no-purchase puzzle game yet. We found no sales comparison for either model in short Steam puzzle games, and that gap remains unfilled. Our confidence that either model sells better is low.\n\n## What the research found\n\nOne case was traceable. Jepfore Games moved Ellingby House from paid to free on Steam. It did not move to free with a paid full version. The developer said the aim was more players and more reviews. We have no measured result for that aim. The one figure after the change is Very Positive reviews, 92% of 54 user reviews. We have no review count from before the change, so we cannot say whether it added reviews.\n\nA Little to the Left is sold at a price and is well received. Reception is not sales, and it tells us nothing about how a fixed price compares with a free version. Its review totals and price differ by source and date, so we do not rely on either here.\n\n## Why not go\n\nNeither model has a measured result behind it. Ellingby House shows what a developer intended, not what happened. A Little to the Left shows reception, not sales. Neither case shows that either model sells more.\n\n## Why not no\n\nNothing in the research says a low fixed price loses money, or that free wins. The question is open, not settled against us.\n\n## What happens next\n\nStrategy will not pick a model on the current evidence. The next step is to decide whether a free version with a paid full version is worth testing, knowing that no comparable case exists to judge it against. We will revisit this call when sales evidence for short puzzle games becomes available.\n\nPricing, platform and release timing are decisions for the people who own them, once the numbers are in.\n\n## Still to check\n\n- Ellingby House's name and last paid price ($4.99 or $4.50) against SteamDB.\n- Jepfore Games' own Steam announcement. We have only seen its wording quoted in secondary articles.\n- A Little to the Left's current price and review count on the live store page.\n- Whether a before-change review count exists for Ellingby House.\n- Whether the team has its own wishlist and demo numbers, and whether they can be shared for this decision. The research does not show that these exist or are available.",
    "step": 2,
    "team": "strategy",
-   "at": "2026-12-13T02:48:14.057Z"
+   "at": "2026-12-14T05:15:45.002Z"
   },
   {
    "type": "speaking",
@@ -757,57 +742,67 @@
    "phase": "grade",
    "step": 2,
    "team": "front-desk",
-   "at": "2026-12-13T02:48:14.058Z"
+   "at": "2026-12-14T05:15:45.003Z"
   },
   {
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.0007655,
-   "totalUsd": 0.09351370000000002,
-   "at": "2026-12-13T02:48:18.225Z"
+   "usd": 0.0011013,
+   "totalUsd": 0.10304999999999999,
+   "at": "2026-12-14T05:15:53.394Z"
   },
   {
    "type": "spoke",
    "member": "Noor",
    "phase": "grade",
-   "text": "GRADE: pass",
+   "text": "GRADE: redo\n\n1. Attach a source to each factual claim in the work. The Ellingby House move, the developer's stated aim, the 92% of 54 reviews, and the A Little to the Left reception figures all appear without links, though the handoff has them.\n2. State the next step concretely. \"Decide whether a free version with a paid full version is worth testing\" names no test and no measure. Say what the team would compare and what result would move the call from \"maybe.\"\n3. Tie the call to the 40-level, no-purchase game. The work explains why the evidence is thin but does not say what it means for this game specifically.",
    "step": 2,
    "team": "front-desk",
-   "at": "2026-12-13T02:48:18.226Z"
+   "at": "2026-12-14T05:15:53.394Z"
   },
   {
    "type": "graded",
    "step": 2,
    "team": "strategy",
    "by": "Noor",
-   "verdict": "pass",
-   "notes": "",
-   "at": "2026-12-13T02:48:18.227Z"
+   "verdict": "redo",
+   "notes": "1. Attach a source to each factual claim in the work. The Ellingby House move, the developer's stated aim, the 92% of 54 reviews, and the A Little to the Left reception figures all appear without links, though the handoff has them.\n2. State the next step concretely. \"Decide whether a free version with a paid full version is worth testing\" names no test and no measure. Say what the team would compare and what result would move the call from \"maybe.\"\n3. Tie the call to the 40-level, no-purchase game. The work explains why the evidence is thin but does not say what it means for this game specifically.",
+   "at": "2026-12-14T05:15:53.395Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Bram",
+   "phase": "redo",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-14T05:15:53.395Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Bram",
+   "usd": 0.0016198,
+   "totalUsd": 0.1046698,
+   "at": "2026-12-14T05:16:06.159Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Bram",
+   "phase": "redo",
+   "text": "# Strategy call: fixed price or free with a paid full version\n\nCall: maybe\n\nFor our 40-level, no-purchase puzzle game, we cannot yet choose between a low fixed price and a free version with a paid full version. We found no sales comparison for either model in short Steam puzzle games, and our confidence that either one sells better is low.\n\n## What the research found\n\nOne case could be traced. Jepfore Games moved its puzzle game Ellingby House from paid to free on Steam ([store.steampowered.com](https://store.steampowered.com/app/3247290/Ellingby_House/)). The sources disagree on the last paid price: one reports $4.99 and says the game first launched at $13.99 ([nuclearcoffee.org](https://nuclearcoffee.org/steam-dev-makes-2025-puzzle-game-100-free/)), and another reports $4.50 ([ozbargain.com.au](https://www.ozbargain.com.au/node/966578)). The developer said the aim was more players and more reviews ([gamerant.com](https://gamerant.com/steam-free-games-today-ellingboy-house/)). We have no measured result for that aim. The one figure after the change is Very Positive reviews, 92% of 54 user reviews ([indiegamebundles.com](https://www.indiegamebundles.com/ellingby-house-is-now-free-on-steam/)). We have no review count from before the change, so we cannot say whether it added reviews.\n\nA Little to the Left is sold at a price and is well received ([store.steampowered.com](https://store.steampowered.com/app/1629520/A_Little_to_the_Left/)). Reception is not sales, and the game is not a free version, so it does not tell us how the two models compare. Its review totals and price differ by source and date ([trendinggames.gg](https://trendinggames.gg/games/a-little-to-the-left)), so we do not rely on either figure.\n\nWe found no case of a puzzle game offered as a free version with a paid full version.\n\n## What this means for our game\n\nOur game has 40 hand-made levels and no in-game purchases. That is the case the research could not test. No public source shows what a short puzzle game of this size sold at either price, so we cannot predict which model suits it. Ellingby House shows a developer's intent, not a result, and A Little to the Left shows reception, not sales. Neither justifies a choice on its own.\n\nThe evidence does not point against either model. Nothing in it says a low fixed price loses money, or that a free version wins. For now the choice is open, and it should be made on our own data.\n\n## The test we would run\n\nWe would put a playable demo of the first 8 levels on the Steam page, free to play, with the full 40 levels sold at the price we set. This is the nearest free route we can test, and it is not the same as a free version with a paid full version. We would measure three things over the same window, after a baseline period of at least two weeks before the demo goes up:\n\n- Wishlist adds per 1,000 store page views\n- Demo installs per 1,000 store page views\n- Share of demo players who wishlist the game\n\nWe would compare these with the baseline. The window should be long enough to see a clear change, and we would set its length before the demo goes live.\n\n## What would move the call\n\nIf the demo lifts wishlist adds per 1,000 page views clearly and steadily above the baseline across the window, the call moves to go for the free-demo route, and we would plan the full release around it. If the demo does not lift wishlist adds, the call moves to no for the free route, and a fixed price stays the working plan. If the result is mixed or too small to read, the call stays maybe, and we would extend the window or try again.\n\n## Still to check\n\n- Ellingby House's last paid price: $4.99 or $4.50, confirmed against SteamDB.\n- Jepfore Games' own Steam announcement, which we have only seen quoted in secondary articles.\n- Whether a before-change review count exists for Ellingby House.\n- A Little to the Left's current price and review count on the live store page.\n- Whether we have a baseline of wishlist and store page numbers for our own page, which the test needs before the demo goes up.",
+   "step": 2,
+   "team": "strategy",
+   "at": "2026-12-14T05:16:06.160Z"
   },
   {
    "type": "work-saved",
    "step": 2,
    "team": "strategy",
-   "title": "Mail-sorting game: fixed price or free with paid unlock",
-   "file": "work/strategy/2026-12-12-mail-sorting-game-fixed-price-or-free-with-paid-un.md",
+   "title": "Strategy call: fixed price or free with a paid full version",
+   "file": "work/strategy/2026-12-14-strategy-call-fixed-price-or-free-with-a-paid-full.md",
    "status": "done",
-   "at": "2026-12-13T02:48:18.230Z"
-  },
-  {
-   "type": "approval-asked",
-   "step": 2,
-   "team": "strategy",
-   "approval": {
-    "id": "A20",
-    "kind": "send",
-    "what": "Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists. Cost: one message and staff time, no build work.",
-    "job": "20261212-214623-research-looks-into-whet",
-    "team": "strategy",
-    "status": "pending",
-    "askedAt": "2026-12-13T02:48:18.231Z"
-   },
-   "at": "2026-12-13T02:48:18.232Z"
+   "at": "2026-12-14T05:16:06.161Z"
   },
   {
    "type": "speaking",
@@ -815,258 +810,252 @@
    "phase": "summary",
    "step": 0,
    "team": "front-desk",
-   "at": "2026-12-13T02:48:18.233Z"
+   "at": "2026-12-14T05:16:06.162Z"
   },
   {
    "type": "cost",
    "team": "front-desk",
    "member": "Noor",
-   "usd": 0.0009526000000000001,
-   "totalUsd": 0.09446630000000002,
-   "at": "2026-12-13T02:48:23.170Z"
+   "usd": 0.0011102,
+   "totalUsd": 0.10578,
+   "at": "2026-12-14T05:16:12.976Z"
   },
   {
    "type": "spoke",
    "member": "Noor",
    "phase": "summary",
-   "text": "# Mail-sorting game: no evidence yet, so ask a store partner first\n\n**We have no evidence that settles fixed price versus free with paid unlock. Send the partner request now, and hold the two-build test until it replies.**\n\n## Why\n- No sales or store data comparing the two models for short puzzle games turned up in three general searches. Confidence is low, because the search was small. *Player Research*\n- The closest case is a 2013 developer blog on one partial day in two countries, where free downloads beat paid sales at $1.99 by one. It is one developer's account with no usable conversion rate. *Player Research*\n- Free with unlock only comes out ahead if conversion is high or the download pool is large. We do not know our conversion rate. *Strategy*\n\n## What is ready\n- **Player Research:** a research note on pricing models for short puzzle games. Done, not acted on.\n- **Strategy:** a call memo with a plan and the costs and risks of a two-arm test. Done, a draft for the owner.\n\n## What we do not know\n- Whether a store partner holds sales data by pricing model for short puzzle games.\n- Our conversion rate, or how many players the game will reach.\n- Whether a free build would take sales from the paid version.\n- The long-term revenue of either model.\n\n## Waiting for you\n1. Approve one message to a store partner asking for anonymised sales by pricing model for short puzzle games. Cost: one message and staff time, no build work.\n2. Decide whether to fund the two-arm test. Strategy suggests deciding after the partner reply, or once the team has accepted the build, audience and time costs.",
+   "text": "# Evidence does not yet favour a fixed price or a free version, so the call is maybe\n\n**Strategy's call is maybe: no public source shows which model sells better for a 40-level, no-purchase puzzle game, so the choice should be made on our own data.**\n\n## Why\n\n- No study, dataset, or matched set of cases compares fixed-price and free-with-paid-upgrade short puzzle games on Steam. The only switch traced is Ellingby House, moved from paid to free, and the developer's stated aim was more players and reviews. No result for that aim was measured. *(Player Research)*\n- The one figure after that change is 92% positive from 54 user reviews. There is no review count from before the change, so we cannot say the switch added reviews. *(Player Research)*\n- A Little to the Left is sold at a price and well received. That shows reception, not sales, and it is not a free version, so it does not settle the comparison. *(Strategy)*\n\n## What is ready\n\n- **Player Research:** a sourced research note. Done and passed grading. Not published.\n- **Strategy:** a call memo with a proposed test. Done, reworked once after grading. Not run.\n\n## What we do not know\n\n- Ellingby House's last paid price: $4.99 or $4.50. Sources disagree, and SteamDB has not been checked.\n- Jepfore Games' own Steam announcement. We have only seen it quoted.\n- Any pre-change review count for Ellingby House.\n- A Little to the Left's current price and review totals.\n- Our own store page baseline numbers.\n\n## Waiting for you\n\n1. Decide whether to run Strategy's proposed test: a free 8-level demo on the Steam page, with the full 40 levels sold at the price you set.\n2. Provide our store page baseline for wishlists and page views. The test needs at least two weeks of it before the demo goes up.\n3. Confirm the working plan: a fixed price stays in place unless the test clearly lifts wishlists.\n\n*The request went only to the teams it named, Player Research and Strategy. Design, Writing, Development and Operations were not needed.*",
    "step": 0,
    "team": "front-desk",
-   "at": "2026-12-13T02:48:23.171Z"
+   "at": "2026-12-14T05:16:12.977Z"
   },
   {
    "type": "work-saved",
    "step": 0,
    "team": "front-desk",
-   "title": "Mail-sorting game: no evidence yet, so ask a store partner first",
-   "file": "work/front-desk/2026-12-12-mail-sorting-game-no-evidence-yet-so-ask-a-store-p.md",
+   "title": "Evidence does not yet favour a fixed price or a free version, so the call is maybe",
+   "file": "work/front-desk/2026-12-14-evidence-does-not-yet-favour-a-fixed-price-or-a-fr.md",
    "status": "done",
-   "at": "2026-12-13T02:48:23.174Z"
+   "at": "2026-12-14T05:16:12.977Z"
   },
   {
    "type": "job-finished",
-   "job": "20261212-214623-research-looks-into-whet",
+   "job": "20261214-001355-we-are-close-to-finishin",
    "status": "done",
-   "usd": 0.09446630000000002,
-   "at": "2026-12-13T02:48:23.177Z"
+   "usd": 0.10578,
+   "at": "2026-12-14T05:16:12.979Z"
   }
  ],
  "work": [
   {
-   "file": "work/research/2026-12-12-short-puzzle-games-fixed-low-price-or-free-with-a.md",
+   "file": "work/research/2026-12-14-short-steam-puzzle-games-fixed-price-or-free-with.md",
    "team": "research",
-   "title": "Short puzzle games: fixed low price or free with a paid full version?",
+   "title": "Short Steam puzzle games: fixed price or free with a paid full version?",
    "status": "done",
-   "markdown": "---\ntitle: \"Short puzzle games: fixed low price or free with a paid full version?\"\nteam: research\njob: 20261212-214623-research-looks-into-whet\ndate: 2026-12-12\nlead: \"Mara\"\nchecked_by: \"Quill\"\nstatus: done\n---\n\n# Short puzzle games: fixed low price or free with a paid full version?\n\n**Short answer:** We found no evidence that settles this for short puzzle games. Our confidence in that finding is low, because the search was small.\n\n**What we searched:** We ran three general web searches on 13 December 2026. One covered Gorogoa's store pricing. One covered free puzzle games with a paid edition. One covered indie demos and sales data. We did not search store databases, Steam or App Store sales data directly, or paid analytics tools. We did not filter by date, so the sources range from a 2013 blog post to 2026 pages. We were looking for sales or store data comparing short puzzle games sold at a low fixed price with free games that sell a paid full version. We found none for this genre. That means none turned up in these three searches. It does not mean none exists.\n\n**What exists (listings only):** Both models are on sale, but the listings tell us what is offered, not what sells.\n- Gorogoa is sold at a fixed price with no ads or in-app purchases. Listings say it has no in-app purchases, loot boxes, adverts or subscription costs. ([familygamingdatabase.com](https://www.familygamingdatabase.com/en-us/game/Gorogoa)) Its price is $4.99 on Android ([appbrain.com](https://www.appbrain.com/app/gorogoa/unity.Annapurna.Gorogoa)) and $4.99 on iOS ([psprices.com](https://psprices.com/region-us/game/3779778/gorogoa)), while the Xbox store page lists $14.99 ([xbox.com](https://www.xbox.com/en-US/games/store/gorogoa/C41M2F4NWB2S)). Evidence: store and price-tracker pages. Strength: listing only.\n- We dropped the second listing from our earlier draft, a game described as free with a $3.99 unlock. We could not re-check it, so we do not use it.\n\n**The closest case we found:** A single developer's blog post from 2013. Evidence: one developer's own report, one game, no independent data. The developer released a paid puzzle game, Demolish!, and a free-to-play edition, Pairs FTP, and made the free edition available in the App Store. ([blog.gamecraft.org](https://blog.gamecraft.org/tag/free-to-play/)) The developer reported that free downloads on the first day only exceeded paid first-day sales at $1.99 by one. ([blog.gamecraft.org](https://blog.gamecraft.org/tag/free-to-play/)) The first day was partial, with all downloads from only two countries, the United States and Mexico. ([blog.gamecraft.org](https://blog.gamecraft.org/tag/free-to-play/)) We could only reach the blog's tag page, not the post itself, so please treat the figure as the developer's wording.\n\n**Free demo, not free with a paid unlock:** Evidence: one itch.io user's forum post about their own game. Strength: one person's experience. That developer reported no sales at $3, and a demo downloaded 1,000 times in a few hours, then moved the price back to $1. ([itch.io](https://itch.io/post/7024607)) This is a paid game with a free demo, so it is a related case, not the same model.\n\n**Steam demos (related, not the same model):**\n- A store analytics blog says demos generate wishlists, and about 10.5% of launch wishlists convert to sales in week one at the median. ([steampageanalyzer.com](https://www.steampageanalyzer.com/blog/do-steam-demos-increase-sales)) Evidence: vendor blog with its own data, not public data. The part we read does not say which genres its data covers.\n- The developer behind \"The Demo Is Dead, Part 2\" reports that in the last 12 months it sold 77,224 games, of which just 725 were demo conversions. ([gamedeveloper.com](https://www.gamedeveloper.com/business/the-demo-is-dead-part-2)) The developer says its demos were \"full\" versions of the games, which could be unlocked by registration ([gamedeveloper.com](https://www.gamedeveloper.com/business/the-demo-is-dead-part-2)). Evidence: one developer's own report. The article does not say the games were puzzle games, so we cannot say the case matches yours.\n- A 2026 analytics guide notes that demo or DLC downloads without a base-game purchase don't count as conversions in Steamworks reporting. ([immutable.com](https://www.immutable.com/guides/game-analytics-for-indie-developers)) Evidence: vendor guide, a reporting detail. This makes demo results hard to compare across sources.\n\n**Market context (blog, no data):** A monetization article says casual puzzle games tend to have the highest payer-conversion rate but lower ARPPU. ([makeanapplike.com](https://makeanapplike.com/article/gaming/indie-game-monetization-subscriptions-ads-premium)) Evidence: blog, no data cited for this point, so we do not rely on it.\n\n**Claims we did not re-check:** Two monetization blogs from the earlier draft, and a figure of 25% higher conversion from demo play attributed to Gamasutra, were not re-checked in this pass, so we leave them out. An academic thesis comparing freemium, paid and mixed games was in our results. We could not open it, so we report nothing from it.\n\n**What this means:** Nothing we found tells us which model sells better for a short puzzle game. Any answer now would be a guess, and strategy should not treat it as evidence.\n\n**Ways to get a real answer:**\n- Run a small test of both models, with a fixed price on one build and a free version with a paid unlock on the other. Measure downloads and purchases over the same period.\n- Ask a store partner for sales broken down by pricing model.\n\n## Needs approval\n- [send] Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists.\n"
+   "markdown": "---\ntitle: \"Short Steam puzzle games: fixed price or free with a paid full version?\"\nteam: research\njob: 20261214-001355-we-are-close-to-finishin\ndate: 2026-12-14\nlead: \"Mara\"\nchecked_by: \"Quill\"\nstatus: done\n---\n\n# Short Steam puzzle games: fixed price or free with a paid full version?\n\n**Short answer:** We found no study, dataset, or set of matched cases that shows which model sells better for short puzzle games on Steam. Our confidence that either model is better is low. The cases below are single examples, and none of them includes sales data.\n\n## What we looked for\n\nWe searched for price histories and store figures for puzzle games that changed their pricing model, and for any comparison of fixed-price and free-with-paid-upgrade games in this genre. We found no comparison. We also found no example of a puzzle game offering a free version with a paid full version.\n\n## The one switch we could trace\n\nJepfore Games moved its first-person puzzle adventure, Ellingby House, from paid to free on Steam. The sources disagree on details. One article calls the game Ellingboy House and attributes a price history to SteamDB: it originally launched with a $13.99 price tag before dropping to $4.99 and eventually becoming completely free. ([nuclearcoffee.org](https://nuclearcoffee.org/steam-dev-makes-2025-puzzle-game-100-free/)) An OzBargain post gives a different last paid price, was $4.50 ([ozbargain.com.au](https://www.ozbargain.com.au/node/966578)), also citing SteamDB. The Steam page uses the name Ellingby House and lists the game as Free To Play. ([store.steampowered.com](https://store.steampowered.com/app/3247290/Ellingby_House/))\n\nThe developer's stated reason was to bring in more players and get more reviews. ([gamerant.com](https://gamerant.com/steam-free-games-today-ellingboy-house/)) That is what the developer said it wanted. We have no measured result for it.\n\nWe found one data point after the change. Indie Game Bundles reported that Steam currently lists the game with Very Positive reviews, with 92% of 54 user reviews positive. ([indiegamebundles.com](https://www.indiegamebundles.com/ellingby-house-is-now-free-on-steam/)) We found no review count from before the change, so we cannot say whether the change added reviews. A third-party tracker lists an all-time peak of 10 ([steamraw.com](https://steamraw.com/app/3247290/ellingby-house)) for the free game. We could not confirm the date of that snapshot.\n\nWe also came across a report that Tumble Type, another puzzle game, moved from free to paid with a later update. We could not open the developer's own announcement, so we leave that case out.\n\n## Reception of a fixed-price game (snapshot only)\n\nA Little to the Left is sold for a price, not free. Its store page lists Very Positive (9,568) - 92% of the 9,568 user reviews for this game are positive. ([store.steampowered.com](https://store.steampowered.com/app/1629520/A_Little_to_the_Left/?snr=1_1056_4_1056_curator-tabs&curator_clanid=38287879)) Other sites report different totals on different dates, for example 92% positive across 16,277 Steam reviews ([trendinggames.gg](https://trendinggames.gg/games/a-little-to-the-left)). One tracking site lists the price as $5.99 ([trendinggames.gg](https://trendinggames.gg/games/a-little-to-the-left)).\n\nThese figures describe reception at one moment. They do not give sales, and they do not compare the game with a free version.\n\n## What this means for the decision\n\nThe evidence does not show that either model sells better for a 40-level, no-purchase puzzle game. The one case we could trace went from paid to free, and the developer's stated aim was reach and reviews. That aim is plausible, but we have no result that shows it worked. Strategy should treat the choice between models as open.\n\n## Still to check\n\n- The Ellingby House name and last paid price differ across sources ($4.50 and $4.99). Confirm them against SteamDB before citing either.\n- Open Jepfore Games' own Steam announcement. We have only seen its wording quoted in secondary articles.\n- Whether any public source reports sales or pre-change review counts for a fixed-price puzzle game of around 40 levels. We did not find one.\n- Review totals for A Little to the Left differ by source and date. Check the live store page before using any figure.\n"
   },
   {
-   "file": "work/strategy/2026-12-12-mail-sorting-game-fixed-price-or-free-with-paid-un.md",
+   "file": "work/strategy/2026-12-14-strategy-call-fixed-price-or-free-with-a-paid-full.md",
    "team": "strategy",
-   "title": "Mail-sorting game: fixed price or free with paid unlock",
+   "title": "Strategy call: fixed price or free with a paid full version",
    "status": "done",
-   "markdown": "---\ntitle: \"Mail-sorting game: fixed price or free with paid unlock\"\nteam: strategy\njob: 20261212-214623-research-looks-into-whet\ndate: 2026-12-12\nlead: \"Bram\"\nchecked_by: \"Elke\"\nstatus: done\n---\n\n# Mail-sorting game: fixed price or free with paid unlock\n\nCall: maybe\n\nWe don't have enough evidence to choose a pricing model. We should not commit build time to either model yet. Spending on the partner request now is cheap and worth doing. Committing to a two-build test is a bigger decision, and we should make it once the partner reply is in or the team has agreed to pay for the test.\n\n**What the team is deciding**\n\n1. Whether to spend on the partner request now. The cost is one message and a little staff time. No build work is involved.\n2. Whether to commit build time to a two-arm test. This is the expensive decision, and it is the one the team is actually waiting on.\n\n**Why**\n\n- Player Research found no sales or store data comparing these two models for short puzzle games. It ran three general web searches, so confidence is low. Not finding data in those searches doesn't mean the data doesn't exist.\n- The closest case is a 2013 developer blog report on Demolish! and Pairs FTP. It covers one partial day, in two countries, where free downloads beat paid sales at $1.99 by only one. That is one developer's account, and it gives no usable conversion rate.\n- Listings show what competitors charge. Gorogoa lists at $4.99 on mobile and $14.99 on Xbox. That tells us a price range, not what sells.\n- The free-with-unlock model only comes out ahead if conversion is high or the download pool is large. We have no evidence for either. As plain arithmetic, at 1% conversion, matching 1,000 paid sales takes 100,000 downloads. We don't know our conversion rate, so this calculation shows the scale of the problem, not the answer.\n\n**Plan**\n\n1. Send the partner request now. Ask for anonymised sales by pricing model for short puzzle games. If the data exists, it may settle the question faster and more cheaply than a test. Cost: one message and staff time.\n2. Hold the test build decision until step 1 has replied, or until the team agrees to the test cost below.\n3. If the team goes ahead with a test, run two arms over the same period: a fixed-price build and a free build with a paid unlock. Measure downloads and purchases or unlocks for each.\n4. Make the decision from the partner data and the test results together.\n\n**What the test costs**\n\n- Build cost: two builds to create and maintain, with the same content and a different purchase flow. For a small studio, that is a real share of the team's time. It's not a quick side task.\n- Audience cost: splitting players between two arms makes each arm small. A small game with a small audience may not produce enough purchases in either arm to compare.\n- Time cost: results need enough days and enough players before they can be read. Expect weeks, not days. The exact time depends on how many players the game reaches, which we don't yet know.\n\n**What the test can and cannot tell us**\n\n- It can show which arm converts more players, in that period, with that audience.\n- It cannot show long-term revenue, retention after the first weeks, or the price the team should set later.\n- It cannot show whether a free build takes sales from the paid version. That needs a separate read.\n- It cannot be read as a yes or no on the model if the arms are too small. See the risks below.\n\n**Risks with the free-with-unlock route**\n\n- Cannibalisation: a free build can take players who would have paid for the fixed-price version. The test may not show this if it runs briefly.\n- An underpowered test: a short test on a small audience may not show a real difference. A \"no difference\" result then means \"we couldn't tell\", not \"both models are equal\".\n- Misreading \"no difference\": if the test shows no clear gap, the team should not read that as a win for fixed price. It means we need more data, or a bigger test.\n- Store terms: the store's rules for free-with-unlock sales may limit what we can do. This is not legal or accounting advice, so ask a lawyer or accountant if the terms are unclear before committing to that route.\n\n**What would change the call**\n\n- Partner data showing a clear pattern for short puzzle games would move us to go on one model, and the test might not be needed.\n- Partner data showing nothing useful, or none available, would make the test the only route. The team would then need to accept its costs and limits.\n- A test with enough players in both arms showing similar results would point toward fixed price, because it has fewer moving parts. It would not prove fixed price is better.\n\n## Needs approval\n\n- [send] Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists. Cost: one message and staff time, no build work.\n- [hold] Commit build time to a two-arm pricing test. Decide after the partner reply, or once the team has accepted the build, audience and time costs above.\n"
+   "markdown": "---\ntitle: \"Strategy call: fixed price or free with a paid full version\"\nteam: strategy\njob: 20261214-001355-we-are-close-to-finishin\ndate: 2026-12-14\nlead: \"Bram\"\nchecked_by: \"Elke\"\nstatus: done\n---\n\n# Strategy call: fixed price or free with a paid full version\n\nCall: maybe\n\nFor our 40-level, no-purchase puzzle game, we cannot yet choose between a low fixed price and a free version with a paid full version. We found no sales comparison for either model in short Steam puzzle games, and our confidence that either one sells better is low.\n\n## What the research found\n\nOne case could be traced. Jepfore Games moved its puzzle game Ellingby House from paid to free on Steam ([store.steampowered.com](https://store.steampowered.com/app/3247290/Ellingby_House/)). The sources disagree on the last paid price: one reports $4.99 and says the game first launched at $13.99 ([nuclearcoffee.org](https://nuclearcoffee.org/steam-dev-makes-2025-puzzle-game-100-free/)), and another reports $4.50 ([ozbargain.com.au](https://www.ozbargain.com.au/node/966578)). The developer said the aim was more players and more reviews ([gamerant.com](https://gamerant.com/steam-free-games-today-ellingboy-house/)). We have no measured result for that aim. The one figure after the change is Very Positive reviews, 92% of 54 user reviews ([indiegamebundles.com](https://www.indiegamebundles.com/ellingby-house-is-now-free-on-steam/)). We have no review count from before the change, so we cannot say whether it added reviews.\n\nA Little to the Left is sold at a price and is well received ([store.steampowered.com](https://store.steampowered.com/app/1629520/A_Little_to_the_Left/)). Reception is not sales, and the game is not a free version, so it does not tell us how the two models compare. Its review totals and price differ by source and date ([trendinggames.gg](https://trendinggames.gg/games/a-little-to-the-left)), so we do not rely on either figure.\n\nWe found no case of a puzzle game offered as a free version with a paid full version.\n\n## What this means for our game\n\nOur game has 40 hand-made levels and no in-game purchases. That is the case the research could not test. No public source shows what a short puzzle game of this size sold at either price, so we cannot predict which model suits it. Ellingby House shows a developer's intent, not a result, and A Little to the Left shows reception, not sales. Neither justifies a choice on its own.\n\nThe evidence does not point against either model. Nothing in it says a low fixed price loses money, or that a free version wins. For now the choice is open, and it should be made on our own data.\n\n## The test we would run\n\nWe would put a playable demo of the first 8 levels on the Steam page, free to play, with the full 40 levels sold at the price we set. This is the nearest free route we can test, and it is not the same as a free version with a paid full version. We would measure three things over the same window, after a baseline period of at least two weeks before the demo goes up:\n\n- Wishlist adds per 1,000 store page views\n- Demo installs per 1,000 store page views\n- Share of demo players who wishlist the game\n\nWe would compare these with the baseline. The window should be long enough to see a clear change, and we would set its length before the demo goes live.\n\n## What would move the call\n\nIf the demo lifts wishlist adds per 1,000 page views clearly and steadily above the baseline across the window, the call moves to go for the free-demo route, and we would plan the full release around it. If the demo does not lift wishlist adds, the call moves to no for the free route, and a fixed price stays the working plan. If the result is mixed or too small to read, the call stays maybe, and we would extend the window or try again.\n\n## Still to check\n\n- Ellingby House's last paid price: $4.99 or $4.50, confirmed against SteamDB.\n- Jepfore Games' own Steam announcement, which we have only seen quoted in secondary articles.\n- Whether a before-change review count exists for Ellingby House.\n- A Little to the Left's current price and review count on the live store page.\n- Whether we have a baseline of wishlist and store page numbers for our own page, which the test needs before the demo goes up.\n"
   },
   {
-   "file": "work/front-desk/2026-12-12-mail-sorting-game-no-evidence-yet-so-ask-a-store-p.md",
+   "file": "work/front-desk/2026-12-14-evidence-does-not-yet-favour-a-fixed-price-or-a-fr.md",
    "team": "front-desk",
-   "title": "Mail-sorting game: no evidence yet, so ask a store partner first",
+   "title": "Evidence does not yet favour a fixed price or a free version, so the call is maybe",
    "status": "done",
-   "markdown": "---\ntitle: \"Mail-sorting game: no evidence yet, so ask a store partner first\"\nteam: front-desk\njob: 20261212-214623-research-looks-into-whet\ndate: 2026-12-12\nlead: \"Noor\"\nchecked_by: \"Noor\"\nstatus: done\n---\n\n# Mail-sorting game: no evidence yet, so ask a store partner first\n\n**We have no evidence that settles fixed price versus free with paid unlock. Send the partner request now, and hold the two-build test until it replies.**\n\n## Why\n- No sales or store data comparing the two models for short puzzle games turned up in three general searches. Confidence is low, because the search was small. *Player Research*\n- The closest case is a 2013 developer blog on one partial day in two countries, where free downloads beat paid sales at $1.99 by one. It is one developer's account with no usable conversion rate. *Player Research*\n- Free with unlock only comes out ahead if conversion is high or the download pool is large. We do not know our conversion rate. *Strategy*\n\n## What is ready\n- **Player Research:** a research note on pricing models for short puzzle games. Done, not acted on.\n- **Strategy:** a call memo with a plan and the costs and risks of a two-arm test. Done, a draft for the owner.\n\n## What we do not know\n- Whether a store partner holds sales data by pricing model for short puzzle games.\n- Our conversion rate, or how many players the game will reach.\n- Whether a free build would take sales from the paid version.\n- The long-term revenue of either model.\n\n## Waiting for you\n1. Approve one message to a store partner asking for anonymised sales by pricing model for short puzzle games. Cost: one message and staff time, no build work.\n2. Decide whether to fund the two-arm test. Strategy suggests deciding after the partner reply, or once the team has accepted the build, audience and time costs.\n"
+   "markdown": "---\ntitle: \"Evidence does not yet favour a fixed price or a free version, so the call is maybe\"\nteam: front-desk\njob: 20261214-001355-we-are-close-to-finishin\ndate: 2026-12-14\nlead: \"Noor\"\nchecked_by: \"Noor\"\nstatus: done\n---\n\n# Evidence does not yet favour a fixed price or a free version, so the call is maybe\n\n**Strategy's call is maybe: no public source shows which model sells better for a 40-level, no-purchase puzzle game, so the choice should be made on our own data.**\n\n## Why\n\n- No study, dataset, or matched set of cases compares fixed-price and free-with-paid-upgrade short puzzle games on Steam. The only switch traced is Ellingby House, moved from paid to free, and the developer's stated aim was more players and reviews. No result for that aim was measured. *(Player Research)*\n- The one figure after that change is 92% positive from 54 user reviews. There is no review count from before the change, so we cannot say the switch added reviews. *(Player Research)*\n- A Little to the Left is sold at a price and well received. That shows reception, not sales, and it is not a free version, so it does not settle the comparison. *(Strategy)*\n\n## What is ready\n\n- **Player Research:** a sourced research note. Done and passed grading. Not published.\n- **Strategy:** a call memo with a proposed test. Done, reworked once after grading. Not run.\n\n## What we do not know\n\n- Ellingby House's last paid price: $4.99 or $4.50. Sources disagree, and SteamDB has not been checked.\n- Jepfore Games' own Steam announcement. We have only seen it quoted.\n- Any pre-change review count for Ellingby House.\n- A Little to the Left's current price and review totals.\n- Our own store page baseline numbers.\n\n## Waiting for you\n\n1. Decide whether to run Strategy's proposed test: a free 8-level demo on the Steam page, with the full 40 levels sold at the price you set.\n2. Provide our store page baseline for wishlists and page views. The test needs at least two weeks of it before the demo goes up.\n3. Confirm the working plan: a fixed price stays in place unless the test clearly lifts wishlists.\n\n*The request went only to the teams it named, Player Research and Strategy. Design, Writing, Development and Operations were not needed.*\n"
   }
  ],
  "assets": [],
  "costs": [
   {
-   "at": "2026-12-13T02:46:25.080Z",
-   "job": "20261212-214623-research-looks-into-whet",
+   "at": "2026-12-14T05:13:56.149Z",
+   "job": "20261214-001355-we-are-close-to-finishin",
    "team": "research",
    "member": "Mara",
    "phase": "plan",
    "model": "claude-haiku-5-5",
-   "inputTokens": 584,
-   "outputTokens": 60,
-   "usd": 0.00008840000000000001,
+   "inputTokens": 627,
+   "outputTokens": 92,
+   "usd": 0.0001087,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:46:38.059Z",
-   "job": "20261212-214623-research-looks-into-whet",
+   "at": "2026-12-14T05:14:09.011Z",
+   "job": "20261214-001355-we-are-close-to-finishin",
    "team": "research",
    "member": "Kofi",
    "phase": "part",
    "model": "claude-haiku-5-5",
-   "inputTokens": 49338,
-   "outputTokens": 2338,
+   "inputTokens": 31354,
+   "outputTokens": 2395,
    "searches": 3,
-   "usd": 0.0361028,
+   "usd": 0.0343329,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:46:49.064Z",
-   "job": "20261212-214623-research-looks-into-whet",
+   "at": "2026-12-14T05:14:28.009Z",
+   "job": "20261214-001355-we-are-close-to-finishin",
    "team": "research",
    "member": "Mara",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 16711,
-   "outputTokens": 2109,
-   "searches": 1,
-   "usd": 0.0127256,
+   "inputTokens": 33434,
+   "outputTokens": 3498,
+   "searches": 3,
+   "usd": 0.035092399999999996,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:46:58.078Z",
-   "job": "20261212-214623-research-looks-into-whet",
+   "at": "2026-12-14T05:14:36.180Z",
+   "job": "20261214-001355-we-are-close-to-finishin",
    "team": "research",
    "member": "Quill",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1701,
-   "outputTokens": 1684,
-   "usd": 0.0010121,
+   "inputTokens": 2060,
+   "outputTokens": 1658,
+   "usd": 0.001035,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:47:35.787Z",
-   "job": "20261212-214623-research-looks-into-whet",
+   "at": "2026-12-14T05:15:07.311Z",
+   "job": "20261214-001355-we-are-close-to-finishin",
    "team": "research",
    "member": "Mara",
    "phase": "revise",
    "model": "claude-haiku-5-5",
-   "inputTokens": 33110,
-   "outputTokens": 8045,
-   "searches": 3,
-   "usd": 0.0373335,
+   "inputTokens": 26071,
+   "outputTokens": 6498,
+   "searches": 2,
+   "usd": 0.0258561,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:47:40.459Z",
-   "job": "20261212-214623-research-looks-into-whet",
+   "at": "2026-12-14T05:15:10.639Z",
+   "job": "20261214-001355-we-are-close-to-finishin",
    "team": "front-desk",
    "member": "Noor",
    "phase": "grade",
    "about": "research",
    "model": "claude-haiku-5-5",
-   "inputTokens": 2606,
-   "outputTokens": 846,
-   "usd": 0.0006836,
+   "inputTokens": 2178,
+   "outputTokens": 622,
+   "usd": 0.0005288,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:47:41.493Z",
-   "job": "20261212-214623-research-looks-into-whet",
+   "at": "2026-12-14T05:15:11.657Z",
+   "job": "20261214-001355-we-are-close-to-finishin",
    "team": "strategy",
    "member": "Bram",
    "phase": "plan",
    "model": "claude-haiku-5-5",
-   "inputTokens": 2667,
-   "outputTokens": 105,
-   "usd": 0.0003192,
+   "inputTokens": 2143,
+   "outputTokens": 113,
+   "usd": 0.0002708,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:47:47.782Z",
-   "job": "20261212-214623-research-looks-into-whet",
+   "at": "2026-12-14T05:15:17.140Z",
+   "job": "20261214-001355-we-are-close-to-finishin",
    "team": "strategy",
    "member": "Anouk",
    "phase": "part",
    "model": "claude-haiku-5-5",
-   "inputTokens": 2757,
-   "outputTokens": 1254,
-   "usd": 0.0009027000000000001,
+   "inputTokens": 2241,
+   "outputTokens": 1165,
+   "usd": 0.0008066,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:47:56.167Z",
-   "job": "20261212-214623-research-looks-into-whet",
+   "at": "2026-12-14T05:15:26.868Z",
+   "job": "20261214-001355-we-are-close-to-finishin",
    "team": "strategy",
    "member": "Bram",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 3195,
-   "outputTokens": 1573,
-   "usd": 0.001106,
+   "inputTokens": 2890,
+   "outputTokens": 1931,
+   "usd": 0.0012545,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:48:02.987Z",
-   "job": "20261212-214623-research-looks-into-whet",
+   "at": "2026-12-14T05:15:37.006Z",
+   "job": "20261214-001355-we-are-close-to-finishin",
    "team": "strategy",
    "member": "Elke",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 3462,
-   "outputTokens": 1279,
-   "usd": 0.0009857,
+   "inputTokens": 2835,
+   "outputTokens": 2204,
+   "usd": 0.0013855,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:48:14.054Z",
-   "job": "20261212-214623-research-looks-into-whet",
+   "at": "2026-12-14T05:15:45.000Z",
+   "job": "20261214-001355-we-are-close-to-finishin",
    "team": "strategy",
    "member": "Bram",
    "phase": "revise",
    "model": "claude-haiku-5-5",
-   "inputTokens": 3861,
-   "outputTokens": 2205,
-   "usd": 0.0014885999999999999,
+   "inputTokens": 3289,
+   "outputTokens": 1897,
+   "usd": 0.0012774000000000001,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:48:18.222Z",
-   "job": "20261212-214623-research-looks-into-whet",
+   "at": "2026-12-14T05:15:53.391Z",
+   "job": "20261214-001355-we-are-close-to-finishin",
    "team": "front-desk",
    "member": "Noor",
    "phase": "grade",
    "about": "strategy",
    "model": "claude-haiku-5-5",
-   "inputTokens": 4145,
-   "outputTokens": 702,
-   "usd": 0.0007655,
+   "inputTokens": 2903,
+   "outputTokens": 1622,
+   "usd": 0.0011013,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:48:23.167Z",
-   "job": "20261212-214623-research-looks-into-whet",
+   "at": "2026-12-14T05:16:06.158Z",
+   "job": "20261214-001355-we-are-close-to-finishin",
+   "team": "strategy",
+   "member": "Bram",
+   "phase": "redo",
+   "model": "claude-haiku-5-5",
+   "inputTokens": 3308,
+   "outputTokens": 2578,
+   "usd": 0.0016198,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:16:12.974Z",
+   "job": "20261214-001355-we-are-close-to-finishin",
    "team": "front-desk",
    "member": "Noor",
    "phase": "summary",
    "model": "claude-haiku-5-5",
-   "inputTokens": 4336,
-   "outputTokens": 1038,
-   "usd": 0.0009526000000000001,
+   "inputTokens": 3702,
+   "outputTokens": 1480,
+   "usd": 0.0011102,
    "billing": "real"
   }
  ],
  "approvals": [
   {
-   "id": "A18",
+   "id": "A55",
    "kind": "run",
-   "job": "20261212-214623-research-looks-into-whet",
-   "what": "Research looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version, then strategy makes the call for our mail-sorting game.",
-   "usd": 0.25,
+   "job": "20261214-001355-we-are-close-to-finishin",
+   "what": "We are close to finishing a puzzle game with 40 hand-made levels and no in-game purchases. Research looks into whether short puzzle games on Steam do better sold at a low fixed price or free with a paid full version, with sources. Then strategy makes the call for ours.",
+   "usd": 0.22,
    "status": "approved",
-   "askedAt": "2026-12-13T02:46:23.893Z",
-   "decidedAt": "2026-12-13T02:46:23.894Z",
+   "askedAt": "2026-12-14T05:13:55.173Z",
+   "decidedAt": "2026-12-14T05:13:55.173Z",
    "decidedBy": "command line (record --real --yes)"
-  },
-  {
-   "id": "A19",
-   "kind": "send",
-   "what": "Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists.",
-   "job": "20261212-214623-research-looks-into-whet",
-   "team": "research",
-   "status": "pending",
-   "askedAt": "2026-12-13T02:47:40.467Z"
-  },
-  {
-   "id": "A20",
-   "kind": "send",
-   "what": "Request anonymised sales by pricing model for short puzzle games from a store partner, to check whether the data exists. Cost: one message and staff time, no build work.",
-   "job": "20261212-214623-research-looks-into-whet",
-   "team": "strategy",
-   "status": "pending",
-   "askedAt": "2026-12-13T02:48:18.231Z"
   }
  ]
 }

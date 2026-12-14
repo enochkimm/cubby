@@ -316,7 +316,7 @@
    "title": "Summary: the bakery's first newsletter",
    "file": "work/front-desk/2026-01-05-summary-the-bakery-s-first-newsletter.md"
   },
-  "usd": 0.0015836000000000001,
+  "usd": 0.0016018,
   "startedAt": "2026-01-05T12:00:02.000Z",
   "finishedAt": "2026-01-05T12:02:44.000Z"
  },
@@ -429,8 +429,8 @@
    "type": "cost",
    "team": "research",
    "member": "Amara",
-   "usd": 0.00020160000000000002,
-   "totalUsd": 0.0003782,
+   "usd": 0.00020769999999999998,
+   "totalUsd": 0.00038429999999999996,
    "at": "2026-01-05T12:00:38.000Z"
   },
   {
@@ -455,7 +455,7 @@
    "team": "research",
    "member": "Priya",
    "usd": 0.00009290000000000001,
-   "totalUsd": 0.0004711,
+   "totalUsd": 0.0004772,
    "at": "2026-01-05T12:00:48.000Z"
   },
   {
@@ -489,7 +489,7 @@
    "team": "front-desk",
    "member": "Greta",
    "usd": 0.000095,
-   "totalUsd": 0.0005661,
+   "totalUsd": 0.0005722,
    "at": "2026-01-05T12:01:00.000Z"
   },
   {
@@ -548,7 +548,7 @@
    "team": "writing",
    "member": "Imani",
    "usd": 0.0000858,
-   "totalUsd": 0.0006519000000000001,
+   "totalUsd": 0.0006580000000000001,
    "at": "2026-01-05T12:01:20.000Z"
   },
   {
@@ -585,7 +585,7 @@
    "team": "writing",
    "member": "Rafa",
    "usd": 0.0000921,
-   "totalUsd": 0.0007440000000000001,
+   "totalUsd": 0.0007501000000000001,
    "at": "2026-01-05T12:01:32.000Z"
   },
   {
@@ -609,8 +609,8 @@
    "type": "cost",
    "team": "writing",
    "member": "Imani",
-   "usd": 0.00016,
-   "totalUsd": 0.0009040000000000001,
+   "usd": 0.000166,
+   "totalUsd": 0.0009161000000000001,
    "at": "2026-01-05T12:01:42.000Z"
   },
   {
@@ -648,7 +648,7 @@
    "team": "writing",
    "member": "Colette",
    "usd": 0.0001182,
-   "totalUsd": 0.0010222,
+   "totalUsd": 0.0010343000000000001,
    "at": "2026-01-05T12:01:54.000Z"
   },
   {
@@ -681,8 +681,8 @@
    "type": "cost",
    "team": "writing",
    "member": "Imani",
-   "usd": 0.00017860000000000003,
-   "totalUsd": 0.0012008000000000001,
+   "usd": 0.0001847,
+   "totalUsd": 0.001219,
    "at": "2026-01-05T12:02:06.000Z"
   },
   {
@@ -707,7 +707,7 @@
    "team": "front-desk",
    "member": "Greta",
    "usd": 0.0001134,
-   "totalUsd": 0.0013142000000000002,
+   "totalUsd": 0.0013324,
    "at": "2026-01-05T12:02:16.000Z"
   },
   {
@@ -765,7 +765,7 @@
    "team": "front-desk",
    "member": "Greta",
    "usd": 0.0002694,
-   "totalUsd": 0.0015836000000000001,
+   "totalUsd": 0.0016018,
    "at": "2026-01-05T12:02:36.000Z"
   },
   {
@@ -790,7 +790,7 @@
    "type": "job-finished",
    "job": "demo-marketing-studio",
    "status": "done",
-   "usd": 0.0015836000000000001,
+   "usd": 0.0016018,
    "at": "2026-01-05T12:02:46.000Z"
   }
  ],
@@ -850,9 +850,9 @@
    "member": "Amara",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 776,
+   "inputTokens": 837,
    "outputTokens": 248,
-   "usd": 0.00020160000000000002,
+   "usd": 0.00020769999999999998,
    "billing": "simulated"
   },
   {
@@ -911,9 +911,9 @@
    "member": "Imani",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 930,
+   "inputTokens": 990,
    "outputTokens": 134,
-   "usd": 0.00016,
+   "usd": 0.000166,
    "billing": "simulated"
   },
   {
@@ -935,9 +935,9 @@
    "member": "Imani",
    "phase": "revise",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1106,
+   "inputTokens": 1167,
    "outputTokens": 136,
-   "usd": 0.00017860000000000003,
+   "usd": 0.0001847,
    "billing": "simulated"
   },
   {
