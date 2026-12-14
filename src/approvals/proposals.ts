@@ -58,7 +58,9 @@ function unmarkedUnder(text: string, marked: Set<string>): Proposal[] {
     const what = ITEM.exec(line)?.[1]?.replace(/\*\*|__/g, '').trim();
     if (!what || marked.has(line.trim()) || /^\[[^\]]*\]/u.test(what) || /^(?:none|nothing|n\/a|no approvals?)\b/iu.test(what)) continue;
     const sum = /[$€£][ \t]?(\d[\d,]*(?:\.\d+)?)/u.exec(what)?.[1];
-    found.push(sum ? { kind: 'spend', what, usd: Number(sum.replaceAll(',', '')) } : { kind: 'send', what });
+    // With no sum named, the item's first word says which it is: "Spend, amount to be set" asks to spend.
+    if (sum) found.push({ kind: 'spend', what, usd: Number(sum.replaceAll(',', '')) });
+    else found.push({ kind: /^spend(?:ing)?\b/iu.test(what) ? 'spend' : 'send', what });
   }
   return found;
 }

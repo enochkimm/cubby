@@ -1,20 +1,21 @@
 {
  "summary": {
-  "id": "marketing-studio--florist-window",
   "company": "marketing-studio",
   "companyName": "Slow Tuesday Studio",
-  "label": "How should a florist's spring window look?",
-  "request": "Creative describes a simple, original look for a florist's spring window, with one key image, then production turns it into a checklist for the week before.",
   "source": {
    "kind": "model",
-   "model": "claude-haiku-5-5",
-   "recordedOn": "2026-12-11"
-  }
+   "model": "claude-opus-5-5",
+   "recordedOn": "2026-12-14"
+  },
+  "id": "marketing-studio--florist-window",
+  "label": "How should a florist's spring window look?",
+  "request": "Our client is a florist with a shop window two metres wide and $80 to spend on it. Tulips and ranunculus are in season. Creative describes a simple, original look for the spring window, with one key image. Then production turns it into a checklist for the week before."
  },
  "company": {
   "name": "Slow Tuesday Studio",
   "slug": "slow-tuesday-studio",
   "about": "Slow Tuesday Studio is a small marketing studio for independent local shops: bakeries, bookshops, florists. Our clients have little time and less budget, so we make a few small things that can be kept up. We sound like a friendly neighbour, never like an advert.",
+  "tagline": "A small marketing studio for local shops",
   "teams": [
    {
     "id": "front-desk",
@@ -264,20 +265,20 @@
    "operations"
   ],
   "budget": {
-   "perJobUsd": 0.25,
+   "perJobUsd": 1.27,
    "perMonthUsd": 5
   },
-  "model": "claude-haiku-5-5"
+  "model": "claude-opus-5-5"
  },
  "job": {
-  "id": "20261211-151027-creative-describes-a-sim",
+  "id": "20261214-002707-our-client-is-a-florist",
   "company": "slow-tuesday-studio",
-  "request": "Creative describes a simple, original look for a florist's spring window, with one key image, then production turns it into a checklist for the week before.",
+  "request": "Our client is a florist with a shop window two metres wide and $80 to spend on it. Tulips and ranunculus are in season. Creative describes a simple, original look for the spring window, with one key image. Then production turns it into a checklist for the week before.",
   "billing": "real",
   "steps": [
    {
     "team": "design",
-    "task": "describes a simple, original look for a florist's spring window, with one key image",
+    "task": "describes a simple, original look for the spring window, with one key image",
     "stage": 0
    },
    {
@@ -290,50 +291,54 @@
   "outcomes": [
    {
     "team": "design",
-    "task": "describes a simple, original look for a florist's spring window, with one key image",
+    "task": "describes a simple, original look for the spring window, with one key image",
     "status": "done",
-    "title": "Early light: spring window look for the florist",
-    "file": "work/design/2026-12-11-early-light-spring-window-look-for-the-florist.md",
+    "title": "Spring Window: One Big Tulip",
+    "file": "work/design/2026-12-14-spring-window-one-big-tulip.md",
     "violations": [],
     "approvals": [
-     "A25"
+     "A58",
+     "A59"
     ],
     "images": [
-     "work/design/20261211-151133-design-image-1.png"
-    ]
+     "work/design/20261214-002819-design-image-1.png"
+    ],
+    "grade": "pass"
    },
    {
     "team": "operations",
     "task": "turns it into a checklist for the week before",
     "status": "done",
-    "title": "Week-before checklist: \"Early light\" spring window",
-    "file": "work/operations/2026-12-11-week-before-checklist-early-light-spring-window.md",
+    "title": "Spring Window: Week-Before Checklist",
+    "file": "work/operations/2026-12-14-spring-window-week-before-checklist.md",
     "violations": [],
     "approvals": [
-     "A26"
+     "A60",
+     "A61"
     ],
-    "images": []
+    "images": [],
+    "grade": "redo"
    }
   ],
   "summary": {
-   "title": "Early light: spring window look and checklist are drafted, awaiting your send approval",
-   "file": "work/front-desk/2026-12-11-early-light-spring-window-look-and-checklist-are-d.md"
+   "title": "Spring Window: One Big Tulip, Ready for the Florist's Approval",
+   "file": "work/front-desk/2026-12-14-spring-window-one-big-tulip-ready-for-the-florist.md"
   },
-  "usd": 0.1082535,
-  "startedAt": "2026-12-11T20:10:27.562Z",
-  "finishedAt": "2026-12-11T20:12:09.450Z"
+  "usd": 0.515,
+  "startedAt": "2026-12-14T05:27:07.910Z",
+  "finishedAt": "2026-12-14T05:30:00.718Z"
  },
  "events": [
   {
    "type": "job-started",
-   "job": "20261211-151027-creative-describes-a-sim",
+   "job": "20261214-002707-our-client-is-a-florist",
    "company": "Slow Tuesday Studio",
-   "request": "Creative describes a simple, original look for a florist's spring window, with one key image, then production turns it into a checklist for the week before.",
+   "request": "Our client is a florist with a shop window two metres wide and $80 to spend on it. Tulips and ranunculus are in season. Creative describes a simple, original look for the spring window, with one key image. Then production turns it into a checklist for the week before.",
    "billing": "real",
    "steps": [
     {
      "team": "design",
-     "task": "describes a simple, original look for a florist's spring window, with one key image",
+     "task": "describes a simple, original look for the spring window, with one key image",
      "stage": 0
     },
     {
@@ -342,21 +347,21 @@
      "stage": 1
     }
    ],
-   "at": "2026-12-11T20:10:27.562Z"
+   "at": "2026-12-14T05:27:07.911Z"
   },
   {
    "type": "routed",
    "by": "Greta",
    "route": "named",
-   "at": "2026-12-11T20:10:27.563Z"
+   "at": "2026-12-14T05:27:07.911Z"
   },
   {
    "type": "step-started",
    "step": 1,
    "team": "design",
-   "task": "describes a simple, original look for a florist's spring window, with one key image",
+   "task": "describes a simple, original look for the spring window, with one key image",
    "upNext": [],
-   "at": "2026-12-11T20:10:27.563Z"
+   "at": "2026-12-14T05:27:07.911Z"
   },
   {
    "type": "speaking",
@@ -364,36 +369,36 @@
    "phase": "plan",
    "step": 1,
    "team": "design",
-   "at": "2026-12-11T20:10:27.564Z"
+   "at": "2026-12-14T05:27:07.911Z"
   },
   {
    "type": "cost",
    "team": "design",
    "member": "Saskia",
-   "usd": 0.0000791,
-   "totalUsd": 0.0000791,
-   "at": "2026-12-11T20:10:28.254Z"
+   "usd": 0.007268,
+   "totalUsd": 0.007268,
+   "at": "2026-12-14T05:27:11.520Z"
   },
   {
    "type": "spoke",
    "member": "Saskia",
    "phase": "plan",
-   "text": "Deniz: Design a simple, original spring window look for the florist, with one key image and a short brief written before any image is generated.",
+   "text": "Deniz: Write a short brief, then design the spring window look for the 2-metre florist window within $80, built from cheap, keepable materials around in-season tulips and ranunculus, plus one original key image that a passer-by would notice from across the street (no real brands, logos, characters or artworks). Present it as a draft for the client to approve, with a rough cost list production can turn into the week-before checklist.",
    "step": 1,
    "team": "design",
-   "at": "2026-12-11T20:10:28.255Z"
+   "at": "2026-12-14T05:27:11.521Z"
   },
   {
    "type": "assigned",
    "assignments": [
     {
      "member": "Deniz",
-     "task": "Design a simple, original spring window look for the florist, with one key image and a short brief written before any image is generated."
+     "task": "Write a short brief, then design the spring window look for the 2-metre florist window within $80, built from cheap, keepable materials around in-season tulips and ranunculus, plus one original key image that a passer-by would notice from across the street (no real brands, logos, characters or artworks). Present it as a draft for the client to approve, with a rough cost list production can turn into the week-before checklist."
     }
    ],
    "step": 1,
    "team": "design",
-   "at": "2026-12-11T20:10:28.256Z"
+   "at": "2026-12-14T05:27:11.522Z"
   },
   {
    "type": "speaking",
@@ -401,24 +406,24 @@
    "phase": "part",
    "step": 1,
    "team": "design",
-   "at": "2026-12-11T20:10:28.257Z"
+   "at": "2026-12-14T05:27:11.523Z"
   },
   {
    "type": "cost",
    "team": "design",
    "member": "Deniz",
-   "usd": 0.0002508,
-   "totalUsd": 0.00032990000000000005,
-   "at": "2026-12-11T20:10:31.345Z"
+   "usd": 0.019952,
+   "totalUsd": 0.02722,
+   "at": "2026-12-14T05:27:20.389Z"
   },
   {
    "type": "spoke",
    "member": "Deniz",
    "phase": "part",
-   "text": "Spring window look for the florist: a short brief, written before any image is generated.\n\nConcept: \"Early light.\" A pale sage backdrop, a single tall stem of pale yellow daffodils set in a plain clay jug, and a handwritten card reading \"In season this week.\" Nothing else in the frame. The window reads as calm and local, and the one stem does the work.\n\nKey image: a single clay jug on a bare wooden sill, one stem of pale yellow daffodils leaning slightly left, soft morning light from the right, sage-green paper behind, a small cream card tucked at the base. Eye-level, square crop, no people, no props beyond these.\n\nPalette: sage (#A8B5A0), cream (#F5F0E6), pale yellow (#F3D98B), warm grey wood tone.\n\nType: one line only, on the card, in a plain serif. No logos on the window, no stock flowers.\n\nProduction note for the week before: confirm the florist's stock of daffodils, check the jug and sill match the shop, and send the image to the client for approval before anything goes in the window or online.\n\nOriginality: all elements are generic and described from scratch. No reference to any existing brand or artwork.",
+   "text": "# Spring window draft for client approval\n\n**Brief:** One big tulip and real flowers in jars, so the window reads as spring from across the street.\n\n**Key image:** A single 1.5 m cardboard tulip, painted flat coral, leans on the left side of the glass, with real tulips and ranunculus in a row of jam jars at its feet.\n\n**Layout (2 m):**\n- **Left:** The cardboard tulip.\n- **Centre and right:** Three crates at stepped heights holding jars of mixed stems.\n- **Floor:** Kraft paper as the base.\n- **Glass:** \"Spring is in\" in chalk marker, low on the right.\n\n**Rough costs:**\n| Item | Cost |\n|---|---|\n| Kraft paper roll | $12 |\n| Cardboard (delivery boxes, reused) | $0 |\n| Paint (coral and pale green) | $10 |\n| 12 clear jars, secondhand | $15 |\n| 3 wooden crates, secondhand | $18 |\n| Twine, clips, tape | $7 |\n| Window chalk marker | $8 |\n| **Total** | **$70 ($10 spare)** |\n\n**Keepable:** The crates, jars and paper stay for the next window. The tulip can be repainted or swapped for another flower each season.\n\n**Open questions for the client:**\n- Flowers come from shop stock and are not in the $80. Please confirm.\n- Is the chalk wording okay?\n\nNothing goes in the window until the client approves.",
    "step": 1,
    "team": "design",
-   "at": "2026-12-11T20:10:31.346Z"
+   "at": "2026-12-14T05:27:20.390Z"
   },
   {
    "type": "speaking",
@@ -426,24 +431,24 @@
    "phase": "draft",
    "step": 1,
    "team": "design",
-   "at": "2026-12-11T20:10:31.347Z"
+   "at": "2026-12-14T05:27:20.390Z"
   },
   {
    "type": "cost",
    "team": "design",
    "member": "Saskia",
-   "usd": 0.0009362000000000001,
-   "totalUsd": 0.0012661,
-   "at": "2026-12-11T20:10:39.022Z"
+   "usd": 0.033656,
+   "totalUsd": 0.060876,
+   "at": "2026-12-14T05:27:32.681Z"
   },
   {
    "type": "spoke",
    "member": "Saskia",
    "phase": "draft",
-   "text": "# Early light: spring window look for the florist\n\nA passer-by should see one stem and a small card and slow down. That is the whole idea.\n\n## The look\n\n- **Concept:** \"Early light.\" One tall stem of pale yellow daffodils in a plain clay jug, with a handwritten card reading \"In season this week.\" Nothing else in the frame.\n- **Palette:** sage #A8B5A0, cream #F5F0E6, pale yellow #F3D98B, warm grey wood tone.\n- **Type:** one line only, on the card, in a plain serif.\n- **Window:** no logos, no stock flowers.\n\n## Images\n\n- [image 1:1] A single clay jug on a bare wooden sill, one stem of pale yellow daffodils leaning slightly left, soft morning light from the right, sage-green paper behind, and a small cream card tucked at the base. Eye-level, square crop, no people, no props beyond these. Calm and muted. All elements are generic and described from scratch, with no existing brand, logo or artwork referenced.\n\n## Before the week\n\n- The florist confirms the daffodil stock.\n- The shop checks that the jug and sill match the look.\n- The image goes to the client for approval before it appears in the window or online.\n\n## Needs approval\n\n- [send] the look and the key image brief to the florist, for approval before anything goes in the window or online.",
+   "text": "# Spring Window: One Big Tulip\n\nFrom across the street you see a coral tulip taller than a child, leaning on the glass like it's waiting for the shop to open. Up close, the real tulips and ranunculus are lined up at its feet in jam jars.\n\n**Brief:** One big cardboard tulip and real flowers in jars, so the window reads as spring from the far pavement and still rewards a closer look.\n\n**Key image:** A single 1.5 m cardboard tulip, painted flat coral with a pale green stem and leaves, leans against the left side of the glass. A row of jam jars holding real tulips and ranunculus sits at its base.\n\n**Layout (2 m wide):**\n- **Left:** The cardboard tulip, leaning slightly toward the centre.\n- **Centre and right:** Three wooden crates at stepped heights, each holding jars of mixed stems.\n- **Floor:** Kraft paper laid flat as the base.\n- **Glass:** \"Spring is in\" in white chalk marker, low on the right, in loose handwriting.\n\n**Palette:** Coral, pale green, kraft brown and clear glass. The flowers bring all the other colour.\n\n**Rough costs:**\n\n| Item | Cost |\n|---|---|\n| Kraft paper roll | $12 |\n| Cardboard (reused delivery boxes) | $0 |\n| Paint (coral and pale green) | $10 |\n| 12 clear jars, secondhand | $15 |\n| 3 wooden crates, secondhand | $18 |\n| Twine, clips, tape | $7 |\n| Window chalk marker | $8 |\n| **Total** | **$70 ($10 spare)** |\n\n**Keeps for next time:** The crates, jars and kraft paper stay for the next window. The tulip can be repainted, or a new cardboard flower can be cut for each season from the same boxes.\n\n## Images\n\n- [image 4:3] Front view of a small florist's shop window, about two metres wide, seen from the pavement in soft morning light. On the left, a hand-cut cardboard tulip about 1.5 metres tall, painted flat coral with a pale green stem and two broad leaves, leans gently against the inside of the glass. At its base sits a row of clear jam jars filled with real coral and pink tulips and cream and apricot ranunculus. Across the centre and right, three weathered wooden crates stand at stepped heights, each holding more jars of mixed stems. The floor of the window is covered in plain kraft paper. Low on the right of the glass, \"Spring is in\" is written in loose white chalk-marker handwriting. Simple, handmade, warm, no logos or signage.\n\n## Still to check\n\n- Flowers come from shop stock and sit outside the $80. The client needs to confirm this.\n- The client needs to approve \"Spring is in\" as the window wording.\n\n## Needs approval\n\n- [send] This window look and key image brief to the florist for approval before anything is bought or built.\n- [spend $70] Kraft paper, paint, secondhand jars and crates, twine, clips, tape and a chalk marker for the window, once the client approves the look.",
    "step": 1,
    "team": "design",
-   "at": "2026-12-11T20:10:39.023Z"
+   "at": "2026-12-14T05:27:32.681Z"
   },
   {
    "type": "speaking",
@@ -451,58 +456,33 @@
    "phase": "review",
    "step": 1,
    "team": "design",
-   "at": "2026-12-11T20:10:39.024Z"
+   "at": "2026-12-14T05:27:32.682Z"
   },
   {
    "type": "cost",
    "team": "design",
    "member": "Marguerite",
-   "usd": 0.0006002000000000001,
-   "totalUsd": 0.0018663,
-   "at": "2026-12-11T20:10:44.454Z"
+   "usd": 0.015304,
+   "totalUsd": 0.07618,
+   "at": "2026-12-14T05:27:37.227Z"
   },
   {
    "type": "spoke",
    "member": "Marguerite",
    "phase": "review",
-   "text": "VERDICT: revise\n\n1. Resolve the card lettering conflict. The concept says \"handwritten card,\" but the type section says \"plain serif.\" Choose one and make both sections match.\n2. Replace \"no stock flowers\" under Window. \"Stock\" also means inventory in the checklist (\"confirms the daffodil stock\"), so the line reads as a contradiction. Say what you mean, for example \"no bought-in arrangements or florist's filler greenery.\"\n3. Give the week-before checklist days or order, such as which item comes first and what the florist must confirm before the shop checks the set-up. Production needs a sequence, not just a list.\n4. Add a short note on who sends the approval request and by when, so the [send] item has an owner and a deadline.",
+   "text": "VERDICT: approve\n\nThe look is original and simple. It has one key image. The costs add up to $70, which is within the $80 budget. It uses none of the banned words and promises no results. Nothing goes out or gets bought before the florist approves it. Leaving flowers from shop stock out of the budget is the right call, and the piece lists it as still to check.",
    "step": 1,
    "team": "design",
-   "at": "2026-12-11T20:10:44.455Z"
+   "at": "2026-12-14T05:27:37.228Z"
   },
   {
    "type": "reviewed",
    "member": "Marguerite",
-   "verdict": "revise",
-   "notes": "1. Resolve the card lettering conflict. The concept says \"handwritten card,\" but the type section says \"plain serif.\" Choose one and make both sections match.\n2. Replace \"no stock flowers\" under Window. \"Stock\" also means inventory in the checklist (\"confirms the daffodil stock\"), so the line reads as a contradiction. Say what you mean, for example \"no bought-in arrangements or florist's filler greenery.\"\n3. Give the week-before checklist days or order, such as which item comes first and what the florist must confirm before the shop checks the set-up. Production needs a sequence, not just a list.\n4. Add a short note on who sends the approval request and by when, so the [send] item has an owner and a deadline.",
+   "verdict": "approve",
+   "notes": "The look is original and simple. It has one key image. The costs add up to $70, which is within the $80 budget. It uses none of the banned words and promises no results. Nothing goes out or gets bought before the florist approves it. Leaving flowers from shop stock out of the budget is the right call, and the piece lists it as still to check.",
    "step": 1,
    "team": "design",
-   "at": "2026-12-11T20:10:44.456Z"
-  },
-  {
-   "type": "speaking",
-   "member": "Saskia",
-   "phase": "revise",
-   "step": 1,
-   "team": "design",
-   "at": "2026-12-11T20:10:44.456Z"
-  },
-  {
-   "type": "cost",
-   "team": "design",
-   "member": "Saskia",
-   "usd": 0.0008483,
-   "totalUsd": 0.0027146,
-   "at": "2026-12-11T20:10:51.314Z"
-  },
-  {
-   "type": "spoke",
-   "member": "Saskia",
-   "phase": "revise",
-   "text": "# Early light: spring window look for the florist\n\nA passer-by should see one stem and a small card and slow down. That is the whole idea.\n\n## The look\n\n- **Concept:** \"Early light.\" One tall stem of pale yellow daffodils in a plain clay jug, with a small card reading \"In season this week.\" Nothing else in the frame.\n- **Palette:** sage #A8B5A0, cream #F5F0E6, pale yellow #F3D98B, warm grey wood tone.\n- **Card lettering:** handwritten by the florist in dark ink. One line only.\n- **Window:** no logos, no bought-in arrangements, no florist's filler greenery.\n\n## Images\n\n- [image 1:1] A single clay jug on a bare wooden sill, one stem of pale yellow daffodils leaning slightly left, soft morning light from the right, sage-green paper behind, and a small cream card tucked at the base. Eye-level, square crop, no people, no props beyond these. Calm and muted. All elements are generic and described from scratch, with no existing brand, logo or artwork referenced.\n\n## Week before the window goes up\n\nWork through these in order. Each step depends on the one before it.\n\n1. **Day 1, florist:** confirms the daffodil order and delivery date. The stem length confirmed here decides which jug the shop uses in step 2.\n2. **Day 2, shop:** checks that the jug and sill match the look, using the stem length from step 1. If they don't match, the shop tells Creative before step 3.\n3. **Day 3, Creative:** sends the look and the key image brief to the florist for approval. Saskia sends it, and it goes out no later than the end of Day 3.\n4. **Day 4, florist:** replies with approval or changes. Nothing goes in the window or online until this approval is given.\n\n## Needs approval\n\n- [send] The look and the key image brief go to the florist by the end of Day 3. Owner: Saskia, Creative lead. Deadline: end of Day 3, so the florist has Day 4 to reply before the window is dressed.",
-   "step": 1,
-   "team": "design",
-   "at": "2026-12-11T20:10:51.315Z"
+   "at": "2026-12-14T05:27:37.228Z"
   },
   {
    "type": "speaking",
@@ -510,24 +490,24 @@
    "phase": "grade",
    "step": 1,
    "team": "front-desk",
-   "at": "2026-12-11T20:10:51.316Z"
+   "at": "2026-12-14T05:27:37.228Z"
   },
   {
    "type": "cost",
    "team": "front-desk",
    "member": "Greta",
-   "usd": 0.0004023,
-   "totalUsd": 0.0031169,
-   "at": "2026-12-11T20:10:54.795Z"
+   "usd": 0.018432,
+   "totalUsd": 0.094612,
+   "at": "2026-12-14T05:27:43.330Z"
   },
   {
    "type": "spoke",
    "member": "Greta",
    "phase": "grade",
-   "text": "GRADE: pass\n\nThe work answers the request with one original look and one key image, and the details are specific enough to brief from: the jug, the stem, the palette values, and the one-line card. It uses none of the banned words and makes no promise of results. Approval is required before anything reaches the window or online.",
+   "text": "GRADE: pass\n\nThe piece answers the request. It gives one simple look for a two-metre window, built around a single key image, and uses tulips and ranunculus. It is specific: it states sizes, positions, colours and the wording on the glass, and the costs add up to $70, which fits inside the $80. The prices are labelled as rough, and the one open assumption, that the flowers come from shop stock, is listed as still to check. It uses none of the banned words and makes no promise of results. It holds both the look and the spending until the client approves.\n\nNext, this goes to the florist for approval. Two points need answers:\n- Do the flowers come from shop stock, outside the $80?\n- Is \"Spring is in\" the right wording for the glass?\n\nOnce the florist approves, Production has it and turns the look into a checklist for the week before.",
    "step": 1,
    "team": "front-desk",
-   "at": "2026-12-11T20:10:54.796Z"
+   "at": "2026-12-14T05:27:43.331Z"
   },
   {
    "type": "graded",
@@ -535,49 +515,65 @@
    "team": "design",
    "by": "Greta",
    "verdict": "pass",
-   "notes": "The work answers the request with one original look and one key image, and the details are specific enough to brief from: the jug, the stem, the palette values, and the one-line card. It uses none of the banned words and makes no promise of results. Approval is required before anything reaches the window or online.",
-   "at": "2026-12-11T20:10:54.797Z"
+   "notes": "The piece answers the request. It gives one simple look for a two-metre window, built around a single key image, and uses tulips and ranunculus. It is specific: it states sizes, positions, colours and the wording on the glass, and the costs add up to $70, which fits inside the $80. The prices are labelled as rough, and the one open assumption, that the flowers come from shop stock, is listed as still to check. It uses none of the banned words and makes no promise of results. It holds both the look and the spending until the client approves.\n\nNext, this goes to the florist for approval. Two points need answers:\n- Do the flowers come from shop stock, outside the $80?\n- Is \"Spring is in\" the right wording for the glass?\n\nOnce the florist approves, Production has it and turns the look into a checklist for the week before.",
+   "at": "2026-12-14T05:27:43.331Z"
   },
   {
    "type": "cost",
    "team": "design",
    "member": "Deniz",
    "usd": 0.1,
-   "totalUsd": 0.10311690000000001,
-   "at": "2026-12-11T20:11:33.742Z"
+   "totalUsd": 0.194612,
+   "at": "2026-12-14T05:28:19.660Z"
   },
   {
    "type": "image-made",
    "step": 1,
    "team": "design",
-   "file": "work/design/20261211-151133-design-image-1.png",
-   "brief": "A single clay jug on a bare wooden sill, one stem of pale yellow daffodils leaning slightly left, soft morning light from the right, sage-green paper behind, and a small cream card tucked at the base. Eye-level, square crop, no people, no props beyond these. Calm and muted. All elements are generic and described from scratch, with no existing brand, logo or artwork referenced.",
+   "file": "work/design/20261214-002819-design-image-1.png",
+   "brief": "Front view of a small florist's shop window, about two metres wide, seen from the pavement in soft morning light. On the left, a hand-cut cardboard tulip about 1.5 metres tall, painted flat coral with a pale green stem and two broad leaves, leans gently against the inside of the glass. At its base sits a row of clear jam jars filled with real coral and pink tulips and cream and apricot ranunculus. Across the centre and right, three weathered wooden crates stand at stepped heights, each holding more jars of mixed stems. The floor of the window is covered in plain kraft paper. Low on the right of the glass, \"Spring is in\" is written in loose white chalk-marker handwriting. Simple, handmade, warm, no logos or signage.",
    "usd": 0.1,
-   "at": "2026-12-11T20:11:33.743Z"
+   "at": "2026-12-14T05:28:19.661Z"
   },
   {
    "type": "work-saved",
    "step": 1,
    "team": "design",
-   "title": "Early light: spring window look for the florist",
-   "file": "work/design/2026-12-11-early-light-spring-window-look-for-the-florist.md",
+   "title": "Spring Window: One Big Tulip",
+   "file": "work/design/2026-12-14-spring-window-one-big-tulip.md",
    "status": "done",
-   "at": "2026-12-11T20:11:33.745Z"
+   "at": "2026-12-14T05:28:19.663Z"
   },
   {
    "type": "approval-asked",
    "step": 1,
    "team": "design",
    "approval": {
-    "id": "A25",
+    "id": "A58",
     "kind": "send",
-    "what": "The look and the key image brief go to the florist by the end of Day 3. Owner: Saskia, Creative lead. Deadline: end of Day 3, so the florist has Day 4 to reply before the window is dressed.",
-    "job": "20261211-151027-creative-describes-a-sim",
+    "what": "This window look and key image brief to the florist for approval before anything is bought or built.",
+    "job": "20261214-002707-our-client-is-a-florist",
     "team": "design",
     "status": "pending",
-    "askedAt": "2026-12-11T20:11:33.747Z"
+    "askedAt": "2026-12-14T05:28:19.664Z"
    },
-   "at": "2026-12-11T20:11:33.748Z"
+   "at": "2026-12-14T05:28:19.665Z"
+  },
+  {
+   "type": "approval-asked",
+   "step": 1,
+   "team": "design",
+   "approval": {
+    "id": "A59",
+    "kind": "spend",
+    "what": "Kraft paper, paint, secondhand jars and crates, twine, clips, tape and a chalk marker for the window, once the client approves the look.",
+    "usd": 70,
+    "job": "20261214-002707-our-client-is-a-florist",
+    "team": "design",
+    "status": "pending",
+    "askedAt": "2026-12-14T05:28:19.666Z"
+   },
+   "at": "2026-12-14T05:28:19.667Z"
   },
   {
    "type": "handed-off",
@@ -585,7 +581,7 @@
    "from": "design",
    "to": "operations",
    "by": "Greta",
-   "at": "2026-12-11T20:11:33.748Z"
+   "at": "2026-12-14T05:28:19.667Z"
   },
   {
    "type": "step-started",
@@ -593,7 +589,7 @@
    "team": "operations",
    "task": "turns it into a checklist for the week before",
    "upNext": [],
-   "at": "2026-12-11T20:11:33.749Z"
+   "at": "2026-12-14T05:28:19.668Z"
   },
   {
    "type": "speaking",
@@ -601,36 +597,36 @@
    "phase": "plan",
    "step": 2,
    "team": "operations",
-   "at": "2026-12-11T20:11:33.749Z"
+   "at": "2026-12-14T05:28:19.668Z"
   },
   {
    "type": "cost",
    "team": "operations",
    "member": "Viktor",
-   "usd": 0.00031739999999999996,
-   "totalUsd": 0.1034343,
-   "at": "2026-12-11T20:11:36.501Z"
+   "usd": 0.017412,
+   "totalUsd": 0.21202400000000002,
+   "at": "2026-12-14T05:28:25.759Z"
   },
   {
    "type": "spoke",
    "member": "Viktor",
    "phase": "plan",
-   "text": "Nell: Turn the four steps in the handoff's week-before plan into a dated schedule and budget, with an owner and deadline for each, and mark the Day 3 send to the florist as a draft that waits for Saskia's sign-off.",
+   "text": "Nell: Turn \"Spring Window: One Big Tulip\" into a day-by-day checklist for the week before install, Day 7 to install day, with an owner and a done-by time on each step. **Day 7:** we send the look and key image to the florist, and the client approves the look, approves \"Spring is in\" as the wording, and confirms the flowers come from shop stock outside the $80. Mark sending the brief and spending money as drafts that wait for a person's approval, and put nothing after Day 7 until the client signs off. **Mid-week:** buy secondhand jars and crates, collect boxes, cut the 1.5 m tulip, paint it coral and pale green and leave a day for it to dry. **Day before:** pull and condition the tulips and ranunculus. **Install day:** lay the kraft paper, place the crates, lean the tulip on the left glass, fill the jars and write the chalk lettering. Alongside the checklist, keep a budget sheet against the $70 estimate that tracks actual spend and the $10 spare. Note that the crates, jars and kraft paper are kept for the next window.",
    "step": 2,
    "team": "operations",
-   "at": "2026-12-11T20:11:36.502Z"
+   "at": "2026-12-14T05:28:25.760Z"
   },
   {
    "type": "assigned",
    "assignments": [
     {
      "member": "Nell",
-     "task": "Turn the four steps in the handoff's week-before plan into a dated schedule and budget, with an owner and deadline for each, and mark the Day 3 send to the florist as a draft that waits for Saskia's sign-off."
+     "task": "Turn \"Spring Window: One Big Tulip\" into a day-by-day checklist for the week before install, Day 7 to install day, with an owner and a done-by time on each step. Day 7: we send the look and key image to the florist, and the client approves the look, approves \"Spring is in\" as the wording, and confirms the flowers come from shop stock outside the $80. Mark sending the brief and spending money as drafts that wait for a person's approval, and put nothing after Day 7 until the client signs off. Mid-week: buy secondhand jars and crates, collect boxes, cut the 1.5 m tulip, paint it coral and pale green and leave a day for it to dry. Day before: pull and condition the tulips and ranunculus. Install day: lay the kraft paper, place the crates, lean the tulip on the left glass, fill the jars and write the chalk lettering. Alongside the checklist, keep a budget sheet against the $70 estimate that tracks actual spend and the $10 spare. Note that the crates, jars and kraft paper are kept for the next window."
     }
    ],
    "step": 2,
    "team": "operations",
-   "at": "2026-12-11T20:11:36.503Z"
+   "at": "2026-12-14T05:28:25.761Z"
   },
   {
    "type": "speaking",
@@ -638,24 +634,24 @@
    "phase": "part",
    "step": 2,
    "team": "operations",
-   "at": "2026-12-11T20:11:36.504Z"
+   "at": "2026-12-14T05:28:25.762Z"
   },
   {
    "type": "cost",
    "team": "operations",
    "member": "Nell",
-   "usd": 0.0007992,
-   "totalUsd": 0.1042335,
-   "at": "2026-12-11T20:11:42.844Z"
+   "usd": 0.02868,
+   "totalUsd": 0.24070400000000003,
+   "at": "2026-12-14T05:28:34.642Z"
   },
   {
    "type": "spoke",
    "member": "Nell",
    "phase": "part",
-   "text": "**Week-before schedule** (Days are relative; Viktor to attach calendar dates once the window date is set)\n\n| Day | Step | Owner | Deadline | Status |\n|---|---|---|---|---|\n| 1 | Confirm daffodil order and delivery date; record stem length | Florist (client). Nell tracks. | End of Day 1 | Scheduled |\n| 2 | Check jug and sill against the look, using the Day 1 stem length | Shop (client) | End of Day 2. Any mismatch goes to Creative before Day 3. | Scheduled |\n| 3 | Send look and key image brief to florist for approval | Saskia, Creative lead | End of Day 3 | **DRAFT: waits for Saskia's sign-off. Not sent.** |\n| 4 | Florist approves or requests changes | Florist (client) | Day 4, before the window is dressed | Scheduled |\n\nNothing goes in the window or online until the Day 4 approval.\n\n**Budget**\n\n| Item | Cost |\n|---|---|\n| Daffodil stems (quantity set by Day 1 stem length) | TBC, florist to quote |\n| Clay jug and bare wooden sill | TBC, confirm whether the shop already has them |\n| Sage paper, cream card, dark ink | TBC |\n| Florist's handwriting on the card | Florist's time, TBC |\n| **Total** | **Not yet priced** |\n\n**Left out:** calendar dates, prices, the window-dressing day, and any online post. None are in the four steps.",
+   "text": "# Spring Window checklist (Day 7 to install)\n\n| Day | Step | Owner | Done by |\n|---|---|---|---|\n| 7 | **DRAFT, awaits approval:** send look and key image to florist | Nell | 10:00 |\n| 7 | Florist approves look and \"Spring is in\" | Florist | 17:00 |\n| 7 | Florist confirms flowers come from shop stock, outside the $80 | Florist | 17:00 |\n| **Hold: nothing below starts until all three Day 7 sign-offs are in** | | | |\n| 6 | **DRAFT, awaits approval:** spend $70 on materials | Nell | 10:00 |\n| 6 | Buy 12 secondhand jars and 3 crates | Studio | 15:00 |\n| 6 | Buy kraft paper, paint, twine, clips, tape, chalk marker | Studio | 15:00 |\n| 5 | Collect delivery boxes | Studio | 12:00 |\n| 4 | Cut 1.5 m tulip | Studio | 16:00 |\n| 3 | Paint coral and pale green | Studio | 16:00 |\n| 2 | Drying day, no handling | — | — |\n| 1 | Pull and condition tulips and ranunculus | Florist | 17:00 |\n| 0 | Lay kraft paper, place crates | Studio | 09:00 |\n| 0 | Lean tulip on left glass | Studio | 09:30 |\n| 0 | Fill jars, write chalk lettering | Studio + Florist | 10:30 |\n\n# Budget sheet\n\n| Item | Estimate | Actual |\n|---|---|---|\n| Kraft paper | $12 | |\n| Cardboard | $0 | |\n| Paint | $10 | |\n| 12 jars | $15 | |\n| 3 crates | $18 | |\n| Twine, clips, tape | $7 | |\n| Chalk marker | $8 | |\n| **Total** | **$70** | |\n| **Spare against $80** | **$10** | |\n\nThe crates, jars and kraft paper are kept for the next window.\n\n**Left out:** the install date, who builds and installs for the studio, and the cost of flowers, which come from shop stock.",
    "step": 2,
    "team": "operations",
-   "at": "2026-12-11T20:11:42.846Z"
+   "at": "2026-12-14T05:28:34.642Z"
   },
   {
    "type": "speaking",
@@ -663,24 +659,24 @@
    "phase": "draft",
    "step": 2,
    "team": "operations",
-   "at": "2026-12-11T20:11:42.846Z"
+   "at": "2026-12-14T05:28:34.643Z"
   },
   {
    "type": "cost",
    "team": "operations",
    "member": "Viktor",
-   "usd": 0.0010011,
-   "totalUsd": 0.10523460000000001,
-   "at": "2026-12-11T20:11:49.464Z"
+   "usd": 0.051472,
+   "totalUsd": 0.29217600000000005,
+   "at": "2026-12-14T05:28:52.557Z"
   },
   {
    "type": "spoke",
    "member": "Viktor",
    "phase": "draft",
-   "text": "# Week-before checklist: \"Early light\" spring window\n\nDays are relative to the window date. Each step depends on the one before it.\n\n1. **Day 1, florist (client).** Confirm the daffodil order and delivery date, and record the stem length. Nell tracks this step. Status: scheduled.\n2. **Day 2, shop (client).** Check the clay jug and bare wooden sill against the look, using the Day 1 stem length. Any mismatch goes to Creative before Day 3. Status: scheduled.\n3. **Day 3, Creative.** Send the look and the key image brief to the florist for approval. Owner: Saskia. Deadline: end of Day 3. Status: draft, not sent.\n4. **Day 4, florist (client).** Approve or request changes before the window is dressed. Status: scheduled.\n\nNothing goes in the window or online until the Day 4 approval.\n\n## Open items\n\n- **Window date:** needed to turn Days 1 to 4 into calendar dates.\n- **Daffodil quantity:** set by the Day 1 stem length. Florist to quote.\n- **Jug and sill:** shop to confirm whether they already have them.\n- **Sage paper, cream card, dark ink:** cost to be confirmed.\n- **Florist's handwriting on the card:** florist's time, to be confirmed.\n- **Budget total:** not yet priced.\n\nLeft out of this checklist: prices, the window-dressing day and any online post. These can be added once the window date is set.\n\n## Needs approval\n\n- [send] The look and key image brief to the florist by end of Day 3, so the florist has Day 4 to reply. Owner: Saskia.",
+   "text": "# Spring Window: Week-Before Checklist\n\nDay 7 is seven days before install. Day 0 is install day.\n\n| Day | Step | Owner | Done by |\n|---|---|---|---|\n| 7 | Send look and key image to florist, once the send is approved | Nell | 10:00 |\n| 7 | Florist approves the look and the wording \"Spring is in\" | Florist | 17:00 |\n| 7 | Florist confirms flowers come from shop stock, outside the $80 | Florist | 17:00 |\n| **Hold: nothing below starts until all three Day 7 sign-offs are in** | | | |\n| 6 | Get approval to spend $70 on materials | Nell | 10:00 |\n| 6 | Buy 12 secondhand jars and 3 secondhand crates | Studio | 15:00 |\n| 6 | Buy kraft paper, coral and pale green paint, twine, clips, tape, chalk marker | Studio | 15:00 |\n| 6 | Log each receipt in the budget sheet | Nell | 17:00 |\n| 5 | Collect delivery boxes for the tulip | Studio | 12:00 |\n| 5 | Wash jars, check crates for splinters and wobble | Studio | 16:00 |\n| 4 | Cut the 1.5 m tulip, stem and two leaves | Studio | 16:00 |\n| 3 | Paint flower coral, stem and leaves pale green | Studio | 16:00 |\n| 2 | Drying day, no handling | — | — |\n| 1 | Pull and condition tulips and ranunculus | Florist | 17:00 |\n| 1 | Clean inside of window glass | Florist | 17:00 |\n| 0 | Lay kraft paper, place crates at stepped heights | Studio | 09:00 |\n| 0 | Lean tulip on the left glass, secure with twine and clips | Studio | 09:30 |\n| 0 | Fill jars, set a row at the tulip's base and the rest on the crates | Studio + Florist | 10:15 |\n| 0 | Write \"Spring is in\" low on the right of the glass | Studio | 10:30 |\n| 0 | Florist walks the finished window from the pavement and signs off before opening | Florist | 10:45 |\n\n# Budget sheet\n\n| Item | Estimate | Actual |\n|---|---|---|\n| Kraft paper roll | $12 | |\n| Cardboard (reused delivery boxes) | $0 | |\n| Paint (coral and pale green) | $10 | |\n| 12 secondhand jars | $15 | |\n| 3 secondhand crates | $18 | |\n| Twine, clips, tape | $7 | |\n| Window chalk marker | $8 | |\n| **Total** | **$70** | |\n| **Spare against $80** | **$10** | |\n\nFlowers come from shop stock and sit outside this budget. The crates, jars and kraft paper are kept for the next window. The tulip is kept to repaint or to use as a template.\n\n## Still to check\n\n- The install date, so Day 7 to Day 0 can be set against real dates.\n- Who at the studio buys, builds and installs. \"Studio\" in the checklist is a placeholder for that person.\n- Whether the window gets direct afternoon sun. If it does, the florist may need to swap stems mid-week.\n\n## Needs approval\n\n- [send] The window look and key image to the florist for approval on Day 7, before anything is bought or built.\n- [spend $70] Kraft paper, paint, secondhand jars and crates, twine, clips, tape and a chalk marker on Day 6, once the florist has approved the look.",
    "step": 2,
    "team": "operations",
-   "at": "2026-12-11T20:11:49.465Z"
+   "at": "2026-12-14T05:28:52.558Z"
   },
   {
    "type": "speaking",
@@ -688,33 +684,33 @@
    "phase": "review",
    "step": 2,
    "team": "operations",
-   "at": "2026-12-11T20:11:49.466Z"
+   "at": "2026-12-14T05:28:52.558Z"
   },
   {
    "type": "cost",
    "team": "operations",
    "member": "Aiko",
-   "usd": 0.0008422000000000001,
-   "totalUsd": 0.10607680000000001,
-   "at": "2026-12-11T20:11:55.827Z"
+   "usd": 0.046532,
+   "totalUsd": 0.33870800000000006,
+   "at": "2026-12-14T05:29:10.168Z"
   },
   {
    "type": "spoke",
    "member": "Aiko",
    "phase": "review",
-   "text": "VERDICT: revise\n\n1. Remove \"Nell tracks this step\" from Day 1. Nothing in the hand-off names Nell or assigns an owner to Day 1, so the draft has added an assignment nobody has agreed to. Either name the owner from the team's actual allocation or leave the step unowned until it is assigned.\n2. Make the Day 2 check concrete. The shop needs the look's specifics to check against: a clay jug, a bare wooden sill, sage-green paper behind, and a small cream card with one handwritten line reading \"In season this week.\" Without these, \"against the look\" is not something the shop can check.\n3. Reconsider \"Status: scheduled\" on Days 1, 2 and 4. The hand-off gives no scheduling status, and \"scheduled\" can read as a booking that has been made. Use a neutral label such as \"not started,\" or drop the status lines and keep Day 3's \"draft, not sent\" as the only status flag.",
+   "text": "VERDICT: revise\n\n1. Take the clock times off the Day 0 rows and drop \"before opening\" from the florist's sign-off row. They assume the shop opens after 10:45 and that the florist is free all morning to fill jars and walk the window. Many florists open early and spend the first hours on deliveries and orders. Add the shop's opening hours and the florist's free time on install day to \"Still to check\", so the install can be timed around them.\n\n2. Add to \"Still to check\" which side of the glass \"Spring is in\" goes on. If it is written from inside the window, it has to be mirror-lettered to read from the pavement, which loose handwriting won't manage easily. If it goes on the outside, it is open to rain and street cleaning. The Day 0 writing step can't be planned until this is known.\n\n3. Add to \"Still to check\" whether the reused delivery boxes are big enough to make a 1.5 m tulip, or whether pieces will need joining. If they need joining, Day 4 is the step that grows, and taped seams may show through flat coral paint.",
    "step": 2,
    "team": "operations",
-   "at": "2026-12-11T20:11:55.828Z"
+   "at": "2026-12-14T05:29:10.169Z"
   },
   {
    "type": "reviewed",
    "member": "Aiko",
    "verdict": "revise",
-   "notes": "1. Remove \"Nell tracks this step\" from Day 1. Nothing in the hand-off names Nell or assigns an owner to Day 1, so the draft has added an assignment nobody has agreed to. Either name the owner from the team's actual allocation or leave the step unowned until it is assigned.\n2. Make the Day 2 check concrete. The shop needs the look's specifics to check against: a clay jug, a bare wooden sill, sage-green paper behind, and a small cream card with one handwritten line reading \"In season this week.\" Without these, \"against the look\" is not something the shop can check.\n3. Reconsider \"Status: scheduled\" on Days 1, 2 and 4. The hand-off gives no scheduling status, and \"scheduled\" can read as a booking that has been made. Use a neutral label such as \"not started,\" or drop the status lines and keep Day 3's \"draft, not sent\" as the only status flag.",
+   "notes": "1. Take the clock times off the Day 0 rows and drop \"before opening\" from the florist's sign-off row. They assume the shop opens after 10:45 and that the florist is free all morning to fill jars and walk the window. Many florists open early and spend the first hours on deliveries and orders. Add the shop's opening hours and the florist's free time on install day to \"Still to check\", so the install can be timed around them.\n\n2. Add to \"Still to check\" which side of the glass \"Spring is in\" goes on. If it is written from inside the window, it has to be mirror-lettered to read from the pavement, which loose handwriting won't manage easily. If it goes on the outside, it is open to rain and street cleaning. The Day 0 writing step can't be planned until this is known.\n\n3. Add to \"Still to check\" whether the reused delivery boxes are big enough to make a 1.5 m tulip, or whether pieces will need joining. If they need joining, Day 4 is the step that grows, and taped seams may show through flat coral paint.",
    "step": 2,
    "team": "operations",
-   "at": "2026-12-11T20:11:55.829Z"
+   "at": "2026-12-14T05:29:10.170Z"
   },
   {
    "type": "speaking",
@@ -722,24 +718,24 @@
    "phase": "revise",
    "step": 2,
    "team": "operations",
-   "at": "2026-12-11T20:11:55.829Z"
+   "at": "2026-12-14T05:29:10.170Z"
   },
   {
    "type": "cost",
    "team": "operations",
    "member": "Viktor",
-   "usd": 0.0007479,
-   "totalUsd": 0.10682470000000001,
-   "at": "2026-12-11T20:12:00.095Z"
+   "usd": 0.051988,
+   "totalUsd": 0.39069600000000004,
+   "at": "2026-12-14T05:29:25.529Z"
   },
   {
    "type": "spoke",
    "member": "Viktor",
    "phase": "revise",
-   "text": "# Week-before checklist: \"Early light\" spring window\n\nDays are relative to the window date. Each step depends on the one before it.\n\n1. **Day 1, florist (client).** Confirm the daffodil order and delivery date, and record the stem length. Owner: not yet assigned.\n2. **Day 2, shop (client).** Check the window against the look:\n   - a plain clay jug holding one stem of pale yellow daffodils, leaning slightly left\n   - a bare wooden sill\n   - sage-green paper behind the jug\n   - a small cream card tucked at the base, with one line in dark ink reading \"In season this week.\"\n   - nothing else in the frame: no logos, no bought-in arrangements, no filler greenery\n\n   Use the Day 1 stem length to confirm the jug is the right size. Any mismatch goes to Creative before Day 3.\n3. **Day 3, Creative.** Send the look and the key image brief to the florist for approval. Owner: Saskia. Deadline: end of Day 3. Status: draft, not sent.\n4. **Day 4, florist (client).** Approve or request changes before the window is dressed.\n\nNothing goes in the window or online until the Day 4 approval.\n\n## Open items\n\n- **Window date:** needed to turn Days 1 to 4 into calendar dates.\n- **Day 1 owner:** not yet assigned. The team needs to name who tracks the florist's order step.\n- **Daffodil quantity:** set by the Day 1 stem length. Florist to quote.\n- **Jug and sill:** shop to confirm whether they already have them.\n- **Sage paper, cream card, dark ink:** cost to be confirmed.\n- **Florist's handwriting on the card:** florist's time, to be confirmed.\n- **Budget total:** not yet priced.\n\nLeft out of this checklist: prices, the window-dressing day and any online post. These can be added once the window date is set.\n\n## Needs approval\n\n- [send] The look and key image brief to the florist by end of Day 3, so the florist has Day 4 to reply. Owner: Saskia.",
+   "text": "# Spring Window: Week-Before Checklist\n\nDay 7 is seven days before install. Day 0 is install day.\n\n| Day | Step | Owner | Done by |\n|---|---|---|---|\n| 7 | Send look and key image to florist, once the send is approved | Nell | 10:00 |\n| 7 | Florist approves the look and the wording \"Spring is in\" | Florist | 17:00 |\n| 7 | Florist confirms flowers come from shop stock, outside the $80 | Florist | 17:00 |\n| **Hold: nothing below starts until the florist has approved the look and wording and confirmed the flowers** | | | |\n| 6 | Get approval to spend $70 on materials | Nell | 10:00 |\n| 6 | Buy 12 secondhand jars and 3 secondhand crates | Studio | 15:00 |\n| 6 | Buy kraft paper, coral and pale green paint, twine, clips, tape, chalk marker | Studio | 15:00 |\n| 6 | Log each receipt in the budget sheet | Nell | 17:00 |\n| 5 | Collect delivery boxes for the tulip | Studio | 12:00 |\n| 5 | Wash jars, check crates for splinters and wobble | Studio | 16:00 |\n| 4 | Cut the 1.5 m tulip, stem and two leaves | Studio | 16:00 |\n| 3 | Paint flower coral, stem and leaves pale green | Studio | 16:00 |\n| 2 | Drying day, no handling | — | — |\n| 1 | Pull and condition tulips and ranunculus | Florist | 17:00 |\n| 1 | Clean inside of window glass | Florist | 17:00 |\n| 0 | Lay kraft paper, place crates at stepped heights | Studio | Install step 1 |\n| 0 | Lean tulip on the left glass, secure with twine and clips | Studio | Install step 2 |\n| 0 | Fill jars, set a row at the tulip's base and the rest on the crates | Studio + Florist | Install step 3 |\n| 0 | Write \"Spring is in\" low on the right of the glass | Studio | Install step 4 |\n| 0 | Florist walks the finished window from the pavement and signs off | Florist | Install step 5 |\n\n# Budget sheet\n\n| Item | Estimate | Actual |\n|---|---|---|\n| Kraft paper roll | $12 | |\n| Cardboard (reused delivery boxes) | $0 | |\n| Paint (coral and pale green) | $10 | |\n| 12 secondhand jars | $15 | |\n| 3 secondhand crates | $18 | |\n| Twine, clips, tape | $7 | |\n| Window chalk marker | $8 | |\n| **Total** | **$70** | |\n| **Spare against $80** | **$10** | |\n\nFlowers come from shop stock and sit outside this budget. The crates, jars and kraft paper are kept for the next window. The tulip is kept to repaint or to use as a template.\n\n## Still to check\n\n- The install date, so Day 7 to Day 0 can be set against real dates.\n- The shop's opening hours and when the florist is free on install day. Install steps 3 and 5 need the florist, so Day 0 gets clock times once this is known.\n- Which side of the glass \"Spring is in\" goes on. From inside, it has to be mirror-lettered to read from the pavement, which is hard in loose handwriting. From outside, it is open to rain and street cleaning. Install step 4 is planned once this is decided.\n- Whether the reused delivery boxes are big enough to cut a 1.5 m tulip in one piece. If pieces need joining, Day 4 takes longer and taped seams may show through the flat coral paint.\n- Who at the studio buys, builds and installs. \"Studio\" in the checklist stands for that person.\n- Whether the window gets direct afternoon sun. If it does, the florist may need to swap stems mid-week.\n\n## Needs approval\n\n- [send] The window look and key image to the florist for approval on Day 7, before anything is bought or built.\n- [spend $70] Kraft paper, paint, secondhand jars and crates, twine, clips, tape and a chalk marker on Day 6, once the florist has approved the look.",
    "step": 2,
    "team": "operations",
-   "at": "2026-12-11T20:12:00.096Z"
+   "at": "2026-12-14T05:29:25.530Z"
   },
   {
    "type": "speaking",
@@ -747,57 +743,98 @@
    "phase": "grade",
    "step": 2,
    "team": "front-desk",
-   "at": "2026-12-11T20:12:00.096Z"
+   "at": "2026-12-14T05:29:25.531Z"
   },
   {
    "type": "cost",
    "team": "front-desk",
    "member": "Greta",
-   "usd": 0.00047870000000000003,
-   "totalUsd": 0.10730340000000001,
-   "at": "2026-12-11T20:12:02.892Z"
+   "usd": 0.040172,
+   "totalUsd": 0.43086800000000003,
+   "at": "2026-12-14T05:29:38.278Z"
   },
   {
    "type": "spoke",
    "member": "Greta",
    "phase": "grade",
-   "text": "GRADE: pass",
+   "text": "GRADE: redo\n\n1. Remove the name \"Nell\" from the Owner column. No one by that name appears in the request or the hand-off. Give those steps the same owner as the other studio steps, and add \"who sends, gets approvals and logs receipts\" to the existing still-to-check line about who at the studio does the work.\n2. Remove the clock times from Days 7 to 1 (10:00, 12:00, 15:00, 16:00, 17:00). Nothing in the hand-off supports them, and the piece already says times wait on the florist's hours. Name them after the piece as still to check, next to the Day 0 times.\n3. Several steps give the florist jobs and deadlines she has not agreed to: approving by 17:00 on Day 7, pulling and conditioning flowers on Day 1, and cleaning the glass on Day 1. Keep the steps. Add a still-to-check line saying the florist needs to agree to these tasks and timings.\n\nThe rest holds. It answers the request, follows the hand-off closely, keeps the approval hold before any buying, and stays within the house rules. Production has these three fixes next. When it comes back, I'll write the owner summary.",
    "step": 2,
    "team": "front-desk",
-   "at": "2026-12-11T20:12:02.892Z"
+   "at": "2026-12-14T05:29:38.279Z"
   },
   {
    "type": "graded",
    "step": 2,
    "team": "operations",
    "by": "Greta",
-   "verdict": "pass",
-   "notes": "",
-   "at": "2026-12-11T20:12:02.893Z"
+   "verdict": "redo",
+   "notes": "1. Remove the name \"Nell\" from the Owner column. No one by that name appears in the request or the hand-off. Give those steps the same owner as the other studio steps, and add \"who sends, gets approvals and logs receipts\" to the existing still-to-check line about who at the studio does the work.\n2. Remove the clock times from Days 7 to 1 (10:00, 12:00, 15:00, 16:00, 17:00). Nothing in the hand-off supports them, and the piece already says times wait on the florist's hours. Name them after the piece as still to check, next to the Day 0 times.\n3. Several steps give the florist jobs and deadlines she has not agreed to: approving by 17:00 on Day 7, pulling and conditioning flowers on Day 1, and cleaning the glass on Day 1. Keep the steps. Add a still-to-check line saying the florist needs to agree to these tasks and timings.\n\nThe rest holds. It answers the request, follows the hand-off closely, keeps the approval hold before any buying, and stays within the house rules. Production has these three fixes next. When it comes back, I'll write the owner summary.",
+   "at": "2026-12-14T05:29:38.279Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Viktor",
+   "phase": "redo",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-14T05:29:38.280Z"
+  },
+  {
+   "type": "cost",
+   "team": "operations",
+   "member": "Viktor",
+   "usd": 0.05322,
+   "totalUsd": 0.484088,
+   "at": "2026-12-14T05:29:53.791Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Viktor",
+   "phase": "redo",
+   "text": "# Spring Window: Week-Before Checklist\n\nDay 7 is seven days before install. Day 0 is install day.\n\n| Day | Step | Owner |\n|---|---|---|\n| 7 | Send look and key image to florist, once the send is approved | Studio |\n| 7 | Florist approves the look and the wording \"Spring is in\" | Florist |\n| 7 | Florist confirms flowers come from shop stock, outside the $80 | Florist |\n| **Hold: nothing below starts until the florist has approved the look and wording and confirmed the flowers** | | |\n| 6 | Get approval to spend $70 on materials | Studio |\n| 6 | Buy 12 secondhand jars and 3 secondhand crates | Studio |\n| 6 | Buy kraft paper, coral and pale green paint, twine, clips, tape, chalk marker | Studio |\n| 6 | Log each receipt in the budget sheet | Studio |\n| 5 | Collect delivery boxes for the tulip | Studio |\n| 5 | Wash jars, check crates for splinters and wobble | Studio |\n| 4 | Cut the 1.5 m tulip, stem and two leaves | Studio |\n| 3 | Paint flower coral, stem and leaves pale green | Studio |\n| 2 | Drying day, no handling | — |\n| 1 | Pull and condition tulips and ranunculus | Florist |\n| 1 | Clean inside of window glass | Florist |\n| 0 | Install step 1: Lay kraft paper, place crates at stepped heights | Studio |\n| 0 | Install step 2: Lean tulip on the left glass, secure with twine and clips | Studio |\n| 0 | Install step 3: Fill jars, set a row at the tulip's base and the rest on the crates | Studio + Florist |\n| 0 | Install step 4: Write \"Spring is in\" low on the right of the glass | Studio |\n| 0 | Install step 5: Florist walks the finished window from the pavement and signs off | Florist |\n\n# Budget sheet\n\n| Item | Estimate | Actual |\n|---|---|---|\n| Kraft paper roll | $12 | |\n| Cardboard (reused delivery boxes) | $0 | |\n| Paint (coral and pale green) | $10 | |\n| 12 secondhand jars | $15 | |\n| 3 secondhand crates | $18 | |\n| Twine, clips, tape | $7 | |\n| Window chalk marker | $8 | |\n| **Total** | **$70** | |\n| **Spare against $80** | **$10** | |\n\nFlowers come from shop stock and sit outside this budget. The crates, jars and kraft paper are kept for the next window. The tulip is kept to repaint or to use as a template.\n\n## Still to check\n\n- The install date, so Day 7 to Day 0 can be set against real dates.\n- Clock times for every step, Day 7 to Day 0. These depend on the shop's opening hours and when the florist is free. Install steps 3 and 5 need the florist on Day 0.\n- The florist needs to agree to the tasks and timings given to her: approving the look and wording and confirming the flowers on Day 7, pulling and conditioning flowers on Day 1, cleaning the glass on Day 1, and joining install steps 3 and 5.\n- Which side of the glass \"Spring is in\" goes on. From inside, it has to be mirror-lettered to read from the pavement, which is hard in loose handwriting. From outside, it is open to rain and street cleaning. Install step 4 is planned once this is decided.\n- Whether the reused delivery boxes are big enough to cut a 1.5 m tulip in one piece. If pieces need joining, Day 4 takes longer and taped seams may show through the flat coral paint.\n- Who at the studio sends, gets approvals, logs receipts, buys, builds and installs. \"Studio\" in the checklist stands for that person.\n- Whether the window gets direct afternoon sun. If it does, the florist may need to swap stems mid-week.\n\n## Needs approval\n\n- [send] The window look and key image to the florist for approval on Day 7, before anything is bought or built.\n- [spend $70] Kraft paper, paint, secondhand jars and crates, twine, clips, tape and a chalk marker on Day 6, once the florist has approved the look.",
+   "step": 2,
+   "team": "operations",
+   "at": "2026-12-14T05:29:53.792Z"
   },
   {
    "type": "work-saved",
    "step": 2,
    "team": "operations",
-   "title": "Week-before checklist: \"Early light\" spring window",
-   "file": "work/operations/2026-12-11-week-before-checklist-early-light-spring-window.md",
+   "title": "Spring Window: Week-Before Checklist",
+   "file": "work/operations/2026-12-14-spring-window-week-before-checklist.md",
    "status": "done",
-   "at": "2026-12-11T20:12:02.894Z"
+   "at": "2026-12-14T05:29:53.794Z"
   },
   {
    "type": "approval-asked",
    "step": 2,
    "team": "operations",
    "approval": {
-    "id": "A26",
+    "id": "A60",
     "kind": "send",
-    "what": "The look and key image brief to the florist by end of Day 3, so the florist has Day 4 to reply. Owner: Saskia.",
-    "job": "20261211-151027-creative-describes-a-sim",
+    "what": "The window look and key image to the florist for approval on Day 7, before anything is bought or built.",
+    "job": "20261214-002707-our-client-is-a-florist",
     "team": "operations",
     "status": "pending",
-    "askedAt": "2026-12-11T20:12:02.894Z"
+    "askedAt": "2026-12-14T05:29:53.795Z"
    },
-   "at": "2026-12-11T20:12:02.895Z"
+   "at": "2026-12-14T05:29:53.796Z"
+  },
+  {
+   "type": "approval-asked",
+   "step": 2,
+   "team": "operations",
+   "approval": {
+    "id": "A61",
+    "kind": "spend",
+    "what": "Kraft paper, paint, secondhand jars and crates, twine, clips, tape and a chalk marker on Day 6, once the florist has approved the look.",
+    "usd": 70,
+    "job": "20261214-002707-our-client-is-a-florist",
+    "team": "operations",
+    "status": "pending",
+    "askedAt": "2026-12-14T05:29:53.797Z"
+   },
+   "at": "2026-12-14T05:29:53.798Z"
   },
   {
    "type": "speaking",
@@ -805,149 +842,137 @@
    "phase": "summary",
    "step": 0,
    "team": "front-desk",
-   "at": "2026-12-11T20:12:02.895Z"
+   "at": "2026-12-14T05:29:53.799Z"
   },
   {
    "type": "cost",
    "team": "front-desk",
    "member": "Greta",
-   "usd": 0.0009501000000000001,
-   "totalUsd": 0.1082535,
-   "at": "2026-12-11T20:12:09.447Z"
+   "usd": 0.030912,
+   "totalUsd": 0.515,
+   "at": "2026-12-14T05:30:00.714Z"
   },
   {
    "type": "spoke",
    "member": "Greta",
    "phase": "summary",
-   "text": "# Early light: spring window look and checklist are drafted, awaiting your send approval\n\n**Creative has a one-image spring window look and Production has turned it into a four-day checklist, both still drafts; the next step is sending the brief to the florist by end of Day 3.**\n\n## Why\n- The look is one clay jug with a single stem of pale yellow daffodils and a small \"In season this week\" card, with nothing else in the frame. *(Creative)*\n- The checklist runs in order: the florist confirms the order and stem length, the shop checks the window, Creative sends the brief to the florist by end of Day 3, and the florist approves on Day 4. *(Production)*\n- Nothing goes in the window or online until the florist approves. *(Creative, Production)*\n\n## What is ready\n- Creative: the look, palette and key image brief. Draft, not sent.\n- Production: the week-before checklist. Draft, not run.\n\n## What we do not know\n- The window date, so Days 1 to 4 cannot yet become calendar dates.\n- Who owns the florist's Day 1 order step. Not yet assigned.\n- Daffodil quantity, whether the shop already has the jug and sill, and the costs of paper, card, ink and the florist's handwriting time. All to be confirmed.\n- The budget total. Not yet priced.\n\n## Waiting for you\n1. Approve sending the look and key image brief to the florist by end of Day 3. Saskia owns this. Creative and Production both listed it; it is one item.\n2. Give the window date.\n3. Name who tracks the florist's Day 1 order.",
+   "text": "# Spring Window: One Big Tulip, Ready for the Florist's Approval\n\n**A cardboard tulip and real flowers in jars for the 2 m window costs $70 of the $80, with a week-before checklist ready once the florist approves the look.**\n\n## Why\n\n- A 1.5 m coral cardboard tulip leans on the left glass, with real tulips and ranunculus in jam jars at its base and on three stepped crates. *Creative*\n- Materials come to $70, leaving $10 spare. Flowers come from shop stock, outside the budget. *Creative*\n- Nothing is bought or built until the florist approves the look and wording and confirms the flowers. *Production*\n\n## What is ready\n\n- Creative: the window look, layout, costs and key image. A draft, not sent.\n- Production: a Day 7 to Day 0 checklist and budget sheet. A draft, not started.\n\n## What we do not know\n\n- Whether the florist confirms the flowers sit outside the $80 and approves \"Spring is in\".\n- The install date, and clock times for each step.\n- Whether the florist agrees to her tasks on Day 7, Day 1 and install day.\n- Which side of the glass the wording goes on.\n- Whether the delivery boxes are big enough to cut the tulip in one piece.\n- Who at the studio does the sending, buying, building and installing.\n- Whether the window gets direct afternoon sun.\n\n## Waiting for you\n\n1. Send the window look and key image to the florist for approval, before anything is bought or built. Both teams asked for this send.\n2. Spend $70 on kraft paper, paint, secondhand jars and crates, twine, clips, tape and a chalk marker, once the florist approves the look. Both teams asked for this spend.\n\n*I sent this request only to the teams it named, Creative and Production. Insight, Strategy, Copy and Digital were not needed.*",
    "step": 0,
    "team": "front-desk",
-   "at": "2026-12-11T20:12:09.448Z"
+   "at": "2026-12-14T05:30:00.715Z"
   },
   {
    "type": "work-saved",
    "step": 0,
    "team": "front-desk",
-   "title": "Early light: spring window look and checklist are drafted, awaiting your send approval",
-   "file": "work/front-desk/2026-12-11-early-light-spring-window-look-and-checklist-are-d.md",
+   "title": "Spring Window: One Big Tulip, Ready for the Florist's Approval",
+   "file": "work/front-desk/2026-12-14-spring-window-one-big-tulip-ready-for-the-florist.md",
    "status": "done",
-   "at": "2026-12-11T20:12:09.449Z"
+   "at": "2026-12-14T05:30:00.716Z"
   },
   {
    "type": "job-finished",
-   "job": "20261211-151027-creative-describes-a-sim",
+   "job": "20261214-002707-our-client-is-a-florist",
    "status": "done",
-   "usd": 0.1082535,
-   "at": "2026-12-11T20:12:09.451Z"
+   "usd": 0.515,
+   "at": "2026-12-14T05:30:00.718Z"
   }
  ],
  "work": [
   {
-   "file": "work/design/2026-12-11-early-light-spring-window-look-for-the-florist.md",
+   "file": "work/design/2026-12-14-spring-window-one-big-tulip.md",
    "team": "design",
-   "title": "Early light: spring window look for the florist",
+   "title": "Spring Window: One Big Tulip",
    "status": "done",
-   "markdown": "---\ntitle: \"Early light: spring window look for the florist\"\nteam: design\njob: 20261211-151027-creative-describes-a-sim\ndate: 2026-12-11\nlead: \"Saskia\"\nchecked_by: \"Marguerite\"\nstatus: done\n---\n\n# Early light: spring window look for the florist\n\nA passer-by should see one stem and a small card and slow down. That is the whole idea.\n\n## The look\n\n- **Concept:** \"Early light.\" One tall stem of pale yellow daffodils in a plain clay jug, with a small card reading \"In season this week.\" Nothing else in the frame.\n- **Palette:** sage #A8B5A0, cream #F5F0E6, pale yellow #F3D98B, warm grey wood tone.\n- **Card lettering:** handwritten by the florist in dark ink. One line only.\n- **Window:** no logos, no bought-in arrangements, no florist's filler greenery.\n\n## Images\n\n- [image 1:1] A single clay jug on a bare wooden sill, one stem of pale yellow daffodils leaning slightly left, soft morning light from the right, sage-green paper behind, and a small cream card tucked at the base. Eye-level, square crop, no people, no props beyond these. Calm and muted. All elements are generic and described from scratch, with no existing brand, logo or artwork referenced.\n\n  ![A single clay jug on a bare wooden sill, one stem of pale yellow daffodils leaning slightly left, soft morning light from the right, sage-green paper behind, and a small cream card tucked at the base. Eye-level, square crop, no people, no props beyond these. Calm and muted. All elements are generic and described from scratch, with no existing brand, logo or artwork referenced.](<./20261211-151133-design-image-1.png>)\n\n## Week before the window goes up\n\nWork through these in order. Each step depends on the one before it.\n\n1. **Day 1, florist:** confirms the daffodil order and delivery date. The stem length confirmed here decides which jug the shop uses in step 2.\n2. **Day 2, shop:** checks that the jug and sill match the look, using the stem length from step 1. If they don't match, the shop tells Creative before step 3.\n3. **Day 3, Creative:** sends the look and the key image brief to the florist for approval. Saskia sends it, and it goes out no later than the end of Day 3.\n4. **Day 4, florist:** replies with approval or changes. Nothing goes in the window or online until this approval is given.\n\n## Needs approval\n\n- [send] The look and the key image brief go to the florist by the end of Day 3. Owner: Saskia, Creative lead. Deadline: end of Day 3, so the florist has Day 4 to reply before the window is dressed.\n"
+   "markdown": "---\ntitle: \"Spring Window: One Big Tulip\"\nteam: design\njob: 20261214-002707-our-client-is-a-florist\ndate: 2026-12-14\nlead: \"Saskia\"\nchecked_by: \"Marguerite\"\nstatus: done\n---\n\n# Spring Window: One Big Tulip\n\nFrom across the street you see a coral tulip taller than a child, leaning on the glass like it's waiting for the shop to open. Up close, the real tulips and ranunculus are lined up at its feet in jam jars.\n\n**Brief:** One big cardboard tulip and real flowers in jars, so the window reads as spring from the far pavement and still rewards a closer look.\n\n**Key image:** A single 1.5 m cardboard tulip, painted flat coral with a pale green stem and leaves, leans against the left side of the glass. A row of jam jars holding real tulips and ranunculus sits at its base.\n\n**Layout (2 m wide):**\n- **Left:** The cardboard tulip, leaning slightly toward the centre.\n- **Centre and right:** Three wooden crates at stepped heights, each holding jars of mixed stems.\n- **Floor:** Kraft paper laid flat as the base.\n- **Glass:** \"Spring is in\" in white chalk marker, low on the right, in loose handwriting.\n\n**Palette:** Coral, pale green, kraft brown and clear glass. The flowers bring all the other colour.\n\n**Rough costs:**\n\n| Item | Cost |\n|---|---|\n| Kraft paper roll | $12 |\n| Cardboard (reused delivery boxes) | $0 |\n| Paint (coral and pale green) | $10 |\n| 12 clear jars, secondhand | $15 |\n| 3 wooden crates, secondhand | $18 |\n| Twine, clips, tape | $7 |\n| Window chalk marker | $8 |\n| **Total** | **$70 ($10 spare)** |\n\n**Keeps for next time:** The crates, jars and kraft paper stay for the next window. The tulip can be repainted, or a new cardboard flower can be cut for each season from the same boxes.\n\n## Images\n\n- [image 4:3] Front view of a small florist's shop window, about two metres wide, seen from the pavement in soft morning light. On the left, a hand-cut cardboard tulip about 1.5 metres tall, painted flat coral with a pale green stem and two broad leaves, leans gently against the inside of the glass. At its base sits a row of clear jam jars filled with real coral and pink tulips and cream and apricot ranunculus. Across the centre and right, three weathered wooden crates stand at stepped heights, each holding more jars of mixed stems. The floor of the window is covered in plain kraft paper. Low on the right of the glass, \"Spring is in\" is written in loose white chalk-marker handwriting. Simple, handmade, warm, no logos or signage.\n\n  ![Front view of a small florist's shop window, about two metres wide, seen from the pavement in soft morning light. On the left, a hand-cut cardboard tulip about 1.5 metres tall, painted flat coral with a pale green stem and two broad leaves, leans gently against the inside of the glass. At its base sits a row of clear jam jars filled with real coral and pink tulips and cream and apricot ranunculus. Across the centre and right, three weathered wooden crates stand at stepped heights, each holding more jars of mixed stems. The floor of the window is covered in plain kraft paper. Low on the right of the glass, \"Spring is in\" is written in loose white chalk-marker handwriting. Simple, handmade, warm, no logos or signage.](<./20261214-002819-design-image-1.png>)\n\n## Still to check\n\n- Flowers come from shop stock and sit outside the $80. The client needs to confirm this.\n- The client needs to approve \"Spring is in\" as the window wording.\n\n## Needs approval\n\n- [send] This window look and key image brief to the florist for approval before anything is bought or built.\n- [spend $70] Kraft paper, paint, secondhand jars and crates, twine, clips, tape and a chalk marker for the window, once the client approves the look.\n"
   },
   {
-   "file": "work/operations/2026-12-11-week-before-checklist-early-light-spring-window.md",
+   "file": "work/operations/2026-12-14-spring-window-week-before-checklist.md",
    "team": "operations",
-   "title": "Week-before checklist: \"Early light\" spring window",
+   "title": "Spring Window: Week-Before Checklist",
    "status": "done",
-   "markdown": "---\ntitle: \"Week-before checklist: \\\"Early light\\\" spring window\"\nteam: operations\njob: 20261211-151027-creative-describes-a-sim\ndate: 2026-12-11\nlead: \"Viktor\"\nchecked_by: \"Aiko\"\nstatus: done\n---\n\n# Week-before checklist: \"Early light\" spring window\n\nDays are relative to the window date. Each step depends on the one before it.\n\n1. **Day 1, florist (client).** Confirm the daffodil order and delivery date, and record the stem length. Owner: not yet assigned.\n2. **Day 2, shop (client).** Check the window against the look:\n   - a plain clay jug holding one stem of pale yellow daffodils, leaning slightly left\n   - a bare wooden sill\n   - sage-green paper behind the jug\n   - a small cream card tucked at the base, with one line in dark ink reading \"In season this week.\"\n   - nothing else in the frame: no logos, no bought-in arrangements, no filler greenery\n\n   Use the Day 1 stem length to confirm the jug is the right size. Any mismatch goes to Creative before Day 3.\n3. **Day 3, Creative.** Send the look and the key image brief to the florist for approval. Owner: Saskia. Deadline: end of Day 3. Status: draft, not sent.\n4. **Day 4, florist (client).** Approve or request changes before the window is dressed.\n\nNothing goes in the window or online until the Day 4 approval.\n\n## Open items\n\n- **Window date:** needed to turn Days 1 to 4 into calendar dates.\n- **Day 1 owner:** not yet assigned. The team needs to name who tracks the florist's order step.\n- **Daffodil quantity:** set by the Day 1 stem length. Florist to quote.\n- **Jug and sill:** shop to confirm whether they already have them.\n- **Sage paper, cream card, dark ink:** cost to be confirmed.\n- **Florist's handwriting on the card:** florist's time, to be confirmed.\n- **Budget total:** not yet priced.\n\nLeft out of this checklist: prices, the window-dressing day and any online post. These can be added once the window date is set.\n\n## Needs approval\n\n- [send] The look and key image brief to the florist by end of Day 3, so the florist has Day 4 to reply. Owner: Saskia.\n"
+   "markdown": "---\ntitle: \"Spring Window: Week-Before Checklist\"\nteam: operations\njob: 20261214-002707-our-client-is-a-florist\ndate: 2026-12-14\nlead: \"Viktor\"\nchecked_by: \"Aiko\"\nstatus: done\n---\n\n# Spring Window: Week-Before Checklist\n\nDay 7 is seven days before install. Day 0 is install day.\n\n| Day | Step | Owner |\n|---|---|---|\n| 7 | Send look and key image to florist, once the send is approved | Studio |\n| 7 | Florist approves the look and the wording \"Spring is in\" | Florist |\n| 7 | Florist confirms flowers come from shop stock, outside the $80 | Florist |\n| **Hold: nothing below starts until the florist has approved the look and wording and confirmed the flowers** | | |\n| 6 | Get approval to spend $70 on materials | Studio |\n| 6 | Buy 12 secondhand jars and 3 secondhand crates | Studio |\n| 6 | Buy kraft paper, coral and pale green paint, twine, clips, tape, chalk marker | Studio |\n| 6 | Log each receipt in the budget sheet | Studio |\n| 5 | Collect delivery boxes for the tulip | Studio |\n| 5 | Wash jars, check crates for splinters and wobble | Studio |\n| 4 | Cut the 1.5 m tulip, stem and two leaves | Studio |\n| 3 | Paint flower coral, stem and leaves pale green | Studio |\n| 2 | Drying day, no handling | — |\n| 1 | Pull and condition tulips and ranunculus | Florist |\n| 1 | Clean inside of window glass | Florist |\n| 0 | Install step 1: Lay kraft paper, place crates at stepped heights | Studio |\n| 0 | Install step 2: Lean tulip on the left glass, secure with twine and clips | Studio |\n| 0 | Install step 3: Fill jars, set a row at the tulip's base and the rest on the crates | Studio + Florist |\n| 0 | Install step 4: Write \"Spring is in\" low on the right of the glass | Studio |\n| 0 | Install step 5: Florist walks the finished window from the pavement and signs off | Florist |\n\n# Budget sheet\n\n| Item | Estimate | Actual |\n|---|---|---|\n| Kraft paper roll | $12 | |\n| Cardboard (reused delivery boxes) | $0 | |\n| Paint (coral and pale green) | $10 | |\n| 12 secondhand jars | $15 | |\n| 3 secondhand crates | $18 | |\n| Twine, clips, tape | $7 | |\n| Window chalk marker | $8 | |\n| **Total** | **$70** | |\n| **Spare against $80** | **$10** | |\n\nFlowers come from shop stock and sit outside this budget. The crates, jars and kraft paper are kept for the next window. The tulip is kept to repaint or to use as a template.\n\n## Still to check\n\n- The install date, so Day 7 to Day 0 can be set against real dates.\n- Clock times for every step, Day 7 to Day 0. These depend on the shop's opening hours and when the florist is free. Install steps 3 and 5 need the florist on Day 0.\n- The florist needs to agree to the tasks and timings given to her: approving the look and wording and confirming the flowers on Day 7, pulling and conditioning flowers on Day 1, cleaning the glass on Day 1, and joining install steps 3 and 5.\n- Which side of the glass \"Spring is in\" goes on. From inside, it has to be mirror-lettered to read from the pavement, which is hard in loose handwriting. From outside, it is open to rain and street cleaning. Install step 4 is planned once this is decided.\n- Whether the reused delivery boxes are big enough to cut a 1.5 m tulip in one piece. If pieces need joining, Day 4 takes longer and taped seams may show through the flat coral paint.\n- Who at the studio sends, gets approvals, logs receipts, buys, builds and installs. \"Studio\" in the checklist stands for that person.\n- Whether the window gets direct afternoon sun. If it does, the florist may need to swap stems mid-week.\n\n## Needs approval\n\n- [send] The window look and key image to the florist for approval on Day 7, before anything is bought or built.\n- [spend $70] Kraft paper, paint, secondhand jars and crates, twine, clips, tape and a chalk marker on Day 6, once the florist has approved the look.\n"
   },
   {
-   "file": "work/front-desk/2026-12-11-early-light-spring-window-look-and-checklist-are-d.md",
+   "file": "work/front-desk/2026-12-14-spring-window-one-big-tulip-ready-for-the-florist.md",
    "team": "front-desk",
-   "title": "Early light: spring window look and checklist are drafted, awaiting your send approval",
+   "title": "Spring Window: One Big Tulip, Ready for the Florist's Approval",
    "status": "done",
-   "markdown": "---\ntitle: \"Early light: spring window look and checklist are drafted, awaiting your send approval\"\nteam: front-desk\njob: 20261211-151027-creative-describes-a-sim\ndate: 2026-12-11\nlead: \"Greta\"\nchecked_by: \"Greta\"\nstatus: done\n---\n\n# Early light: spring window look and checklist are drafted, awaiting your send approval\n\n**Creative has a one-image spring window look and Production has turned it into a four-day checklist, both still drafts; the next step is sending the brief to the florist by end of Day 3.**\n\n## Why\n- The look is one clay jug with a single stem of pale yellow daffodils and a small \"In season this week\" card, with nothing else in the frame. *(Creative)*\n- The checklist runs in order: the florist confirms the order and stem length, the shop checks the window, Creative sends the brief to the florist by end of Day 3, and the florist approves on Day 4. *(Production)*\n- Nothing goes in the window or online until the florist approves. *(Creative, Production)*\n\n## What is ready\n- Creative: the look, palette and key image brief. Draft, not sent.\n- Production: the week-before checklist. Draft, not run.\n\n## What we do not know\n- The window date, so Days 1 to 4 cannot yet become calendar dates.\n- Who owns the florist's Day 1 order step. Not yet assigned.\n- Daffodil quantity, whether the shop already has the jug and sill, and the costs of paper, card, ink and the florist's handwriting time. All to be confirmed.\n- The budget total. Not yet priced.\n\n## Waiting for you\n1. Approve sending the look and key image brief to the florist by end of Day 3. Saskia owns this. Creative and Production both listed it; it is one item.\n2. Give the window date.\n3. Name who tracks the florist's Day 1 order.\n"
+   "markdown": "---\ntitle: \"Spring Window: One Big Tulip, Ready for the Florist's Approval\"\nteam: front-desk\njob: 20261214-002707-our-client-is-a-florist\ndate: 2026-12-14\nlead: \"Greta\"\nchecked_by: \"Greta\"\nstatus: done\n---\n\n# Spring Window: One Big Tulip, Ready for the Florist's Approval\n\n**A cardboard tulip and real flowers in jars for the 2 m window costs $70 of the $80, with a week-before checklist ready once the florist approves the look.**\n\n## Why\n\n- A 1.5 m coral cardboard tulip leans on the left glass, with real tulips and ranunculus in jam jars at its base and on three stepped crates. *Creative*\n- Materials come to $70, leaving $10 spare. Flowers come from shop stock, outside the budget. *Creative*\n- Nothing is bought or built until the florist approves the look and wording and confirms the flowers. *Production*\n\n## What is ready\n\n- Creative: the window look, layout, costs and key image. A draft, not sent.\n- Production: a Day 7 to Day 0 checklist and budget sheet. A draft, not started.\n\n## What we do not know\n\n- Whether the florist confirms the flowers sit outside the $80 and approves \"Spring is in\".\n- The install date, and clock times for each step.\n- Whether the florist agrees to her tasks on Day 7, Day 1 and install day.\n- Which side of the glass the wording goes on.\n- Whether the delivery boxes are big enough to cut the tulip in one piece.\n- Who at the studio does the sending, buying, building and installing.\n- Whether the window gets direct afternoon sun.\n\n## Waiting for you\n\n1. Send the window look and key image to the florist for approval, before anything is bought or built. Both teams asked for this send.\n2. Spend $70 on kraft paper, paint, secondhand jars and crates, twine, clips, tape and a chalk marker, once the florist approves the look. Both teams asked for this spend.\n\n*I sent this request only to the teams it named, Creative and Production. Insight, Strategy, Copy and Digital were not needed.*\n"
   }
  ],
  "assets": [
   {
    "team": "design",
-   "name": "20261211-151133-design-image-1.png",
-   "file": "marketing-studio--florist-window/20261211-151133-design-image-1.png"
+   "name": "20261214-002819-design-image-1.png",
+   "file": "marketing-studio--florist-window/20261214-002819-design-image-1.png"
   }
  ],
  "costs": [
   {
-   "at": "2026-12-11T20:10:28.253Z",
-   "job": "20261211-151027-creative-describes-a-sim",
+   "at": "2026-12-14T05:27:11.519Z",
+   "job": "20261214-002707-our-client-is-a-florist",
    "team": "design",
    "member": "Saskia",
    "phase": "plan",
-   "model": "claude-haiku-5-5",
-   "inputTokens": 591,
-   "outputTokens": 40,
-   "usd": 0.0000791,
+   "model": "claude-opus-5-5",
+   "inputTokens": 627,
+   "outputTokens": 238,
+   "usd": 0.007268,
    "billing": "real"
   },
   {
-   "at": "2026-12-11T20:10:31.343Z",
-   "job": "20261211-151027-creative-describes-a-sim",
+   "at": "2026-12-14T05:27:20.387Z",
+   "job": "20261214-002707-our-client-is-a-florist",
    "team": "design",
    "member": "Deniz",
    "phase": "part",
-   "model": "claude-haiku-5-5",
-   "inputTokens": 618,
-   "outputTokens": 378,
-   "usd": 0.0002508,
+   "model": "claude-opus-5-5",
+   "inputTokens": 743,
+   "outputTokens": 849,
+   "usd": 0.019952,
    "billing": "real"
   },
   {
-   "at": "2026-12-11T20:10:39.021Z",
-   "job": "20261211-151027-creative-describes-a-sim",
+   "at": "2026-12-14T05:27:32.678Z",
+   "job": "20261214-002707-our-client-is-a-florist",
    "team": "design",
    "member": "Saskia",
    "phase": "draft",
-   "model": "claude-haiku-5-5",
-   "inputTokens": 1142,
-   "outputTokens": 1644,
-   "usd": 0.0009362000000000001,
+   "model": "claude-opus-5-5",
+   "inputTokens": 1529,
+   "outputTokens": 1377,
+   "usd": 0.033656,
    "billing": "real"
   },
   {
-   "at": "2026-12-11T20:10:44.453Z",
-   "job": "20261211-151027-creative-describes-a-sim",
+   "at": "2026-12-14T05:27:37.225Z",
+   "job": "20261214-002707-our-client-is-a-florist",
    "team": "design",
    "member": "Marguerite",
    "phase": "review",
-   "model": "claude-haiku-5-5",
-   "inputTokens": 1062,
-   "outputTokens": 988,
-   "usd": 0.0006002000000000001,
+   "model": "claude-opus-5-5",
+   "inputTokens": 1766,
+   "outputTokens": 412,
+   "usd": 0.015304,
    "billing": "real"
   },
   {
-   "at": "2026-12-11T20:10:51.313Z",
-   "job": "20261211-151027-creative-describes-a-sim",
-   "team": "design",
-   "member": "Saskia",
-   "phase": "revise",
-   "model": "claude-haiku-5-5",
-   "inputTokens": 1273,
-   "outputTokens": 1442,
-   "usd": 0.0008483,
-   "billing": "real"
-  },
-  {
-   "at": "2026-12-11T20:10:54.794Z",
-   "job": "20261211-151027-creative-describes-a-sim",
+   "at": "2026-12-14T05:27:43.328Z",
+   "job": "20261214-002707-our-client-is-a-florist",
    "team": "front-desk",
    "member": "Greta",
    "phase": "grade",
    "about": "design",
-   "model": "claude-haiku-5-5",
-   "inputTokens": 1338,
-   "outputTokens": 537,
-   "usd": 0.0004023,
+   "model": "claude-opus-5-5",
+   "inputTokens": 1813,
+   "outputTokens": 559,
+   "usd": 0.018432,
    "billing": "real"
   },
   {
-   "at": "2026-12-11T20:11:33.740Z",
-   "job": "20261211-151027-creative-describes-a-sim",
+   "at": "2026-12-14T05:28:19.657Z",
+   "job": "20261214-002707-our-client-is-a-florist",
    "team": "design",
    "member": "Deniz",
    "phase": "image",
@@ -958,120 +983,152 @@
    "billing": "real"
   },
   {
-   "at": "2026-12-11T20:11:36.500Z",
-   "job": "20261211-151027-creative-describes-a-sim",
+   "at": "2026-12-14T05:28:25.757Z",
+   "job": "20261214-002707-our-client-is-a-florist",
    "team": "operations",
    "member": "Viktor",
    "phase": "plan",
-   "model": "claude-haiku-5-5",
-   "inputTokens": 1404,
-   "outputTokens": 354,
-   "usd": 0.00031739999999999996,
+   "model": "claude-opus-5-5",
+   "inputTokens": 1918,
+   "outputTokens": 487,
+   "usd": 0.017412,
    "billing": "real"
   },
   {
-   "at": "2026-12-11T20:11:42.842Z",
-   "job": "20261211-151027-creative-describes-a-sim",
+   "at": "2026-12-14T05:28:34.640Z",
+   "job": "20261214-002707-our-client-is-a-florist",
    "team": "operations",
    "member": "Nell",
    "phase": "part",
-   "model": "claude-haiku-5-5",
-   "inputTokens": 1477,
-   "outputTokens": 1303,
-   "usd": 0.0007992,
+   "model": "claude-opus-5-5",
+   "inputTokens": 2265,
+   "outputTokens": 981,
+   "usd": 0.02868,
    "billing": "real"
   },
   {
-   "at": "2026-12-11T20:11:49.463Z",
-   "job": "20261211-151027-creative-describes-a-sim",
+   "at": "2026-12-14T05:28:52.555Z",
+   "job": "20261214-002707-our-client-is-a-florist",
    "team": "operations",
    "member": "Viktor",
    "phase": "draft",
-   "model": "claude-haiku-5-5",
-   "inputTokens": 2001,
-   "outputTokens": 1602,
-   "usd": 0.0010011,
+   "model": "claude-opus-5-5",
+   "inputTokens": 2953,
+   "outputTokens": 1983,
+   "usd": 0.051472,
    "billing": "real"
   },
   {
-   "at": "2026-12-11T20:11:55.826Z",
-   "job": "20261211-151027-creative-describes-a-sim",
+   "at": "2026-12-14T05:29:10.166Z",
+   "job": "20261214-002707-our-client-is-a-florist",
    "team": "operations",
    "member": "Aiko",
    "phase": "review",
-   "model": "claude-haiku-5-5",
-   "inputTokens": 1972,
-   "outputTokens": 1290,
-   "usd": 0.0008422000000000001,
+   "model": "claude-opus-5-5",
+   "inputTokens": 3233,
+   "outputTokens": 1680,
+   "usd": 0.046532,
    "billing": "real"
   },
   {
-   "at": "2026-12-11T20:12:00.094Z",
-   "job": "20261211-151027-creative-describes-a-sim",
+   "at": "2026-12-14T05:29:25.525Z",
+   "job": "20261214-002707-our-client-is-a-florist",
    "team": "operations",
    "member": "Viktor",
    "phase": "revise",
-   "model": "claude-haiku-5-5",
-   "inputTokens": 2254,
-   "outputTokens": 1045,
-   "usd": 0.0007479,
+   "model": "claude-opus-5-5",
+   "inputTokens": 3727,
+   "outputTokens": 1854,
+   "usd": 0.051988,
    "billing": "real"
   },
   {
-   "at": "2026-12-11T20:12:02.891Z",
-   "job": "20261211-151027-creative-describes-a-sim",
+   "at": "2026-12-14T05:29:38.276Z",
+   "job": "20261214-002707-our-client-is-a-florist",
    "team": "front-desk",
    "member": "Greta",
    "phase": "grade",
    "about": "operations",
-   "model": "claude-haiku-5-5",
-   "inputTokens": 2192,
-   "outputTokens": 519,
-   "usd": 0.00047870000000000003,
+   "model": "claude-opus-5-5",
+   "inputTokens": 3528,
+   "outputTokens": 1303,
+   "usd": 0.040172,
    "billing": "real"
   },
   {
-   "at": "2026-12-11T20:12:09.446Z",
-   "job": "20261211-151027-creative-describes-a-sim",
+   "at": "2026-12-14T05:29:53.788Z",
+   "job": "20261214-002707-our-client-is-a-florist",
+   "team": "operations",
+   "member": "Viktor",
+   "phase": "redo",
+   "model": "claude-opus-5-5",
+   "inputTokens": 3980,
+   "outputTokens": 1865,
+   "usd": 0.05322,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:30:00.711Z",
+   "job": "20261214-002707-our-client-is-a-florist",
    "team": "front-desk",
    "member": "Greta",
    "phase": "summary",
-   "model": "claude-haiku-5-5",
-   "inputTokens": 2406,
-   "outputTokens": 1419,
-   "usd": 0.0009501000000000001,
+   "model": "claude-opus-5-5",
+   "inputTokens": 3898,
+   "outputTokens": 766,
+   "usd": 0.030912,
    "billing": "real"
   }
  ],
  "approvals": [
   {
-   "id": "A24",
+   "id": "A57",
    "kind": "run",
-   "job": "20261211-151027-creative-describes-a-sim",
-   "what": "Creative describes a simple, original look for a florist's spring window, with one key image, then production turns it into a checklist for the week before.",
-   "usd": 0.25,
+   "job": "20261214-002707-our-client-is-a-florist",
+   "what": "Our client is a florist with a shop window two metres wide and $80 to spend on it. Tulips and ranunculus are in season. Creative describes a simple, original look for the spring window, with one key image. Then production turns it into a checklist for the week before.",
+   "usd": 1.27,
    "status": "approved",
-   "askedAt": "2026-12-11T20:10:27.540Z",
-   "decidedAt": "2026-12-11T20:10:27.541Z",
+   "askedAt": "2026-12-14T05:27:07.909Z",
+   "decidedAt": "2026-12-14T05:27:07.910Z",
    "decidedBy": "command line (record --real --yes)"
   },
   {
-   "id": "A25",
+   "id": "A58",
    "kind": "send",
-   "what": "The look and the key image brief go to the florist by the end of Day 3. Owner: Saskia, Creative lead. Deadline: end of Day 3, so the florist has Day 4 to reply before the window is dressed.",
-   "job": "20261211-151027-creative-describes-a-sim",
+   "what": "This window look and key image brief to the florist for approval before anything is bought or built.",
+   "job": "20261214-002707-our-client-is-a-florist",
    "team": "design",
    "status": "pending",
-   "askedAt": "2026-12-11T20:11:33.747Z"
+   "askedAt": "2026-12-14T05:28:19.664Z"
   },
   {
-   "id": "A26",
+   "id": "A59",
+   "kind": "spend",
+   "what": "Kraft paper, paint, secondhand jars and crates, twine, clips, tape and a chalk marker for the window, once the client approves the look.",
+   "usd": 70,
+   "job": "20261214-002707-our-client-is-a-florist",
+   "team": "design",
+   "status": "pending",
+   "askedAt": "2026-12-14T05:28:19.666Z"
+  },
+  {
+   "id": "A60",
    "kind": "send",
-   "what": "The look and key image brief to the florist by end of Day 3, so the florist has Day 4 to reply. Owner: Saskia.",
-   "job": "20261211-151027-creative-describes-a-sim",
+   "what": "The window look and key image to the florist for approval on Day 7, before anything is bought or built.",
+   "job": "20261214-002707-our-client-is-a-florist",
    "team": "operations",
    "status": "pending",
-   "askedAt": "2026-12-11T20:12:02.894Z"
+   "askedAt": "2026-12-14T05:29:53.795Z"
+  },
+  {
+   "id": "A61",
+   "kind": "spend",
+   "what": "Kraft paper, paint, secondhand jars and crates, twine, clips, tape and a chalk marker on Day 6, once the florist has approved the look.",
+   "usd": 70,
+   "job": "20261214-002707-our-client-is-a-florist",
+   "team": "operations",
+   "status": "pending",
+   "askedAt": "2026-12-14T05:29:53.797Z"
   }
  ]
 }

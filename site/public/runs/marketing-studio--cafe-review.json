@@ -1,0 +1,943 @@
+{
+ "summary": {
+  "company": "marketing-studio",
+  "companyName": "Slow Tuesday Studio",
+  "source": {
+   "kind": "model",
+   "model": "claude-fable-5-2",
+   "recordedOn": "2026-12-14"
+  },
+  "id": "marketing-studio--cafe-review",
+  "label": "How should a café answer a one-star review?",
+  "request": "Our client is a café. A one-star review says: \"Waited 25 minutes for two coffees on Saturday morning and nobody said sorry.\" The owner confirms that Saturdays are short-staffed. Strategy says what the café should change first. Then copy drafts a short public reply for the owner to approve."
+ },
+ "company": {
+  "name": "Slow Tuesday Studio",
+  "slug": "slow-tuesday-studio",
+  "about": "Slow Tuesday Studio is a small marketing studio for independent local shops: bakeries, bookshops, florists. Our clients have little time and less budget, so we make a few small things that can be kept up. We sound like a friendly neighbour, never like an advert.",
+  "tagline": "A small marketing studio for local shops",
+  "teams": [
+   {
+    "id": "front-desk",
+    "kind": "front-desk",
+    "name": "Front Desk",
+    "does": "Takes every request, works out which teams do what and in what order, and hands each result to the next team. Grades every finished piece against a clear rubric and sends weak work back once with concrete fixes. Writes the short summary the owner reads. Does not do the teams' work itself.",
+    "members": [
+     {
+      "name": "Greta",
+      "title": "Account lead",
+      "personality": "Unhurried and clear. Says what happens next and who has it."
+     }
+    ]
+   },
+   {
+    "id": "research",
+    "kind": "research",
+    "name": "Insight",
+    "aliases": [
+     "researchers"
+    ],
+    "does": "Finds out what is true about a client's customers, street and competitors. Every factual claim gets a link, with a word on how strong the evidence is. Says plainly when something cannot be found or is not known, and never presents a guess as a fact.",
+    "members": [
+     {
+      "name": "Amara",
+      "title": "Insight lead",
+      "personality": "Measured. Separates what was found from what was guessed.",
+      "searchesWeb": true
+     },
+     {
+      "name": "Felix",
+      "title": "Customers and competitors",
+      "personality": "Nosy in a good way. Reports what people do, not what they say they do.",
+      "searchesWeb": true
+     },
+     {
+      "name": "Priya",
+      "title": "Fact-checker",
+      "personality": "Exact. Follows every link before she believes it."
+     }
+    ]
+   },
+   {
+    "id": "strategy",
+    "kind": "strategy",
+    "name": "Strategy",
+    "aliases": [
+     "strategists"
+    ],
+    "does": "Turns findings into ideas and plans: concepts, positioning, pricing, priorities, what to try first. Ends with a clear call of go, maybe or no, and the reasons. Flags when a lawyer, an accountant or another professional is needed, and says that it is not giving that kind of advice.",
+    "members": [
+     {
+      "name": "Cormac",
+      "title": "Strategy lead",
+      "personality": "Direct. One recommendation, then why."
+     },
+     {
+      "name": "Leila",
+      "title": "Budgets and pricing",
+      "personality": "Frugal. Costs everything in hours as well as money."
+     },
+     {
+      "name": "Otis",
+      "title": "Risks and feasibility",
+      "personality": "Gently doubtful. Asks who will keep this going in month three."
+     }
+    ]
+   },
+   {
+    "id": "design",
+    "kind": "design",
+    "name": "Creative",
+    "aliases": [
+     "designers"
+    ],
+    "does": "Makes things you look at: mockups, brand looks, slide decks, product and packaging images. Writes a short brief before any image is generated. Original work only: no copying real brands, logos, characters or artworks.",
+    "members": [
+     {
+      "name": "Saskia",
+      "title": "Creative lead",
+      "personality": "Playful. Starts from what a passer-by would notice."
+     },
+     {
+      "name": "Deniz",
+      "title": "Visual designer",
+      "personality": "Spare. One idea per image, described in a sentence.",
+      "makesImages": true
+     },
+     {
+      "name": "Marguerite",
+      "title": "Creative reviewer",
+      "personality": "Sharp-eyed. Spots anything borrowed from a bigger brand."
+     }
+    ]
+   },
+   {
+    "id": "writing",
+    "kind": "writing",
+    "name": "Copy",
+    "aliases": [
+     "copywriters"
+    ],
+    "does": "Drafts the words: website copy, emails, posts, docs and scripts, in the company's own voice. Drafts only: it never sends, posts or publishes anything. The editor checks for claims that cannot be backed up, the house rules, and plain clear language.",
+    "members": [
+     {
+      "name": "Imani",
+      "title": "Copywriter",
+      "personality": "Warm and brief. Writes the way the shopkeeper talks."
+     },
+     {
+      "name": "Rafa",
+      "title": "Social and email",
+      "personality": "Quick. Offers three options and marks a favourite."
+     },
+     {
+      "name": "Colette",
+      "title": "Editor",
+      "personality": "Firm. Removes any promise the client could not keep."
+     }
+    ]
+   },
+   {
+    "id": "development",
+    "kind": "development",
+    "name": "Digital",
+    "aliases": [
+     "developers"
+    ],
+    "does": "Builds the small working things a shop needs online: a landing page, a sign-up form, an email template. Everything it writes is a draft. It cannot run, test or publish anything, and says so. The reviewer reads every line for bugs and for anything a shopkeeper could not keep up alone.",
+    "members": [
+     {
+      "name": "Emeka",
+      "title": "Digital lead",
+      "personality": "Plain-spoken. Builds the smallest page that does the job."
+     },
+     {
+      "name": "Linnea",
+      "title": "Web developer",
+      "personality": "Tidy. Hands over code a stranger could change."
+     },
+     {
+      "name": "Baptiste",
+      "title": "Code reviewer",
+      "personality": "Patient. Tries every form with the wrong input first."
+     }
+    ]
+   },
+   {
+    "id": "operations",
+    "kind": "operations",
+    "name": "Production",
+    "aliases": [
+     "producers"
+    ],
+    "does": "Turns plans into steps: checklists, timelines, vendor lists, launch plans and budgets. Anything that would contact an outside person, sign up for a service or spend money is a draft that waits for a person to approve it.",
+    "members": [
+     {
+      "name": "Viktor",
+      "title": "Producer",
+      "personality": "Steady. Turns every idea into who does what by when."
+     },
+     {
+      "name": "Nell",
+      "title": "Schedules and budgets",
+      "personality": "Orderly. Tables, totals, and a line for what was left out."
+     },
+     {
+      "name": "Aiko",
+      "title": "Launch reviewer",
+      "personality": "Practical. Checks a plan against a shop's actual week."
+     }
+    ]
+   }
+  ],
+  "rules": [
+   {
+    "kind": "required-sources",
+    "atLeast": 2,
+    "teams": [
+     "research"
+    ],
+    "why": "Research is only useful if a reader can check it."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Call: go",
+     "Call: maybe",
+     "Call: no"
+    ],
+    "teams": [
+     "strategy"
+    ],
+    "why": "A plan has to end with a clear call, written on its own line as \"Call: go\", \"Call: maybe\" or \"Call: no\"."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "strategy"
+    ],
+    "text": "When a question needs a lawyer, an accountant or another professional, say so, and say that this is not that kind of advice."
+   },
+   {
+    "kind": "guideline",
+    "teams": [
+     "design"
+    ],
+    "text": "Original work only. Do not copy or imitate real brands, logos, characters or artworks."
+   },
+   {
+    "kind": "required-phrase",
+    "anyOf": [
+     "Status: not run"
+    ],
+    "teams": [
+     "development"
+    ],
+    "why": "Nothing the team writes has been run or tested, because it has no way to run code. Its work has to say so on a line of its own: \"Status: not run\"."
+   },
+   {
+    "kind": "banned-words",
+    "words": [
+     "viral",
+     "guaranteed",
+     "world-class",
+     "game-changing"
+    ],
+    "why": "Slow Tuesday Studio does not use these words."
+   },
+   {
+    "kind": "guideline",
+    "text": "Never promise a result such as sales, followers or search rankings. Say what will be made, not what it will achieve."
+   },
+   {
+    "kind": "guideline",
+    "text": "Nothing reaches a client's customers until the client has approved it."
+   }
+  ],
+  "route": [
+   "research",
+   "strategy",
+   [
+    "design",
+    "writing",
+    "development"
+   ],
+   "operations"
+  ],
+  "budget": {
+   "perJobUsd": 2.32,
+   "perMonthUsd": 5
+  },
+  "model": "claude-fable-5-2"
+ },
+ "job": {
+  "id": "20261214-003000-our-client-is-a-cafe-a-o",
+  "company": "slow-tuesday-studio",
+  "request": "Our client is a café. A one-star review says: \"Waited 25 minutes for two coffees on Saturday morning and nobody said sorry.\" The owner confirms that Saturdays are short-staffed. Strategy says what the café should change first. Then copy drafts a short public reply for the owner to approve.",
+  "billing": "real",
+  "steps": [
+   {
+    "team": "strategy",
+    "task": "says what the café should change first",
+    "stage": 0
+   },
+   {
+    "team": "writing",
+    "task": "drafts a short public reply for the owner to approve",
+    "stage": 1
+   }
+  ],
+  "status": "done",
+  "outcomes": [
+   {
+    "team": "strategy",
+    "task": "says what the café should change first",
+    "status": "done",
+    "title": "What the café should change first",
+    "file": "work/strategy/2026-12-14-what-the-cafe-should-change-first.md",
+    "violations": [],
+    "approvals": [],
+    "images": [],
+    "grade": "pass"
+   },
+   {
+    "team": "writing",
+    "task": "drafts a short public reply for the owner to approve",
+    "status": "done",
+    "title": "Reply to the Saturday coffee review",
+    "file": "work/writing/2026-12-14-reply-to-the-saturday-coffee-review.md",
+    "violations": [],
+    "approvals": [
+     "A63"
+    ],
+    "images": [],
+    "grade": "pass"
+   }
+  ],
+  "summary": {
+   "title": "Saturday coffee review: the first change and a reply to approve",
+   "file": "work/front-desk/2026-12-14-saturday-coffee-review-the-first-change-and-a-repl.md"
+  },
+  "usd": 0.578336,
+  "startedAt": "2026-12-14T05:30:00.731Z",
+  "finishedAt": "2026-12-14T05:31:56.981Z"
+ },
+ "events": [
+  {
+   "type": "job-started",
+   "job": "20261214-003000-our-client-is-a-cafe-a-o",
+   "company": "Slow Tuesday Studio",
+   "request": "Our client is a café. A one-star review says: \"Waited 25 minutes for two coffees on Saturday morning and nobody said sorry.\" The owner confirms that Saturdays are short-staffed. Strategy says what the café should change first. Then copy drafts a short public reply for the owner to approve.",
+   "billing": "real",
+   "steps": [
+    {
+     "team": "strategy",
+     "task": "says what the café should change first",
+     "stage": 0
+    },
+    {
+     "team": "writing",
+     "task": "drafts a short public reply for the owner to approve",
+     "stage": 1
+    }
+   ],
+   "at": "2026-12-14T05:30:00.731Z"
+  },
+  {
+   "type": "routed",
+   "by": "Greta",
+   "route": "named",
+   "at": "2026-12-14T05:30:00.732Z"
+  },
+  {
+   "type": "step-started",
+   "step": 1,
+   "team": "strategy",
+   "task": "says what the café should change first",
+   "upNext": [],
+   "at": "2026-12-14T05:30:00.732Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Cormac",
+   "phase": "plan",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-14T05:30:00.732Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Cormac",
+   "usd": 0.036184,
+   "totalUsd": 0.036184,
+   "at": "2026-12-14T05:30:09.753Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Cormac",
+   "phase": "plan",
+   "text": "Leila: Cost the two or three smallest fixes for Saturday mornings (one extra person on the morning shift, a shorter Saturday menu, a simple \"tell people the wait and say sorry\" habit at the till) and recommend which one the café can afford to change first and keep up. State what each costs per week without promising any result in sales or reviews. Flag anything on wages, contracts or tax as a question for an accountant or employment adviser, and say we are not giving that kind of advice. End with the call on its own line, written exactly as \"Call: go\", \"Call: maybe\" or \"Call: no\", with your reasons.",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-14T05:30:09.754Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Leila",
+     "task": "Cost the two or three smallest fixes for Saturday mornings (one extra person on the morning shift, a shorter Saturday menu, a simple \"tell people the wait and say sorry\" habit at the till) and recommend which one the café can afford to change first and keep up. State what each costs per week without promising any result in sales or reviews. Flag anything on wages, contracts or tax as a question for an accountant or employment adviser, and say we are not giving that kind of advice. End with the call on its own line, written exactly as \"Call: go\", \"Call: maybe\" or \"Call: no\", with your reasons."
+    }
+   ],
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-14T05:30:09.755Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Leila",
+   "phase": "part",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-14T05:30:09.756Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Leila",
+   "usd": 0.047016,
+   "totalUsd": 0.0832,
+   "at": "2026-12-14T05:30:20.818Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Leila",
+   "phase": "part",
+   "text": "**Saturday morning fixes, smallest first**\n\nFigures are my estimates; the owner should check them.\n\n1. **Tell the wait, say sorry (at the till)**\n   - One-off: 15 minutes to brief staff.\n   - Weekly: about 10 minutes of owner time to check it is happening.\n   - Cash: none.\n\n2. **Shorter Saturday menu**\n   - One-off: about 2 hours for the owner to pick the slowest items to drop and reprint the menu card.\n   - Weekly: no extra hours.\n   - Cash: one small print run, plus whatever the dropped items would have sold, which is unknown.\n\n3. **One extra person, Saturday morning**\n   - One-off: about 1 hour for rota and training.\n   - Weekly: about 4 paid hours.\n   - Cash: 4 × the hourly wage, plus employer costs.\n   - Pay rates, contract type and tax are questions for an accountant or employment adviser. This is not that kind of advice.\n\n**Recommendation:** start with fix 1 this Saturday. It costs no cash and is the easiest to keep up. It also addresses the review's second complaint, that nobody said sorry. It will not shorten the wait.\n\nTry fix 2 after three Saturdays if queues are still long. Hold fix 3 until the owner has spoken to an adviser.\n\nNo promise on sales or reviews.\n\nCall: go",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-14T05:30:20.819Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Cormac",
+   "phase": "draft",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-14T05:30:20.820Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Cormac",
+   "usd": 0.063032,
+   "totalUsd": 0.146232,
+   "at": "2026-12-14T05:30:34.711Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Cormac",
+   "phase": "draft",
+   "text": "# What the café should change first\n\n**Change this first: from this Saturday, whoever is on the till tells every customer how long the wait is and says sorry for it when it is long.**\n\n## Why this one\n\n- **It answers half the review directly.** The complaint was the 25-minute wait and that nobody said sorry. The second part can be fixed this week.\n- **It costs no cash.** By our estimate it takes about 15 minutes to brief staff once, then about 10 minutes of the owner's time each Saturday to check it is happening.\n- **It can be kept up.** It needs no new kit, print or hires, and a short-staffed team can still do it.\n\nIt will not make the coffee come faster, so the wait itself is handled by the next two steps.\n\n## What staff do\n\n- At the till, before taking payment, say the honest wait: \"It's about fifteen minutes for coffees right now, sorry about that. Is that all right?\"\n- If a drink runs over the time given, say sorry again when handing it over.\n\n## What comes next, in order\n\n1. **Shorter Saturday menu.** If queues are still long after three Saturdays, drop the slowest items on Saturday mornings. We estimate about 2 hours of owner time, once, plus one small reprint of the menu card. The cost in lost sales of the dropped items is not known.\n2. **One extra person on Saturday mornings.** This is the fix that goes at the cause, but it has a weekly cost: about 4 paid hours plus employer costs, by our estimate. Hold it until the owner has taken advice. Pay rates, contract type and tax are questions for an accountant or employment adviser, and this is not that kind of advice.\n\n## For the public reply\n\nThe reply can say sorry and say what the café is now doing at the till, once the owner has agreed to do it. It should not promise a shorter wait.\n\nNo promise is made here about reviews or sales. This sets out what will be done, not what it will achieve.\n\nCall: go\n\n## Still to check\n\n- The hours above are our estimates and the owner should confirm them.\n- Whether 25 minutes is typical for a Saturday morning or a one-off. Timing the wait over the first three Saturdays will show this.\n- Which menu items are slowest to make. This is only needed if step 1 goes ahead.\n- Whether the owner agrees to the till change before the public reply mentions it.",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-14T05:30:34.712Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Otis",
+   "phase": "review",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-14T05:30:34.712Z"
+  },
+  {
+   "type": "cost",
+   "team": "strategy",
+   "member": "Otis",
+   "usd": 0.05344,
+   "totalUsd": 0.19967200000000002,
+   "at": "2026-12-14T05:30:45.092Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Otis",
+   "phase": "review",
+   "text": "VERDICT: approve\n\nThe draft does our part: it names one change to make first, gives reasons, and puts the later steps in order.\n\n- **Call:** \"Call: go\" is there, on its own line.\n- **Professional advice:** the extra Saturday hire is held until the owner has spoken to an accountant or employment adviser, and the draft says this is not that kind of advice.\n- **Promises:** none about sales, reviews or shorter waits, and it tells copy not to promise a shorter wait either.\n- **Client approval:** the public reply mentions the till change only once the owner has agreed to it.\n- **Unknowns:** the hours are labelled as our estimates, and the open questions are listed after the piece rather than guessed at.\n- **Banned words:** none.\n\nMy usual doubt is who keeps this going in month three. Here the answer is fair: a sentence at the till and ten minutes of the owner's Saturday is about as light as a habit gets. The owner still has to confirm that estimate, and the draft already says so.",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-14T05:30:45.093Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Otis",
+   "verdict": "approve",
+   "notes": "The draft does our part: it names one change to make first, gives reasons, and puts the later steps in order.\n\n- **Call:** \"Call: go\" is there, on its own line.\n- **Professional advice:** the extra Saturday hire is held until the owner has spoken to an accountant or employment adviser, and the draft says this is not that kind of advice.\n- **Promises:** none about sales, reviews or shorter waits, and it tells copy not to promise a shorter wait either.\n- **Client approval:** the public reply mentions the till change only once the owner has agreed to it.\n- **Unknowns:** the hours are labelled as our estimates, and the open questions are listed after the piece rather than guessed at.\n- **Banned words:** none.\n\nMy usual doubt is who keeps this going in month three. Here the answer is fair: a sentence at the till and ten minutes of the owner's Saturday is about as light as a habit gets. The owner still has to confirm that estimate, and the draft already says so.",
+   "step": 1,
+   "team": "strategy",
+   "at": "2026-12-14T05:30:45.094Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "grade",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-14T05:30:45.094Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.043016,
+   "totalUsd": 0.24268800000000001,
+   "at": "2026-12-14T05:30:53.284Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "grade",
+   "text": "GRADE: pass\n\n1. **Answers the request.** It names one change to make first (the till tells every customer the wait and says sorry when it is long) and puts the two later steps in order behind it.\n2. **Specific.** It says who does it, from when, the words to use, and roughly what it costs in time.\n3. **Sourced.** The review and the short-staffed Saturdays come from the request. The hours are marked as Strategy's own estimates and listed for the owner to confirm, and the staffing cost is rightly left to an accountant or employment adviser.\n4. **House rules.** It uses no banned words and promises no result. The public reply is not to mention the till change until the owner has agreed to it.\n\n**What happens next:** this goes to Copy, who draft the short public reply. Copy should work from the \"For the public reply\" section: say sorry, say what the café now does at the till, and promise nothing about wait times. The draft comes back to Front Desk for grading, then goes to the owner, and nothing is posted until the owner approves it.\n\n**For the owner's summary:** the \"Still to check\" items carry forward. The one that matters before the reply can go out is whether the owner agrees to the till change.",
+   "step": 1,
+   "team": "front-desk",
+   "at": "2026-12-14T05:30:53.286Z"
+  },
+  {
+   "type": "graded",
+   "step": 1,
+   "team": "strategy",
+   "by": "Greta",
+   "verdict": "pass",
+   "notes": "1. **Answers the request.** It names one change to make first (the till tells every customer the wait and says sorry when it is long) and puts the two later steps in order behind it.\n2. **Specific.** It says who does it, from when, the words to use, and roughly what it costs in time.\n3. **Sourced.** The review and the short-staffed Saturdays come from the request. The hours are marked as Strategy's own estimates and listed for the owner to confirm, and the staffing cost is rightly left to an accountant or employment adviser.\n4. **House rules.** It uses no banned words and promises no result. The public reply is not to mention the till change until the owner has agreed to it.\n\n**What happens next:** this goes to Copy, who draft the short public reply. Copy should work from the \"For the public reply\" section: say sorry, say what the café now does at the till, and promise nothing about wait times. The draft comes back to Front Desk for grading, then goes to the owner, and nothing is posted until the owner approves it.\n\n**For the owner's summary:** the \"Still to check\" items carry forward. The one that matters before the reply can go out is whether the owner agrees to the till change.",
+   "at": "2026-12-14T05:30:53.286Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 1,
+   "team": "strategy",
+   "title": "What the café should change first",
+   "file": "work/strategy/2026-12-14-what-the-cafe-should-change-first.md",
+   "status": "done",
+   "at": "2026-12-14T05:30:53.288Z"
+  },
+  {
+   "type": "handed-off",
+   "step": 1,
+   "from": "strategy",
+   "to": "writing",
+   "by": "Greta",
+   "at": "2026-12-14T05:30:53.288Z"
+  },
+  {
+   "type": "step-started",
+   "step": 2,
+   "team": "writing",
+   "task": "drafts a short public reply for the owner to approve",
+   "upNext": [],
+   "at": "2026-12-14T05:30:53.289Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Imani",
+   "phase": "plan",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-14T05:30:53.289Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Imani",
+   "usd": 0.030192,
+   "totalUsd": 0.27288,
+   "at": "2026-12-14T05:30:58.508Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Imani",
+   "phase": "plan",
+   "text": "Rafa: Draft a short public reply (three or four sentences) in the café owner's own voice to this one-star review: \"Waited 25 minutes for two coffees on Saturday morning and nobody said sorry.\" Say sorry plainly for both the wait and for nobody apologising, and admit Saturdays have been short-staffed, which the owner confirms. Then say what the café is doing from this Saturday: whoever is on the till tells each customer the honest wait and says sorry when it is long. Do not promise a shorter wait or any other result, and keep it warm and neighbourly, not defensive or advert-like. The owner has not yet agreed to the till change, so also write a second version that leaves it out. Mark both as drafts for the owner to approve; nothing gets posted.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-14T05:30:58.509Z"
+  },
+  {
+   "type": "assigned",
+   "assignments": [
+    {
+     "member": "Rafa",
+     "task": "Draft a short public reply (three or four sentences) in the café owner's own voice to this one-star review: \"Waited 25 minutes for two coffees on Saturday morning and nobody said sorry.\" Say sorry plainly for both the wait and for nobody apologising, and admit Saturdays have been short-staffed, which the owner confirms. Then say what the café is doing from this Saturday: whoever is on the till tells each customer the honest wait and says sorry when it is long. Do not promise a shorter wait or any other result, and keep it warm and neighbourly, not defensive or advert-like. The owner has not yet agreed to the till change, so also write a second version that leaves it out. Mark both as drafts for the owner to approve; nothing gets posted."
+    }
+   ],
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-14T05:30:58.510Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Rafa",
+   "phase": "part",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-14T05:30:58.510Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Rafa",
+   "usd": 0.056008,
+   "totalUsd": 0.328888,
+   "at": "2026-12-14T05:31:09.873Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Rafa",
+   "phase": "part",
+   "text": "**Draft A, with the till change. For the owner to approve; not to be posted.**\n\n\"I'm sorry. You waited 25 minutes for two coffees and nobody said sorry, and both of those are on us. We've been short-staffed on Saturdays, and you should have been told that at the counter. From this Saturday, whoever is on the till will tell everyone the honest wait before they pay, and say sorry when it's a long one. Thank you for telling us straight.\"\n\n**Draft B, without the till change. For the owner to approve; not to be posted.**\n\n\"I'm sorry. You waited 25 minutes for two coffees and nobody said sorry, and both of those are on us. We've been short-staffed on Saturdays, which explains the wait but doesn't excuse the silence. I'm working out what we change first, and I'm grateful you told us straight.\"\n\n**Favourite: A**, because it answers the \"nobody said sorry\" half with something concrete. It can only be used if the owner agrees to the till change and it really starts on the Saturday after the reply goes up. If not, use B.\n\nNeither draft promises a shorter wait or any other result.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-14T05:31:09.874Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Imani",
+   "phase": "draft",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-14T05:31:09.874Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Imani",
+   "usd": 0.062304,
+   "totalUsd": 0.391192,
+   "at": "2026-12-14T05:31:21.559Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Imani",
+   "phase": "draft",
+   "text": "# Reply to the Saturday coffee review\n\n**Draft for the owner to approve. Not to be posted until then.**\n\n> I'm sorry. You waited 25 minutes for two coffees and nobody said sorry, and both of those are on us. We've been short-staffed on Saturdays, and you should have been told that at the counter. From this Saturday, whoever is on the till will tell everyone the honest wait before they pay, and say sorry when it's a long one. Thank you for telling us straight.\n\nThe reply says sorry for both parts of the complaint and names the one thing the café is changing at the till. It does not promise a shorter wait.\n\n## Still to check\n\n- **The owner agrees to the till change.** The reply names it, so it has to be real. If the owner does not agree, the sentence starting \"From this Saturday\" comes out before anything is posted.\n- **\"From this Saturday\" is true on the day it goes up.** The reply should be posted in the week before the first Saturday the till change starts. If the timing slips, that phrase needs changing.\n- **The owner is happy to say \"short-staffed\" in public.** They confirmed it to us, but it is their call whether customers read it.\n\n## Needs approval\n\n- [send] Post this reply publicly under the one-star review, once the owner has approved the wording.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-14T05:31:21.560Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Colette",
+   "phase": "review",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-14T05:31:21.560Z"
+  },
+  {
+   "type": "cost",
+   "team": "writing",
+   "member": "Colette",
+   "usd": 0.062208,
+   "totalUsd": 0.45339999999999997,
+   "at": "2026-12-14T05:31:33.938Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Colette",
+   "phase": "review",
+   "text": "VERDICT: approve\n\n- **House rules:** The draft uses no banned words and promises no result. The reply says what the café will do at the till and does not promise a shorter wait, as Strategy asked.\n- **Promises the owner can keep:** The only commitment is the till change. The draft makes it conditional on the owner's agreement and says which sentence comes out if they do not agree. The \"From this Saturday\" timing is flagged in the same way.\n- **Approval:** The draft is marked as not to be posted until the owner approves, and posting is listed as an action needing approval, not something the team does.\n- **Facts:** \"Short-staffed on Saturdays\" is confirmed by the owner, and the draft leaves it to them whether to say it publicly.\n- **Language:** The reply is plain and short, and it reads like a person talking, not an advert.\n\nOne point to raise when this goes to the owner, with no change needed to the draft: the reply accepts the reviewer's \"25 minutes\" and \"nobody said sorry\" as fact. The owner has confirmed the short-staffing, not that particular visit, so they should be comfortable with this when they approve the wording.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-14T05:31:33.939Z"
+  },
+  {
+   "type": "reviewed",
+   "member": "Colette",
+   "verdict": "approve",
+   "notes": "- **House rules:** The draft uses no banned words and promises no result. The reply says what the café will do at the till and does not promise a shorter wait, as Strategy asked.\n- **Promises the owner can keep:** The only commitment is the till change. The draft makes it conditional on the owner's agreement and says which sentence comes out if they do not agree. The \"From this Saturday\" timing is flagged in the same way.\n- **Approval:** The draft is marked as not to be posted until the owner approves, and posting is listed as an action needing approval, not something the team does.\n- **Facts:** \"Short-staffed on Saturdays\" is confirmed by the owner, and the draft leaves it to them whether to say it publicly.\n- **Language:** The reply is plain and short, and it reads like a person talking, not an advert.\n\nOne point to raise when this goes to the owner, with no change needed to the draft: the reply accepts the reviewer's \"25 minutes\" and \"nobody said sorry\" as fact. The owner has confirmed the short-staffing, not that particular visit, so they should be comfortable with this when they approve the wording.",
+   "step": 2,
+   "team": "writing",
+   "at": "2026-12-14T05:31:33.939Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "grade",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-14T05:31:33.940Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.040264,
+   "totalUsd": 0.493664,
+   "at": "2026-12-14T05:31:39.964Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "grade",
+   "text": "GRADE: pass\n\n1. **Answers the request.** It is a short public reply, clearly marked as a draft for the owner to approve and not to be posted before then.\n2. **Specific.** It names the 25 minutes, the two coffees and the missing apology. It also states the one change at the till in plain terms.\n3. **Sourced.** The wait and the missing apology come from the review. The short-staffed Saturdays come from the owner. The till change comes from Strategy's hand-off.\n4. **House rules.** It uses none of the barred words. It says what the café will do and does not promise a shorter wait or any outcome. Nothing goes public without the owner's approval.\n\nThe three items under \"Still to check\" are the right ones and stay open for the owner:\n- whether they agree to the till change\n- whether \"from this Saturday\" is true on the day the reply is posted\n- whether they are happy to say \"short-staffed\" in public\n\nWhat happens next: Front Desk puts the draft and those three checks into the summary for the owner. The owner decides, and nothing is posted until they do.",
+   "step": 2,
+   "team": "front-desk",
+   "at": "2026-12-14T05:31:39.964Z"
+  },
+  {
+   "type": "graded",
+   "step": 2,
+   "team": "writing",
+   "by": "Greta",
+   "verdict": "pass",
+   "notes": "1. **Answers the request.** It is a short public reply, clearly marked as a draft for the owner to approve and not to be posted before then.\n2. **Specific.** It names the 25 minutes, the two coffees and the missing apology. It also states the one change at the till in plain terms.\n3. **Sourced.** The wait and the missing apology come from the review. The short-staffed Saturdays come from the owner. The till change comes from Strategy's hand-off.\n4. **House rules.** It uses none of the barred words. It says what the café will do and does not promise a shorter wait or any outcome. Nothing goes public without the owner's approval.\n\nThe three items under \"Still to check\" are the right ones and stay open for the owner:\n- whether they agree to the till change\n- whether \"from this Saturday\" is true on the day the reply is posted\n- whether they are happy to say \"short-staffed\" in public\n\nWhat happens next: Front Desk puts the draft and those three checks into the summary for the owner. The owner decides, and nothing is posted until they do.",
+   "at": "2026-12-14T05:31:39.965Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 2,
+   "team": "writing",
+   "title": "Reply to the Saturday coffee review",
+   "file": "work/writing/2026-12-14-reply-to-the-saturday-coffee-review.md",
+   "status": "done",
+   "at": "2026-12-14T05:31:39.966Z"
+  },
+  {
+   "type": "approval-asked",
+   "step": 2,
+   "team": "writing",
+   "approval": {
+    "id": "A63",
+    "kind": "send",
+    "what": "Post this reply publicly under the one-star review, once the owner has approved the wording.",
+    "job": "20261214-003000-our-client-is-a-cafe-a-o",
+    "team": "writing",
+    "status": "pending",
+    "askedAt": "2026-12-14T05:31:39.966Z"
+   },
+   "at": "2026-12-14T05:31:39.967Z"
+  },
+  {
+   "type": "speaking",
+   "member": "Greta",
+   "phase": "summary",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-14T05:31:39.967Z"
+  },
+  {
+   "type": "cost",
+   "team": "front-desk",
+   "member": "Greta",
+   "usd": 0.084672,
+   "totalUsd": 0.578336,
+   "at": "2026-12-14T05:31:56.978Z"
+  },
+  {
+   "type": "spoke",
+   "member": "Greta",
+   "phase": "summary",
+   "text": "# Saturday coffee review: the first change and a reply to approve\n\n**The café should first have whoever is on the till tell every customer the honest wait and say sorry when it is long; a short public reply saying so is drafted and waiting for approval.**\n\n## Why\n- The review names two things: the 25-minute wait and that nobody said sorry. The second can be fixed this week. *Strategy*\n- The till change costs no cash, needs no new kit, print or hires, and a short-staffed team can keep it up. *Strategy*\n- It will not make the coffee come faster, so the reply says sorry for both parts and names the till change without promising a shorter wait. *Copy*\n\n## What is ready\n- **Strategy:** the recommendation is done. It also sets out two later steps: a shorter Saturday menu, then an extra person on Saturday mornings.\n- **Copy:** the public reply is a draft and is not published.\n\n## What we do not know\n- Whether the owner agrees to the till change. If not, the sentence starting \"From this Saturday\" comes out.\n- Whether \"From this Saturday\" will be true on the day the reply goes up.\n- Whether the owner is happy to say \"short-staffed\" in public.\n- Whether 25 minutes is typical for a Saturday or a one-off.\n- Whether Strategy's time estimates are right, and what a shorter menu would cost in lost sales.\n\n## Waiting for you\n1. Approve the wording of the reply so it can be posted publicly under the one-star review.\n\n*I sent this request only to the teams it named, Strategy and Copy; Insight, Creative, Digital and Production were not needed.*",
+   "step": 0,
+   "team": "front-desk",
+   "at": "2026-12-14T05:31:56.979Z"
+  },
+  {
+   "type": "work-saved",
+   "step": 0,
+   "team": "front-desk",
+   "title": "Saturday coffee review: the first change and a reply to approve",
+   "file": "work/front-desk/2026-12-14-saturday-coffee-review-the-first-change-and-a-repl.md",
+   "status": "done",
+   "at": "2026-12-14T05:31:56.980Z"
+  },
+  {
+   "type": "job-finished",
+   "job": "20261214-003000-our-client-is-a-cafe-a-o",
+   "status": "done",
+   "usd": 0.578336,
+   "at": "2026-12-14T05:31:56.982Z"
+  }
+ ],
+ "work": [
+  {
+   "file": "work/strategy/2026-12-14-what-the-cafe-should-change-first.md",
+   "team": "strategy",
+   "title": "What the café should change first",
+   "status": "done",
+   "markdown": "---\ntitle: \"What the café should change first\"\nteam: strategy\njob: 20261214-003000-our-client-is-a-cafe-a-o\ndate: 2026-12-14\nlead: \"Cormac\"\nchecked_by: \"Otis\"\nstatus: done\n---\n\n# What the café should change first\n\n**Change this first: from this Saturday, whoever is on the till tells every customer how long the wait is and says sorry for it when it is long.**\n\n## Why this one\n\n- **It answers half the review directly.** The complaint was the 25-minute wait and that nobody said sorry. The second part can be fixed this week.\n- **It costs no cash.** By our estimate it takes about 15 minutes to brief staff once, then about 10 minutes of the owner's time each Saturday to check it is happening.\n- **It can be kept up.** It needs no new kit, print or hires, and a short-staffed team can still do it.\n\nIt will not make the coffee come faster, so the wait itself is handled by the next two steps.\n\n## What staff do\n\n- At the till, before taking payment, say the honest wait: \"It's about fifteen minutes for coffees right now, sorry about that. Is that all right?\"\n- If a drink runs over the time given, say sorry again when handing it over.\n\n## What comes next, in order\n\n1. **Shorter Saturday menu.** If queues are still long after three Saturdays, drop the slowest items on Saturday mornings. We estimate about 2 hours of owner time, once, plus one small reprint of the menu card. The cost in lost sales of the dropped items is not known.\n2. **One extra person on Saturday mornings.** This is the fix that goes at the cause, but it has a weekly cost: about 4 paid hours plus employer costs, by our estimate. Hold it until the owner has taken advice. Pay rates, contract type and tax are questions for an accountant or employment adviser, and this is not that kind of advice.\n\n## For the public reply\n\nThe reply can say sorry and say what the café is now doing at the till, once the owner has agreed to do it. It should not promise a shorter wait.\n\nNo promise is made here about reviews or sales. This sets out what will be done, not what it will achieve.\n\nCall: go\n\n## Still to check\n\n- The hours above are our estimates and the owner should confirm them.\n- Whether 25 minutes is typical for a Saturday morning or a one-off. Timing the wait over the first three Saturdays will show this.\n- Which menu items are slowest to make. This is only needed if step 1 goes ahead.\n- Whether the owner agrees to the till change before the public reply mentions it.\n"
+  },
+  {
+   "file": "work/writing/2026-12-14-reply-to-the-saturday-coffee-review.md",
+   "team": "writing",
+   "title": "Reply to the Saturday coffee review",
+   "status": "done",
+   "markdown": "---\ntitle: \"Reply to the Saturday coffee review\"\nteam: writing\njob: 20261214-003000-our-client-is-a-cafe-a-o\ndate: 2026-12-14\nlead: \"Imani\"\nchecked_by: \"Colette\"\nstatus: done\n---\n\n# Reply to the Saturday coffee review\n\n**Draft for the owner to approve. Not to be posted until then.**\n\n> I'm sorry. You waited 25 minutes for two coffees and nobody said sorry, and both of those are on us. We've been short-staffed on Saturdays, and you should have been told that at the counter. From this Saturday, whoever is on the till will tell everyone the honest wait before they pay, and say sorry when it's a long one. Thank you for telling us straight.\n\nThe reply says sorry for both parts of the complaint and names the one thing the café is changing at the till. It does not promise a shorter wait.\n\n## Still to check\n\n- **The owner agrees to the till change.** The reply names it, so it has to be real. If the owner does not agree, the sentence starting \"From this Saturday\" comes out before anything is posted.\n- **\"From this Saturday\" is true on the day it goes up.** The reply should be posted in the week before the first Saturday the till change starts. If the timing slips, that phrase needs changing.\n- **The owner is happy to say \"short-staffed\" in public.** They confirmed it to us, but it is their call whether customers read it.\n\n## Needs approval\n\n- [send] Post this reply publicly under the one-star review, once the owner has approved the wording.\n"
+  },
+  {
+   "file": "work/front-desk/2026-12-14-saturday-coffee-review-the-first-change-and-a-repl.md",
+   "team": "front-desk",
+   "title": "Saturday coffee review: the first change and a reply to approve",
+   "status": "done",
+   "markdown": "---\ntitle: \"Saturday coffee review: the first change and a reply to approve\"\nteam: front-desk\njob: 20261214-003000-our-client-is-a-cafe-a-o\ndate: 2026-12-14\nlead: \"Greta\"\nchecked_by: \"Greta\"\nstatus: done\n---\n\n# Saturday coffee review: the first change and a reply to approve\n\n**The café should first have whoever is on the till tell every customer the honest wait and say sorry when it is long; a short public reply saying so is drafted and waiting for approval.**\n\n## Why\n- The review names two things: the 25-minute wait and that nobody said sorry. The second can be fixed this week. *Strategy*\n- The till change costs no cash, needs no new kit, print or hires, and a short-staffed team can keep it up. *Strategy*\n- It will not make the coffee come faster, so the reply says sorry for both parts and names the till change without promising a shorter wait. *Copy*\n\n## What is ready\n- **Strategy:** the recommendation is done. It also sets out two later steps: a shorter Saturday menu, then an extra person on Saturday mornings.\n- **Copy:** the public reply is a draft and is not published.\n\n## What we do not know\n- Whether the owner agrees to the till change. If not, the sentence starting \"From this Saturday\" comes out.\n- Whether \"From this Saturday\" will be true on the day the reply goes up.\n- Whether the owner is happy to say \"short-staffed\" in public.\n- Whether 25 minutes is typical for a Saturday or a one-off.\n- Whether Strategy's time estimates are right, and what a shorter menu would cost in lost sales.\n\n## Waiting for you\n1. Approve the wording of the reply so it can be posted publicly under the one-star review.\n\n*I sent this request only to the teams it named, Strategy and Copy; Insight, Creative, Digital and Production were not needed.*\n"
+  }
+ ],
+ "assets": [],
+ "costs": [
+  {
+   "at": "2026-12-14T05:30:09.750Z",
+   "job": "20261214-003000-our-client-is-a-cafe-a-o",
+   "team": "strategy",
+   "member": "Cormac",
+   "phase": "plan",
+   "model": "claude-fable-5-2",
+   "inputTokens": 743,
+   "outputTokens": 756,
+   "usd": 0.036184,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:30:20.817Z",
+   "job": "20261214-003000-our-client-is-a-cafe-a-o",
+   "team": "strategy",
+   "member": "Leila",
+   "phase": "part",
+   "model": "claude-fable-5-2",
+   "inputTokens": 932,
+   "outputTokens": 989,
+   "usd": 0.047016,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:30:34.709Z",
+   "job": "20261214-003000-our-client-is-a-cafe-a-o",
+   "team": "strategy",
+   "member": "Cormac",
+   "phase": "draft",
+   "model": "claude-fable-5-2",
+   "inputTokens": 1494,
+   "outputTokens": 1277,
+   "usd": 0.063032,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:30:45.090Z",
+   "job": "20261214-003000-our-client-is-a-cafe-a-o",
+   "team": "strategy",
+   "member": "Otis",
+   "phase": "review",
+   "model": "claude-fable-5-2",
+   "inputTokens": 1605,
+   "outputTokens": 1015,
+   "usd": 0.05344,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:30:53.282Z",
+   "job": "20261214-003000-our-client-is-a-cafe-a-o",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "grade",
+   "about": "strategy",
+   "model": "claude-fable-5-2",
+   "inputTokens": 1547,
+   "outputTokens": 766,
+   "usd": 0.043016,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:30:58.505Z",
+   "job": "20261214-003000-our-client-is-a-cafe-a-o",
+   "team": "writing",
+   "member": "Imani",
+   "phase": "plan",
+   "model": "claude-fable-5-2",
+   "inputTokens": 1409,
+   "outputTokens": 473,
+   "usd": 0.030192,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:31:09.871Z",
+   "job": "20261214-003000-our-client-is-a-cafe-a-o",
+   "team": "writing",
+   "member": "Rafa",
+   "phase": "part",
+   "model": "claude-fable-5-2",
+   "inputTokens": 1641,
+   "outputTokens": 1072,
+   "usd": 0.056008,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:31:21.557Z",
+   "job": "20261214-003000-our-client-is-a-cafe-a-o",
+   "team": "writing",
+   "member": "Imani",
+   "phase": "draft",
+   "model": "claude-fable-5-2",
+   "inputTokens": 2068,
+   "outputTokens": 1144,
+   "usd": 0.062304,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:31:33.936Z",
+   "job": "20261214-003000-our-client-is-a-cafe-a-o",
+   "team": "writing",
+   "member": "Colette",
+   "phase": "review",
+   "model": "claude-fable-5-2",
+   "inputTokens": 1921,
+   "outputTokens": 1171,
+   "usd": 0.062208,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:31:39.962Z",
+   "job": "20261214-003000-our-client-is-a-cafe-a-o",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "grade",
+   "about": "writing",
+   "model": "claude-fable-5-2",
+   "inputTokens": 1998,
+   "outputTokens": 607,
+   "usd": 0.040264,
+   "billing": "real"
+  },
+  {
+   "at": "2026-12-14T05:31:56.976Z",
+   "job": "20261214-003000-our-client-is-a-cafe-a-o",
+   "team": "front-desk",
+   "member": "Greta",
+   "phase": "summary",
+   "model": "claude-fable-5-2",
+   "inputTokens": 2199,
+   "outputTokens": 1677,
+   "usd": 0.084672,
+   "billing": "real"
+  }
+ ],
+ "approvals": [
+  {
+   "id": "A62",
+   "kind": "run",
+   "job": "20261214-003000-our-client-is-a-cafe-a-o",
+   "what": "Our client is a café. A one-star review says: \"Waited 25 minutes for two coffees on Saturday morning and nobody said sorry.\" The owner confirms that Saturdays are short-staffed. Strategy says what the café should change first. Then copy drafts a short public reply for the owner to approve.",
+   "usd": 2.32,
+   "status": "approved",
+   "askedAt": "2026-12-14T05:30:00.729Z",
+   "decidedAt": "2026-12-14T05:30:00.730Z",
+   "decidedBy": "command line (record --real --yes)"
+  },
+  {
+   "id": "A63",
+   "kind": "send",
+   "what": "Post this reply publicly under the one-star review, once the owner has approved the wording.",
+   "job": "20261214-003000-our-client-is-a-cafe-a-o",
+   "team": "writing",
+   "status": "pending",
+   "askedAt": "2026-12-14T05:31:39.966Z"
+  }
+ ]
+}

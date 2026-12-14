@@ -113,7 +113,9 @@ function askingFor(team: Team): string {
 const USABLE =
   'The work is the thing that was asked for, in a state the owner could use as it is: when the request asks for a post, the work is that post and reads as one. ' +
   'Write it from what is known and leave out what is not. Put no blanks, bracketed slots or alternative wordings in it. ' +
-  'Anything that still has to be checked or decided goes in a short list after the piece, under `## Still to check`, and stays out of the piece itself.';
+  'Anything that still has to be checked or decided goes in a short list after the piece, under `## Still to check`, and stays out of the piece itself. ' +
+  'Keep that list to what this piece depends on, and do not copy another team\'s list into it. ' +
+  'It is not the place to ask for leave to send or spend: each such request is one list item under `## Needs approval`, marked `[send]` or `[spend $40]`.';
 
 /**
  * Said to whoever asks for changes. A reviewer who wants a fact confirmed can otherwise ask

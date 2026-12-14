@@ -70,18 +70,18 @@ describe('recording a run as another model', () => {
   it('runs a copy of the company with that model and limit, and marks the recording as one of a series', async () => {
     const workspace = fs.mkdtempSync(path.join(os.tmpdir(), 'cubby-compare-'));
     folders.push(workspace);
-    const series = { title: 'One request, each model', about: 'about' };
+    const series = 'game-studio--launch-week';
     const recording = await recordReal({
       example: 'game-studio',
       company: { ...gameStudio, model: 'claude-opus-5-5', budget: { ...gameStudio.budget, perJobUsd: 1.27 } },
-      summary: { id: 'game-studio--launch-week--opus-5-5', label: 'Claude Opus 5.5', request: comparison.request, series },
+      summary: { id: 'game-studio--launch-week--opus-5-5', label: comparison.label, request: comparison.request, series },
       approvedBy: 'a test',
       model: scriptedModel(script),
       workspace,
     });
     expect(recording.job.status).toBe('done');
     expect(recording.summary.source).toMatchObject({ kind: 'model', model: 'claude-opus-5-5' });
-    expect(recording.summary.series).toEqual(series);
+    expect(recording.summary.series).toBe(series);
     expect(recording.company.budget.perJobUsd).toBe(1.27);
     expect(new Set(recording.events.flatMap((event) => (event.type === 'step-started' ? [event.team] : [])))).toEqual(new Set(['strategy', 'writing']));
     // Priced as the model it ran as: the same words cost far more than they would with Haiku.
@@ -94,18 +94,39 @@ describe('recording a run as another model', () => {
 
 describe('grouping runs for a visitor to choose from', () => {
   const run = (id: string, more: Partial<RunSummary> = {}): RunSummary => ({ id, company: 'game-studio', companyName: 'Quiet Kettle Games', label: id, request: 'r', source: { kind: 'scripted' }, ...more });
-  const series = { title: 'One request, each model', about: 'about' };
+  const series = 'game-studio--launch-week';
+  const groups = groupsOf([
+    run('mail', { companyIs: 'A small studio' }),
+    run('fable', { series, label: 'What should launch week lead with?', usd: 1.2 }),
+    run('haiku', { series, label: 'What should launch week lead with?', usd: 0.02 }),
+    run('demo'),
+    run('newsletter', { company: 'marketing-studio', companyName: 'Slow Tuesday Studio' }),
+  ]);
 
-  it('puts a series under its own heading after the companies, cheapest first', () => {
-    const groups = groupsOf([
-      run('fable', { series, usd: 1.2 }),
-      run('haiku', { series, usd: 0.02 }),
-      run('mail', { companyIs: 'A small studio' }),
-      run('newsletter', { company: 'marketing-studio', companyName: 'Slow Tuesday Studio' }),
+  it('groups by company and nothing else', () => {
+    expect(groups.map((group) => group.title)).toEqual(['Quiet Kettle Games', 'Slow Tuesday Studio']);
+    expect(groups[0]?.about).toBe('A small studio');
+  });
+
+  it('offers a request run on several models once, in its company, cheapest model first', () => {
+    expect(groups[0]?.choices).toEqual([
+      { kind: 'run', run: expect.objectContaining({ id: 'mail' }) },
+      { kind: 'models', series, label: 'What should launch week lead with?', runs: [expect.objectContaining({ id: 'haiku' }), expect.objectContaining({ id: 'fable' })] },
+      { kind: 'run', run: expect.objectContaining({ id: 'demo' }) },
     ]);
-    expect(groups.map((group) => group.title)).toEqual(['Quiet Kettle Games', 'Slow Tuesday Studio', 'One request, each model']);
-    expect(groups[0]).toMatchObject({ about: 'A small studio', runs: [{ id: 'mail' }] });
-    expect(groups[2]?.runs.map((r) => r.id)).toEqual(['haiku', 'fable']);
-    expect(groups[2]?.about).toBe('about');
+  });
+});
+
+describe('the line shown beside an example', () => {
+  it('is in the recording word for word, so the list cannot say what the run did not', async () => {
+    const { requests: studio } = await import('../examples/marketing-studio/requests.ts');
+    const { requests: games } = await import('../examples/game-studio/requests.ts');
+    const picked = [...games.map((preset) => ({ file: `game-studio--${preset.id}`, quote: preset.quote })), ...studio.map((preset) => ({ file: `marketing-studio--${preset.id}`, quote: preset.quote }))];
+    expect(picked.length).toBeGreaterThan(0);
+    for (const { file, quote } of picked) {
+      const recording = JSON.parse(fs.readFileSync(new URL(`../site/public/runs/${file}.json`, import.meta.url), 'utf8')) as { work: { markdown: string }[] };
+      // Bold marks are formatting. Nothing else is set aside.
+      expect(recording.work.some((piece) => piece.markdown.replaceAll('**', '').includes(quote)), `${file}: "${quote}"`).toBe(true);
+    }
   });
 });

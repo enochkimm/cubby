@@ -41,10 +41,10 @@ export interface RunSummary {
   request: string;
   source: RunSource;
   /**
-   * Set on runs of one request that differ in one thing, such as the model that wrote them,
-   * so a list can set them side by side under one heading in place of their company's.
+   * Set on runs of one request that differ only in the model that wrote them, and the same
+   * on each, so a list can offer the request once with a choice of model.
    */
-  series?: { title: string; about: string };
+  series?: string;
   /** What kind of company the run belongs to, in a few words. Filled in for a list of runs, like the counts below. */
   companyIs?: string;
   /** True for a run the local app made and keeps on this computer, as opposed to one that ships with the site. */
@@ -61,6 +61,8 @@ export interface RunSummary {
   seconds?: number;
   /** What the job cost, by cubby's count. */
   usd?: number;
+  /** One line from the run's own work, word for word, for a list to show beside it. */
+  quote?: string;
   pictures?: number;
 }
 

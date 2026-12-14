@@ -7,7 +7,7 @@ import type { Recording } from '../src/recording.ts';
 import { applyEvent as reduce, initialState } from '../site/src/replay/state.ts';
 import { timeOf } from '../site/src/replay/timing.ts';
 import { listed } from '../src/record/listed.ts';
-import { aboutMinutes, clock, minutesAndSeconds } from '../src/words.ts';
+import { aboutMinutes, clock, minutesAndSeconds, shortAbout, shortTime } from '../src/words.ts';
 
 describe('saying how long', () => {
   it('rounds a guess to minutes and no finer', () => {
@@ -21,6 +21,19 @@ describe('saying how long', () => {
     expect(minutesAndSeconds(60)).toBe('1 minute');
     expect(minutesAndSeconds(61)).toBe('1 minute 1 second');
     expect(minutesAndSeconds(402.4)).toBe('6 minutes 42 seconds');
+  });
+
+  it('gives a measured time in few words for a tight space', () => {
+    expect(shortTime(59)).toBe('59 sec');
+    expect(shortTime(68)).toBe('1 min 8 sec');
+    expect(shortTime(120)).toBe('2 min');
+    expect(shortTime(0)).toBe('0 sec');
+  });
+
+  it('gives a rough time in few words for a list', () => {
+    expect(shortAbout(20)).toBe('under 1 min');
+    expect(shortAbout(68)).toBe('1 min');
+    expect(shortAbout(404)).toBe('7 min');
   });
 
   it('writes a running clock', () => {
@@ -92,7 +105,7 @@ describe('how long a recorded run took', () => {
   const read = async (name: string) => JSON.parse(await readFile(new URL(`../site/public/runs/game-studio--${name}.json`, import.meta.url), 'utf8')) as Recording;
 
   it('is listed for a real run, from the stamps on its job', async () => {
-    const real = await read('mail-sorting-game');
+    const real = await read('mending-game');
     const seconds = listed(real).seconds ?? 0;
     expect(seconds).toBe(Math.round((Date.parse(real.job.finishedAt) - Date.parse(real.job.startedAt)) / 1000));
     expect(seconds).toBeGreaterThan(60);

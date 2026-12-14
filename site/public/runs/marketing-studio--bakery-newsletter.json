@@ -1,20 +1,21 @@
 {
  "summary": {
-  "id": "marketing-studio--bakery-newsletter",
   "company": "marketing-studio",
   "companyName": "Slow Tuesday Studio",
-  "label": "What should a bakery's first newsletter say?",
-  "request": "Insight looks into what brings people back to a neighbourhood bakery, then copy drafts three subject lines and an opening paragraph for the bakery's first newsletter.",
   "source": {
    "kind": "model",
    "model": "claude-haiku-5-5",
-   "recordedOn": "2026-12-12"
-  }
+   "recordedOn": "2026-12-14"
+  },
+  "id": "marketing-studio--bakery-newsletter",
+  "label": "What should a bakery's first newsletter say?",
+  "request": "Our client is a sourdough bakery with a queue on Saturdays and 300 email addresses collected on a sheet by the till. It has never sent an email. Insight looks into what brings people back to a neighbourhood bakery, with sources. Then copy drafts three subject lines and the opening paragraph of the first newsletter."
  },
  "company": {
   "name": "Slow Tuesday Studio",
   "slug": "slow-tuesday-studio",
   "about": "Slow Tuesday Studio is a small marketing studio for independent local shops: bakeries, bookshops, florists. Our clients have little time and less budget, so we make a few small things that can be kept up. We sound like a friendly neighbour, never like an advert.",
+  "tagline": "A small marketing studio for local shops",
   "teams": [
    {
     "id": "front-desk",
@@ -264,25 +265,25 @@
    "operations"
   ],
   "budget": {
-   "perJobUsd": 0.25,
+   "perJobUsd": 0.22,
    "perMonthUsd": 5
   },
   "model": "claude-haiku-5-5"
  },
  "job": {
-  "id": "20261212-214930-insight-looks-into-what",
+  "id": "20261214-002515-our-client-is-a-sourdoug",
   "company": "slow-tuesday-studio",
-  "request": "Insight looks into what brings people back to a neighbourhood bakery, then copy drafts three subject lines and an opening paragraph for the bakery's first newsletter.",
+  "request": "Our client is a sourdough bakery with a queue on Saturdays and 300 email addresses collected on a sheet by the till. It has never sent an email. Insight looks into what brings people back to a neighbourhood bakery, with sources. Then copy drafts three subject lines and the opening paragraph of the first newsletter.",
   "billing": "real",
   "steps": [
    {
     "team": "research",
-    "task": "looks into what brings people back to a neighbourhood bakery",
+    "task": "looks into what brings people back to a neighbourhood bakery, with sources",
     "stage": 0
    },
    {
     "team": "writing",
-    "task": "drafts three subject lines and an opening paragraph for the bakery's first newsletter",
+    "task": "drafts three subject lines and the opening paragraph of the first newsletter",
     "stage": 1
    }
   ],
@@ -290,71 +291,71 @@
   "outcomes": [
    {
     "team": "research",
-    "task": "looks into what brings people back to a neighbourhood bakery",
+    "task": "looks into what brings people back to a neighbourhood bakery, with sources",
     "status": "done",
-    "title": "What brings people back to a neighbourhood bakery: research so far",
-    "file": "work/research/2026-12-12-what-brings-people-back-to-a-neighbourhood-bakery.md",
+    "title": "Why people choose a neighbourhood bakery",
+    "file": "work/research/2026-12-14-why-people-choose-a-neighbourhood-bakery.md",
     "violations": [],
-    "approvals": [
-     "A28"
-    ],
-    "images": []
+    "approvals": [],
+    "images": [],
+    "grade": "pass"
    },
    {
     "team": "writing",
-    "task": "drafts three subject lines and an opening paragraph for the bakery's first newsletter",
+    "task": "drafts three subject lines and the opening paragraph of the first newsletter",
     "status": "done",
-    "title": "Newsletter opening: subject lines and first paragraph",
-    "file": "work/writing/2026-12-12-newsletter-opening-subject-lines-and-first-paragra.md",
+    "title": "First newsletter: subject lines and opening paragraph",
+    "file": "work/writing/2026-12-14-first-newsletter-subject-lines-and-opening-paragra.md",
     "violations": [],
     "approvals": [
-     "A29"
+     "A56"
     ],
-    "images": []
+    "images": [],
+    "grade": "pass"
    }
   ],
   "summary": {
-   "title": "Newsletter opening and what brings people back: draft ready, facts still to check",
-   "file": "work/front-desk/2026-12-12-newsletter-opening-and-what-brings-people-back-dra.md"
+   "title": "Newsletter drafts are ready, but nothing is sent until you approve",
+   "file": "work/front-desk/2026-12-14-newsletter-drafts-are-ready-but-nothing-is-sent-un.md"
   },
-  "usd": 0.13229480000000005,
-  "startedAt": "2026-12-13T02:49:30.889Z",
-  "finishedAt": "2026-12-13T02:52:22.197Z"
+  "usd": 0.1019535,
+  "startedAt": "2026-12-14T05:25:15.208Z",
+  "finishedAt": "2026-12-14T05:27:07.904Z"
  },
  "events": [
   {
    "type": "job-started",
-   "job": "20261212-214930-insight-looks-into-what",
+   "job": "20261214-002515-our-client-is-a-sourdoug",
    "company": "Slow Tuesday Studio",
-   "request": "Insight looks into what brings people back to a neighbourhood bakery, then copy drafts three subject lines and an opening paragraph for the bakery's first newsletter.",
+   "request": "Our client is a sourdough bakery with a queue on Saturdays and 300 email addresses collected on a sheet by the till. It has never sent an email. Insight looks into what brings people back to a neighbourhood bakery, with sources. Then copy drafts three subject lines and the opening paragraph of the first newsletter.",
    "billing": "real",
    "steps": [
     {
      "team": "research",
-     "task": "looks into what brings people back to a neighbourhood bakery",
+     "task": "looks into what brings people back to a neighbourhood bakery, with sources",
      "stage": 0
     },
     {
      "team": "writing",
-     "task": "drafts three subject lines and an opening paragraph for the bakery's first newsletter",
+     "task": "drafts three subject lines and the opening paragraph of the first newsletter",
      "stage": 1
     }
    ],
-   "at": "2026-12-13T02:49:30.889Z"
+   "at": "2026-12-14T05:25:15.208Z"
   },
   {
    "type": "routed",
    "by": "Greta",
    "route": "named",
-   "at": "2026-12-13T02:49:30.890Z"
+   "at": "2026-12-14T05:25:15.209Z"
   },
   {
    "type": "step-started",
    "step": 1,
    "team": "research",
-   "task": "looks into what brings people back to a neighbourhood bakery",
+   "task": "looks into what brings people back to a neighbourhood bakery, with sources",
    "upNext": [],
-   "at": "2026-12-13T02:49:30.890Z"
+   "at": "2026-12-14T05:25:15.209Z"
   },
   {
    "type": "speaking",
@@ -362,36 +363,36 @@
    "phase": "plan",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:49:30.890Z"
+   "at": "2026-12-14T05:25:15.209Z"
   },
   {
    "type": "cost",
    "team": "research",
    "member": "Amara",
-   "usd": 0.0000904,
-   "totalUsd": 0.0000904,
-   "at": "2026-12-13T02:49:31.767Z"
+   "usd": 0.0001143,
+   "totalUsd": 0.0001143,
+   "at": "2026-12-14T05:25:16.480Z"
   },
   {
    "type": "spoke",
    "member": "Amara",
    "phase": "plan",
-   "text": "Felix: Look into what brings people back to neighbourhood bakeries, covering what customers and nearby competitors offer, with a link and an evidence-strength note for each claim.",
+   "text": "Felix: Find sourced evidence on what brings customers back to neighbourhood bakeries and independent food shops, covering the Saturday queue and mailing-list habits, and list how competing local bakeries keep people returning. Give each finding a full https link and a note on how strong the evidence is.",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:49:31.768Z"
+   "at": "2026-12-14T05:25:16.480Z"
   },
   {
    "type": "assigned",
    "assignments": [
     {
      "member": "Felix",
-     "task": "Look into what brings people back to neighbourhood bakeries, covering what customers and nearby competitors offer, with a link and an evidence-strength note for each claim."
+     "task": "Find sourced evidence on what brings customers back to neighbourhood bakeries and independent food shops, covering the Saturday queue and mailing-list habits, and list how competing local bakeries keep people returning. Give each finding a full https link and a note on how strong the evidence is."
     }
    ],
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:49:31.769Z"
+   "at": "2026-12-14T05:25:16.481Z"
   },
   {
    "type": "speaking",
@@ -399,36 +400,37 @@
    "phase": "part",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:49:31.769Z"
+   "at": "2026-12-14T05:25:16.481Z"
   },
   {
    "type": "cost",
    "team": "research",
    "member": "Felix",
-   "usd": 0.023778,
-   "totalUsd": 0.0238684,
-   "at": "2026-12-13T02:49:46.131Z"
+   "usd": 0.0339927,
+   "totalUsd": 0.034107,
+   "at": "2026-12-14T05:25:27.757Z"
   },
   {
    "type": "searched",
    "member": "Felix",
    "queries": [
-    "what brings customers back to neighbourhood bakery loyalty study",
-    "independent bakery repeat customers local competitors survey"
+    "why customers return to neighbourhood bakery study",
+    "email newsletter open rates independent retailers study",
+    "independent bakery loyalty repeat customers local survey"
    ],
-   "found": 19,
+   "found": 27,
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:49:46.132Z"
+   "at": "2026-12-14T05:25:27.758Z"
   },
   {
    "type": "spoke",
    "member": "Felix",
    "phase": "part",
-   "text": "**What I looked for:** why people return to neighbourhood bakeries, and what nearby competitors offer. Most of what I found is trade or vendor material, so the evidence is weak to moderate.\n\n- **Food and coffee:** A Lincoln & York report, as covered by a trade site, puts food quality first among reasons to pick a bakery, with coffee close behind. Lincoln & York's research shows food quality (26%) remains the top reason people choose a bakery ([beveragedaily.com](https://www.beveragedaily.com/Article/2025/11/07/how-coffee-is-driving-bakery-growth-in-2025/)). Evidence: moderate. It is an industry survey, and I only saw it through a summary.\n- **Taste and staff:** An academic survey of 421 bakery customers found that taste and staff friendliness matter to many people. An essential result is that central features such as the taste and friendliness of the sales staff are important for many customers. ([researchgate.net](https://www.researchgate.net/publication/304052475_THE_BEHAVIOR_OF_BAKERY_CONSUMERS)) Evidence: moderate, but the paper is about ten years old.\n- **Freshness and price:** A small study of 100 regular customers in the Philippines pointed to freshness, affordability and accessibility. The results revealed that young working adults constitute the majority of bakery customers, emphasizing the importance of affordability, product freshness, and accessibility. ([researchgate.net](https://www.researchgate.net/publication/397054186_Factors_Influencing_Customer_Loyalty_of_Bakery_Shops_in_Nueva_Ecija_Basis_for_a_Customer_Relationship_Management_Plan)) Evidence: weak, because the sample was chosen on purpose, not at random.\n- **Local ties and loyalty cards:** A loyalty-software vendor's case study says a bakery's hashtag challenge brought people back. Evidence: weak, a single vendor-written case.\n- **Owners' view of customers:** A UK survey of small bakery owners found Cost of living pressures on customers 76% ([business-school.open.ac.uk](https://business-school.open.ac.uk/sites/business-school.open.ac.uk/files/files/research/Sustaining-Small-Bakery-Businesses_HighRes.pdf)). Evidence: moderate about owners' views, but it does not show what customers actually do.\n\n**Not found:** any study that tracks real return visits to a neighbourhood bakery. I also found no reliable data on what named competitors near your client offer. A sample business plan says local bakeries do not do scratch baking well, but it is unverified.\n\n**Next step:** I would check Google reviews of the three or four closest bakeries and ask the client for its own repeat-visit records. That shows what people do, not only what they say.",
+   "text": "**What I searched:** bakery return reasons, email open-rate benchmarks, and bakery loyalty. I did not search for named local competitors, so I have no evidence on how they keep people returning.\n\n**Not found:** Nothing on Saturday queues or on how queues turn into repeat visits. No UK study on how small shops use mailing lists.\n\n**Findings, with evidence strength:**\n\n- A Craft Bakers Association survey of high-street bakery customers found that 3 in 5 (59%) buy local for the personal service ([confectioneryproduction.com](https://www.confectioneryproduction.com/news/44614/high-street-bakery-businesses-can-offer-customers-greater-service-says-study/)), and that nearly half (47%) say they won't buy from local bakers unless they can park outside for free. ([confectioneryproduction.com](https://www.confectioneryproduction.com/news/44614/high-street-bakery-businesses-can-offer-customers-greater-service-says-study/)) *Strength: moderate. It is from an industry body, and I could not see the sample or method.*\n- A Gallup study for a US bakery trade body found that freshness and convenience are the top reasons consumers shop their in-store bakery. ([supermarketnews.com](https://www.supermarketnews.com/bakery/shoppers-hot-for-in-store-bakery)) *Strength: weak to moderate. It is old and about supermarkets.*\n- A bakery consumer survey of 465 people found that location greatly influences bakery choice, with 76.8% favoring nearby establishments. ([academia.edu](https://www.academia.edu/37720269/THE_BEHAVIOR_OF_BAKERY_CONSUMERS)) *Strength: weak. The source is a hosted copy with unclear provenance.*\n- On email, open-rate figures are mostly vendor benchmarks, and open rates are broadly rejected as an absolute measure of a commercial email's performance. ([en.wikipedia.org](https://en.wikipedia.org/wiki/Open_rate)) *Strength: weak. Do not set a target from these numbers.*",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:49:46.133Z"
+   "at": "2026-12-14T05:25:27.758Z"
   },
   {
    "type": "speaking",
@@ -436,36 +438,36 @@
    "phase": "draft",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:49:46.134Z"
+   "at": "2026-12-14T05:25:27.759Z"
   },
   {
    "type": "cost",
    "team": "research",
    "member": "Amara",
-   "usd": 0.0247546,
-   "totalUsd": 0.048623,
-   "at": "2026-12-13T02:50:09.157Z"
+   "usd": 0.0243276,
+   "totalUsd": 0.0584346,
+   "at": "2026-12-14T05:25:46.700Z"
   },
   {
    "type": "searched",
    "member": "Amara",
    "queries": [
-    "Lincoln & York bakery customers food quality coffee survey",
-    "neighbourhood bakery repeat customers loyalty study"
+    "Craft Bakers Association survey high street bakery customers service",
+    "what makes customers return to a local bakery study"
    ],
    "found": 18,
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:50:09.157Z"
+   "at": "2026-12-14T05:25:46.701Z"
   },
   {
    "type": "spoke",
    "member": "Amara",
    "phase": "draft",
-   "text": "# What brings people back to a neighbourhood bakery: research so far\n\nMost of what I found is trade, vendor or small-sample material, so the evidence is weak to moderate. I found no study that tracks real repeat visits to a neighbourhood bakery.\n\n## What the sources say\n\n- **Food and coffee.** Lincoln & York's research shows food quality (26%) remains the top reason people choose a bakery, with coffee quality right behind it. ([beveragedaily.com](https://www.beveragedaily.com/Article/2025/11/07/how-coffee-is-driving-bakery-growth-in-2025/)) ([beveragedaily.com](https://www.beveragedaily.com/Article/2025/11/07/how-coffee-is-driving-bakery-growth-in-2025/)). Evidence: moderate. The survey comes from a company that sells coffee, and I saw it only through a trade summary.\n- **Taste and staff.** An academic survey of 421 bakery customers suggests that taste and the friendliness of sales staff matter to many people ([researchgate.net](https://www.researchgate.net/publication/304052475_THE_BEHAVIOR_OF_BAKERY_CONSUMERS)). Evidence: moderate, but the paper is about ten years old.\n- **Freshness, price and access.** A study of 100 regular customers in the Philippines points to affordability, freshness and accessibility ([researchgate.net](https://www.researchgate.net/publication/397054186_Factors_Influencing_Customer_Loyalty_of_Bakery_Shops_in_Nueva_Ecija_Basis_for_a_Customer_Relationship_Management_Plan)). The sample was chosen on purpose, not at random, so it does not show what is typical. Evidence: weak.\n- **Owners' view of customers.** In a UK survey of small bakery owners, 76% pointed to cost-of-living pressure on their customers ([open.ac.uk](https://business-school.open.ac.uk/sites/business-school.open.ac.uk/files/files/research/Sustaining-Small-Bakery-Businesses_HighRes.pdf)). Evidence: moderate about owners' views. It does not show what customers actually do.\n\n## Left out or not found\n\n- **Real return visits:** no study tracks them for a neighbourhood bakery.\n- **Named competitors:** I found no reliable data on what the client's nearby competitors offer.\n- **Hashtag challenge:** a loyalty-software vendor's case study says a hashtag challenge brought people back. It is a single vendor-written account with no usable link, so I have left it out.\n- **Scratch baking:** a sample business plan says local bakeries do not scratch-bake well. It is unverified, so I have left it out.\n\n## What this means for the newsletter\n\nFood quality, freshness, friendly staff and fair prices are themes to test, not established reasons. They are the starting points the evidence points to.\n\n## Next steps\n\nRead the Google reviews of the three or four closest bakeries to see what people say brings them back. Ask the client for its own repeat-visit records, so we can see what people do and not only what they say.\n\n## Needs approval\n\n- [send] Ask the client for its repeat-visit records and any loyalty or till data. This goes to the client only.",
+   "text": "# What brings people back to a neighbourhood bakery\n\n**Found:** a few studies on why people choose a bakery, mostly UK trade-body survey data and some weaker academic work. **Not found:** anything on whether Saturday queues lead to repeat visits, and no UK study of how small shops use mailing lists.\n\n## What the evidence points to\n\n- **Personal service.** A Craft Bakers Association survey of high-street customers found that 59% visit local bakers for the personal service. 3 in 5 (59%) buy local for the personal service ([confectioneryproduction.com](https://www.confectioneryproduction.com/news/44614/high-street-bakery-businesses-can-offer-customers-greater-service-says-study/)). *Strength: moderate. It comes from a trade body, and I could not see the sample size or method.*\n- **Parking and distance.** The same survey reports that nearly half (47%) say they won't buy from local bakers unless they can park outside for free. ([confectioneryproduction.com](https://www.confectioneryproduction.com/news/44614/high-street-bakery-businesses-can-offer-customers-greater-service-says-study/)) *Strength: moderate, with the same caveat. It may matter less for a shop on a walking street.*\n- **Nearby shops.** A study of 465 bakery consumers found that location greatly influences bakery choice, with 76.8% favoring nearby establishments. ([academia.edu](https://www.academia.edu/37720269/THE_BEHAVIOR_OF_BAKERY_CONSUMERS)) *Strength: weak. The copy is hosted on a site with unclear provenance.*\n- **Service and loyalty in small bakeries.** A study of cake shops in Medan, Indonesia linked loyalty to consistent delivery of superior product quality, reliable customer service, rewarding loyalty programs, and an active social media presence. ([researchgate.net](https://www.researchgate.net/publication/360143981_The_Influence_of_Brand_Experience_and_Customer_Satisfaction_on_Customer_Loyalty_with_Customer_Trust_as_Intervening_Variable_at_Bakery_and_Cake_Shop_in_Medan)) *Strength: weak. It is a different market and a small study.*\n\n## Email\n\nI found few reliable benchmarks for email open rates, and most come from software vendors. Open rates are also widely regarded as a poor absolute measure of how well an email performs, so I would not set a target from them: https://en.wikipedia.org/wiki/Open_rate\n\n## What this means for the first newsletter\n\nThe evidence supports writing about service, familiar faces and the shop's place in the neighbourhood. It does not show that a newsletter brings customers back. The first issue can describe what the shop is making that week. It should not promise sales or visits.\n\n## Still to check\n\n- Get the sample size and method behind the Craft Bakers Association survey.\n- Ask the client where Saturday customers come from, to judge whether the parking finding fits.\n- Look for UK evidence on mailing lists in small food shops. None has been found so far.\n- Ask the client how long the Saturday queue runs and whether staff already ask for email addresses there.",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:50:09.157Z"
+   "at": "2026-12-14T05:25:46.701Z"
   },
   {
    "type": "speaking",
@@ -473,33 +475,33 @@
    "phase": "review",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:50:09.164Z"
+   "at": "2026-12-14T05:25:46.702Z"
   },
   {
    "type": "cost",
    "team": "research",
    "member": "Priya",
-   "usd": 0.0009001,
-   "totalUsd": 0.0495231,
-   "at": "2026-12-13T02:50:16.260Z"
+   "usd": 0.0012745,
+   "totalUsd": 0.0597091,
+   "at": "2026-12-14T05:25:57.200Z"
   },
   {
    "type": "spoke",
    "member": "Priya",
    "phase": "review",
-   "text": "VERDICT: revise\n\n1. Remove the duplicated citation in the Lincoln & York bullet. The same beveragedaily.com link appears twice in a row.\n2. Check the 26% figure and the \"top reason\" and \"coffee right behind it\" claims against the Lincoln & York article, and quote the exact wording. \"Remains\" implies a trend, so unless the article shows one, drop it.\n3. Confirm that Lincoln & York sells coffee, or remove \"a company that sells coffee.\" It is the reason the source is rated moderate, so it must be supported or cut.\n4. Give the year of the ResearchGate bakery survey instead of \"about ten years old,\" and confirm the 421 sample size and the taste and staff finding in the paper itself.\n5. Confirm the 76% figure and the sample size in the Open University PDF. The opening line calls most sources \"trade, vendor or small-sample,\" but the Open University report is academic, so either adjust that line or name which sources are trade and which are small-sample.",
+   "text": "VERDICT: revise\n\n1. Delete the duplicated sentence \"3 in 5 (59%) buy local for the personal service.\" Keep one statement of the 59% figure, in the survey's own wording. The draft currently says \"visit\" in one sentence and \"buy local\" in the next.\n2. Reframe the \"What brings people back\" heading and the \"Found\" line. The evidence is about why people choose a bakery, not what brings them back for repeat visits. Say that directly, so the reader does not take the choice findings as return-visit findings.\n3. Remove the email open-rate paragraph, including \"most come from software vendors\" and \"widely regarded as a poor absolute measure,\" since neither claim is sourced. Its Wikipedia link is not a source for either. Add \"sourced benchmarks for email open rates in small food shops\" to Still to check.\n4. For each figure taken from the confectioneryproduction.com and researchgate.net links, state whether it was confirmed on the linked page or only seen in a summary elsewhere. The draft says the sample size could not be seen, but it does not say whether the 59%, 47% or 76.8% figures were read in the source itself.\n5. Change \"favoring\" to \"favouring\" to match the studio's UK spelling.",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:50:16.262Z"
+   "at": "2026-12-14T05:25:57.201Z"
   },
   {
    "type": "reviewed",
    "member": "Priya",
    "verdict": "revise",
-   "notes": "1. Remove the duplicated citation in the Lincoln & York bullet. The same beveragedaily.com link appears twice in a row.\n2. Check the 26% figure and the \"top reason\" and \"coffee right behind it\" claims against the Lincoln & York article, and quote the exact wording. \"Remains\" implies a trend, so unless the article shows one, drop it.\n3. Confirm that Lincoln & York sells coffee, or remove \"a company that sells coffee.\" It is the reason the source is rated moderate, so it must be supported or cut.\n4. Give the year of the ResearchGate bakery survey instead of \"about ten years old,\" and confirm the 421 sample size and the taste and staff finding in the paper itself.\n5. Confirm the 76% figure and the sample size in the Open University PDF. The opening line calls most sources \"trade, vendor or small-sample,\" but the Open University report is academic, so either adjust that line or name which sources are trade and which are small-sample.",
+   "notes": "1. Delete the duplicated sentence \"3 in 5 (59%) buy local for the personal service.\" Keep one statement of the 59% figure, in the survey's own wording. The draft currently says \"visit\" in one sentence and \"buy local\" in the next.\n2. Reframe the \"What brings people back\" heading and the \"Found\" line. The evidence is about why people choose a bakery, not what brings them back for repeat visits. Say that directly, so the reader does not take the choice findings as return-visit findings.\n3. Remove the email open-rate paragraph, including \"most come from software vendors\" and \"widely regarded as a poor absolute measure,\" since neither claim is sourced. Its Wikipedia link is not a source for either. Add \"sourced benchmarks for email open rates in small food shops\" to Still to check.\n4. For each figure taken from the confectioneryproduction.com and researchgate.net links, state whether it was confirmed on the linked page or only seen in a summary elsewhere. The draft says the sample size could not be seen, but it does not say whether the 59%, 47% or 76.8% figures were read in the source itself.\n5. Change \"favoring\" to \"favouring\" to match the studio's UK spelling.",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:50:16.263Z"
+   "at": "2026-12-14T05:25:57.202Z"
   },
   {
    "type": "speaking",
@@ -507,48 +509,37 @@
    "phase": "revise",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:50:16.264Z"
+   "at": "2026-12-14T05:25:57.202Z"
   },
   {
    "type": "cost",
    "team": "research",
    "member": "Amara",
-   "usd": 0.0373465,
-   "totalUsd": 0.08686959999999999,
-   "at": "2026-12-13T02:50:53.809Z"
-  },
-  {
-   "type": "cost",
-   "team": "research",
-   "member": "Amara",
-   "usd": 0.0387812,
-   "totalUsd": 0.1256508,
-   "at": "2026-12-13T02:51:42.264Z"
+   "usd": 0.036391,
+   "totalUsd": 0.0961001,
+   "at": "2026-12-14T05:26:25.512Z"
   },
   {
    "type": "searched",
    "member": "Amara",
    "queries": [
-    "Lincoln & York bakery survey food quality 26% coffee",
-    "THE BEHAVIOR OF BAKERY CONSUMERS 421 respondents taste friendliness sales staff",
-    "Sustaining Small Bakery Businesses Open University survey 76% cost of living",
-    "Lincoln & York bakery survey food quality coffee reasons",
-    "The behavior of bakery consumers survey 421 respondents taste friendliness sales staff",
-    "Sustaining small bakery businesses Open University report cost of living 76%"
+    "Craft Bakers Association survey high street customers personal service parking",
+    "The behavior of bakery consumers location nearby establishments study",
+    "Influence of brand experience customer satisfaction loyalty bakery cake shop Medan"
    ],
-   "found": 54,
+   "found": 27,
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:51:42.265Z"
+   "at": "2026-12-14T05:26:25.513Z"
   },
   {
    "type": "spoke",
    "member": "Amara",
    "phase": "revise",
-   "text": "# What brings people back to a neighbourhood bakery: research so far\n\nI found no study that tracks repeat visits to a neighbourhood bakery. The sources are of three kinds: trade coverage of a coffee supplier's survey, a 2016 academic survey from Brazil, and a UK university report on bakery owners rather than customers. Overall, the evidence is weak to moderate.\n\n## What the sources say\n\n- **Food and coffee (trade coverage of a supplier's report).** Lincoln & York's research shows food quality (26%) remains the top reason people choose a bakery, with coffee quality right behind it. ([beveragedaily.com](https://www.beveragedaily.com/Article/2025/11/07/how-coffee-is-driving-bakery-growth-in-2025/)) The word \"remains\" suggests a trend, but the summary shows no earlier figures, so I have dropped it. The summary gives no percentage for coffee, and I did not find the report itself. The company's own page says the report was compiled by its coffee experts and category insight specialists. ([lincolnandyork.com](https://lincolnandyork.com/landing-page/landing-page-7-the-rise-of-bakery-coffee/)) Lincoln & York roasts coffee and sells it on, including under other companies' labels. ([teaandcoffee.net](https://www.teaandcoffee.net/blog/38135/coffee-is-driving-foot-traffic-to-bakeries-and-sandwich-shops/)) A separate summary reports that 81% of consumers say the quality of coffee is a major factor in which bakery outlet they choose. ([bakeryinfo.co.uk](https://bakeryinfo.co.uk/foodservice/coffee-is-a-major-factor-in-choice-of-bakery-outlet-research-finds/710797.article)) Evidence: weak to moderate. The firm sells coffee, and I saw its findings only through trade summaries.\n\n- **Taste and staff (academic survey, Brazil, 2016).** The paper appeared in Organizações Rurais & Agroindustriais, vol. 18, no. 1, in 2016 ([redalyc.org](https://www.redalyc.org/pdf/878/87846407002.pdf)), so it is about ten years old. Its abstract names the taste and friendliness of the sales staff ([researchgate.net](https://www.researchgate.net/publication/304052475_THE_BEHAVIOR_OF_BAKERY_CONSUMERS)) as features that matter to many customers. The authors frame these as customer loyalty measures for bakeries ([researchgate.net](https://www.researchgate.net/publication/304052475_THE_BEHAVIOR_OF_BAKERY_CONSUMERS)). The abstract reports a survey (n=421) ([researchgate.net](https://www.researchgate.net/publication/304052475_THE_BEHAVIOR_OF_BAKERY_CONSUMERS)). The full text I checked instead reports 10 proprietors and/or managers of bakeries and 10 consumers based in Belo Horizonte, State of Minas Gerais, Brazil, and a survey also performed involving 465 bakery consumers. ([redalyc.org](https://www.redalyc.org/pdf/878/87846407002.pdf)) I could not reconcile 421 with 465. I did not see the taste and staff sentence in the full text I checked. The same paper also finds that consumers attend bakeries mostly to buy perishable food or food for immediate consumption. ([redalyc.org](https://www.redalyc.org/pdf/878/87846407002.pdf)) Evidence: moderate for what the paper says. It covers one city in Brazil and measures general customers, not return visits.\n\n- **Owners' view of customers (UK university report, 2022).** The report is by Emma Bell, Professor of Organisation and Leadership at the Open University Business School ([business-school.open.ac.uk](https://business-school.open.ac.uk/research/projects/sustaining-small-bakery)) and was made with support from the Real Bread Campaign and Craft Bakers Association ([sustainweb.org](https://www.sustainweb.org/reports/nov22-sustaining-small-bakery-businesses/)). Its owner sample was a survey of 202 small bakery business owners in the UK ([sustainweb.org](https://www.sustainweb.org/reports/nov22-sustaining-small-bakery-businesses/)), conducted between May and July 2022 ([sustainweb.org](https://www.sustainweb.org/reports/nov22-sustaining-small-bakery-businesses/)). Of the owners, asked what they see as the three main threats to the bakery over the next 12 months, 76% named cost of living pressures on customers. ([static1.squarespace.com](https://static1.squarespace.com/static/61488572ce2b837f792d63ed/t/636ccd1195749f51cbc5813f/1668074770860/Sustaining-Small-Bakery-Businesses.pdf)) I did not find a statement on whether the report was peer-reviewed. Evidence: moderate on owners' views. It does not show what customers actually do.\n\n## What I looked for and did not find\n\n- **Repeat visits:** no study I found tracks real return visits to a neighbourhood bakery.\n- **Lincoln & York's full report:** I could not find the report, its sample size, or how the 26% was measured.\n- **Competitors:** I found no reliable data on what the client's nearby competitors offer.\n- **Philippines study:** the earlier draft cited a 100-customer study. I did not re-check it in this round, so I have removed it until it is checked.\n- **Hashtag challenge:** a loyalty-software vendor's case study says a hashtag challenge brought people back. It is a single vendor-written account with no usable link, so I have left it out.\n- **Scratch baking:** a sample business plan says local bakeries do not scratch-bake well. It is unverified, so I have left it out.\n\n## What this means for the newsletter\n\nFood quality, coffee quality, taste and friendly staff are themes to test, not established reasons. The coffee findings and the Brazil findings come from different places, measure different things, and do not confirm each other.\n\n## Next steps\n\nRead the Google reviews of the three or four closest bakeries to see what people say brings them back. Ask the client for its own repeat-visit records, so we can see what people do and not only what they say.\n\n## Needs approval\n\n- [send] Ask the client for its repeat-visit records and any loyalty or till data. This goes to the client only.",
+   "text": "# Why people choose a neighbourhood bakery\n\n**Found:** evidence on why people choose a bakery. It does not show what brings them back for repeat visits. Most of it is UK trade-body survey data. The rest is one small study from Brazil and one from Indonesia. **Not found:** any source on whether Saturday queues, good service or a newsletter lead to repeat visits.\n\n## What the evidence points to\n\n- **Personal service.** The Craft Bakers Association's survey of high-street bakery customers gives 59% as the share who buy local for the personal service. I could not confirm that figure on the linked confectioneryproduction.com page from the text I could read, though trade press reports of the same survey give it. *Strength: moderate. It is a trade body's survey, and I could not find its sample size or method.*\n- **Parking and distance.** The same survey reports that 47% of respondents would not buy from a local baker unless free parking is available outside. The linked page does show this figure, and it also gives 37% as willing to travel up to five miles. ([confectioneryproduction.com](https://www.confectioneryproduction.com/news/44614/high-street-bakery-businesses-can-offer-customers-greater-service-says-study/)) *Strength: moderate, with the same caveat. It may matter less for a shop on a walking street.*\n- **Nearby shops.** A 2016 Brazilian study surveyed 465 bakery consumers and found that location strongly shapes bakery choice, with 76.8% favouring nearby shops. The linked page is an academia.edu summary, and it states both figures. I did not read the full paper behind it. ([academia.edu](https://www.academia.edu/37720269/THE_BEHAVIOR_OF_BAKERY_CONSUMERS)) *Strength: weak. It is a summary page, the setting is Brazil, and the study concerns choice, not return visits.*\n- **Loyalty in a small bakery market.** A study of a bakery and cake shop market in Medan, Indonesia, reports that brand experience and customer satisfaction each have a positive, significant effect on customer loyalty. The linked ResearchGate page shows these findings. I could not see the sample size, and I could not confirm the list of drivers that an earlier version attributed to it, so I have left that list out. ([researchgate.net](https://www.researchgate.net/publication/360143981_The_Influence_of_Brand_Experience_and_Customer_Satisfaction_on_Customer_Loyalty_with_Customer_Trust_as_Intervening_Variable_at_Bakery_and_Cake_Shop_in_Medan)) *Strength: weak. It is a different market, it measures loyalty rather than counted visits, and it is a single study.*\n\n## What this means for the first newsletter\n\nThe evidence points toward personal service as a theme. It does not show that a newsletter brings customers back. The first issue can describe what the shop is making that week, and it should not promise sales or visits.\n\n## Still to check\n\n- Get the sample size and method of the Craft Bakers Association survey, from the association or its full report.\n- Confirm the 59% personal-service figure in the survey's own text.\n- Find sourced benchmarks for email open rates in small food shops, and any UK evidence on mailing lists in small food shops.\n- Ask the client how long the Saturday queue runs and where Saturday customers live, to judge whether the parking finding fits.",
    "step": 1,
    "team": "research",
-   "at": "2026-12-13T02:51:42.265Z"
+   "at": "2026-12-14T05:26:25.513Z"
   },
   {
    "type": "speaking",
@@ -556,24 +547,24 @@
    "phase": "grade",
    "step": 1,
    "team": "front-desk",
-   "at": "2026-12-13T02:51:42.266Z"
+   "at": "2026-12-14T05:26:25.514Z"
   },
   {
    "type": "cost",
    "team": "front-desk",
    "member": "Greta",
-   "usd": 0.000656,
-   "totalUsd": 0.1263068,
-   "at": "2026-12-13T02:51:46.063Z"
+   "usd": 0.0005055,
+   "totalUsd": 0.0966056,
+   "at": "2026-12-14T05:26:29.091Z"
   },
   {
    "type": "spoke",
    "member": "Greta",
    "phase": "grade",
-   "text": "GRADE: pass\n\nThe work answers the research question directly, and says plainly that no study tracks repeat visits to a neighbourhood bakery. Its findings are specific, with figures, sample details and dates, and each claim links to a source. It flags its own gaps and conflicts, including the 421 versus 465 sample mismatch and the unverified taste and staff sentence. It contains none of the banned words and makes no promises of results. It presents its themes as things to test, not established reasons.",
+   "text": "GRADE: pass\n\nThe work answers what the request can be answered with. It says plainly that the sources do not show what brings people back for repeat visits, and it keeps the newsletter advice within that limit. Each claim has a source and a strength rating, and the unconfirmed 59% figure is marked as unconfirmed. The work makes no promises of sales, visits or rankings, and it uses none of the banned words.",
    "step": 1,
    "team": "front-desk",
-   "at": "2026-12-13T02:51:46.064Z"
+   "at": "2026-12-14T05:26:29.092Z"
   },
   {
    "type": "graded",
@@ -581,32 +572,17 @@
    "team": "research",
    "by": "Greta",
    "verdict": "pass",
-   "notes": "The work answers the research question directly, and says plainly that no study tracks repeat visits to a neighbourhood bakery. Its findings are specific, with figures, sample details and dates, and each claim links to a source. It flags its own gaps and conflicts, including the 421 versus 465 sample mismatch and the unverified taste and staff sentence. It contains none of the banned words and makes no promises of results. It presents its themes as things to test, not established reasons.",
-   "at": "2026-12-13T02:51:46.064Z"
+   "notes": "The work answers what the request can be answered with. It says plainly that the sources do not show what brings people back for repeat visits, and it keeps the newsletter advice within that limit. Each claim has a source and a strength rating, and the unconfirmed 59% figure is marked as unconfirmed. The work makes no promises of sales, visits or rankings, and it uses none of the banned words.",
+   "at": "2026-12-14T05:26:29.093Z"
   },
   {
    "type": "work-saved",
    "step": 1,
    "team": "research",
-   "title": "What brings people back to a neighbourhood bakery: research so far",
-   "file": "work/research/2026-12-12-what-brings-people-back-to-a-neighbourhood-bakery.md",
+   "title": "Why people choose a neighbourhood bakery",
+   "file": "work/research/2026-12-14-why-people-choose-a-neighbourhood-bakery.md",
    "status": "done",
-   "at": "2026-12-13T02:51:46.067Z"
-  },
-  {
-   "type": "approval-asked",
-   "step": 1,
-   "team": "research",
-   "approval": {
-    "id": "A28",
-    "kind": "send",
-    "what": "Ask the client for its repeat-visit records and any loyalty or till data. This goes to the client only.",
-    "job": "20261212-214930-insight-looks-into-what",
-    "team": "research",
-    "status": "pending",
-    "askedAt": "2026-12-13T02:51:46.068Z"
-   },
-   "at": "2026-12-13T02:51:46.069Z"
+   "at": "2026-12-14T05:26:29.095Z"
   },
   {
    "type": "handed-off",
@@ -614,15 +590,15 @@
    "from": "research",
    "to": "writing",
    "by": "Greta",
-   "at": "2026-12-13T02:51:46.070Z"
+   "at": "2026-12-14T05:26:29.095Z"
   },
   {
    "type": "step-started",
    "step": 2,
    "team": "writing",
-   "task": "drafts three subject lines and an opening paragraph for the bakery's first newsletter",
+   "task": "drafts three subject lines and the opening paragraph of the first newsletter",
    "upNext": [],
-   "at": "2026-12-13T02:51:46.070Z"
+   "at": "2026-12-14T05:26:29.096Z"
   },
   {
    "type": "speaking",
@@ -630,36 +606,36 @@
    "phase": "plan",
    "step": 2,
    "team": "writing",
-   "at": "2026-12-13T02:51:46.070Z"
+   "at": "2026-12-14T05:26:29.096Z"
   },
   {
    "type": "cost",
    "team": "writing",
    "member": "Imani",
-   "usd": 0.0004995,
-   "totalUsd": 0.1268063,
-   "at": "2026-12-13T02:51:48.597Z"
+   "usd": 0.0003923,
+   "totalUsd": 0.0969979,
+   "at": "2026-12-14T05:26:31.436Z"
   },
   {
    "type": "spoke",
    "member": "Imani",
    "phase": "plan",
-   "text": "Rafa: Draft the three subject lines and the opening paragraph for the bakery's first newsletter, in the shopkeeper's warm voice. Present the research themes (food and coffee quality, taste, friendly staff) as things we're testing, not proven reasons people return, and avoid the banned words and any promised results.",
+   "text": "Rafa: Draft three subject lines and the opening paragraph of the first newsletter for the sourdough bakery, in the shopkeeper's voice, with personal service as the theme and what the shop is making this week as the content. Make no promises about sales, visits or the newsletter bringing people back, avoid the banned words, and mark the draft for client approval before it goes anywhere.",
    "step": 2,
    "team": "writing",
-   "at": "2026-12-13T02:51:48.597Z"
+   "at": "2026-12-14T05:26:31.437Z"
   },
   {
    "type": "assigned",
    "assignments": [
     {
      "member": "Rafa",
-     "task": "Draft the three subject lines and the opening paragraph for the bakery's first newsletter, in the shopkeeper's warm voice. Present the research themes (food and coffee quality, taste, friendly staff) as things we're testing, not proven reasons people return, and avoid the banned words and any promised results."
+     "task": "Draft three subject lines and the opening paragraph of the first newsletter for the sourdough bakery, in the shopkeeper's voice, with personal service as the theme and what the shop is making this week as the content. Make no promises about sales, visits or the newsletter bringing people back, avoid the banned words, and mark the draft for client approval before it goes anywhere."
     }
    ],
    "step": 2,
    "team": "writing",
-   "at": "2026-12-13T02:51:48.598Z"
+   "at": "2026-12-14T05:26:31.438Z"
   },
   {
    "type": "speaking",
@@ -667,24 +643,24 @@
    "phase": "part",
    "step": 2,
    "team": "writing",
-   "at": "2026-12-13T02:51:48.599Z"
+   "at": "2026-12-14T05:26:31.439Z"
   },
   {
    "type": "cost",
    "team": "writing",
    "member": "Rafa",
-   "usd": 0.00041160000000000003,
-   "totalUsd": 0.12721790000000002,
-   "at": "2026-12-13T02:51:50.836Z"
+   "usd": 0.0005723,
+   "totalUsd": 0.0975702,
+   "at": "2026-12-14T05:26:35.828Z"
   },
   {
    "type": "spoke",
    "member": "Rafa",
    "phase": "part",
-   "text": "Subject lines (pick one):\n\n1. Fresh bakes, a few things we're curious about\n2. What keeps you coming back? We'd love to know\n3. Our first newsletter, and a small question for you\n\nOpening paragraph (favourite):\n\nHello, and welcome to our very first newsletter. We're the bakery on the corner, and we've been thinking a lot about what makes a regular visit feel worth it: the bread still warm from the oven, a coffee that tastes right, a friendly word from whoever is behind the counter. We don't know yet which of these matter most to you, so over the coming weeks we'll be asking, listening and trying a few small things. Tell us what brings you in. We'll share what we learn, and the next bake is already in the oven.",
+   "text": "**Draft for client approval. Not to be sent until the client has approved it.**\n\n**Subject lines**\n\n1. **What came out of the oven this week** (favourite)\n2. Who's behind the counter on Saturday\n3. A note from the bench, before the queue\n\n**Opening paragraph**\n\nThis is the first of these notes, and we wanted to start with what matters most to us: the people who come through the door. Most weeks you'll find us at the bench, shaping the dough ourselves. This week that means [this week's bake, e.g. seeded rye and a plain country loaf]. If you've ever waited in the Saturday queue and wondered who is making your bread, it's us, and we're glad you're here. Thanks for being part of the neighbourhood. We'll write again when there's something new out of the oven.\n\n*Notes for Imani: bracketed text needs the client's real bake for the week. Confirm the shop name, sign-off style and whether \"most weeks\" is accurate before approval.*",
    "step": 2,
    "team": "writing",
-   "at": "2026-12-13T02:51:50.837Z"
+   "at": "2026-12-14T05:26:35.829Z"
   },
   {
    "type": "speaking",
@@ -692,24 +668,24 @@
    "phase": "draft",
    "step": 2,
    "team": "writing",
-   "at": "2026-12-13T02:51:50.837Z"
+   "at": "2026-12-14T05:26:35.829Z"
   },
   {
    "type": "cost",
    "team": "writing",
    "member": "Imani",
-   "usd": 0.0009114000000000001,
-   "totalUsd": 0.12812930000000003,
-   "at": "2026-12-13T02:51:56.573Z"
+   "usd": 0.0008407,
+   "totalUsd": 0.0984109,
+   "at": "2026-12-14T05:26:41.995Z"
   },
   {
    "type": "spoke",
    "member": "Imani",
    "phase": "draft",
-   "text": "# Newsletter opening: subject lines and first paragraph\n\n## Subject lines\n\n1. Fresh bakes, a few things we're curious about\n2. What keeps you coming back? We'd love to know\n3. Our first newsletter, and a small question for you\n\nLine 2 asks the research question directly, which suits this newsletter. Line 1 is the gentlest option if the client wants a softer open.\n\n## Opening paragraph\n\nHello, and welcome to our very first newsletter. We're the bakery on the corner, and we've been thinking a lot about what makes a regular visit feel worth it: the bread still warm from the oven, a coffee that tastes right, a friendly word from whoever is behind the counter. We don't know yet which of these matter most to you, so over the coming weeks we'll be asking, listening and trying a few small things. Tell us what brings you in. We'll share what we learn, and the next bake is already in the oven.\n\nThe paragraph makes no claims about sales, loyalty or results. It says what we don't know yet, which matches the research: food, coffee and staff are themes to test, not proven reasons.\n\n## Before this goes out\n\nThe paragraph states three things about the bakery that we have not confirmed: that it is on the corner, that bread comes out of the oven warm, and that it serves coffee. The client needs to check these and approve the wording. Nothing reaches its customers until then.\n\n## Needs approval\n\n- [send] The client: ask them to confirm the corner location, the warm-from-the-oven bread and the coffee, and to approve the subject line and paragraph before anything goes to customers.",
+   "text": "# First newsletter: subject lines and opening paragraph\n\n**Subject lines**\n\n1. What came out of the oven this week\n2. Who's behind the counter on Saturday\n3. A note from the bench, before the queue\n\n**Opening paragraph**\n\nThis is the first of these notes, and we wanted to start with the people who come through the door. Saturdays are busy, and we know the queue can be long. If you have ever stood in it and wondered who is making your bread, it is us, and we are glad you are here. We will write again when there is something new out of the oven. Until then, thank you for being part of the neighbourhood.\n\n## Still to check\n\n- Confirm the shop name and the sign-off the client wants.\n- Confirm the team shapes the bread by hand. The paragraph does not say so until this is confirmed.\n- Confirm that everyone on the sheet by the till agreed to hear from the shop by email.",
    "step": 2,
    "team": "writing",
-   "at": "2026-12-13T02:51:56.574Z"
+   "at": "2026-12-14T05:26:41.996Z"
   },
   {
    "type": "speaking",
@@ -717,33 +693,33 @@
    "phase": "review",
    "step": 2,
    "team": "writing",
-   "at": "2026-12-13T02:51:56.575Z"
+   "at": "2026-12-14T05:26:41.997Z"
   },
   {
    "type": "cost",
    "team": "writing",
    "member": "Colette",
-   "usd": 0.0010938,
-   "totalUsd": 0.12922310000000004,
-   "at": "2026-12-13T02:52:03.844Z"
+   "usd": 0.0009968,
+   "totalUsd": 0.0994077,
+   "at": "2026-12-14T05:26:50.041Z"
   },
   {
    "type": "spoke",
    "member": "Colette",
    "phase": "review",
-   "text": "VERDICT: revise\n\n1. Widen the list of unconfirmed facts. The \"Before this goes out\" section names three things, but the paragraph also states \"the next bake is already in the oven\" and \"a friendly word from whoever is behind the counter.\" Both describe the bakery and need the client's confirmation too. Update the section and the client request to cover all of them.\n2. Soften \"a coffee that tastes right.\" It makes a quality claim the research does not support. Use \"a good cup of coffee\" only if the client agrees, or \"a cup of coffee\" otherwise.\n3. Reword \"over the coming weeks we'll be asking, listening and trying a few small things.\" It commits the client to a schedule and activity it has not agreed to. Describe what the newsletter will do, such as \"we'd like to hear what brings you in,\" and drop the timeline.\n4. Keep \"the paragraph makes no claims about sales, loyalty or results\" in the notes only if it stays true after these edits. The \"trying a few small things\" line should be removed or made neutral first, so the note stays accurate.\n5. In the client request, ask the client to confirm the specific wording of each fact, not only the location, bread and coffee, so it approves exactly what will be sent.",
+   "text": "VERDICT: revise\n\n1. Subject line 1, \"What came out of the oven this week\", commits the shop to a weekly schedule. The opening paragraph says only \"we will write again when there is something new out of the oven\", and the client has not confirmed a schedule. Remove \"this week\" from the subject line.",
    "step": 2,
    "team": "writing",
-   "at": "2026-12-13T02:52:03.845Z"
+   "at": "2026-12-14T05:26:50.042Z"
   },
   {
    "type": "reviewed",
    "member": "Colette",
    "verdict": "revise",
-   "notes": "1. Widen the list of unconfirmed facts. The \"Before this goes out\" section names three things, but the paragraph also states \"the next bake is already in the oven\" and \"a friendly word from whoever is behind the counter.\" Both describe the bakery and need the client's confirmation too. Update the section and the client request to cover all of them.\n2. Soften \"a coffee that tastes right.\" It makes a quality claim the research does not support. Use \"a good cup of coffee\" only if the client agrees, or \"a cup of coffee\" otherwise.\n3. Reword \"over the coming weeks we'll be asking, listening and trying a few small things.\" It commits the client to a schedule and activity it has not agreed to. Describe what the newsletter will do, such as \"we'd like to hear what brings you in,\" and drop the timeline.\n4. Keep \"the paragraph makes no claims about sales, loyalty or results\" in the notes only if it stays true after these edits. The \"trying a few small things\" line should be removed or made neutral first, so the note stays accurate.\n5. In the client request, ask the client to confirm the specific wording of each fact, not only the location, bread and coffee, so it approves exactly what will be sent.",
+   "notes": "1. Subject line 1, \"What came out of the oven this week\", commits the shop to a weekly schedule. The opening paragraph says only \"we will write again when there is something new out of the oven\", and the client has not confirmed a schedule. Remove \"this week\" from the subject line.",
    "step": 2,
    "team": "writing",
-   "at": "2026-12-13T02:52:03.845Z"
+   "at": "2026-12-14T05:26:50.042Z"
   },
   {
    "type": "speaking",
@@ -751,24 +727,24 @@
    "phase": "revise",
    "step": 2,
    "team": "writing",
-   "at": "2026-12-13T02:52:03.846Z"
+   "at": "2026-12-14T05:26:50.043Z"
   },
   {
    "type": "cost",
    "team": "writing",
    "member": "Imani",
-   "usd": 0.0014478,
-   "totalUsd": 0.13067090000000003,
-   "at": "2026-12-13T02:52:13.073Z"
+   "usd": 0.0007394,
+   "totalUsd": 0.1001471,
+   "at": "2026-12-14T05:26:54.501Z"
   },
   {
    "type": "spoke",
    "member": "Imani",
    "phase": "revise",
-   "text": "# Newsletter opening: subject lines and first paragraph\n\n## Subject lines\n\n1. Fresh bakes, a few things we're curious about\n2. What keeps you coming back? We'd love to know\n3. Our first newsletter, and a small question for you\n\nLine 2 asks the research question directly, which suits this newsletter. Line 1 is the gentlest option if the client wants a softer open.\n\n## Opening paragraph\n\nHello, and welcome to our very first newsletter. We're the bakery on the corner, and we've been thinking a lot about what makes a regular visit feel worth it: the bread still warm from the oven, a cup of coffee, a friendly word from whoever is behind the counter. We don't know yet which of these matter most to you, so we'd like to hear what brings you in. The next bake is already in the oven.\n\nThe paragraph makes no claims about sales, loyalty or results. It says what we don't know yet, which matches the research: food, coffee and staff are themes to test, not proven reasons.\n\n## Before this goes out\n\nThe paragraph states six things about the bakery that we have not confirmed:\n\n- that this is the bakery's first newsletter\n- that it is on the corner\n- that the bread comes out of the oven warm\n- that it serves coffee\n- that a friendly member of staff is behind the counter\n- that the next bake is already in the oven\n\nThe client needs to check each one and approve the exact wording. Nothing reaches its customers until then.\n\n## Needs approval\n\n- [send] The client: confirm each of these six lines, word for word, and approve the subject lines and paragraph before anything goes to customers:\n  - \"our very first newsletter\"\n  - \"We're the bakery on the corner\"\n  - \"the bread still warm from the oven\"\n  - \"a cup of coffee\"\n  - \"a friendly word from whoever is behind the counter\"\n  - \"The next bake is already in the oven.\"",
+   "text": "# First newsletter: subject lines and opening paragraph\n\n**Subject lines**\n\n1. What came out of the oven\n2. Who's behind the counter on Saturday\n3. A note from the bench, before the queue\n\n**Opening paragraph**\n\nThis is the first of these notes, and we wanted to start with the people who come through the door. Saturdays are busy, and we know the queue can be long. If you have ever stood in it and wondered who is making your bread, it is us, and we are glad you are here. We will write again when there is something new out of the oven. Until then, thank you for being part of the neighbourhood.\n\n## Still to check\n\n- Confirm the shop name and the sign-off the client wants.\n- Confirm the team shapes the bread by hand. The paragraph does not say so until this is confirmed.\n- Confirm that everyone on the sheet by the till agreed to hear from the shop by email.\n\n## Needs approval\n\n- [send] The client approves this newsletter, and the first issue goes to the 300 addresses on the sheet by the till.",
    "step": 2,
    "team": "writing",
-   "at": "2026-12-13T02:52:13.074Z"
+   "at": "2026-12-14T05:26:54.502Z"
   },
   {
    "type": "speaking",
@@ -776,24 +752,24 @@
    "phase": "grade",
    "step": 2,
    "team": "front-desk",
-   "at": "2026-12-13T02:52:13.075Z"
+   "at": "2026-12-14T05:26:54.502Z"
   },
   {
    "type": "cost",
    "team": "front-desk",
    "member": "Greta",
-   "usd": 0.0006442,
-   "totalUsd": 0.13131510000000005,
-   "at": "2026-12-13T02:52:16.226Z"
+   "usd": 0.0008443999999999999,
+   "totalUsd": 0.1009915,
+   "at": "2026-12-14T05:27:00.755Z"
   },
   {
    "type": "spoke",
    "member": "Greta",
    "phase": "grade",
-   "text": "GRADE: pass",
+   "text": "GRADE: pass\n\nThe work answers the request with three subject lines and an opening paragraph. Its factual claims are limited to what the request states (Saturday queues, a shop that writes its own notes), so nothing needs a source. It uses none of the banned words, makes no promise of sales, visits or rankings, and holds the send behind client approval. The paragraph is plain rather than vivid, but the inputs contain no product detail for the first issue, so the team cannot add any yet. The \"Still to check\" items cover the open facts.",
    "step": 2,
    "team": "front-desk",
-   "at": "2026-12-13T02:52:16.228Z"
+   "at": "2026-12-14T05:27:00.756Z"
   },
   {
    "type": "graded",
@@ -801,32 +777,32 @@
    "team": "writing",
    "by": "Greta",
    "verdict": "pass",
-   "notes": "",
-   "at": "2026-12-13T02:52:16.229Z"
+   "notes": "The work answers the request with three subject lines and an opening paragraph. Its factual claims are limited to what the request states (Saturday queues, a shop that writes its own notes), so nothing needs a source. It uses none of the banned words, makes no promise of sales, visits or rankings, and holds the send behind client approval. The paragraph is plain rather than vivid, but the inputs contain no product detail for the first issue, so the team cannot add any yet. The \"Still to check\" items cover the open facts.",
+   "at": "2026-12-14T05:27:00.756Z"
   },
   {
    "type": "work-saved",
    "step": 2,
    "team": "writing",
-   "title": "Newsletter opening: subject lines and first paragraph",
-   "file": "work/writing/2026-12-12-newsletter-opening-subject-lines-and-first-paragra.md",
+   "title": "First newsletter: subject lines and opening paragraph",
+   "file": "work/writing/2026-12-14-first-newsletter-subject-lines-and-opening-paragra.md",
    "status": "done",
-   "at": "2026-12-13T02:52:16.231Z"
+   "at": "2026-12-14T05:27:00.757Z"
   },
   {
    "type": "approval-asked",
    "step": 2,
    "team": "writing",
    "approval": {
-    "id": "A29",
+    "id": "A56",
     "kind": "send",
-    "what": "The client: confirm each of these six lines, word for word, and approve the subject lines and paragraph before anything goes to customers:",
-    "job": "20261212-214930-insight-looks-into-what",
+    "what": "The client approves this newsletter, and the first issue goes to the 300 addresses on the sheet by the till.",
+    "job": "20261214-002515-our-client-is-a-sourdoug",
     "team": "writing",
     "status": "pending",
-    "askedAt": "2026-12-13T02:52:16.233Z"
+    "askedAt": "2026-12-14T05:27:00.758Z"
    },
-   "at": "2026-12-13T02:52:16.234Z"
+   "at": "2026-12-14T05:27:00.758Z"
   },
   {
    "type": "speaking",
@@ -834,271 +810,249 @@
    "phase": "summary",
    "step": 0,
    "team": "front-desk",
-   "at": "2026-12-13T02:52:16.235Z"
+   "at": "2026-12-14T05:27:00.759Z"
   },
   {
    "type": "cost",
    "team": "front-desk",
    "member": "Greta",
-   "usd": 0.0009797,
-   "totalUsd": 0.13229480000000005,
-   "at": "2026-12-13T02:52:22.194Z"
+   "usd": 0.000962,
+   "totalUsd": 0.1019535,
+   "at": "2026-12-14T05:27:07.900Z"
   },
   {
    "type": "spoke",
    "member": "Greta",
    "phase": "summary",
-   "text": "# Newsletter opening and what brings people back: draft ready, facts still to check\n\nNo study we found proves what brings people back to a neighbourhood bakery. Food, coffee and friendly staff are themes to test, and the newsletter opening is drafted but needs the client's check before anything goes out.\n\n## Why\n\n- Food quality is named by 26% of people as the top reason to choose a bakery, but this comes from a coffee supplier's report seen only through trade summaries. *(Insight)*\n- A 2016 Brazilian survey links taste and friendly staff to loyalty, but it covers one city, measures general customers rather than return visits, and its sample figures do not match between sources. *(Insight)*\n- In a 2022 UK survey of 202 small bakery owners, 76% named cost of living pressures on customers as a main threat over the next year. *(Insight)*\n\n## What is ready\n\n- **Research summary (Insight):** done, not shared with anyone.\n- **Newsletter subject lines and opening paragraph (Copy):** a draft, not run, not published. It makes six claims about the bakery that the client has not confirmed.\n\n## What we do not know\n\n- Whether any study tracks real repeat visits to a neighbourhood bakery. None was found.\n- The full Lincoln & York report, its sample size, or how the 26% was measured.\n- What the client's nearby competitors offer.\n\n## Waiting for you\n\n1. Approve sending the client a request for its repeat-visit records and any loyalty or till data.\n2. Approve sending the client the six-line check, so it can confirm each claim word for word before anything reaches its customers.",
+   "text": "# Newsletter drafts are ready, but nothing is sent until you approve\n\nThe evidence points to personal service as the theme for the first issue, but no source shows that a newsletter brings customers back, so the drafts make no such promise.\n\n## Why\n\n- Personal service is the most consistent theme, though the strength is moderate: a trade body's survey whose sample size and method we could not confirm. *(Insight)*\n- Nearby shops and parking matter to some customers. The UK survey gives 47% who want free parking outside, and the Brazilian study is weak evidence for a different market. *(Insight)*\n\n## What is ready\n\n- **Insight:** A research note on why people choose a neighbourhood bakery, with sources. Done and passed grading.\n- **Copy:** Three subject lines and an opening paragraph for the first newsletter. A draft, passed grading, not sent.\n\n## What we do not know\n\n- The sample size and method of the trade survey, and whether its 59% personal-service figure appears in the survey's own text.\n- Whether Saturday queues, good service or a newsletter lead to repeat visits. No source covers this.\n- Sourced email open-rate benchmarks for small food shops.\n\n## Waiting for you\n\n1. Approve the newsletter for the 300 addresses on the sheet by the till.\n2. Confirm the shop name and the sign-off.\n3. Confirm that the team shapes the bread by hand, since the paragraph says so only once this is confirmed.\n4. Confirm that everyone on the sheet agreed to hear from the shop by email.\n\n*I sent the request only to Insight and Copy, the teams it named. Strategy, Creative, Digital and Production were not needed.*",
    "step": 0,
    "team": "front-desk",
-   "at": "2026-12-13T02:52:22.194Z"
+   "at": "2026-12-14T05:27:07.901Z"
   },
   {
    "type": "work-saved",
    "step": 0,
    "team": "front-desk",
-   "title": "Newsletter opening and what brings people back: draft ready, facts still to check",
-   "file": "work/front-desk/2026-12-12-newsletter-opening-and-what-brings-people-back-dra.md",
+   "title": "Newsletter drafts are ready, but nothing is sent until you approve",
+   "file": "work/front-desk/2026-12-14-newsletter-drafts-are-ready-but-nothing-is-sent-un.md",
    "status": "done",
-   "at": "2026-12-13T02:52:22.196Z"
+   "at": "2026-12-14T05:27:07.902Z"
   },
   {
    "type": "job-finished",
-   "job": "20261212-214930-insight-looks-into-what",
+   "job": "20261214-002515-our-client-is-a-sourdoug",
    "status": "done",
-   "usd": 0.13229480000000005,
-   "at": "2026-12-13T02:52:22.198Z"
+   "usd": 0.1019535,
+   "at": "2026-12-14T05:27:07.904Z"
   }
  ],
  "work": [
   {
-   "file": "work/research/2026-12-12-what-brings-people-back-to-a-neighbourhood-bakery.md",
+   "file": "work/research/2026-12-14-why-people-choose-a-neighbourhood-bakery.md",
    "team": "research",
-   "title": "What brings people back to a neighbourhood bakery: research so far",
+   "title": "Why people choose a neighbourhood bakery",
    "status": "done",
-   "markdown": "---\ntitle: \"What brings people back to a neighbourhood bakery: research so far\"\nteam: research\njob: 20261212-214930-insight-looks-into-what\ndate: 2026-12-12\nlead: \"Amara\"\nchecked_by: \"Priya\"\nstatus: done\n---\n\n# What brings people back to a neighbourhood bakery: research so far\n\nI found no study that tracks repeat visits to a neighbourhood bakery. The sources are of three kinds: trade coverage of a coffee supplier's survey, a 2016 academic survey from Brazil, and a UK university report on bakery owners rather than customers. Overall, the evidence is weak to moderate.\n\n## What the sources say\n\n- **Food and coffee (trade coverage of a supplier's report).** Lincoln & York's research shows food quality (26%) remains the top reason people choose a bakery, with coffee quality right behind it. ([beveragedaily.com](https://www.beveragedaily.com/Article/2025/11/07/how-coffee-is-driving-bakery-growth-in-2025/)) The word \"remains\" suggests a trend, but the summary shows no earlier figures, so I have dropped it. The summary gives no percentage for coffee, and I did not find the report itself. The company's own page says the report was compiled by its coffee experts and category insight specialists. ([lincolnandyork.com](https://lincolnandyork.com/landing-page/landing-page-7-the-rise-of-bakery-coffee/)) Lincoln & York roasts coffee and sells it on, including under other companies' labels. ([teaandcoffee.net](https://www.teaandcoffee.net/blog/38135/coffee-is-driving-foot-traffic-to-bakeries-and-sandwich-shops/)) A separate summary reports that 81% of consumers say the quality of coffee is a major factor in which bakery outlet they choose. ([bakeryinfo.co.uk](https://bakeryinfo.co.uk/foodservice/coffee-is-a-major-factor-in-choice-of-bakery-outlet-research-finds/710797.article)) Evidence: weak to moderate. The firm sells coffee, and I saw its findings only through trade summaries.\n\n- **Taste and staff (academic survey, Brazil, 2016).** The paper appeared in Organizações Rurais & Agroindustriais, vol. 18, no. 1, in 2016 ([redalyc.org](https://www.redalyc.org/pdf/878/87846407002.pdf)), so it is about ten years old. Its abstract names the taste and friendliness of the sales staff ([researchgate.net](https://www.researchgate.net/publication/304052475_THE_BEHAVIOR_OF_BAKERY_CONSUMERS)) as features that matter to many customers. The authors frame these as customer loyalty measures for bakeries ([researchgate.net](https://www.researchgate.net/publication/304052475_THE_BEHAVIOR_OF_BAKERY_CONSUMERS)). The abstract reports a survey (n=421) ([researchgate.net](https://www.researchgate.net/publication/304052475_THE_BEHAVIOR_OF_BAKERY_CONSUMERS)). The full text I checked instead reports 10 proprietors and/or managers of bakeries and 10 consumers based in Belo Horizonte, State of Minas Gerais, Brazil, and a survey also performed involving 465 bakery consumers. ([redalyc.org](https://www.redalyc.org/pdf/878/87846407002.pdf)) I could not reconcile 421 with 465. I did not see the taste and staff sentence in the full text I checked. The same paper also finds that consumers attend bakeries mostly to buy perishable food or food for immediate consumption. ([redalyc.org](https://www.redalyc.org/pdf/878/87846407002.pdf)) Evidence: moderate for what the paper says. It covers one city in Brazil and measures general customers, not return visits.\n\n- **Owners' view of customers (UK university report, 2022).** The report is by Emma Bell, Professor of Organisation and Leadership at the Open University Business School ([business-school.open.ac.uk](https://business-school.open.ac.uk/research/projects/sustaining-small-bakery)) and was made with support from the Real Bread Campaign and Craft Bakers Association ([sustainweb.org](https://www.sustainweb.org/reports/nov22-sustaining-small-bakery-businesses/)). Its owner sample was a survey of 202 small bakery business owners in the UK ([sustainweb.org](https://www.sustainweb.org/reports/nov22-sustaining-small-bakery-businesses/)), conducted between May and July 2022 ([sustainweb.org](https://www.sustainweb.org/reports/nov22-sustaining-small-bakery-businesses/)). Of the owners, asked what they see as the three main threats to the bakery over the next 12 months, 76% named cost of living pressures on customers. ([static1.squarespace.com](https://static1.squarespace.com/static/61488572ce2b837f792d63ed/t/636ccd1195749f51cbc5813f/1668074770860/Sustaining-Small-Bakery-Businesses.pdf)) I did not find a statement on whether the report was peer-reviewed. Evidence: moderate on owners' views. It does not show what customers actually do.\n\n## What I looked for and did not find\n\n- **Repeat visits:** no study I found tracks real return visits to a neighbourhood bakery.\n- **Lincoln & York's full report:** I could not find the report, its sample size, or how the 26% was measured.\n- **Competitors:** I found no reliable data on what the client's nearby competitors offer.\n- **Philippines study:** the earlier draft cited a 100-customer study. I did not re-check it in this round, so I have removed it until it is checked.\n- **Hashtag challenge:** a loyalty-software vendor's case study says a hashtag challenge brought people back. It is a single vendor-written account with no usable link, so I have left it out.\n- **Scratch baking:** a sample business plan says local bakeries do not scratch-bake well. It is unverified, so I have left it out.\n\n## What this means for the newsletter\n\nFood quality, coffee quality, taste and friendly staff are themes to test, not established reasons. The coffee findings and the Brazil findings come from different places, measure different things, and do not confirm each other.\n\n## Next steps\n\nRead the Google reviews of the three or four closest bakeries to see what people say brings them back. Ask the client for its own repeat-visit records, so we can see what people do and not only what they say.\n\n## Needs approval\n\n- [send] Ask the client for its repeat-visit records and any loyalty or till data. This goes to the client only.\n"
+   "markdown": "---\ntitle: \"Why people choose a neighbourhood bakery\"\nteam: research\njob: 20261214-002515-our-client-is-a-sourdoug\ndate: 2026-12-14\nlead: \"Amara\"\nchecked_by: \"Priya\"\nstatus: done\n---\n\n# Why people choose a neighbourhood bakery\n\n**Found:** evidence on why people choose a bakery. It does not show what brings them back for repeat visits. Most of it is UK trade-body survey data. The rest is one small study from Brazil and one from Indonesia. **Not found:** any source on whether Saturday queues, good service or a newsletter lead to repeat visits.\n\n## What the evidence points to\n\n- **Personal service.** The Craft Bakers Association's survey of high-street bakery customers gives 59% as the share who buy local for the personal service. I could not confirm that figure on the linked confectioneryproduction.com page from the text I could read, though trade press reports of the same survey give it. *Strength: moderate. It is a trade body's survey, and I could not find its sample size or method.*\n- **Parking and distance.** The same survey reports that 47% of respondents would not buy from a local baker unless free parking is available outside. The linked page does show this figure, and it also gives 37% as willing to travel up to five miles. ([confectioneryproduction.com](https://www.confectioneryproduction.com/news/44614/high-street-bakery-businesses-can-offer-customers-greater-service-says-study/)) *Strength: moderate, with the same caveat. It may matter less for a shop on a walking street.*\n- **Nearby shops.** A 2016 Brazilian study surveyed 465 bakery consumers and found that location strongly shapes bakery choice, with 76.8% favouring nearby shops. The linked page is an academia.edu summary, and it states both figures. I did not read the full paper behind it. ([academia.edu](https://www.academia.edu/37720269/THE_BEHAVIOR_OF_BAKERY_CONSUMERS)) *Strength: weak. It is a summary page, the setting is Brazil, and the study concerns choice, not return visits.*\n- **Loyalty in a small bakery market.** A study of a bakery and cake shop market in Medan, Indonesia, reports that brand experience and customer satisfaction each have a positive, significant effect on customer loyalty. The linked ResearchGate page shows these findings. I could not see the sample size, and I could not confirm the list of drivers that an earlier version attributed to it, so I have left that list out. ([researchgate.net](https://www.researchgate.net/publication/360143981_The_Influence_of_Brand_Experience_and_Customer_Satisfaction_on_Customer_Loyalty_with_Customer_Trust_as_Intervening_Variable_at_Bakery_and_Cake_Shop_in_Medan)) *Strength: weak. It is a different market, it measures loyalty rather than counted visits, and it is a single study.*\n\n## What this means for the first newsletter\n\nThe evidence points toward personal service as a theme. It does not show that a newsletter brings customers back. The first issue can describe what the shop is making that week, and it should not promise sales or visits.\n\n## Still to check\n\n- Get the sample size and method of the Craft Bakers Association survey, from the association or its full report.\n- Confirm the 59% personal-service figure in the survey's own text.\n- Find sourced benchmarks for email open rates in small food shops, and any UK evidence on mailing lists in small food shops.\n- Ask the client how long the Saturday queue runs and where Saturday customers live, to judge whether the parking finding fits.\n"
   },
   {
-   "file": "work/writing/2026-12-12-newsletter-opening-subject-lines-and-first-paragra.md",
+   "file": "work/writing/2026-12-14-first-newsletter-subject-lines-and-opening-paragra.md",
    "team": "writing",
-   "title": "Newsletter opening: subject lines and first paragraph",
+   "title": "First newsletter: subject lines and opening paragraph",
    "status": "done",
-   "markdown": "---\ntitle: \"Newsletter opening: subject lines and first paragraph\"\nteam: writing\njob: 20261212-214930-insight-looks-into-what\ndate: 2026-12-12\nlead: \"Imani\"\nchecked_by: \"Colette\"\nstatus: done\n---\n\n# Newsletter opening: subject lines and first paragraph\n\n## Subject lines\n\n1. Fresh bakes, a few things we're curious about\n2. What keeps you coming back? We'd love to know\n3. Our first newsletter, and a small question for you\n\nLine 2 asks the research question directly, which suits this newsletter. Line 1 is the gentlest option if the client wants a softer open.\n\n## Opening paragraph\n\nHello, and welcome to our very first newsletter. We're the bakery on the corner, and we've been thinking a lot about what makes a regular visit feel worth it: the bread still warm from the oven, a cup of coffee, a friendly word from whoever is behind the counter. We don't know yet which of these matter most to you, so we'd like to hear what brings you in. The next bake is already in the oven.\n\nThe paragraph makes no claims about sales, loyalty or results. It says what we don't know yet, which matches the research: food, coffee and staff are themes to test, not proven reasons.\n\n## Before this goes out\n\nThe paragraph states six things about the bakery that we have not confirmed:\n\n- that this is the bakery's first newsletter\n- that it is on the corner\n- that the bread comes out of the oven warm\n- that it serves coffee\n- that a friendly member of staff is behind the counter\n- that the next bake is already in the oven\n\nThe client needs to check each one and approve the exact wording. Nothing reaches its customers until then.\n\n## Needs approval\n\n- [send] The client: confirm each of these six lines, word for word, and approve the subject lines and paragraph before anything goes to customers:\n  - \"our very first newsletter\"\n  - \"We're the bakery on the corner\"\n  - \"the bread still warm from the oven\"\n  - \"a cup of coffee\"\n  - \"a friendly word from whoever is behind the counter\"\n  - \"The next bake is already in the oven.\"\n"
+   "markdown": "---\ntitle: \"First newsletter: subject lines and opening paragraph\"\nteam: writing\njob: 20261214-002515-our-client-is-a-sourdoug\ndate: 2026-12-14\nlead: \"Imani\"\nchecked_by: \"Colette\"\nstatus: done\n---\n\n# First newsletter: subject lines and opening paragraph\n\n**Subject lines**\n\n1. What came out of the oven\n2. Who's behind the counter on Saturday\n3. A note from the bench, before the queue\n\n**Opening paragraph**\n\nThis is the first of these notes, and we wanted to start with the people who come through the door. Saturdays are busy, and we know the queue can be long. If you have ever stood in it and wondered who is making your bread, it is us, and we are glad you are here. We will write again when there is something new out of the oven. Until then, thank you for being part of the neighbourhood.\n\n## Still to check\n\n- Confirm the shop name and the sign-off the client wants.\n- Confirm the team shapes the bread by hand. The paragraph does not say so until this is confirmed.\n- Confirm that everyone on the sheet by the till agreed to hear from the shop by email.\n\n## Needs approval\n\n- [send] The client approves this newsletter, and the first issue goes to the 300 addresses on the sheet by the till.\n"
   },
   {
-   "file": "work/front-desk/2026-12-12-newsletter-opening-and-what-brings-people-back-dra.md",
+   "file": "work/front-desk/2026-12-14-newsletter-drafts-are-ready-but-nothing-is-sent-un.md",
    "team": "front-desk",
-   "title": "Newsletter opening and what brings people back: draft ready, facts still to check",
+   "title": "Newsletter drafts are ready, but nothing is sent until you approve",
    "status": "done",
-   "markdown": "---\ntitle: \"Newsletter opening and what brings people back: draft ready, facts still to check\"\nteam: front-desk\njob: 20261212-214930-insight-looks-into-what\ndate: 2026-12-12\nlead: \"Greta\"\nchecked_by: \"Greta\"\nstatus: done\n---\n\n# Newsletter opening and what brings people back: draft ready, facts still to check\n\nNo study we found proves what brings people back to a neighbourhood bakery. Food, coffee and friendly staff are themes to test, and the newsletter opening is drafted but needs the client's check before anything goes out.\n\n## Why\n\n- Food quality is named by 26% of people as the top reason to choose a bakery, but this comes from a coffee supplier's report seen only through trade summaries. *(Insight)*\n- A 2016 Brazilian survey links taste and friendly staff to loyalty, but it covers one city, measures general customers rather than return visits, and its sample figures do not match between sources. *(Insight)*\n- In a 2022 UK survey of 202 small bakery owners, 76% named cost of living pressures on customers as a main threat over the next year. *(Insight)*\n\n## What is ready\n\n- **Research summary (Insight):** done, not shared with anyone.\n- **Newsletter subject lines and opening paragraph (Copy):** a draft, not run, not published. It makes six claims about the bakery that the client has not confirmed.\n\n## What we do not know\n\n- Whether any study tracks real repeat visits to a neighbourhood bakery. None was found.\n- The full Lincoln & York report, its sample size, or how the 26% was measured.\n- What the client's nearby competitors offer.\n\n## Waiting for you\n\n1. Approve sending the client a request for its repeat-visit records and any loyalty or till data.\n2. Approve sending the client the six-line check, so it can confirm each claim word for word before anything reaches its customers.\n"
+   "markdown": "---\ntitle: \"Newsletter drafts are ready, but nothing is sent until you approve\"\nteam: front-desk\njob: 20261214-002515-our-client-is-a-sourdoug\ndate: 2026-12-14\nlead: \"Greta\"\nchecked_by: \"Greta\"\nstatus: done\n---\n\n# Newsletter drafts are ready, but nothing is sent until you approve\n\nThe evidence points to personal service as the theme for the first issue, but no source shows that a newsletter brings customers back, so the drafts make no such promise.\n\n## Why\n\n- Personal service is the most consistent theme, though the strength is moderate: a trade body's survey whose sample size and method we could not confirm. *(Insight)*\n- Nearby shops and parking matter to some customers. The UK survey gives 47% who want free parking outside, and the Brazilian study is weak evidence for a different market. *(Insight)*\n\n## What is ready\n\n- **Insight:** A research note on why people choose a neighbourhood bakery, with sources. Done and passed grading.\n- **Copy:** Three subject lines and an opening paragraph for the first newsletter. A draft, passed grading, not sent.\n\n## What we do not know\n\n- The sample size and method of the trade survey, and whether its 59% personal-service figure appears in the survey's own text.\n- Whether Saturday queues, good service or a newsletter lead to repeat visits. No source covers this.\n- Sourced email open-rate benchmarks for small food shops.\n\n## Waiting for you\n\n1. Approve the newsletter for the 300 addresses on the sheet by the till.\n2. Confirm the shop name and the sign-off.\n3. Confirm that the team shapes the bread by hand, since the paragraph says so only once this is confirmed.\n4. Confirm that everyone on the sheet agreed to hear from the shop by email.\n\n*I sent the request only to Insight and Copy, the teams it named. Strategy, Creative, Digital and Production were not needed.*\n"
   }
  ],
  "assets": [],
  "costs": [
   {
-   "at": "2026-12-13T02:49:31.765Z",
-   "job": "20261212-214930-insight-looks-into-what",
+   "at": "2026-12-14T05:25:16.478Z",
+   "job": "20261214-002515-our-client-is-a-sourdoug",
    "team": "research",
    "member": "Amara",
    "phase": "plan",
    "model": "claude-haiku-5-5",
-   "inputTokens": 614,
-   "outputTokens": 58,
-   "usd": 0.0000904,
+   "inputTokens": 668,
+   "outputTokens": 95,
+   "usd": 0.0001143,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:49:46.130Z",
-   "job": "20261212-214930-insight-looks-into-what",
+   "at": "2026-12-14T05:25:27.754Z",
+   "job": "20261214-002515-our-client-is-a-sourdoug",
    "team": "research",
    "member": "Felix",
    "phase": "part",
    "model": "claude-haiku-5-5",
-   "inputTokens": 23805,
-   "outputTokens": 2795,
-   "searches": 2,
-   "usd": 0.023778,
+   "inputTokens": 29557,
+   "outputTokens": 2074,
+   "searches": 3,
+   "usd": 0.0339927,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:50:09.155Z",
-   "job": "20261212-214930-insight-looks-into-what",
+   "at": "2026-12-14T05:25:46.698Z",
+   "job": "20261214-002515-our-client-is-a-sourdoug",
    "team": "research",
    "member": "Amara",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 24691,
-   "outputTokens": 4571,
+   "inputTokens": 24511,
+   "outputTokens": 3753,
    "searches": 2,
-   "usd": 0.0247546,
+   "usd": 0.0243276,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:50:16.259Z",
-   "job": "20261212-214930-insight-looks-into-what",
+   "at": "2026-12-14T05:25:57.198Z",
+   "job": "20261214-002515-our-client-is-a-sourdoug",
    "team": "research",
    "member": "Priya",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 1716,
-   "outputTokens": 1457,
-   "usd": 0.0009001,
+   "inputTokens": 1830,
+   "outputTokens": 2183,
+   "usd": 0.0012745,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:50:53.807Z",
-   "job": "20261212-214930-insight-looks-into-what",
+   "at": "2026-12-14T05:26:25.509Z",
+   "job": "20261214-002515-our-client-is-a-sourdoug",
    "team": "research",
    "member": "Amara",
    "phase": "revise",
    "model": "claude-haiku-5-5",
-   "inputTokens": 31235,
-   "outputTokens": 8446,
+   "inputTokens": 32085,
+   "outputTokens": 6365,
    "searches": 3,
-   "usd": 0.0373465,
+   "usd": 0.036391,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:51:42.262Z",
-   "job": "20261212-214930-insight-looks-into-what",
-   "team": "research",
-   "member": "Amara",
-   "phase": "revise",
-   "model": "claude-haiku-5-5",
-   "inputTokens": 31817,
-   "outputTokens": 11199,
-   "searches": 3,
-   "usd": 0.0387812,
-   "billing": "real"
-  },
-  {
-   "at": "2026-12-13T02:51:46.062Z",
-   "job": "20261212-214930-insight-looks-into-what",
+   "at": "2026-12-14T05:26:29.088Z",
+   "job": "20261214-002515-our-client-is-a-sourdoug",
    "team": "front-desk",
    "member": "Greta",
    "phase": "grade",
    "about": "research",
    "model": "claude-haiku-5-5",
-   "inputTokens": 2865,
-   "outputTokens": 739,
-   "usd": 0.000656,
+   "inputTokens": 1940,
+   "outputTokens": 623,
+   "usd": 0.0005055,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:51:48.595Z",
-   "job": "20261212-214930-insight-looks-into-what",
+   "at": "2026-12-14T05:26:31.434Z",
+   "job": "20261214-002515-our-client-is-a-sourdoug",
    "team": "writing",
    "member": "Imani",
    "phase": "plan",
    "model": "claude-haiku-5-5",
-   "inputTokens": 2825,
-   "outputTokens": 434,
-   "usd": 0.0004995,
+   "inputTokens": 1803,
+   "outputTokens": 424,
+   "usd": 0.0003923,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:51:50.834Z",
-   "job": "20261212-214930-insight-looks-into-what",
+   "at": "2026-12-14T05:26:35.827Z",
+   "job": "20261214-002515-our-client-is-a-sourdoug",
    "team": "writing",
    "member": "Rafa",
    "phase": "part",
    "model": "claude-haiku-5-5",
-   "inputTokens": 2911,
-   "outputTokens": 241,
-   "usd": 0.00041160000000000003,
+   "inputTokens": 1908,
+   "outputTokens": 763,
+   "usd": 0.0005723,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:51:56.571Z",
-   "job": "20261212-214930-insight-looks-into-what",
+   "at": "2026-12-14T05:26:41.992Z",
+   "job": "20261214-002515-our-client-is-a-sourdoug",
    "team": "writing",
    "member": "Imani",
    "phase": "draft",
    "model": "claude-haiku-5-5",
-   "inputTokens": 3159,
-   "outputTokens": 1191,
-   "usd": 0.0009114000000000001,
+   "inputTokens": 2412,
+   "outputTokens": 1199,
+   "usd": 0.0008407,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:52:03.842Z",
-   "job": "20261212-214930-insight-looks-into-what",
+   "at": "2026-12-14T05:26:50.039Z",
+   "job": "20261214-002515-our-client-is-a-sourdoug",
    "team": "writing",
    "member": "Colette",
    "phase": "review",
    "model": "claude-haiku-5-5",
-   "inputTokens": 3353,
-   "outputTokens": 1517,
-   "usd": 0.0010938,
+   "inputTokens": 2188,
+   "outputTokens": 1556,
+   "usd": 0.0009968,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:52:13.071Z",
-   "job": "20261212-214930-insight-looks-into-what",
+   "at": "2026-12-14T05:26:54.499Z",
+   "job": "20261214-002515-our-client-is-a-sourdoug",
    "team": "writing",
    "member": "Imani",
    "phase": "revise",
    "model": "claude-haiku-5-5",
-   "inputTokens": 3733,
-   "outputTokens": 2149,
-   "usd": 0.0014478,
+   "inputTokens": 2454,
+   "outputTokens": 988,
+   "usd": 0.0007394,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:52:16.225Z",
-   "job": "20261212-214930-insight-looks-into-what",
+   "at": "2026-12-14T05:27:00.753Z",
+   "job": "20261214-002515-our-client-is-a-sourdoug",
    "team": "front-desk",
    "member": "Greta",
    "phase": "grade",
    "about": "writing",
    "model": "claude-haiku-5-5",
-   "inputTokens": 3522,
-   "outputTokens": 584,
-   "usd": 0.0006442,
+   "inputTokens": 2309,
+   "outputTokens": 1227,
+   "usd": 0.0008443999999999999,
    "billing": "real"
   },
   {
-   "at": "2026-12-13T02:52:22.193Z",
-   "job": "20261212-214930-insight-looks-into-what",
+   "at": "2026-12-14T05:27:07.898Z",
+   "job": "20261214-002515-our-client-is-a-sourdoug",
    "team": "front-desk",
    "member": "Greta",
    "phase": "summary",
    "model": "claude-haiku-5-5",
-   "inputTokens": 3682,
-   "outputTokens": 1223,
-   "usd": 0.0009797,
+   "inputTokens": 2515,
+   "outputTokens": 1421,
+   "usd": 0.000962,
    "billing": "real"
   }
  ],
  "approvals": [
   {
-   "id": "A27",
+   "id": "A55",
    "kind": "run",
-   "job": "20261212-214930-insight-looks-into-what",
-   "what": "Insight looks into what brings people back to a neighbourhood bakery, then copy drafts three subject lines and an opening paragraph for the bakery's first newsletter.",
-   "usd": 0.25,
+   "job": "20261214-002515-our-client-is-a-sourdoug",
+   "what": "Our client is a sourdough bakery with a queue on Saturdays and 300 email addresses collected on a sheet by the till. It has never sent an email. Insight looks into what brings people back to a neighbourhood bakery, with sources. Then copy drafts three subject lines and the opening paragraph of the first newsletter.",
+   "usd": 0.22,
    "status": "approved",
-   "askedAt": "2026-12-13T02:49:30.877Z",
-   "decidedAt": "2026-12-13T02:49:30.879Z",
+   "askedAt": "2026-12-14T05:25:15.206Z",
+   "decidedAt": "2026-12-14T05:25:15.208Z",
    "decidedBy": "command line (record --real --yes)"
   },
   {
-   "id": "A28",
+   "id": "A56",
    "kind": "send",
-   "what": "Ask the client for its repeat-visit records and any loyalty or till data. This goes to the client only.",
-   "job": "20261212-214930-insight-looks-into-what",
-   "team": "research",
-   "status": "pending",
-   "askedAt": "2026-12-13T02:51:46.068Z"
-  },
-  {
-   "id": "A29",
-   "kind": "send",
-   "what": "The client: confirm each of these six lines, word for word, and approve the subject lines and paragraph before anything goes to customers:",
-   "job": "20261212-214930-insight-looks-into-what",
+   "what": "The client approves this newsletter, and the first issue goes to the 300 addresses on the sheet by the till.",
+   "job": "20261214-002515-our-client-is-a-sourdoug",
    "team": "writing",
    "status": "pending",
-   "askedAt": "2026-12-13T02:52:16.233Z"
+   "askedAt": "2026-12-14T05:27:00.758Z"
   }
  ]
 }

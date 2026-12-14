@@ -46,10 +46,21 @@ export function RunCard({ company, state, tab, model, back, paused, problems, co
 
   return (
     <section className="intro run" data-tab={tab} aria-label="This run">
-      {back && (
-        <button type="button" className="quiet-link back" onClick={back.go}>
-          {back.label}
-        </button>
+      {/* The top line of the card: the way out on the left, the model that wrote the run on the right. */}
+      {(back || model) && (
+        <div className="top">
+          {back && (
+            <button type="button" className="quiet-link back" onClick={back.go}>
+              {back.label}
+            </button>
+          )}
+          {model && (
+            <span className="model">
+              <span className="sr-only">Written by </span>
+              {model}
+            </span>
+          )}
+        </div>
       )}
       <p className="count">
         {state.status === 'finished'
@@ -65,12 +76,6 @@ export function RunCard({ company, state, tab, model, back, paused, problems, co
                   : teams.some((step) => step.progress === 'done')
                     ? 'Work saved'
                     : 'Starting'}
-        {model && (
-          <span className="model">
-            <span className="sr-only">. Written by </span>
-            {model}
-          </span>
-        )}
       </p>
       <h1>{now}</h1>
       {/* Read out when it changes, for visitors who cannot see the office. */}

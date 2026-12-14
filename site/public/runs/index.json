@@ -1,149 +1,123 @@
 [
  {
-  "id": "game-studio--mail-sorting-game",
   "company": "game-studio",
   "companyName": "Quiet Kettle Games",
-  "label": "Should our next game be a mail-sorting puzzle?",
-  "request": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
   "source": {
    "kind": "model",
-   "model": "claude-haiku-5-5",
-   "recordedOn": "2026-12-11"
+   "model": "claude-sonnet-5-5",
+   "recordedOn": "2026-12-14"
   },
+  "id": "game-studio--mending-game",
+  "label": "Should our next game be about mending pottery?",
+  "request": "Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. You fit the pieces back together at your own pace. There is no timer and no score. Is it worth making as our next game? I want every team to weigh in, and if the answer is yes, say what a first playable version needs.",
   "companyIs": "A small studio that makes short, calm puzzle games",
+  "status": "done",
+  "teams": 6,
+  "searches": 7,
+  "seconds": 481,
+  "pictures": 2,
+  "usd": 1.175472,
+  "quote": "Maybe: make a small first playable, but don't commit to the full game yet."
+ },
+ {
+  "company": "game-studio",
+  "companyName": "Quiet Kettle Games",
+  "source": {
+   "kind": "model",
+   "model": "claude-opus-5-5",
+   "recordedOn": "2026-12-14"
+  },
+  "id": "game-studio--colour-blind-reply",
+  "label": "A player cannot tell two stamps apart. What now?",
+  "request": "A colour-blind player emailed us about our mail-sorting game. They cannot tell the red and green stamps apart on level 12, and they are stuck. Development says what to check and what to change so that colour is never the only clue. Then writing drafts our reply to the player.",
+  "companyIs": "A small studio that makes short, calm puzzle games",
+  "status": "done",
+  "teams": 2,
+  "searches": 0,
+  "seconds": 116,
+  "pictures": 0,
+  "usd": 0.3157519999999999,
+  "quote": "Colour should never be the only way to tell stamps apart, and a puzzle should never ask that of anyone."
+ },
+ {
+  "company": "marketing-studio",
+  "companyName": "Slow Tuesday Studio",
+  "source": {
+   "kind": "model",
+   "model": "claude-fable-5-2",
+   "recordedOn": "2026-12-14"
+  },
+  "id": "marketing-studio--cafe-review",
+  "label": "How should a café answer a one-star review?",
+  "request": "Our client is a café. A one-star review says: \"Waited 25 minutes for two coffees on Saturday morning and nobody said sorry.\" The owner confirms that Saturdays are short-staffed. Strategy says what the café should change first. Then copy drafts a short public reply for the owner to approve.",
+  "companyIs": "A small marketing studio for local shops",
+  "status": "done",
+  "teams": 2,
+  "searches": 0,
+  "seconds": 116,
+  "pictures": 0,
+  "usd": 0.578336,
+  "quote": "I'm sorry. You waited 25 minutes for two coffees and nobody said sorry, and both of those are on us."
+ },
+ {
+  "company": "marketing-studio",
+  "companyName": "Slow Tuesday Studio",
+  "source": {
+   "kind": "model",
+   "model": "claude-opus-5-5",
+   "recordedOn": "2026-12-14"
+  },
+  "id": "marketing-studio--florist-window",
+  "label": "How should a florist's spring window look?",
+  "request": "Our client is a florist with a shop window two metres wide and $80 to spend on it. Tulips and ranunculus are in season. Creative describes a simple, original look for the spring window, with one key image. Then production turns it into a checklist for the week before.",
+  "companyIs": "A small marketing studio for local shops",
+  "status": "done",
+  "teams": 2,
+  "searches": 0,
+  "seconds": 173,
+  "pictures": 1,
+  "usd": 0.515,
+  "quote": "From across the street you see a coral tulip taller than a child, leaning on the glass like it's waiting for the shop to open."
+ },
+ {
+  "company": "marketing-studio",
+  "companyName": "Slow Tuesday Studio",
+  "source": {
+   "kind": "model",
+   "model": "claude-sonnet-5-5",
+   "recordedOn": "2026-12-14"
+  },
+  "id": "marketing-studio--bookshop-afternoons",
+  "label": "Is a story hour worth it for a quiet bookshop?",
+  "request": "Our client is a second-hand bookshop on a side street, run by its owner and one part-timer, open 10 to 6. Weekday afternoons are quiet, and there is $60 a month to spend. Is a weekly after-school story hour a good way to bring people in? I want every team to weigh in, and if the answer is yes, say what the first month takes.",
+  "companyIs": "A small marketing studio for local shops",
   "status": "done",
   "teams": 6,
   "searches": 6,
-  "seconds": 404,
+  "seconds": 426,
   "pictures": 1,
-  "usd": 0.22705369999999994
+  "usd": 0.9553640000000001,
+  "quote": "A passer-by sees a shelf of spines with one gap in it, and the gap looks like a seat."
  },
  {
-  "id": "game-studio--price-or-free",
-  "company": "game-studio",
-  "companyName": "Quiet Kettle Games",
-  "label": "Charge up front, or free with a paid upgrade?",
-  "request": "Research looks into whether short puzzle games do better sold at a low fixed price or free with a paid full version, then strategy makes the call for our mail-sorting game.",
+  "company": "marketing-studio",
+  "companyName": "Slow Tuesday Studio",
   "source": {
    "kind": "model",
    "model": "claude-haiku-5-5",
-   "recordedOn": "2026-12-12"
+   "recordedOn": "2026-12-14"
   },
-  "companyIs": "A small studio that makes short, calm puzzle games",
-  "status": "done",
-  "teams": 2,
-  "searches": 7,
-  "seconds": 119,
-  "pictures": 0,
-  "usd": 0.09446630000000002
- },
- {
-  "id": "game-studio--store-page",
-  "company": "game-studio",
-  "companyName": "Quiet Kettle Games",
-  "label": "What should the store page say?",
-  "request": "Design describes the look of the store page for our mail-sorting puzzle game, with one key image, then writing turns it into store page copy and a one-line pitch.",
-  "source": {
-   "kind": "model",
-   "model": "claude-haiku-5-5",
-   "recordedOn": "2026-12-12"
-  },
-  "companyIs": "A small studio that makes short, calm puzzle games",
-  "status": "done",
-  "teams": 2,
-  "searches": 0,
-  "seconds": 68,
-  "pictures": 1,
-  "usd": 0.1049092
- },
- {
   "id": "marketing-studio--bakery-newsletter",
-  "company": "marketing-studio",
-  "companyName": "Slow Tuesday Studio",
   "label": "What should a bakery's first newsletter say?",
-  "request": "Insight looks into what brings people back to a neighbourhood bakery, then copy drafts three subject lines and an opening paragraph for the bakery's first newsletter.",
-  "source": {
-   "kind": "model",
-   "model": "claude-haiku-5-5",
-   "recordedOn": "2026-12-12"
-  },
+  "request": "Our client is a sourdough bakery with a queue on Saturdays and 300 email addresses collected on a sheet by the till. It has never sent an email. Insight looks into what brings people back to a neighbourhood bakery, with sources. Then copy drafts three subject lines and the opening paragraph of the first newsletter.",
   "companyIs": "A small marketing studio for local shops",
   "status": "done",
   "teams": 2,
-  "searches": 10,
-  "seconds": 171,
-  "pictures": 0,
-  "usd": 0.13229480000000005
- },
- {
-  "id": "marketing-studio--bookshop-afternoons",
-  "company": "marketing-studio",
-  "companyName": "Slow Tuesday Studio",
-  "label": "Is a story hour worth it for a quiet bookshop?",
-  "request": "A second-hand bookshop wants more people through the door on weekday afternoons. Is a weekly after-school story hour a good way to do it, and what would the first month take?",
-  "source": {
-   "kind": "model",
-   "model": "claude-haiku-5-5",
-   "recordedOn": "2026-12-11"
-  },
-  "companyIs": "A small marketing studio for local shops",
-  "status": "done",
-  "teams": 6,
   "searches": 8,
-  "seconds": 408,
-  "pictures": 1,
-  "usd": 0.24606299999999998
- },
- {
-  "id": "marketing-studio--florist-window",
-  "company": "marketing-studio",
-  "companyName": "Slow Tuesday Studio",
-  "label": "How should a florist's spring window look?",
-  "request": "Creative describes a simple, original look for a florist's spring window, with one key image, then production turns it into a checklist for the week before.",
-  "source": {
-   "kind": "model",
-   "model": "claude-haiku-5-5",
-   "recordedOn": "2026-12-11"
-  },
-  "companyIs": "A small marketing studio for local shops",
-  "status": "done",
-  "teams": 2,
-  "searches": 0,
-  "seconds": 102,
-  "pictures": 1,
-  "usd": 0.1082535
- },
- {
-  "id": "game-studio--demo",
-  "company": "game-studio",
-  "companyName": "Quiet Kettle Games",
-  "label": "Should our next game be a mail-sorting puzzle?",
-  "request": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
-  "source": {
-   "kind": "scripted"
-  },
-  "companyIs": "A small studio that makes short, calm puzzle games",
-  "status": "done",
-  "teams": 6,
-  "searches": 0,
+  "seconds": 113,
   "pictures": 0,
-  "usd": 0.006136399999999999
- },
- {
-  "id": "marketing-studio--demo",
-  "company": "marketing-studio",
-  "companyName": "Slow Tuesday Studio",
-  "label": "What should a bakery's first newsletter say?",
-  "request": "Insight looks into what brings people back to a neighbourhood bakery, then copy drafts three subject lines and an opening paragraph for the bakery's first newsletter.",
-  "source": {
-   "kind": "scripted"
-  },
-  "companyIs": "A small marketing studio for local shops",
-  "status": "done",
-  "teams": 2,
-  "searches": 0,
-  "pictures": 0,
-  "usd": 0.0015836000000000001
+  "usd": 0.1019535,
+  "quote": "If you have ever stood in it and wondered who is making your bread, it is us, and we are glad you are here."
  },
  {
   "company": "game-studio",
@@ -154,12 +128,9 @@
    "recordedOn": "2026-12-13"
   },
   "id": "game-studio--launch-week--fable-5-2",
-  "label": "Claude Fable 5.2",
+  "label": "What should launch week lead with?",
   "request": "Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.",
-  "series": {
-   "title": "One request, each model",
-   "about": "\"What should launch week lead with?\" asked of Quiet Kettle Games once with each model. It is one run each, so some of the difference is chance."
-  },
+  "series": "game-studio--launch-week",
   "companyIs": "A small studio that makes short, calm puzzle games",
   "status": "done",
   "teams": 2,
@@ -177,12 +148,9 @@
    "recordedOn": "2026-12-13"
   },
   "id": "game-studio--launch-week--haiku-5-5",
-  "label": "Claude Haiku 5.5",
+  "label": "What should launch week lead with?",
   "request": "Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.",
-  "series": {
-   "title": "One request, each model",
-   "about": "\"What should launch week lead with?\" asked of Quiet Kettle Games once with each model. It is one run each, so some of the difference is chance."
-  },
+  "series": "game-studio--launch-week",
   "companyIs": "A small studio that makes short, calm puzzle games",
   "status": "done",
   "teams": 2,
@@ -200,12 +168,9 @@
    "recordedOn": "2026-12-13"
   },
   "id": "game-studio--launch-week--opus-5-5",
-  "label": "Claude Opus 5.5",
+  "label": "What should launch week lead with?",
   "request": "Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.",
-  "series": {
-   "title": "One request, each model",
-   "about": "\"What should launch week lead with?\" asked of Quiet Kettle Games once with each model. It is one run each, so some of the difference is chance."
-  },
+  "series": "game-studio--launch-week",
   "companyIs": "A small studio that makes short, calm puzzle games",
   "status": "done",
   "teams": 2,
@@ -223,12 +188,9 @@
    "recordedOn": "2026-12-13"
   },
   "id": "game-studio--launch-week--sonnet-5-5",
-  "label": "Claude Sonnet 5.5",
+  "label": "What should launch week lead with?",
   "request": "Our next game is a mail-sorting puzzle set in a village post office. You sort letters into pigeonholes by street, stamp and size. These facts are confirmed: 40 hand-made levels, no timer, no score, and a colour-blind mode. Strategy picks the one thing launch week should lead with and says why. Then Writing drafts the announcement post in about 100 words.",
-  "series": {
-   "title": "One request, each model",
-   "about": "\"What should launch week lead with?\" asked of Quiet Kettle Games once with each model. It is one run each, so some of the difference is chance."
-  },
+  "series": "game-studio--launch-week",
   "companyIs": "A small studio that makes short, calm puzzle games",
   "status": "done",
   "teams": 2,
@@ -236,5 +198,37 @@
   "seconds": 68,
   "pictures": 0,
   "usd": 0.11258399999999999
+ },
+ {
+  "id": "game-studio--demo",
+  "company": "game-studio",
+  "companyName": "Quiet Kettle Games",
+  "label": "Should our next game be a mail-sorting puzzle?",
+  "request": "Is a short, cozy puzzle game about sorting mail in a village post office worth making as our next game? If it is, what would it take to announce it?",
+  "source": {
+   "kind": "scripted"
+  },
+  "companyIs": "A small studio that makes short, calm puzzle games",
+  "status": "done",
+  "teams": 6,
+  "searches": 0,
+  "pictures": 0,
+  "usd": 0.006203
+ },
+ {
+  "id": "marketing-studio--demo",
+  "company": "marketing-studio",
+  "companyName": "Slow Tuesday Studio",
+  "label": "What should a bakery's first newsletter say?",
+  "request": "Insight looks into what brings people back to a neighbourhood bakery, then copy drafts three subject lines and an opening paragraph for the bakery's first newsletter.",
+  "source": {
+   "kind": "scripted"
+  },
+  "companyIs": "A small marketing studio for local shops",
+  "status": "done",
+  "teams": 2,
+  "searches": 0,
+  "pictures": 0,
+  "usd": 0.0016018
  }
 ]

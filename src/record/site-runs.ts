@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { ApprovalGate } from '../approvals/gate.ts';
 import { loadCompany } from '../company/load.ts';
 import type { Company } from '../company/types.ts';
@@ -88,26 +89,45 @@ export async function recordReal({ example, company, summary, images, approvedBy
   });
 }
 
-/** Where a run goes in the list: model-written runs, then scripted ones, then any series, which a visitor reaches last. */
-const rank = (run: RunSummary) => (run.series ? 2 : run.source.kind === 'scripted' ? 1 : 0);
+/** Where a run goes in the list: model-written runs, then a request run on several models, then scripted demos. */
+const rank = (run: RunSummary) => (run.source.kind === 'scripted' ? 2 : run.series ? 1 : 0);
 
 /**
  * Rewrites the list the website reads from every recording on disk, so recordings made
- * earlier stay listed when only some are refreshed. The first in the list is the run the
- * site opens on. Each is
- * listed with its company's tagline as it is now, for recordings made before it had one.
+ * earlier stay listed when only some are refreshed. Each is listed with its company's
+ * tagline as it is now, for recordings made before it had one.
+ *
+ * Within each kind, runs keep the order of their company's requests file, which is the
+ * order its author chose to show them in. The first in the list is the run the site opens on.
  */
 export async function rebuildIndex(): Promise<void> {
   const taglines = new Map<string, string | undefined>();
-  for (const name of fs.readdirSync(EXAMPLES)) {
+  const place = new Map<string, number>();
+  // The line picked from each run to show beside it, which its requests file holds.
+  const quotes = new Map<string, string>();
+  for (const name of fs.readdirSync(EXAMPLES).sort()) {
     const file = path.join(EXAMPLES, name, 'company.ts');
     if (fs.existsSync(file)) taglines.set(name, (await loadCompany(file)).tagline);
+    const presets = path.join(EXAMPLES, name, 'requests.ts');
+    if (!fs.existsSync(presets)) continue;
+    const { requests = [] } = (await import(pathToFileURL(path.resolve(presets)).href)) as { requests?: { id: string; quote?: string }[] };
+    for (const preset of requests) {
+      place.set(`${name}--${preset.id}`, place.size);
+      if (preset.quote) quotes.set(`${name}--${preset.id}`, preset.quote);
+    }
   }
+  // A recording of a request that is no longer in its file goes after those that are.
+  const placeOf = (run: RunSummary) => place.get(run.id) ?? place.size;
   const summaries = fs
     .readdirSync(OUT)
     .filter((file) => file.endsWith('.json') && file !== 'index.json')
     .map((file) => JSON.parse(fs.readFileSync(path.join(OUT, file), 'utf8')) as Recording)
     .map((recording) => listed(recording, taglines.get(recording.summary.company)))
-    .sort((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id));
-  fs.writeFileSync(path.join(OUT, 'index.json'), `${JSON.stringify(summaries, null, 1)}\n`);
+    .map((run) => {
+      const quote = quotes.get(run.id);
+      return quote ? { ...run, quote } : run;
+    })
+    .sort((a, b) => rank(a) - rank(b) || placeOf(a) - placeOf(b) || a.id.localeCompare(b.id));
+  fs.writeFileSync(path.join(OUT, 'index.json'), `${JSON.stringify(summaries, null, 1)}
+`);
 }

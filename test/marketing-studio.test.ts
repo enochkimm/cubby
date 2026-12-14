@@ -76,11 +76,18 @@ describe('the marketing studio example', () => {
     expect(store.work.get(record.summary?.file ?? '')).toContain('team: front-desk');
   });
 
-  it('offers preset requests this company can read, one of which names no team', () => {
+  it('offers preset requests this company can read, one of which asks for every team', () => {
     const readings = presets.map((preset) => readRequest(preset.request, company));
     expect(readings.every((r) => r.ok)).toBe(true);
-    expect(readings.map((r) => (r.ok ? r.route : ''))).toEqual(['named', 'default', 'named']);
-    const window = readings[2];
-    if (window?.ok) expect(window.steps.map((s) => s.team)).toEqual(['design', 'operations']);
+    expect(readings.map((r) => (r.ok ? r.route : ''))).toEqual(['named', 'named', 'named', 'named']);
+    const teams = (id: string) => {
+      const reading = readings[presets.findIndex((preset) => preset.id === id)];
+      return reading?.ok ? reading.steps.map((s) => s.team) : [];
+    };
+    expect(teams('cafe-review')).toEqual(['strategy', 'writing']);
+    expect(teams('florist-window')).toEqual(['design', 'operations']);
+    // This one names no team and asks for all of them, so it takes the whole route.
+    expect(teams('bookshop-afternoons')).toEqual(['research', 'strategy', 'design', 'writing', 'development', 'operations']);
+    expect(teams('bakery-newsletter')).toEqual(['research', 'writing']);
   });
 });

@@ -13,7 +13,8 @@ import { minutesAndSeconds } from '../src/words.ts';
 import { workspaceFor } from '../src/workspace/paths.ts';
 
 /**
- * Records one request once with each model, for the website to set side by side.
+ * Records one request once with each model. The website lists the request once, under its
+ * company, with a choice of model.
  *
  *   npm run compare                       what would be run, and a guess at the cost. Free.
  *   npm run compare -- --yes --limit 3    runs it. --limit is the most the whole comparison
@@ -39,7 +40,8 @@ const base = await loadCompany(path.join(EXAMPLES, EXAMPLE, 'company.ts'));
 const reading = readRequest(comparison.request, base);
 if (!reading.ok) throw new Error(reading.problem);
 const { steps } = reading;
-const SERIES = { title: 'One request, each model', about: `"${comparison.label}" asked of ${base.name} once with each model. It is one run each, so some of the difference is chance.` };
+// What marks the recordings as runs of one request, so the site offers them as one choice.
+const SERIES = `${EXAMPLE}--${comparison.id}`;
 
 const only = valuesAfter('--only');
 const models = MODELS.filter((model) => only.length === 0 || only.some((part) => model.id.includes(part)));
@@ -78,7 +80,7 @@ if (!process.argv.includes('--yes')) {
     const recording = await recordReal({
       example: EXAMPLE,
       company,
-      summary: { id: `${EXAMPLE}--${comparison.id}--${shortName(model.id)}`, label: model.name, request: comparison.request, series: SERIES },
+      summary: { id: `${SERIES}--${shortName(model.id)}`, label: comparison.label, request: comparison.request, series: SERIES },
       approvedBy: `command line (compare --yes --limit ${limitText})`,
     });
     save(recording);

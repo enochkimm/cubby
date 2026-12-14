@@ -8,9 +8,11 @@ A small company of AI teams. You describe a company in one file and cubby runs i
 
 The website replays recorded runs in a 3D office built from the company file. It is a static site: visitors never trigger a model call, and it needs no server and no key.
 
-> **Status.** The site replays six runs written by a real model (Claude Haiku 5.5, recorded on 11 and 12 December 2026), beside two scripted demos that say so. In four of the six the research teams searched the web, and a house rule held the links in their work to pages those searches returned. Four have a generated picture. The words and pictures are as the runs made them. Recording found faults that tests with stand-ins had missed, and three of the six were recorded again after those were fixed: a reply that spent its whole allowance thinking, a source read as two pages because it was cited as both `http` and `https`, and a picture request that was missed because it was written in bold.
+> **Status.** The site replays six runs written by real models, recorded on 14 December 2026, beside two scripted demos that say so. Each is a different kind of job, and each is labelled with the model that wrote it: two that take every team on Claude Sonnet 5.5, two on Opus 5.5, one on Fable 5.2 and one on Haiku 5.5. In three of the six the research teams searched the web, and a house rule held the links in their work to pages those searches returned. Three have generated pictures, four in all. All six end by asking a person's leave to send or spend something. The words and pictures are as the runs made them. The line quoted beside each run in the list is copied from its recording, and a test fails if it is not found there.
 >
-> The site also sets one small request side by side as four models wrote it (Claude Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2, recorded on 13 December 2026), with what each took and cost. Each model was run once, so some of the difference between them is chance. The request was reworded twice before these runs, after trial runs on Haiku came back thin, and the teams' instructions were changed once, after a trial handed back a post full of blanks. Those trials are not on the site.
+> These replaced an earlier six, which were all on Haiku and gave the teams little to work from. Seven new requests were tried once on Haiku and then recorded. One of the seven, a pricing question, came back with thin sources and no clear answer, and was left off the site as the weakest. The trial found four faults that were fixed before recording: a request for every team that the front desk narrowed to three, approval requests filed where nothing asks for approval, a picture brief written in a form that was not recognised, and a request to spend that was listed as one to send. The trial runs are not on the site. Earlier recordings had found others: a reply that spent its whole allowance thinking, a source read as two pages because it was cited as both `http` and `https`, and a picture request missed because it was written in bold.
+>
+> One of Quiet Kettle Games' requests was also run on four models (Claude Haiku 5.5, Sonnet 5.5, Opus 5.5 and Fable 5.2, recorded on 13 December 2026). The list offers it once, with a button for each model saying what that run took and cost. Each model was run once, so some of the difference between them is chance. The request was reworded twice before these runs, after trial runs on Haiku came back thin, and the teams' instructions were changed once, after a trial handed back a post full of blanks. Those trials are not on the site.
 
 ## Try it
 
@@ -229,14 +231,16 @@ The office can be stopped with a button, and starts still for anyone whose syste
 ```sh
 npm run record -- --real --yes               # record each preset request with a real model
 npm run record -- --real --yes --images 4    # the same, and make at most 4 images
-npm run record -- --real --yes --only store-page   # redo one run, by part of its id
+npm run record -- --real --yes --only cafe-review --limit 2   # redo one run, by part of its id
+npm run record -- --real --yes --images 5 --limit 9   # each with the model its entry names, spending at most $9 in all
+npm run record -- --real --yes --model claude-sonnet-5-5 --limit 9   # all with one model
 npm run try                                  # how a list of very different requests would be read. Free
 npm run try -- --yes                         # run them with a real model, and say what became of each
 npm run compare                              # one request, once with each model: what it would cost. Free
 npm run compare -- --yes --limit 3           # run it, spending at most $3 in all
 ```
 
-`npm run compare` records the same two-team request once with each model, cheapest first, so the site can set them side by side: what each wrote, how long it took and what it cost. Each run may spend up to twice its estimate and no more than is left of the limit, and a model whose usual cost would not fit in what is left is not started.
+`npm run compare` records the same two-team request once with each model, cheapest first. The site lists the request once, under its company, with a button for each model: what it wrote, how long it took and what it cost. Each run may spend up to twice its estimate and no more than is left of the limit, and a model whose usual cost would not fit in what is left is not started.
 
 Real recordings are made by hand, within the company's cost caps, and committed; that is what visitors see. A key in `.env` is not enough to make images: the number allowed has to be given each time. Pictures are copied into `site/public/runs/<recording>/`, so the site serves its own files. Nothing on the site can start a model call on anyone's money but the visitor's own.
 
