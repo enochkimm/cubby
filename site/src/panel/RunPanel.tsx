@@ -12,13 +12,15 @@ interface Props {
   request: string;
   /** Where the words of this run came from, in a sentence. */
   source: string;
+  /** One line from the run's finished work, word for word, shown until the run is played. */
+  teaser?: string;
   /** True when the costs shown are what a run would cost, not money spent. */
   simulated: boolean;
   onOpen: (file: string) => void;
 }
 
 /** The run on screen: the request, what is happening, what has been saved, what is waiting, and what it cost. */
-export function RunPanel({ state, directory, request, source, simulated, onOpen }: Props) {
+export function RunPanel({ state, directory, request, source, teaser, simulated, onOpen }: Props) {
   const { company, colourOf, nameOf } = directory;
   const spending = Object.entries(state.spending);
   const calls = spending.reduce((sum, [, spent]) => sum + spent.calls, 0);
@@ -31,6 +33,13 @@ export function RunPanel({ state, directory, request, source, simulated, onOpen 
 
       <h2 className="label">Activity</h2>
       {state.feed.length === 0 && <p className="quiet">Nothing has happened yet.</p>}
+      {/* Before a recorded run is played, one line of what it made says what watching it leads to. */}
+      {state.feed.length === 0 && teaser && (
+        <figure className="teaser">
+          <blockquote>“{teaser}”</blockquote>
+          <figcaption>A line from this run's finished work</figcaption>
+        </figure>
+      )}
       <ol className="feed" aria-live="polite">
         {state.feed.slice(-SHOWN).map((line, i) => (
           // Keyed by its place in the whole list, so a new line is added and announced by itself
