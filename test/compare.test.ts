@@ -110,10 +110,14 @@ describe('grouping runs for a visitor to choose from', () => {
 
   it('offers a request run on several models once, in its company, cheapest model first', () => {
     expect(groups[0]?.choices).toEqual([
-      { kind: 'run', run: expect.objectContaining({ id: 'mail' }) },
       { kind: 'models', series, label: 'What should launch week lead with?', runs: [expect.objectContaining({ id: 'haiku' }), expect.objectContaining({ id: 'fable' })] },
-      { kind: 'run', run: expect.objectContaining({ id: 'demo' }) },
     ]);
+  });
+
+  it('offers a scripted demo only for a company with no run a model wrote', () => {
+    // 'mail' and 'demo' above are both scripted, and the model runs beside them are real.
+    expect(groups[0]?.choices.some((choice) => choice.kind === 'run')).toBe(false);
+    expect(groups[1]?.choices).toEqual([{ kind: 'run', run: expect.objectContaining({ id: 'newsletter' }) }]);
   });
 });
 

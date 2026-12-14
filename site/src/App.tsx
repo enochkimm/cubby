@@ -292,10 +292,10 @@ function Site({ runs, recording, watch, onLeave, playAtOnce, onPlaying, local, l
   const made = recording.job ? (Date.parse(recording.job.finishedAt) - Date.parse(recording.job.startedAt)) / 1000 : 0;
   const took = summary.source.kind === 'model' && made > 0 ? minutesAndSeconds(made) : '';
   const source = isLive
-    ? `${live.running ? 'Running now' : 'Made just now'} on this computer, written by ${company.model}`
+    ? `${live.running ? 'Running now' : 'Made just now'} on this computer, written by ${modelName(company.model)}`
     : summary.source.kind === 'scripted'
       ? 'Scripted demo: these replies were written by hand, not by a model'
-      : `${summary.local ? 'Your run' : 'A real run'}, made on ${dayInWords(summary.source.recordedOn)}${took ? ` in ${took}` : ''} and replayed here. Written by ${summary.source.model}`;
+      : `${summary.local ? 'Your run' : 'A real run'}, made on ${dayInWords(summary.source.recordedOn)}${took ? ` in ${took}` : ''} and replayed here. Written by ${modelName(summary.source.model)}`;
 
   // The card's tab says at a glance what kind of run is on screen.
   const tab = isLive ? (live.running ? 'Running now' : 'Your run') : summary.source.kind === 'scripted' ? 'Scripted demo' : summary.local ? 'Your run, replayed' : 'Real run, replayed';
@@ -342,6 +342,9 @@ function Site({ runs, recording, watch, onLeave, playAtOnce, onPlaying, local, l
     if (runs.length > 1) setChoosing(true);
     else playRecording();
   };
+
+  // A line from the finished work of the run on screen, to show before it is played.
+  const teaser = runs.find((run) => run.id === summary.id)?.quote;
 
   // The way out of a run. A replay goes back to the list it was picked from. A run just made
   // goes back to the start, once it is over: leaving one that is still going would lose sight of it.
@@ -416,12 +419,12 @@ function Site({ runs, recording, watch, onLeave, playAtOnce, onPlaying, local, l
             onNext={() => setTour(tour + 1)}
             onSkip={endTour}
           >
-            <Requests runs={runs} onPick={playRequest} />
+            <Requests runs={runs} company={summary.company} onPick={playRequest} />
           </TourCard>
         ) : welcome && choosing ? (
           <section className="intro tour" data-tab="Recorded runs" aria-label="Pick a request">
             <h1>Pick a request to watch</h1>
-            <Requests runs={runs} onPick={playRequest} />
+            <Requests runs={runs} company={summary.company} onPick={playRequest} />
             <button type="button" className="quiet-link" onClick={() => setChoosing(false)}>
               Back
             </button>
@@ -568,7 +571,7 @@ function Site({ runs, recording, watch, onLeave, playAtOnce, onPlaying, local, l
             {selected ? (
               <TeamPage team={selected} state={state} directory={directory} onOpen={open} />
             ) : (
-              <RunPanel state={state} directory={directory} request={request} source={source} simulated={simulated !== ''} onOpen={open} />
+              <RunPanel state={state} directory={directory} request={request} source={source} {...(teaser ? { teaser } : {})} simulated={simulated !== ''} onOpen={open} />
             )}
           </aside>
         )}

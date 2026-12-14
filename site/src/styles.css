@@ -136,6 +136,25 @@ button:focus-visible {
   font-size: 0.92rem;
 }
 
+/* A line from the run's finished work, shown before it is played, in the serif the headings use. */
+.teaser {
+  margin: 0.7rem 0 0;
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--manila);
+}
+
+.teaser blockquote {
+  margin: 0;
+  font: italic 400 0.98rem/1.45 var(--serif);
+}
+
+.teaser figcaption {
+  margin-top: 0.3rem;
+  color: var(--quiet);
+  font-size: 0.78rem;
+}
+
+/* Where the words of a run came from, set small under the request and upright, to be read. */
 .source {
   margin: -0.3rem 0 0;
   color: var(--quiet);
@@ -699,7 +718,7 @@ button:focus-visible {
 /* The requests a visitor can pick from: one wide button each, the question first. */
 .requests {
   display: grid;
-  gap: 1.4rem;
+  gap: 0.9rem;
   margin: 0.9rem 0;
 }
 
@@ -738,26 +757,54 @@ button:focus-visible {
   }
 }
 
-/* Says what wrote the runs under it: a model, or a person writing a demo. */
-/* A company's name over its runs, with a line under it saying what kind of company it is. */
-.requests h2 {
+/* Whose requests are listed. The word "Company" is said in so many words, since a name
+   alone does not say that is what it is, and the names are a switch between them. */
+.requests .company {
   display: grid;
-  gap: 0.1rem;
-  margin: 0 0 0.55rem;
+  gap: 0.35rem;
+}
+
+.requests .company > span {
+  color: var(--quiet);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.requests .company > b {
   font: 600 1.08rem/1.25 var(--serif);
 }
 
-.requests h2 small {
+.requests .company p {
+  margin: 0.1rem 0 0;
   color: var(--quiet);
-  font: 400 0.8rem/1.35 var(--sans);
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
-/* What the two kinds of run are, said once under the whole list. */
-.requests .key {
-  margin: 0;
-  color: var(--quiet);
-  font-size: 0.78rem;
-  line-height: 1.4;
+/* The companies are one control, drawn joined like the replay speeds, with the one shown filled in. */
+.requests .switch {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.requests .switch button {
+  flex: 1 1 0;
+  min-height: 2.1rem;
+  padding: 0.3rem 0.5rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 3px);
+  background: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.requests .switch button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
 }
 
 /* The runs of a company are rows on a ruled sheet, like the steps of a job on the run's own
@@ -808,12 +855,6 @@ button:focus-visible {
   translate: 0.15rem -55%;
 }
 
-/* A line from the run, set in the serif the headings use so it reads as the run's own voice. */
-.requests .quote {
-  color: var(--ink);
-  font: italic 400 0.92rem/1.4 var(--serif);
-}
-
 /* Under a request: the model that wrote it, as a label, and then the run in figures. */
 .requests .facts {
   display: flex;
@@ -832,24 +873,17 @@ button:focus-visible {
 
 .requests .by-model > div {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.4rem;
-  margin-top: 0.3rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+  margin-top: 0.25rem;
 }
 
 .requests .by-model button {
-  display: grid;
-  gap: 0.05rem;
-  padding: 0.4rem 0.65rem 0.45rem;
-  text-align: left;
-}
-
-.requests .by-model button b {
-  font-size: 0.88rem;
-}
-
-.requests .by-model button small {
-  font-variant-numeric: tabular-nums;
+  min-height: 2rem;
+  padding: 0.25rem 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
 }
 
 .actions + .quiet-link,

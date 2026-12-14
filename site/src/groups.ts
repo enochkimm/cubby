@@ -16,6 +16,8 @@ export interface RunGroup {
  * were asked of, because each company has an office of its own. Runs of one request that
  * differ only in the model that wrote them are one choice in that company's list, cheapest
  * model first, so the request is listed once and the visitor picks the model.
+ *
+ * A company's scripted demo is left out when the company has a run a model wrote.
  */
 export function groupsOf(runs: RunSummary[]): RunGroup[] {
   const groups = new Map<string, RunGroup>();
@@ -29,6 +31,10 @@ export function groupsOf(runs: RunSummary[]): RunGroup[] {
   }
   for (const group of groups.values()) {
     for (const choice of group.choices) if (choice.kind === 'models') choice.runs.sort((a, b) => (a.usd ?? 0) - (b.usd ?? 0));
+    // A scripted demo stands in for a real run where there is none. Beside real runs it is
+    // one more thing to read past, so it is offered only for a company that has no other.
+    const real = group.choices.filter((choice) => choice.kind === 'models' || choice.run.source.kind !== 'scripted');
+    if (real.length > 0) group.choices = real;
   }
   return [...groups.values()];
 }
