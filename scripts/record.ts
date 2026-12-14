@@ -3,7 +3,8 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadCompany } from '../src/company/load.ts';
 import type { Company } from '../src/company/types.ts';
-import { MODELS, estimateJob, isOffered } from '../src/cost/estimate.ts';
+import { MODELS, OPENAI_MODELS, estimateJob, isOffered } from '../src/cost/estimate.ts';
+import { PROVIDERS, providerOf } from '../src/model/provider.ts';
 import { CostLog } from '../src/cost/log.ts';
 import { higgsfieldFromEnv } from '../src/images/higgsfield.ts';
 import { limitImages } from '../src/images/limit.ts';
@@ -102,6 +103,9 @@ async function recordPresets(name: string, { images, only, model, budget }: Real
     const chosen = model ?? preset.model;
     if (chosen && !isOffered(chosen)) throw new Error(`${preset.id} asks for "${chosen}", which is not a model with a listed price. Nothing more was run.`);
     let company: Company = chosen ? { ...base, model: chosen } : base;
+    // Each maker's models need that maker's key, which is looked for before anything is spent.
+    const maker = PROVIDERS[providerOf(company.model)];
+    if (!process.env[maker.keyName]) throw new Error(`${preset.id} is recorded with ${company.model}, which needs ${maker.keyName}. Copy .env.example to .env and put the key there. Nothing more was run.`);
     // A dearer model does not fit the company's per-job cap, so it is only run under a limit for the whole recording.
     if (company.model !== base.model && !budget) throw new Error(`${preset.id} is recorded with ${company.model}, which needs --limit: say the most the whole recording may spend, in dollars. Nothing more was run.`);
     if (budget) {
@@ -147,7 +151,6 @@ const names = fs.readdirSync(EXAMPLES).filter((d) => fs.existsSync(path.join(EXA
 
 if (real) {
   if (fs.existsSync('.env')) process.loadEnvFile('.env');
-  if (!process.env['ANTHROPIC_API_KEY']) throw new Error('Recording real runs needs ANTHROPIC_API_KEY. Copy .env.example to .env and put the key there.');
   if (!process.argv.includes('--yes')) {
     throw new Error('Recording real runs spends money, up to each company\'s per-job cap for every preset request. Add --yes to approve that.');
   }
@@ -161,7 +164,7 @@ if (real) {
 
   const only = valuesAfter('--only');
   const model = valuesAfter('--model')[0];
-  if (model && !isOffered(model)) throw new Error(`"${model}" is not a model with a listed price. The models are ${MODELS.map((m) => m.id).join(', ')}. Nothing was run or spent.`);
+  if (model && !isOffered(model)) throw new Error(`"${model}" is not a model with a listed price. The models are ${[...MODELS, ...OPENAI_MODELS].map((m) => m.id).join(', ')}. Nothing was run or spent.`);
   const limitText = valuesAfter('--limit')[0];
   const limitUsd = Number(limitText);
   if (limitText && !(Number.isFinite(limitUsd) && limitUsd > 0)) throw new Error('--limit is the most the recording may spend, in dollars, as in --limit 9. Nothing was run or spent.');

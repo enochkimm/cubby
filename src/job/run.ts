@@ -13,6 +13,7 @@ import type { ImageMaker } from '../images/types.ts';
 import type { Model } from '../model/types.ts';
 import type { Step } from '../request/read.ts';
 import type { Violation } from '../rules/check.ts';
+import { providerOf } from '../model/provider.ts';
 import { plainError } from '../trouble/plain.ts';
 import type { Trouble } from '../trouble/plain.ts';
 import type { Store } from '../store/types.ts';
@@ -276,7 +277,7 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
   } catch (error) {
     status = error instanceof BudgetStop ? 'stopped' : 'failed';
     // A refused key or a service in trouble is told in plain words, with the original kept beside it.
-    const plain = plainError(error);
+    const plain = plainError(error, providerOf(company.model));
     reason = plain?.says ?? (error instanceof Error ? error.message : String(error));
     trouble = plain?.trouble;
     detail = plain?.detail;
@@ -314,7 +315,7 @@ export async function runJob(options: JobOptions): Promise<JobRecord> {
     } catch (error) {
       if (status === 'done') {
         status = error instanceof BudgetStop ? 'stopped' : 'failed';
-        const plain = plainError(error);
+        const plain = plainError(error, providerOf(company.model));
         reason = `The work is finished, but the summary could not be written. ${plain?.says ?? (error instanceof Error ? error.message : String(error))}`;
         trouble = plain?.trouble;
         detail = plain?.detail;

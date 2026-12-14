@@ -6,7 +6,8 @@ import { CostLog } from '../cost/log.ts';
 import { SEARCH_USD, isKnownModel } from '../cost/prices.ts';
 import { newJobId, runJob } from '../job/run.ts';
 import { higgsfieldFromEnv } from '../images/higgsfield.ts';
-import { anthropicModel } from '../model/anthropic.ts';
+import { PROVIDERS, providerOf } from '../model/provider.ts';
+import { modelFor } from '../model/reach.ts';
 import { readRequest } from '../request/read.ts';
 import { SEARCHES_PER_JOB } from '../search/ledger.ts';
 import { fileStore } from '../store/files.ts';
@@ -29,8 +30,10 @@ export async function runCommand(args: string[]): Promise<number> {
   if (!reading.ok) throw new Error(reading.problem);
 
   if (fs.existsSync('.env')) process.loadEnvFile('.env');
-  if (!process.env['ANTHROPIC_API_KEY']) {
-    throw new Error('A real run needs an Anthropic API key. Copy .env.example to .env and put the key after ANTHROPIC_API_KEY=. To try cubby without a key: npm run demo');
+  // The company's model says whose key the run needs.
+  const provider = PROVIDERS[providerOf(company.model)];
+  if (!process.env[provider.keyName]) {
+    throw new Error(`A real run with ${company.model} needs an ${provider.name} API key. Copy .env.example to .env and put the key after ${provider.keyName}=. To try cubby without a key: npm run demo`);
   }
 
   const workspace = workspaceFor(company, 'real');
@@ -80,7 +83,7 @@ export async function runCommand(args: string[]): Promise<number> {
     request,
     steps: reading.steps,
     route: reading.route,
-    model: anthropicModel(),
+    model: modelFor(company.model),
     ...(images ? { images } : {}),
     store,
     id,

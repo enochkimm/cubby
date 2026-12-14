@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { MIN_JOB_USD, MODELS, estimateJob, estimateSeconds, modelFor } from '../../../src/cost/estimate.ts';
+import { MIN_JOB_USD, estimateJob, estimateSeconds, modelFor, modelName, modelsOf } from '../../../src/cost/estimate.ts';
+import { PROVIDERS, providerOf } from '../../../src/model/provider.ts';
+import type { Provider } from '../../../src/model/provider.ts';
 import { aboutMinutes } from '../../../src/words.ts';
 import { MOST_PICTURES } from '../../../src/local/limits.ts';
 import type { Step } from '../../../src/request/read.ts';
@@ -14,11 +16,13 @@ interface Props {
   /** Called once the local app has started the run. */
   onStarted: (id: string, offer: Offer, request: string) => void;
   onClose: () => void;
-  /** Opens on the key, for a run that failed because the key was not accepted. */
-  forKey?: boolean;
+  /** Opens on this provider's key, for a run that failed because the key was not accepted. */
+  forKey?: Provider;
 }
 
-type KeyName = 'anthropic' | 'higgsfield';
+type KeyName = Provider | 'higgsfield';
+
+const MAKERS: Provider[] = ['anthropic', 'openai'];
 
 /** What has been filled in so far. Kept here so a detour to save a key does not lose it. */
 interface Draft {
@@ -27,6 +31,8 @@ interface Draft {
   /** The spending limit as typed, which may not be a number yet. */
   limit: string;
   pictures: number;
+  /** Whose models are listed, or null until the person says, when it is whoever there is a key for. */
+  maker: Provider | null;
   /** The model the person picked, or null while the form is choosing one to fit the limit. */
   model: string | null;
 }
@@ -34,20 +40,22 @@ interface Draft {
 /**
  * Where a request is started in the local app. It asks for a key first if there is none,
  * then for the request, and shows which teams will take it and what it is likely to cost
- * with each model before anything is spent.
+ * with each model before anything is spent. A key from either model provider will do.
  *
  * A key typed here goes to the local app on this computer, which saves it and never sends
  * it back. It is held in the box only until it is saved, never in the page's state.
  */
-export function StartDialog({ local, current, onStarted, onClose, forKey = false }: Props) {
+export function StartDialog({ local, current, onStarted, onClose, forKey }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const offers = local.session.companies;
   const first = offers.find((o) => o.id === current) ?? offers[0];
-  const [draft, setDraft] = useState<Draft>({ company: first?.id ?? '', request: '', limit: (first?.company.budget.perJobUsd ?? 0.25).toFixed(2), pictures: 0, model: null });
+  const [draft, setDraft] = useState<Draft>({ company: first?.id ?? '', request: '', limit: (first?.company.budget.perJobUsd ?? 0.25).toFixed(2), pictures: 0, maker: null, model: null });
+  const { keys } = local.session;
+  const hasModelKey = keys.anthropic || keys.openai;
   // The key being asked for, when the form has stepped aside for one.
-  const [asking, setAsking] = useState<KeyName | null>(forKey || !local.session.keys.anthropic ? 'anthropic' : null);
-  // False when a key was saved without its service confirming it, which the request form says.
-  const [confirmed, setConfirmed] = useState(true);
+  const [asking, setAsking] = useState<KeyName | null>(forKey ?? (hasModelKey ? null : 'anthropic'));
+  // The provider whose key was saved without its service confirming it, which the request form says.
+  const [unconfirmed, setUnconfirmed] = useState<Provider | null>(null);
 
   useEffect(() => {
     const element = dialog.current;
@@ -55,8 +63,8 @@ export function StartDialog({ local, current, onStarted, onClose, forKey = false
   }, []);
 
   const close = () => dialog.current?.close();
-  // Without an Anthropic key there is no request form to go back to, so Cancel closes.
-  const back = local.session.keys.anthropic && !forKey ? () => setAsking(null) : close;
+  // Without a key for a model there is no request form to go back to, so Cancel closes.
+  const back = hasModelKey && !forKey ? () => setAsking(null) : close;
 
   return (
     <dialog ref={dialog} className="reader start" aria-labelledby="start-title" onClose={onClose} onClick={(event) => event.target === dialog.current && close()}>
@@ -65,19 +73,24 @@ export function StartDialog({ local, current, onStarted, onClose, forKey = false
           key={asking}
           local={local}
           which={asking}
-          replacing={local.session.keys[asking]}
+          replacing={keys[asking]}
           onSaved={(checked) => {
-            if (asking === 'anthropic') setConfirmed(checked);
+            if (asking !== 'higgsfield') {
+              setUnconfirmed(checked ? null : asking);
+              // The key just saved is the one the person means to use, so its models are shown.
+              setDraft((was) => ({ ...was, maker: asking, model: null }));
+            }
             setAsking(null);
           }}
           onCancel={back}
+          {...(hasModelKey || asking === 'higgsfield' ? {} : { onOther: () => setAsking(asking === 'anthropic' ? 'openai' : 'anthropic') })}
         />
       ) : (
         <RequestForm
           local={local}
           draft={draft}
           change={(part) => setDraft((was) => ({ ...was, ...part }))}
-          unconfirmed={!confirmed}
+          unconfirmed={unconfirmed}
           onCancel={close}
           onAskKey={setAsking}
           onStarted={(id, offer, request) => {
@@ -90,23 +103,42 @@ export function StartDialog({ local, current, onStarted, onClose, forKey = false
   );
 }
 
-/** The words that differ between the two keys the app can save. */
+/** The words that differ between the keys the app can save. */
 const KEY_WORDS = {
   anthropic: {
     name: 'Anthropic API key',
+    short: 'Anthropic',
     placeholder: 'sk-ant-…',
     why: 'cubby needs a key to run a request with a real model. It is checked with Anthropic, which costs nothing, then saved on this computer',
     goes: 'It is sent to Anthropic and nowhere else.',
   },
+  openai: {
+    name: 'OpenAI API key',
+    short: 'OpenAI',
+    placeholder: 'sk-…',
+    why: 'cubby needs a key to run a request with a real model. It is checked with OpenAI, which costs nothing, then saved on this computer',
+    goes: 'It is sent to OpenAI and nowhere else.',
+  },
   higgsfield: {
     name: 'Higgsfield key',
+    short: 'Higgsfield',
     placeholder: 'key-id:key-secret',
     why: 'Pictures are made by Higgsfield, a separate service with an account of its own. Its key is two parts joined by a colon. It is saved on this computer',
     goes: 'It is sent to Higgsfield and nowhere else.',
   },
 } as const;
 
-function KeyForm({ local, which, replacing, onSaved, onCancel }: { local: Local; which: KeyName; replacing: boolean; onSaved: (checked: boolean) => void; onCancel: () => void }) {
+interface KeyProps {
+  local: Local;
+  which: KeyName;
+  replacing: boolean;
+  onSaved: (checked: boolean) => void;
+  onCancel: () => void;
+  /** Asks for the other provider's key in place of this one. Given only while there is no key for any model. */
+  onOther?: () => void;
+}
+
+function KeyForm({ local, which, replacing, onSaved, onCancel, onOther }: KeyProps) {
   const key = useRef<HTMLInputElement>(null);
   const [typed, setTyped] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -134,7 +166,7 @@ function KeyForm({ local, which, replacing, onSaved, onCancel }: { local: Local;
   return (
     <form onSubmit={submit}>
       <h1 id="start-title">
-        {replacing ? 'Change your' : which === 'anthropic' ? 'Add your' : 'Add a'} {words.name}
+        {replacing ? 'Change your' : which === 'higgsfield' ? 'Add a' : 'Add your'} {words.name}
       </h1>
       <p>
         {words.why} in a file called <code>.env</code> in the cubby folder, and is not shown again. {words.goes}
@@ -153,7 +185,7 @@ function KeyForm({ local, which, replacing, onSaved, onCancel }: { local: Local;
           Cancel
         </button>
         <button type="submit" className="primary" disabled={!typed || saving}>
-          {saving ? (which === 'anthropic' ? 'Checking…' : 'Saving…') : 'Save key'}
+          {saving ? (which === 'higgsfield' ? 'Saving…' : 'Checking…') : 'Save key'}
         </button>
       </div>
       {which === 'anthropic' ? (
@@ -164,6 +196,14 @@ function KeyForm({ local, which, replacing, onSaved, onCancel }: { local: Local;
           </a>
           , under API keys. Runs are charged to that account.
         </p>
+      ) : which === 'openai' ? (
+        <p className="fine">
+          A key comes from{' '}
+          <a href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer noopener">
+            OpenAI's platform
+          </a>
+          , under API keys. Runs are charged to that account.
+        </p>
       ) : (
         <p className="fine">
           A key comes from your{' '}
@@ -171,6 +211,14 @@ function KeyForm({ local, which, replacing, onSaved, onCancel }: { local: Local;
             Higgsfield
           </a>{' '}
           account. Each picture is charged there, at about ${local.session.pictureUsd.toFixed(2)}. cubby cannot check this key until the first picture is asked for.
+        </p>
+      )}
+      {onOther && (
+        <p className="fine">
+          Have {which === 'anthropic' ? 'an OpenAI' : 'an Anthropic'} key instead?{' '}
+          <button type="button" className="quiet-link" onClick={onOther}>
+            Use that
+          </button>
         </p>
       )}
     </form>
@@ -184,8 +232,8 @@ interface RequestProps {
   onStarted: (id: string, offer: Offer, request: string) => void;
   onAskKey: (which: KeyName) => void;
   onCancel: () => void;
-  /** True when the key was saved without Anthropic confirming it. */
-  unconfirmed: boolean;
+  /** The provider whose key was saved without it confirming the key, if that happened. */
+  unconfirmed: Provider | null;
 }
 
 const dollars = (usd: number) => `$${usd.toFixed(2)}`;
@@ -216,20 +264,31 @@ function RequestForm({ local, draft, change, onStarted, onAskKey, onCancel, unco
   const pictureUsd = local.session.pictureUsd;
   const paints = steps?.some((step) => company.teams.find((t) => t.id === step.team)?.members.some((member) => member.makesImages)) ?? true;
   const pictures = draft.pictures;
-  const needsPictureKey = pictures > 0 && !local.session.keys.higgsfield;
+  const { keys } = local.session;
+  const needsPictureKey = pictures > 0 && !keys.higgsfield;
+
+  // Whose models are listed: the person's choice, or else the company's own maker if there
+  // is a key for it, or else whichever maker there is a key for.
+  const own = providerOf(company.model);
+  const maker = draft.maker ?? (keys[own] ? own : (MAKERS.find((m) => keys[m]) ?? own));
+  const models = modelsOf(maker);
+  const needsModelKey = !keys[maker];
 
   const estimate = (model: string) => (steps ? estimateJob({ company, steps, model, pictures, pictureUsd }) : null);
   // Until the person picks a model, the form picks the most capable one that fits the limit.
-  const fitted = steps && limitOk ? modelFor(limit, { company, steps, pictures, pictureUsd }) : company.model;
+  const fitted = steps && limitOk ? modelFor(limit, { company, steps, pictures, pictureUsd }, maker) : maker === own ? company.model : (models[0]?.id ?? company.model);
   const model = draft.model ?? fitted;
   const expected = estimate(model);
   const over = expected && limitOk && expected.usd > limit;
   // How long the wait is likely to be. The figures are Haiku's, so the line says what little is known of the others.
   const wait = steps ? aboutMinutes(estimateSeconds({ company, steps, pictures }, chooser !== null)) : null;
 
+  // The keys there are, which are the ones that can be changed from the foot of the form.
+  const saved = (['anthropic', 'openai', 'higgsfield'] as const).filter((name) => keys[name]);
+
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
-    if (!reading?.ok || !limitOk || needsPictureKey || starting) return;
+    if (!reading?.ok || !limitOk || needsPictureKey || needsModelKey || starting) return;
     setStarting(true);
     setProblem('');
     local
@@ -246,14 +305,14 @@ function RequestForm({ local, draft, change, onStarted, onAskKey, onCancel, unco
       <h1 id="start-title">Start a request</h1>
       {unconfirmed && (
         <p className="note" role="status">
-          Your key is saved, but Anthropic could not be reached to check it. The first run will show whether it works.
+          Your key is saved, but {PROVIDERS[unconfirmed].name} could not be reached to check it. The first run will show whether it works.
         </p>
       )}
 
       {offers.length > 1 && (
         <>
           <label htmlFor="start-company">Company</label>
-          <select id="start-company" value={draft.company} onChange={(event) => change({ company: event.target.value, model: null })}>
+          <select id="start-company" value={draft.company} onChange={(event) => change({ company: event.target.value, maker: null, model: null })}>
             {offers.map((o) => (
               <option key={o.id} value={o.id}>
                 {o.company.name}
@@ -357,7 +416,28 @@ function RequestForm({ local, draft, change, onStarted, onAskKey, onCancel, unco
 
       <fieldset className="models">
         <legend>Model</legend>
-        {MODELS.map((offered) => {
+        {/* Whose models to choose from. Each maker has a key of its own. */}
+        <div className="makers" role="group" aria-label="Whose models">
+          {MAKERS.map((m) => (
+            <button key={m} type="button" aria-pressed={m === maker} onClick={() => change({ maker: m, model: null })}>
+              {PROVIDERS[m].name}
+            </button>
+          ))}
+        </div>
+        {needsModelKey && (
+          <p className="note">
+            These need an {PROVIDERS[maker].name} API key, and none is saved.{' '}
+            <button type="button" className="quiet-link" onClick={() => onAskKey(maker)}>
+              Add one
+            </button>
+          </p>
+        )}
+        {maker === 'openai' && (
+          <p className="note">
+            Not yet run with a real OpenAI key. cubby has only been tested with a stand-in for OpenAI, so a first run may fail, and its cost figures have not been checked against a real bill.
+          </p>
+        )}
+        {models.map((offered) => {
           const cost = estimate(offered.id);
           const fits = cost && limitOk ? cost.usd <= limit : null;
           return (
@@ -373,21 +453,21 @@ function RequestForm({ local, draft, change, onStarted, onAskKey, onCancel, unco
           {!steps
             ? 'Type a request to see what each is likely to cost.'
             : chooser
-              ? `Each figure is a guess at the most this could cost, if ${chooser} sends it to every team. Fewer teams cost less. The guesses come from what recorded runs used with Haiku.`
-              : 'Each figure is a guess for this request, from what recorded runs used with Haiku. The other models may write more or less.'}
+              ? `Each figure is a guess at the most this could cost, if ${chooser} sends it to every team. Fewer teams cost less. The guesses come from what recorded runs used with Claude Haiku.`
+              : `Each figure is a guess for this request, from what recorded runs used with Claude Haiku. ${maker === 'openai' ? "OpenAI's models may read and write a different amount." : 'The other models may write more or less.'}`}
         </p>
       </fieldset>
 
       {wait && (
         <p className="wait">
-          {chooser ? `Takes up to ${wait} if ${chooser} sends it to every team, and less with fewer.` : `Takes ${wait}.`} That is what runs with Haiku have taken. In
-          the one run of each that was timed, Sonnet took about as long, and Opus and Fable nearly twice as long.
+          {chooser ? `Takes up to ${wait} if ${chooser} sends it to every team, and less with fewer.` : `Takes ${wait}.`} That is what runs with Claude Haiku have
+          taken. {maker === 'openai' ? 'No run with an OpenAI model has been timed.' : 'In the one run of each that was timed, Sonnet took about as long, and Opus and Fable nearly twice as long.'}
         </p>
       )}
 
       {over && expected && (
         <p className="note" role="status">
-          {chooser ? 'With every team, this' : 'This'} request usually costs about {dollars(expected.usd)} with {MODELS.find((m) => m.id === model)?.name ?? model}, which is over your limit.
+          {chooser ? 'With every team, this' : 'This'} request usually costs about {dollars(expected.usd)} with {modelName(model)}, which is over your limit.
           It can still start, and will stop when it reaches {dollars(limit)}.
         </p>
       )}
@@ -404,24 +484,21 @@ function RequestForm({ local, draft, change, onStarted, onAskKey, onCancel, unco
 
       <p className="fine">
         {searchers.length > 0 ? `${searchers.join(' and ')} may search the web, at most ${SEARCHES_PER_JOB} times. ` : ''}Your keys are saved on this computer.{' '}
-        <button type="button" className="quiet-link" onClick={() => onAskKey('anthropic')}>
-          Change the Anthropic key
-        </button>
-        {local.session.keys.higgsfield && (
-          <>
-            {' or '}
-            <button type="button" className="quiet-link" onClick={() => onAskKey('higgsfield')}>
-              the Higgsfield key
+        {saved.map((name, at) => (
+          <span key={name}>
+            {at === 0 ? '' : at === saved.length - 1 ? ' or ' : ', '}
+            <button type="button" className="quiet-link" onClick={() => onAskKey(name)}>
+              {at === 0 ? 'Change ' : ''}the {KEY_WORDS[name].short} key
             </button>
-          </>
-        )}
+          </span>
+        ))}
       </p>
       {/* Kept in view at the foot of the form, however long the form above it grows. */}
       <div className="actions foot">
         <button type="button" onClick={onCancel}>
           Cancel
         </button>
-        <button type="submit" className="primary" disabled={!reading?.ok || !limitOk || needsPictureKey || starting}>
+        <button type="submit" className="primary" disabled={!reading?.ok || !limitOk || needsPictureKey || needsModelKey || starting}>
           {starting ? 'Starting…' : `Start, up to ${limitOk ? dollars(limit) : '…'}`}
         </button>
       </div>

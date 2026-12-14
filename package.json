@@ -28,7 +28,8 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
     "@fontsource-variable/hanken-grotesk": "^5.3.1",
-    "@fontsource/zilla-slab": "^5.3.1"
+    "@fontsource/zilla-slab": "^5.3.1",
+    "openai": "^7.74.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -23,7 +23,7 @@ export interface Session {
   /** Sent back with every request, to show the request comes from this page. */
   token: string;
   /** Which keys the app has. It says only whether each is there. */
-  keys: { anthropic: boolean; higgsfield: boolean };
+  keys: { anthropic: boolean; openai: boolean; higgsfield: boolean };
   running: { id: string; company: string; request: string; model: string; limitUsd: number } | null;
   companies: Offer[];
   /** What one picture is expected to cost. */
@@ -44,7 +44,7 @@ export interface Local {
    * Saves a key. Resolves to whether its own service confirmed it: false means it was saved
    * without being checked. Throws with the reason if the key is refused, and then it is not saved.
    */
-  saveKey(name: 'anthropic' | 'higgsfield', value: string): Promise<boolean>;
+  saveKey(name: 'anthropic' | 'openai' | 'higgsfield', value: string): Promise<boolean>;
   /** Starts a run and returns its id. Throws with the reason if it cannot start. */
   start(company: string, request: string, choices: Choices): Promise<string>;
   /** Every run kept on this computer, newest first. */
