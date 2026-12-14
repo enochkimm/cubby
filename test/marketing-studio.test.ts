@@ -80,14 +80,14 @@ describe('the marketing studio example', () => {
     const readings = presets.map((preset) => readRequest(preset.request, company));
     expect(readings.every((r) => r.ok)).toBe(true);
     expect(readings.map((r) => (r.ok ? r.route : ''))).toEqual(['named', 'named', 'named', 'named']);
-    const teams = (at: number) => {
-      const reading = readings[at];
+    const teams = (id: string) => {
+      const reading = readings[presets.findIndex((preset) => preset.id === id)];
       return reading?.ok ? reading.steps.map((s) => s.team) : [];
     };
-    // The first names no team and asks for all of them, so it takes the whole route.
-    expect(teams(0)).toEqual(['research', 'strategy', 'design', 'writing', 'development', 'operations']);
-    expect(teams(1)).toEqual(['research', 'writing']);
-    expect(teams(2)).toEqual(['design', 'operations']);
-    expect(teams(3)).toEqual(['strategy', 'writing']);
+    expect(teams('cafe-review')).toEqual(['strategy', 'writing']);
+    expect(teams('florist-window')).toEqual(['design', 'operations']);
+    // This one names no team and asks for all of them, so it takes the whole route.
+    expect(teams('bookshop-afternoons')).toEqual(['research', 'strategy', 'design', 'writing', 'development', 'operations']);
+    expect(teams('bakery-newsletter')).toEqual(['research', 'writing']);
   });
 });

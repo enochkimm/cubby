@@ -110,6 +110,8 @@ export function Requests({ runs, onPick }: Props) {
                   <li key={run.id}>
                     <button type="button" autoFocus={first} onClick={() => onPick(run.id)}>
                       <b>{run.label}</b>
+                      {/* One line from the run itself, so the list shows what a run reads like and not only what was asked. */}
+                      {run.quote && <span className="quote">“{run.quote}”</span>}
                       <span className="facts">
                         {/* Which model wrote it. */}
                         {run.source.kind === 'model' && (

@@ -61,6 +61,8 @@ export interface RunSummary {
   seconds?: number;
   /** What the job cost, by cubby's count. */
   usd?: number;
+  /** One line from the run's own work, word for word, for a list to show beside it. */
+  quote?: string;
   pictures?: number;
 }
 

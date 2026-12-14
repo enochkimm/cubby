@@ -28,7 +28,7 @@ import { workspaceFor } from '../src/workspace/paths.ts';
  *   ... --images 4                 with HF_CREDENTIALS set, also make the images the Design
  *                                  team briefs, at most this many across the whole recording.
  *                                  Without the flag no image is made, whatever keys are set.
- *   ... --only price-or-free       record only the preset requests whose id contains this,
+ *   ... --only cafe-review         record only the preset requests whose id contains this,
  *                                  to redo one run without paying for the rest. Repeat the
  *                                  flag to name more than one.
  *   ... --model claude-sonnet-5-5  run them all with this model. Without the flag each

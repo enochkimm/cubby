@@ -16,26 +16,8 @@
   "searches": 7,
   "seconds": 481,
   "pictures": 2,
-  "usd": 1.175472
- },
- {
-  "company": "game-studio",
-  "companyName": "Quiet Kettle Games",
-  "source": {
-   "kind": "model",
-   "model": "claude-haiku-5-5",
-   "recordedOn": "2026-12-14"
-  },
-  "id": "game-studio--price-or-free",
-  "label": "Charge up front, or free with a paid upgrade?",
-  "request": "We are close to finishing a puzzle game with 40 hand-made levels and no in-game purchases. Research looks into whether short puzzle games on Steam do better sold at a low fixed price or free with a paid full version, with sources. Then strategy makes the call for ours.",
-  "companyIs": "A small studio that makes short, calm puzzle games",
-  "status": "done",
-  "teams": 2,
-  "searches": 8,
-  "seconds": 138,
-  "pictures": 0,
-  "usd": 0.10578
+  "usd": 1.175472,
+  "quote": "Maybe: make a small first playable, but don't commit to the full game yet."
  },
  {
   "company": "game-studio",
@@ -54,64 +36,8 @@
   "searches": 0,
   "seconds": 116,
   "pictures": 0,
-  "usd": 0.3157519999999999
- },
- {
-  "company": "marketing-studio",
-  "companyName": "Slow Tuesday Studio",
-  "source": {
-   "kind": "model",
-   "model": "claude-sonnet-5-5",
-   "recordedOn": "2026-12-14"
-  },
-  "id": "marketing-studio--bookshop-afternoons",
-  "label": "Is a story hour worth it for a quiet bookshop?",
-  "request": "Our client is a second-hand bookshop on a side street, run by its owner and one part-timer, open 10 to 6. Weekday afternoons are quiet, and there is $60 a month to spend. Is a weekly after-school story hour a good way to bring people in? I want every team to weigh in, and if the answer is yes, say what the first month takes.",
-  "companyIs": "A small marketing studio for local shops",
-  "status": "done",
-  "teams": 6,
-  "searches": 6,
-  "seconds": 426,
-  "pictures": 1,
-  "usd": 0.9553640000000001
- },
- {
-  "company": "marketing-studio",
-  "companyName": "Slow Tuesday Studio",
-  "source": {
-   "kind": "model",
-   "model": "claude-haiku-5-5",
-   "recordedOn": "2026-12-14"
-  },
-  "id": "marketing-studio--bakery-newsletter",
-  "label": "What should a bakery's first newsletter say?",
-  "request": "Our client is a sourdough bakery with a queue on Saturdays and 300 email addresses collected on a sheet by the till. It has never sent an email. Insight looks into what brings people back to a neighbourhood bakery, with sources. Then copy drafts three subject lines and the opening paragraph of the first newsletter.",
-  "companyIs": "A small marketing studio for local shops",
-  "status": "done",
-  "teams": 2,
-  "searches": 8,
-  "seconds": 113,
-  "pictures": 0,
-  "usd": 0.1019535
- },
- {
-  "company": "marketing-studio",
-  "companyName": "Slow Tuesday Studio",
-  "source": {
-   "kind": "model",
-   "model": "claude-opus-5-5",
-   "recordedOn": "2026-12-14"
-  },
-  "id": "marketing-studio--florist-window",
-  "label": "How should a florist's spring window look?",
-  "request": "Our client is a florist with a shop window two metres wide and $80 to spend on it. Tulips and ranunculus are in season. Creative describes a simple, original look for the spring window, with one key image. Then production turns it into a checklist for the week before.",
-  "companyIs": "A small marketing studio for local shops",
-  "status": "done",
-  "teams": 2,
-  "searches": 0,
-  "seconds": 173,
-  "pictures": 1,
-  "usd": 0.515
+  "usd": 0.3157519999999999,
+  "quote": "Colour should never be the only way to tell stamps apart, and a puzzle should never ask that of anyone."
  },
  {
   "company": "marketing-studio",
@@ -130,7 +56,68 @@
   "searches": 0,
   "seconds": 116,
   "pictures": 0,
-  "usd": 0.578336
+  "usd": 0.578336,
+  "quote": "I'm sorry. You waited 25 minutes for two coffees and nobody said sorry, and both of those are on us."
+ },
+ {
+  "company": "marketing-studio",
+  "companyName": "Slow Tuesday Studio",
+  "source": {
+   "kind": "model",
+   "model": "claude-opus-5-5",
+   "recordedOn": "2026-12-14"
+  },
+  "id": "marketing-studio--florist-window",
+  "label": "How should a florist's spring window look?",
+  "request": "Our client is a florist with a shop window two metres wide and $80 to spend on it. Tulips and ranunculus are in season. Creative describes a simple, original look for the spring window, with one key image. Then production turns it into a checklist for the week before.",
+  "companyIs": "A small marketing studio for local shops",
+  "status": "done",
+  "teams": 2,
+  "searches": 0,
+  "seconds": 173,
+  "pictures": 1,
+  "usd": 0.515,
+  "quote": "From across the street you see a coral tulip taller than a child, leaning on the glass like it's waiting for the shop to open."
+ },
+ {
+  "company": "marketing-studio",
+  "companyName": "Slow Tuesday Studio",
+  "source": {
+   "kind": "model",
+   "model": "claude-sonnet-5-5",
+   "recordedOn": "2026-12-14"
+  },
+  "id": "marketing-studio--bookshop-afternoons",
+  "label": "Is a story hour worth it for a quiet bookshop?",
+  "request": "Our client is a second-hand bookshop on a side street, run by its owner and one part-timer, open 10 to 6. Weekday afternoons are quiet, and there is $60 a month to spend. Is a weekly after-school story hour a good way to bring people in? I want every team to weigh in, and if the answer is yes, say what the first month takes.",
+  "companyIs": "A small marketing studio for local shops",
+  "status": "done",
+  "teams": 6,
+  "searches": 6,
+  "seconds": 426,
+  "pictures": 1,
+  "usd": 0.9553640000000001,
+  "quote": "A passer-by sees a shelf of spines with one gap in it, and the gap looks like a seat."
+ },
+ {
+  "company": "marketing-studio",
+  "companyName": "Slow Tuesday Studio",
+  "source": {
+   "kind": "model",
+   "model": "claude-haiku-5-5",
+   "recordedOn": "2026-12-14"
+  },
+  "id": "marketing-studio--bakery-newsletter",
+  "label": "What should a bakery's first newsletter say?",
+  "request": "Our client is a sourdough bakery with a queue on Saturdays and 300 email addresses collected on a sheet by the till. It has never sent an email. Insight looks into what brings people back to a neighbourhood bakery, with sources. Then copy drafts three subject lines and the opening paragraph of the first newsletter.",
+  "companyIs": "A small marketing studio for local shops",
+  "status": "done",
+  "teams": 2,
+  "searches": 8,
+  "seconds": 113,
+  "pictures": 0,
+  "usd": 0.1019535,
+  "quote": "If you have ever stood in it and wondered who is making your bread, it is us, and we are glad you are here."
  },
  {
   "company": "game-studio",

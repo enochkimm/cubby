@@ -86,7 +86,7 @@ describe('the game studio demo', () => {
   });
 
   it('offers preset requests this company can read', () => {
-    expect(presets.length).toBeGreaterThanOrEqual(3);
+    expect(presets.length).toBeGreaterThanOrEqual(2);
     for (const preset of presets) expect(readRequest(preset.request, company)).toMatchObject({ ok: true });
   });
 });

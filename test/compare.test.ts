@@ -116,3 +116,17 @@ describe('grouping runs for a visitor to choose from', () => {
     ]);
   });
 });
+
+describe('the line shown beside an example', () => {
+  it('is in the recording word for word, so the list cannot say what the run did not', async () => {
+    const { requests: studio } = await import('../examples/marketing-studio/requests.ts');
+    const { requests: games } = await import('../examples/game-studio/requests.ts');
+    const picked = [...games.map((preset) => ({ file: `game-studio--${preset.id}`, quote: preset.quote })), ...studio.map((preset) => ({ file: `marketing-studio--${preset.id}`, quote: preset.quote }))];
+    expect(picked.length).toBeGreaterThan(0);
+    for (const { file, quote } of picked) {
+      const recording = JSON.parse(fs.readFileSync(new URL(`../site/public/runs/${file}.json`, import.meta.url), 'utf8')) as { work: { markdown: string }[] };
+      // Bold marks are formatting. Nothing else is set aside.
+      expect(recording.work.some((piece) => piece.markdown.replaceAll('**', '').includes(quote)), `${file}: "${quote}"`).toBe(true);
+    }
+  });
+});

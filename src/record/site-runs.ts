@@ -103,13 +103,18 @@ const rank = (run: RunSummary) => (run.source.kind === 'scripted' ? 2 : run.seri
 export async function rebuildIndex(): Promise<void> {
   const taglines = new Map<string, string | undefined>();
   const place = new Map<string, number>();
+  // The line picked from each run to show beside it, which its requests file holds.
+  const quotes = new Map<string, string>();
   for (const name of fs.readdirSync(EXAMPLES).sort()) {
     const file = path.join(EXAMPLES, name, 'company.ts');
     if (fs.existsSync(file)) taglines.set(name, (await loadCompany(file)).tagline);
     const presets = path.join(EXAMPLES, name, 'requests.ts');
     if (!fs.existsSync(presets)) continue;
-    const { requests = [] } = (await import(pathToFileURL(path.resolve(presets)).href)) as { requests?: { id: string }[] };
-    for (const preset of requests) place.set(`${name}--${preset.id}`, place.size);
+    const { requests = [] } = (await import(pathToFileURL(path.resolve(presets)).href)) as { requests?: { id: string; quote?: string }[] };
+    for (const preset of requests) {
+      place.set(`${name}--${preset.id}`, place.size);
+      if (preset.quote) quotes.set(`${name}--${preset.id}`, preset.quote);
+    }
   }
   // A recording of a request that is no longer in its file goes after those that are.
   const placeOf = (run: RunSummary) => place.get(run.id) ?? place.size;
@@ -118,6 +123,10 @@ export async function rebuildIndex(): Promise<void> {
     .filter((file) => file.endsWith('.json') && file !== 'index.json')
     .map((file) => JSON.parse(fs.readFileSync(path.join(OUT, file), 'utf8')) as Recording)
     .map((recording) => listed(recording, taglines.get(recording.summary.company)))
+    .map((run) => {
+      const quote = quotes.get(run.id);
+      return quote ? { ...run, quote } : run;
+    })
     .sort((a, b) => rank(a) - rank(b) || placeOf(a) - placeOf(b) || a.id.localeCompare(b.id));
   fs.writeFileSync(path.join(OUT, 'index.json'), `${JSON.stringify(summaries, null, 1)}
 `);

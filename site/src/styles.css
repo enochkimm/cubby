@@ -808,6 +808,12 @@ button:focus-visible {
   translate: 0.15rem -55%;
 }
 
+/* A line from the run, set in the serif the headings use so it reads as the run's own voice. */
+.requests .quote {
+  color: var(--ink);
+  font: italic 400 0.92rem/1.4 var(--serif);
+}
+
 /* Under a request: the model that wrote it, as a label, and then the run in figures. */
 .requests .facts {
   display: flex;
