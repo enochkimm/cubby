@@ -230,7 +230,8 @@ The office can be stopped with a button, and starts still for anyone whose syste
 npm run record -- --real --yes               # record each preset request with a real model
 npm run record -- --real --yes --images 4    # the same, and make at most 4 images
 npm run record -- --real --yes --only price-or-free   # redo one run, by part of its id
-npm run record -- --real --yes --model claude-sonnet-5-5 --limit 9   # with another model, spending at most $9 in all
+npm run record -- --real --yes --images 5 --limit 9   # each with the model its entry names, spending at most $9 in all
+npm run record -- --real --yes --model claude-sonnet-5-5 --limit 9   # all with one model
 npm run try                                  # how a list of very different requests would be read. Free
 npm run try -- --yes                         # run them with a real model, and say what became of each
 npm run compare                              # one request, once with each model: what it would cost. Free

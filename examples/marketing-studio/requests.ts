@@ -6,11 +6,15 @@
  * Each is a different kind of job for a different client, and each says what is known about
  * the client, because the studio's rules forbid inventing facts. The first names no team and
  * asks for all of them. The others name their teams, and run in the order they name.
+ *
+ * `model` is the model an example is recorded with, so the site shows more than one. An
+ * entry without it uses the company's own.
  */
 export const requests = [
   {
     id: 'bookshop-afternoons',
     label: 'Is a story hour worth it for a quiet bookshop?',
+    model: 'claude-sonnet-5-5',
     request:
       'Our client is a second-hand bookshop on a side street, run by its owner and one part-timer, open 10 to 6. ' +
       'Weekday afternoons are quiet, and there is $60 a month to spend. ' +
@@ -27,6 +31,7 @@ export const requests = [
   {
     id: 'florist-window',
     label: 'How should a florist\'s spring window look?',
+    model: 'claude-opus-5-5',
     request:
       'Our client is a florist with a shop window two metres wide and $80 to spend on it. Tulips and ranunculus are in season. ' +
       'Creative describes a simple, original look for the spring window, with one key image. ' +
@@ -35,6 +40,7 @@ export const requests = [
   {
     id: 'cafe-review',
     label: 'How should a café answer a one-star review?',
+    model: 'claude-fable-5-2',
     request:
       'Our client is a café. A one-star review says: "Waited 25 minutes for two coffees on Saturday morning and nobody said sorry." ' +
       'The owner confirms that Saturdays are short-staffed. ' +

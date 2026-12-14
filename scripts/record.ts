@@ -31,9 +31,10 @@ import { workspaceFor } from '../src/workspace/paths.ts';
  *   ... --only price-or-free       record only the preset requests whose id contains this,
  *                                  to redo one run without paying for the rest. Repeat the
  *                                  flag to name more than one.
- *   ... --model claude-sonnet-5-5  run them with this model in place of each company's own.
- *                                  It needs --limit, since a dearer model does not fit the
- *                                  company's per-job cap.
+ *   ... --model claude-sonnet-5-5  run them all with this model. Without the flag each
+ *                                  request runs with the model its entry names, or the
+ *                                  company's own. A model that is not the company's needs
+ *                                  --limit, since it does not fit the company's per-job cap.
  *   ... --limit 9                  the most the whole recording may spend, in dollars. Each
  *                                  run may then spend up to twice its estimate, and less
  *                                  when less is left of the limit or of the company's month.
@@ -48,6 +49,8 @@ interface Preset {
   id: string;
   label: string;
   request: string;
+  /** The model this example is recorded with, when it is not the company's own. */
+  model?: string;
 }
 
 async function importFrom<T>(file: string): Promise<T> {
@@ -95,7 +98,12 @@ async function recordPresets(name: string, { images, only, model, budget }: Real
   const all = (await importFrom<{ requests: Preset[] }>(presetFile)).requests;
   const requests = only.length > 0 ? all.filter((preset) => only.some((part) => preset.id.includes(part))) : all;
   for (const preset of requests) {
-    let company: Company = model ? { ...base, model } : base;
+    // The command line's choice of model wins, then the example's own, then the company's.
+    const chosen = model ?? preset.model;
+    if (chosen && !isOffered(chosen)) throw new Error(`${preset.id} asks for "${chosen}", which is not a model with a listed price. Nothing more was run.`);
+    let company: Company = chosen ? { ...base, model: chosen } : base;
+    // A dearer model does not fit the company's per-job cap, so it is only run under a limit for the whole recording.
+    if (company.model !== base.model && !budget) throw new Error(`${preset.id} is recorded with ${company.model}, which needs --limit: say the most the whole recording may spend, in dollars. Nothing more was run.`);
     if (budget) {
       // With a limit for the whole recording, each run is held to twice what it usually costs,
       // and to what is left of the limit and of the company's month when that is less.
@@ -157,7 +165,6 @@ if (real) {
   const limitText = valuesAfter('--limit')[0];
   const limitUsd = Number(limitText);
   if (limitText && !(Number.isFinite(limitUsd) && limitUsd > 0)) throw new Error('--limit is the most the recording may spend, in dollars, as in --limit 9. Nothing was run or spent.');
-  if (model && !limitText) throw new Error('--model needs --limit: say the most the whole recording may spend, in dollars. Nothing was run or spent.');
   const budget = limitText ? { limitUsd, spentUsd: 0 } : undefined;
 
   let recorded = 0;

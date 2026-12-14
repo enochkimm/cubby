@@ -11,11 +11,15 @@
  *
  * The first names no team and asks for all of them. The others name their teams, and run in
  * the order they name.
+ *
+ * `model` is the model an example is recorded with, so the site shows more than one. An
+ * entry without it uses the company's own.
  */
 export const requests = [
   {
     id: 'mending-game',
     label: 'Should our next game be about mending pottery?',
+    model: 'claude-sonnet-5-5',
     request:
       'Our next idea is a short, calm puzzle game about mending broken cups and bowls with gold seams, the way kintsugi does. ' +
       'You fit the pieces back together at your own pace. There is no timer and no score. ' +
@@ -32,6 +36,7 @@ export const requests = [
   {
     id: 'colour-blind-reply',
     label: 'A player cannot tell two stamps apart. What now?',
+    model: 'claude-opus-5-5',
     request:
       'A colour-blind player emailed us about our mail-sorting game. They cannot tell the red and green stamps apart on level 12, and they are stuck. ' +
       'Development says what to check and what to change so that colour is never the only clue. ' +
