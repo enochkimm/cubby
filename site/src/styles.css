@@ -2149,8 +2149,40 @@ button:disabled {
   border: 0;
 }
 
-.models .hint {
+.models .hint,
+.models .note,
+.models .makers {
   grid-column: 1 / -1;
+}
+
+.start .models .note {
+  margin: 0;
+}
+
+/* Whose models are listed: one control, drawn joined like the replay speeds, with the one shown filled in. */
+.makers {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.makers button {
+  flex: 1 1 0;
+  min-height: 2.1rem;
+  padding: 0.3rem 0.5rem;
+  border: 0;
+  border-radius: calc(var(--radius) - 3px);
+  background: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.makers button[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
 }
 
 .models legend {

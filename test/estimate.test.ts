@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import gameStudio from '../examples/game-studio/company.ts';
-import { MIN_JOB_USD, MODELS, estimateJob, isOffered, modelFor } from '../src/cost/estimate.ts';
+import { MIN_JOB_USD, MODELS, OPENAI_MODELS, estimateJob, isOffered, modelFor, modelName, modelsOf } from '../src/cost/estimate.ts';
 import { readRequest } from '../src/request/read.ts';
 
 function stepsOf(request: string) {
@@ -70,6 +70,26 @@ describe('the model picked to fit a limit', () => {
 
   it('offers only models it can price', () => {
     expect(MODELS.every((model) => isOffered(model.id))).toBe(true);
+    expect(OPENAI_MODELS.every((model) => isOffered(model.id))).toBe(true);
     expect(isOffered('some-other-model')).toBe(false);
+    expect(isOffered('gpt-with-no-price')).toBe(false);
+  });
+
+  it("keeps each maker's models apart, cheapest first, and picks within the one asked for", () => {
+    expect(modelsOf('anthropic')).toBe(MODELS);
+    expect(modelsOf('openai')).toBe(OPENAI_MODELS);
+    const costs = OPENAI_MODELS.map((model) => estimateJob({ company: gameStudio, steps: everyTeam, model: model.id }).usd);
+    expect(costs).toEqual([...costs].sort((a, b) => a - b));
+
+    // The smallest limit gets the cheapest, and a generous one the most capable, of that maker's.
+    expect(modelFor(MIN_JOB_USD, { company: gameStudio, steps: everyTeam }, 'openai')).toBe('gpt-6-luna');
+    expect(modelFor(1000, { company: gameStudio, steps: everyTeam }, 'openai')).toBe('gpt-6.3-astra');
+    expect(modelFor(1000, { company: gameStudio, steps: everyTeam })).toBe('claude-fable-5-2');
+  });
+
+  it('names a model as a person would, and falls back to its id', () => {
+    expect(modelName('claude-sonnet-5-5')).toBe('Claude Sonnet 5.5');
+    expect(modelName('gpt-6.2-sol')).toBe('GPT-6.2 Sol');
+    expect(modelName('gpt-something-new')).toBe('gpt-something-new');
   });
 });

@@ -35,14 +35,17 @@ export interface LocalOptions {
   offers: Offer[];
   /** The folder real runs are kept under. Each company gets a folder of its own inside it. */
   workspace: string;
-  /** Called at the start of each run, so that a key saved a moment ago is the one used. */
-  model: () => Model;
+  /**
+   * The way to reach whoever makes the model a run will use. Called at the start of each
+   * run, so that a key saved a moment ago is the one used.
+   */
+  model: (model: string) => Model;
   /** The images add-on, limited to this many pictures, or nothing when it is off or has no key. */
   images?: (most: number) => ImageMaker | undefined;
   /** What one picture is expected to cost, for the estimate the page shows before a run. */
   pictureUsd?: number;
-  /** Says why a run cannot start yet, such as a missing key, or null when it can. */
-  notReady?: () => string | null;
+  /** Says why a run with this model cannot start yet, such as a missing key, or null when it can. */
+  notReady?: (model: string) => string | null;
   now?: () => Date;
 }
 
@@ -124,8 +127,6 @@ export class LocalRuns {
     if (text.length > 2000) throw new Refused(400, 'That request is too long. Keep it under 2,000 characters.');
     const reading = readRequest(text, offer.company);
     if (!reading.ok) throw new Refused(400, reading.problem);
-    const notReady = this.options.notReady?.();
-    if (notReady) throw new Refused(400, notReady);
 
     // The run gets a copy of the company with the person's choices in it, so the caps the
     // engine checks, and the recording that is kept, are the ones they were shown.
@@ -136,6 +137,8 @@ export class LocalRuns {
     }
     const model = choices.model ?? offer.company.model;
     if (model !== offer.company.model && !isOffered(model)) throw new Refused(400, 'That is not a model cubby can price, so it cannot keep the run inside its limit.');
+    const notReady = this.options.notReady?.(model);
+    if (notReady) throw new Refused(400, notReady);
     const pictures = choices.pictures ?? 0;
     if (!Number.isInteger(pictures) || pictures < 0 || pictures > MOST_PICTURES) throw new Refused(400, `Pictures can be from 0 to ${MOST_PICTURES}.`);
     const images = pictures > 0 ? this.options.images?.(pictures) : undefined;
@@ -161,7 +164,7 @@ export class LocalRuns {
     void makeRecording({
       company,
       summary: { id, company: offer.id, companyName: company.name, label: text.length > 70 ? `${text.slice(0, 67)}…` : text, request: text, source: { kind: 'model', model: company.model, recordedOn: localDay(now()) }, local: true },
-      model: this.options.model(),
+      model: this.options.model(model),
       store,
       work: {
         read: (file) => fs.readFileSync(file, 'utf8'),

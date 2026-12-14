@@ -6,7 +6,7 @@ import { loadCompany } from '../company/load.ts';
 import type { Company } from '../company/types.ts';
 import type { LimitedImages } from '../images/limit.ts';
 import { newJobId } from '../job/run.ts';
-import { anthropicModel } from '../model/anthropic.ts';
+import { modelFor } from '../model/reach.ts';
 import type { Model } from '../model/types.ts';
 import type { Recording, RunSummary } from '../recording.ts';
 import { fileStore } from '../store/files.ts';
@@ -66,7 +66,7 @@ interface RealRun {
  * workspace, so it counts against the company's limit for the month, and its spending is
  * approved in the same record a run started any other way would use.
  */
-export async function recordReal({ example, company, summary, images, approvedBy, model = anthropicModel(), workspace: root }: RealRun): Promise<Recording> {
+export async function recordReal({ example, company, summary, images, approvedBy, model = modelFor(company.model), workspace: root }: RealRun): Promise<Recording> {
   const workspace = workspaceFor(company, 'real', root);
   const store = fileStore(workspace);
   const gate = new ApprovalGate(store);

@@ -45,7 +45,7 @@ npm install && npm start
 
 `npm start` builds the site and opens it in your browser, served from your own machine at `http://127.0.0.1:4321`. It is the same office as the public site, with one more button: **Start a request**.
 
-1. The first time, it asks for an Anthropic API key. The key is checked with Anthropic, which costs nothing, and one that is refused is not saved. A good one is saved in `.env` in the cubby folder, a file git ignores, and is never shown again. Putting it in `.env` by hand works too.
+1. The first time, it asks for an Anthropic API key. The key is checked with Anthropic, which costs nothing, and one that is refused is not saved. A good one is saved in `.env` in the cubby folder, a file git ignores, and is never shown again. Putting it in `.env` by hand works too. An OpenAI key can be used in its place, with a caution: see [Another provider's models](#another-providers-models-not-yet-run-for-real).
 2. Pick a company, type a request or choose one of the suggestions, and press Start. Before anything runs, the form says which teams will take the request and about how long that takes (a team is usually done in about a minute, so six teams are about seven), and lets you set three things:
    - **A spending limit** for this job, $0.25 unless you change it, from $0.05 up to the company's limit for a month. The job is stopped before it could pass it.
    - **A model.** Each is listed with a guess at what this request would cost with it, and the form picks the most capable one that fits your limit until you pick one yourself. Choosing one that is over the limit is allowed, and the form says the job will probably stop part-way.
@@ -106,9 +106,12 @@ The API does not report what a picture cost, so cubby counts each at an expected
 
 ### Another provider's models (not yet run for real)
 
-A company file names its model. One whose name starts `gpt-` is OpenAI's, and a run from the command line then asks OpenAI, using `OPENAI_API_KEY` from `.env`, with the same cost caps, searches and house rules. Prices are listed for `gpt-6-luna`, `gpt-6.1-terra`, `gpt-6.2-sol` and `gpt-6.3-astra`.
+cubby can also ask OpenAI's models, with the same cost caps, searches and house rules. Prices are listed for `gpt-6-luna`, `gpt-6.1-terra`, `gpt-6.2-sol` and `gpt-6.3-astra`.
 
-This has been tested against a stand-in for OpenAI's API built from its documentation and its SDK's types, and has never been run with a real key. Treat the first real run as the test, with a low cap. The local app and the recordings on the website use Anthropic's models only.
+- **In the local app:** the Start form has a switch between Anthropic and OpenAI above the list of models. Each maker has a key of its own, and either key alone is enough to start. An OpenAI key is asked for, checked with OpenAI by a call that costs nothing, and saved in `.env` the same way an Anthropic one is.
+- **From the command line:** a company file names its model. One whose name starts `gpt-` is OpenAI's, and the run uses `OPENAI_API_KEY` from `.env`.
+
+This has been tested against a stand-in for OpenAI's API built from its documentation and its SDK's types, and has never been run with a real key. The Start form says so beside OpenAI's models. Treat the first real run as the test: one team, the cheapest model, a low spending limit. Then compare what cubby says it cost with what OpenAI's usage page shows. The estimates beside OpenAI's models come from what runs with Claude Haiku used, so they are rougher than the ones for Claude. The recordings on the website were all written by Anthropic's models.
 
 ## Define your own company
 

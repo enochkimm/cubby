@@ -2,7 +2,9 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
+import OpenAI from 'openai';
 import { afterEach, describe, expect, it } from 'vitest';
+import { checkKey } from '../src/local/check-key.ts';
 import { refusal } from '../src/local/guard.ts';
 import { KEYS, keysFound, problemWith, saveKey, withVariable } from '../src/local/keys.ts';
 import { LocalRuns, Refused } from '../src/local/runs.ts';
@@ -13,6 +15,7 @@ import type { Recording, RunSummary } from '../src/recording.ts';
 import { fakeModel, tinyCompany } from './helpers.ts';
 
 const A_KEY = `sk-ant-${'a'.repeat(40)}`;
+const AN_OPENAI_KEY = `sk-proj-${'b'.repeat(40)}`;
 
 const folders: string[] = [];
 function tempFolder(): string {
@@ -33,6 +36,10 @@ describe('keeping a key', () => {
     expect(problemWith('anthropic', 'short')).toContain('too short');
     expect(problemWith('anthropic', `${A_KEY}\nHF_CREDENTIALS=x`)).toContain('no spaces');
     expect(problemWith('anthropic', `sk-other-${'a'.repeat(40)}`)).toContain('sk-ant-');
+    expect(problemWith('openai', AN_OPENAI_KEY)).toBeNull();
+    expect(problemWith('openai', `key-${'a'.repeat(40)}`)).toContain('starts with "sk-"');
+    // One maker's key pasted into the other's box is caught before anything is sent anywhere.
+    expect(problemWith('openai', A_KEY)).toContain('That is an Anthropic API key');
     expect(problemWith('higgsfield', 'a'.repeat(30))).toContain('colon');
     expect(problemWith('higgsfield', `${'a'.repeat(20)}:${'b'.repeat(20)}`)).toBeNull();
   });
@@ -43,7 +50,47 @@ describe('keeping a key', () => {
     saveKey(file, 'anthropic', A_KEY, env);
     expect(fs.readFileSync(file, 'utf8')).toBe(`${KEYS.anthropic}=${A_KEY}\n`);
     expect(fs.statSync(file).mode & 0o777).toBe(0o600);
-    expect(keysFound(env)).toEqual({ anthropic: true, higgsfield: false });
+    expect(keysFound(env)).toEqual({ anthropic: true, openai: false, higgsfield: false });
+  });
+
+  it("keeps each maker's key under its own name", () => {
+    const file = path.join(tempFolder(), '.env');
+    const env: Record<string, string | undefined> = {};
+    saveKey(file, 'anthropic', A_KEY, env);
+    saveKey(file, 'openai', AN_OPENAI_KEY, env);
+    expect(fs.readFileSync(file, 'utf8')).toBe(`ANTHROPIC_API_KEY=${A_KEY}\nOPENAI_API_KEY=${AN_OPENAI_KEY}\n`);
+    expect(keysFound(env)).toEqual({ anthropic: true, openai: true, higgsfield: false });
+  });
+});
+
+describe("asking a key's own service about it", () => {
+  // Stand-ins for the free call that lists a model. Nothing here reaches either service.
+  const never = () => Promise.reject(new Error('This maker should not have been asked.'));
+  const asking = (openai: (key: string) => Promise<unknown>) => ({ anthropic: never, openai });
+  const refused = (status: number, body: { type: string; code?: string; message: string }) => OpenAI.APIError.generate(status, { error: body }, undefined, new Headers());
+
+  it('accepts a key the service answers', async () => {
+    const seen: string[] = [];
+    expect(await checkKey('openai', AN_OPENAI_KEY, asking((key) => Promise.resolve(seen.push(key))))).toEqual({ verdict: 'accepted' });
+    expect(seen).toEqual([AN_OPENAI_KEY]);
+  });
+
+  it('refuses a key the service says no to, and names the service', async () => {
+    const no = refused(401, { type: 'invalid_request_error', code: 'invalid_api_key', message: 'Incorrect API key provided.' });
+    const check = await checkKey('openai', AN_OPENAI_KEY, asking(() => Promise.reject(no)));
+    expect(check).toMatchObject({ verdict: 'refused', why: expect.stringContaining('OpenAI did not accept that key') as string });
+    // The reason is for the page to show, so it must not carry the key.
+    expect(JSON.stringify(check)).not.toContain(AN_OPENAI_KEY);
+  });
+
+  it('leaves a key unchecked when the service could not be reached or was busy', async () => {
+    expect(await checkKey('openai', AN_OPENAI_KEY, asking(() => Promise.reject(new Error('fetch failed'))))).toEqual({ verdict: 'unchecked' });
+    const busy = refused(503, { type: 'server_error', message: 'The server is overloaded.' });
+    expect(await checkKey('openai', AN_OPENAI_KEY, asking(() => Promise.reject(busy)))).toEqual({ verdict: 'unchecked' });
+  });
+
+  it('asks nobody about a Higgsfield key', async () => {
+    expect(await checkKey('higgsfield', `${'a'.repeat(20)}:${'b'.repeat(20)}`, { anthropic: never, openai: never })).toEqual({ verdict: 'unchecked' });
   });
 });
 
@@ -85,14 +132,19 @@ describe('which requests the local app answers', () => {
 });
 
 /** The local app with a stand-in model, a company made for tests, and folders of its own. */
-async function open(options: { notReady?: () => string | null; checkKey?: AppOptions['checkKey'] } = {}) {
+async function open(options: { notReady?: (model: string) => string | null; checkKey?: AppOptions['checkKey']; reached?: string[] } = {}) {
   const root = tempFolder();
   const site = path.join(root, 'site');
   fs.mkdirSync(site);
   fs.writeFileSync(path.join(site, 'index.html'), '<!doctype html><head><title>cubby</title></head>');
   const model = fakeModel();
-  const { checkKey, ...forRuns } = options;
-  const runs = new LocalRuns({ offers: [{ id: 'tiny', company: tinyCompany(), presets: [{ label: 'Kettles', request: 'Research looks into kettles.' }] }], workspace: path.join(root, 'workspace'), model: () => model, ...forRuns });
+  const { checkKey, reached, ...forRuns } = options;
+  // `reached` collects the model each run asked to be put through to.
+  const reach = (id: string) => {
+    reached?.push(id);
+    return model;
+  };
+  const runs = new LocalRuns({ offers: [{ id: 'tiny', company: tinyCompany(), presets: [{ label: 'Kettles', request: 'Research looks into kettles.' }] }], workspace: path.join(root, 'workspace'), model: reach, ...forRuns });
   const app = await startApp({ site, envFile: path.join(root, '.env'), runs, ...(checkKey ? { checkKey } : {}) });
   apps.push(app);
   return { app, runs, root, model };
@@ -104,6 +156,7 @@ afterEach(async () => {
   for (const folder of folders.splice(0)) fs.rmSync(folder, { recursive: true, force: true });
   // A key saved through the app is also given to this process, so it is taken away again.
   delete process.env.ANTHROPIC_API_KEY;
+  delete process.env.OPENAI_API_KEY;
 });
 
 /** A request with exactly the headers given, which `fetch` would not allow for Host. */
@@ -151,14 +204,14 @@ describe('the local app', () => {
   it('opens a session that names the companies and says which keys are there, without the keys', async () => {
     const { app } = await open();
     const { json } = await ask(app, 'GET', '/api/session', { token: false });
-    expect(json).toMatchObject({ token: app.token, keys: { anthropic: false, higgsfield: false }, running: null, companies: [{ id: 'tiny', presets: [{ label: 'Kettles' }] }] });
+    expect(json).toMatchObject({ token: app.token, keys: { anthropic: false, openai: false, higgsfield: false }, running: null, companies: [{ id: 'tiny', presets: [{ label: 'Kettles' }] }] });
   });
 
   it('saves a key to .env and never sends it back', async () => {
     const { app, root } = await open();
     const saved = await ask(app, 'POST', '/api/keys', { body: { name: 'anthropic', value: ` ${A_KEY} ` } });
     // No check was set up here, so the answer says the key was saved without one.
-    expect(saved.json).toEqual({ keys: { anthropic: true, higgsfield: false }, checked: false });
+    expect(saved.json).toEqual({ keys: { anthropic: true, openai: false, higgsfield: false }, checked: false });
     expect(fs.readFileSync(path.join(root, '.env'), 'utf8')).toBe(`${KEYS.anthropic}=${A_KEY}\n`);
 
     const session = await ask(app, 'GET', '/api/session');
@@ -179,7 +232,7 @@ describe('the local app', () => {
     expect(fs.existsSync(path.join(root, '.env'))).toBe(false);
 
     const accepted = await ask(app, 'POST', '/api/keys', { body: { name: 'anthropic', value: A_KEY } });
-    expect(accepted.json).toEqual({ keys: { anthropic: true, higgsfield: false }, checked: true });
+    expect(accepted.json).toEqual({ keys: { anthropic: true, openai: false, higgsfield: false }, checked: true });
     // Something that is not shaped like a key is turned away before anyone is asked about it.
     await ask(app, 'POST', '/api/keys', { body: { name: 'anthropic', value: 'short' } });
     expect(asked).toEqual(['anthropic', 'anthropic']);
@@ -188,7 +241,7 @@ describe('the local app', () => {
   it('saves a key it could not check, and says it was not checked', async () => {
     const { app, root } = await open({ checkKey: () => Promise.reject(new Error('no network')) });
     const saved = await ask(app, 'POST', '/api/keys', { body: { name: 'anthropic', value: A_KEY } });
-    expect(saved.json).toEqual({ keys: { anthropic: true, higgsfield: false }, checked: false });
+    expect(saved.json).toEqual({ keys: { anthropic: true, openai: false, higgsfield: false }, checked: false });
     expect(fs.readFileSync(path.join(root, '.env'), 'utf8')).toContain(A_KEY);
   });
 
@@ -240,6 +293,42 @@ describe('the local app', () => {
     expect(recording.company.model).toBe('claude-sonnet-5-5');
     expect(recording.company.budget).toEqual({ perJobUsd: 1.5, perMonthUsd: 5 });
     expect(recording.approvals).toMatchObject([{ kind: 'run', usd: 1.5 }]);
+  });
+
+  it("reaches the maker of the model that was chosen, and needs that maker's key and no other", async () => {
+    const reached: string[] = [];
+    // An app holding an Anthropic key only.
+    const { app, runs } = await open({ reached, notReady: (model) => (model.startsWith('gpt-') ? 'There is no OpenAI API key yet. Add one first.' : null) });
+    const run = async (model: string) => (await ask(app, 'POST', '/api/runs', { body: { company: 'tiny', request: 'Research looks into kettles.', model } })).json as { id?: string; problem?: string };
+
+    expect((await run('gpt-6-luna')).problem).toBe('There is no OpenAI API key yet. Add one first.');
+    expect(reached).toEqual([]);
+    expect(runs.running()).toBeNull();
+
+    const { id } = await run('claude-sonnet-5-5');
+    expect(reached).toEqual(['claude-sonnet-5-5']);
+    await ask(app, 'GET', `/api/runs/${id}/events`);
+  });
+
+  it("saves an OpenAI key through the page's API, beside the Anthropic one", async () => {
+    const { app, root } = await open();
+    await ask(app, 'POST', '/api/keys', { body: { name: 'anthropic', value: A_KEY } });
+    const saved = await ask(app, 'POST', '/api/keys', { body: { name: 'openai', value: AN_OPENAI_KEY } });
+    expect(saved.json).toEqual({ keys: { anthropic: true, openai: true, higgsfield: false }, checked: false });
+    expect(saved.text).not.toContain(AN_OPENAI_KEY);
+    expect(fs.readFileSync(path.join(root, '.env'), 'utf8')).toBe(`ANTHROPIC_API_KEY=${A_KEY}\nOPENAI_API_KEY=${AN_OPENAI_KEY}\n`);
+    expect((await ask(app, 'GET', '/api/session')).text).not.toContain(AN_OPENAI_KEY);
+  });
+
+  it("runs one of OpenAI's models when it is chosen, and keeps its name with the run", async () => {
+    const reached: string[] = [];
+    const { app, runs } = await open({ reached });
+    const id = runs.start('tiny', 'Research looks into kettles.', { model: 'gpt-6.2-sol' });
+    await ask(app, 'GET', `/api/runs/${id}/events`);
+    expect(reached).toEqual(['gpt-6.2-sol']);
+    const recording = (await ask(app, 'GET', `/api/runs/${id}`)).json as Recording;
+    expect(recording.company.model).toBe('gpt-6.2-sol');
+    expect(recording.summary.source).toMatchObject({ kind: 'model', model: 'gpt-6.2-sol' });
   });
 
   it('refuses a limit, a model or a picture count it could not hold a run to', async () => {

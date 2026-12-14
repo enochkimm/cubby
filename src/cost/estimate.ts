@@ -2,6 +2,8 @@ import type { Company, Team } from '../company/types.ts';
 import { coordinatorOf } from '../company/roles.ts';
 import type { Step } from '../request/read.ts';
 import { SEARCHES_PER_JOB } from '../search/ledger.ts';
+import { providerOf } from '../model/provider.ts';
+import type { Provider } from '../model/provider.ts';
 import { SEARCH_USD, isKnownModel, priceFor } from './prices.ts';
 
 /**
@@ -29,9 +31,25 @@ export const MODELS = [
   { id: 'claude-fable-5-2', name: 'Claude Fable 5.2' },
 ] as const;
 
-/** A model's name as a person would say it, or its id when it is not one of the four above. */
+/**
+ * OpenAI's models a run can be given, cheapest first. They are kept apart from the list
+ * above because that list is also the four models the recorded comparison was run on.
+ */
+export const OPENAI_MODELS = [
+  { id: 'gpt-6-luna', name: 'GPT-6 Luna' },
+  { id: 'gpt-6.1-terra', name: 'GPT-6.1 Terra' },
+  { id: 'gpt-6.2-sol', name: 'GPT-6.2 Sol' },
+  { id: 'gpt-6.3-astra', name: 'GPT-6.3 Astra' },
+] as const;
+
+/** The models of one provider that a run can be given, cheapest first. */
+export function modelsOf(provider: Provider): readonly { id: string; name: string }[] {
+  return provider === 'openai' ? OPENAI_MODELS : MODELS;
+}
+
+/** A model's name as a person would say it, or its id when it is not one in the lists above. */
 export function modelName(id: string): string {
-  return MODELS.find((model) => model.id === id)?.name ?? id;
+  return modelsOf(providerOf(id)).find((model) => model.id === id)?.name ?? id;
 }
 
 /** The least a job's limit can be set to. Below this the first call that searches would not fit. */
@@ -114,16 +132,17 @@ export function estimateSeconds({ company, steps, pictures = 0 }: Pick<EstimateO
 }
 
 /**
- * The most capable model whose estimate fits a limit, with a fifth of the limit kept in
- * hand because an estimate is not a promise. When none fits, the cheapest is the answer:
- * it is the one that gets furthest before the limit stops it.
+ * The most capable of a provider's models whose estimate fits a limit, with a fifth of the
+ * limit kept in hand because an estimate is not a promise. When none fits, the cheapest is
+ * the answer: it is the one that gets furthest before the limit stops it.
  */
-export function modelFor(limitUsd: number, options: Omit<EstimateOptions, 'model'>): string {
-  const fitting = MODELS.filter((model) => estimateJob({ ...options, model: model.id }).usd <= limitUsd * 0.8);
-  return (fitting.at(-1) ?? MODELS[0]).id;
+export function modelFor(limitUsd: number, options: Omit<EstimateOptions, 'model'>, provider: Provider = 'anthropic'): string {
+  const models = modelsOf(provider);
+  const fitting = models.filter((model) => estimateJob({ ...options, model: model.id }).usd <= limitUsd * 0.8);
+  return (fitting.at(-1) ?? models[0])?.id ?? options.company.model;
 }
 
-/** True for a model a run may be given: one in the list above, with a known price. */
+/** True for a model a run may be given: one in the lists above, with a known price. */
 export function isOffered(model: string): boolean {
-  return isKnownModel(model) && MODELS.some((offered) => offered.id === model);
+  return isKnownModel(model) && modelsOf(providerOf(model)).some((offered) => offered.id === model);
 }

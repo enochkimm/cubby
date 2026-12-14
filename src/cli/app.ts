@@ -10,7 +10,8 @@ import { keysFound } from '../local/keys.ts';
 import { LocalRuns } from '../local/runs.ts';
 import type { Offer } from '../local/runs.ts';
 import { startApp } from '../local/server.ts';
-import { anthropicModel } from '../model/anthropic.ts';
+import { PROVIDERS, providerOf } from '../model/provider.ts';
+import { modelFor } from '../model/reach.ts';
 import { DEFAULT_COMPANY, readOptions } from './options.ts';
 import { bold, dim, yellow } from './style.ts';
 
@@ -60,20 +61,23 @@ export async function appCommand(args: string[]): Promise<number> {
   const runs = new LocalRuns({
     offers: await offersFrom(options.company === DEFAULT_COMPANY ? undefined : options.company),
     workspace: 'workspace',
-    model: () => anthropicModel(),
+    model: modelFor,
     images: (most) => {
       const maker = higgsfieldFromEnv();
       return maker && limitImages(maker, most);
     },
     pictureUsd: imageUsdFromEnv(),
-    notReady: () => (keysFound().anthropic ? null : 'There is no Anthropic API key yet. Add one first.'),
+    notReady: (model) => {
+      const provider = providerOf(model);
+      return keysFound()[provider] ? null : `There is no ${PROVIDERS[provider].name} API key yet. Add one first.`;
+    },
   });
 
   const app = await startApp({ site: SITE, envFile: '.env', runs, checkKey, port: PORT }).catch(() => startApp({ site: SITE, envFile: '.env', runs, checkKey }));
 
   console.log(`\n  ${bold('cubby')} is open at ${bold(app.url)}`);
   console.log(`  ${dim('It answers this computer only. Press Ctrl+C here to close it.')}`);
-  if (!keysFound().anthropic) console.log(`  ${yellow('No Anthropic API key yet.')} ${dim('The page will ask for one before the first run.')}`);
+  if (!keysFound().anthropic && !keysFound().openai) console.log(`  ${yellow('No API key yet.')} ${dim('The page will ask for one before the first run.')}`);
   console.log();
   if (!process.env['CUBBY_NO_BROWSER']) openInBrowser(app.url);
 

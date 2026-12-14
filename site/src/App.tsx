@@ -5,6 +5,7 @@ import { Requests } from './Requests.tsx';
 import { localDay } from '../../src/time.ts';
 import { minutesAndSeconds } from '../../src/words.ts';
 import { modelName } from '../../src/cost/estimate.ts';
+import { providerOf } from '../../src/model/provider.ts';
 import { CostSplit } from './CostSplit.tsx';
 import { RunClock } from './RunClock.tsx';
 import { StartDialog } from './live/StartDialog.tsx';
@@ -151,7 +152,7 @@ export function App() {
         <StartDialog
           local={local}
           current={summary.company}
-          forKey={starting === 'key'}
+          {...(starting === 'key' ? { forKey: providerOf(recording.company.model) } : {})}
           onClose={() => setStarting(null)}
           onStarted={(id, offer, request) => follow(offer, id, request)}
         />

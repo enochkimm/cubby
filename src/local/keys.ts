@@ -3,6 +3,7 @@ import fs from 'node:fs';
 /** The keys the local app can save, by the name the page uses and the variable each is kept in. */
 export const KEYS = {
   anthropic: 'ANTHROPIC_API_KEY',
+  openai: 'OPENAI_API_KEY',
   higgsfield: 'HF_CREDENTIALS',
 } as const;
 
@@ -14,7 +15,7 @@ export function isKeyName(name: unknown): name is KeyName {
 
 /** Which keys this process has. Says only whether each is there, never what it is. */
 export function keysFound(env: Record<string, string | undefined> = process.env): Record<KeyName, boolean> {
-  return { anthropic: Boolean(env[KEYS.anthropic]), higgsfield: Boolean(env[KEYS.higgsfield]) };
+  return { anthropic: Boolean(env[KEYS.anthropic]), openai: Boolean(env[KEYS.openai]), higgsfield: Boolean(env[KEYS.higgsfield]) };
 }
 
 /**
@@ -26,6 +27,9 @@ export function problemWith(name: KeyName, value: string): string | null {
   if (value.length < 20 || value.length > 400) return 'That does not look like a key: it is too short or too long.';
   if (!/^[A-Za-z0-9_\-.:]+$/u.test(value)) return 'A key is letters, digits and a few marks, with no spaces. Check what was pasted.';
   if (name === 'anthropic' && !value.startsWith('sk-ant-')) return 'An Anthropic API key starts with "sk-ant-".';
+  // Both makers' keys start "sk-", so the commonest slip is pasting one into the other's box.
+  if (name === 'openai' && value.startsWith('sk-ant-')) return 'That is an Anthropic API key. An OpenAI one starts with "sk-" but not "sk-ant-".';
+  if (name === 'openai' && !value.startsWith('sk-')) return 'An OpenAI API key starts with "sk-".';
   if (name === 'higgsfield' && !/^[^:]+:[^:]+$/u.test(value)) return 'A Higgsfield key has two parts with a colon between them: key-id:key-secret.';
   return null;
 }
