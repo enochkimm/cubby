@@ -81,6 +81,20 @@ describe('reading a request', () => {
     });
   });
 
+  it('takes "every team" as the person naming them all, so no coordinator narrows it', () => {
+    const routed = company;
+    for (const text of ['Is a kettle game worth making? I want every team to weigh in.', 'All six teams should look at this kettle idea.', 'Put the whole office on the kettle idea.', 'Ask all of the teams about kettles.']) {
+      const reading = readRequest(text, routed);
+      expect(reading.ok && reading.route, text).toBe('named');
+      expect(reading.ok && reading.steps.map((step) => step.team), text).toEqual(['research', 'design']);
+    }
+    // Words that only sound like it leave the choice open.
+    for (const text of ['Make something every player will like.', 'Which team should take the kettle idea?']) {
+      const reading = readRequest(text, routed);
+      expect(reading.ok && reading.route, text).toBe('default');
+    }
+  });
+
   it('puts teams that share a stop on the default route in the same stage', () => {
     const reading = readRequest('Is a kettle shop worth opening?', defineCompany({ name: 'Standard Co', about: 'Uses the standard teams.' }));
     if (!reading.ok) throw new Error(reading.problem);

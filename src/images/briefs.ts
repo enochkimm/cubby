@@ -8,6 +8,12 @@ const BRIEF_LINE = /^[ \t]*(?:[-*•]|\d+[.)])?[ \t]*(?:\[[ xX]\][ \t]*)?(?:\*\*
 const EMPHASIS = /\*\*|__/gu;
 const DEFAULT_ASPECT = '4:3';
 
+// Under a heading that says the section is for images, a brief is also taken from a line
+// that opens with the word and a shape in place of the brackets: "Image, 4:3: A kettle at
+// dawn". The shape has to be there, so a sentence that merely starts with the word is not one.
+const SECTION = /^#{1,4}[ \t]*(?:key[ \t]+)?images?\b[^\n]*$/imu;
+const LOOSE_LINE = /^[ \t]*(?:[-*•]|\d+[.)])?[ \t]*(?:\*\*|__)?image\b[ \t]*\d?[ \t,(:]*(\d{1,2})[ \t]*[:x×][ \t]*(\d{1,2})[ \t]*\)?(?:\*\*|__)?[ \t]*[:—–-]?[ \t]*(.+?)[ \t]*$/iu;
+
 /**
  * Finds the image briefs in a piece of work. A team asks for a picture the same way it asks
  * for anything else it cannot do itself, with a list item in a fixed form:
@@ -19,14 +25,32 @@ const DEFAULT_ASPECT = '4:3';
  * would read them as part of the picture.
  */
 export function findImageBriefs(text: string): (ImageBrief & { line: string })[] {
-  return [...text.matchAll(BRIEF_LINE)]
-    .map((match) => ({
-      line: match[0],
-      aspect: match[1] && match[2] ? `${match[1]}:${match[2]}` : DEFAULT_ASPECT,
+  const found = [...text.matchAll(BRIEF_LINE)].map((match) => ({ at: match.index, line: match[0], shape: [match[1], match[2]], said: match[3] ?? '' }));
+  for (const loose of looseUnder(text)) if (!found.some((brief) => brief.line.trim() === loose.line.trim())) found.push(loose);
+  return found
+    .sort((a, b) => a.at - b.at)
+    .map(({ line, shape: [wide, high], said }) => ({
+      line,
+      aspect: wide && high ? `${wide}:${high}` : DEFAULT_ASPECT,
       // A colon or a dash between the marker and the description belongs to neither.
-      prompt: (match[3] ?? '').replace(EMPHASIS, '').replace(/^[\s:—–-]+/u, '').trim(),
+      prompt: said.replace(EMPHASIS, '').replace(/^[\s:—–-]+/u, '').trim(),
     }))
     .filter((brief) => brief.prompt !== '');
+}
+
+/** The briefs written without brackets, in the section of the work that is headed as its images. */
+function looseUnder(text: string): { at: number; line: string; shape: (string | undefined)[]; said: string }[] {
+  const heading = SECTION.exec(text);
+  if (!heading) return [];
+  const found = [];
+  let at = heading.index + heading[0].length;
+  for (const line of text.slice(at).split('\n')) {
+    if (/^#{1,4}[ \t]/u.test(line)) break;
+    const match = LOOSE_LINE.exec(line);
+    if (match && line.trim()) found.push({ at: at + 1, line, shape: [match[1], match[2]], said: match[3] ?? '' });
+    at += line.length + 1;
+  }
+  return found;
 }
 
 /** Puts a finished picture into the work, directly under the brief it was made from. */

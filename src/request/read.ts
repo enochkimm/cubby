@@ -34,6 +34,9 @@ const VERBS: Partial<Record<string, string[]>> = {
   development: ['code', 'program'],
 };
 
+/** Ways of asking for all the teams without naming one: "every team", "all six teams", "the whole office". */
+const EVERY_TEAM = /\b(?:every team|each team|all (?:of )?(?:the |our |your )?(?:\w+ )?teams|the whole (?:office|studio|company))\b/iu;
+
 /**
  * Reads a plain-words request into ordered steps: which team, then which team, and what each
  * is asked to do. Done with pattern matching rather than a model call so that it is free,
@@ -54,8 +57,9 @@ const VERBS: Partial<Record<string, string[]>> = {
  * say plainly whose work it is when they open a sentence ("Write a tweet" is for the writers).
  *
  * A request that names no team follows the company's default route, and every team on it is
- * given the whole request. The coordinating team is never a step: it routes, it does not do
- * the work.
+ * given the whole request. It is marked as the default, which lets a coordinator narrow it,
+ * unless it asks for every team in so many words. The coordinating team is never a step: it
+ * routes, it does not do the work.
  */
 export function readRequest(text: string, company: Company): Reading {
   if (!text.trim()) return { ok: false, problem: 'The request is empty.' };
@@ -67,7 +71,9 @@ export function readRequest(text: string, company: Company): Reading {
       return { ok: false, problem: 'That is too short for the teams to work from. Say in a sentence what you want made, found out or decided.' };
     }
     const steps = company.route.flatMap((stop, stage) => (typeof stop === 'string' ? [stop] : stop).map((team): Step => ({ team, task: text.trim(), stage })));
-    if (steps.length > 0) return { ok: true, steps, route: 'default' };
+    // "I want every team to weigh in" names them all at once. That is the person's choice of
+    // teams, so it is followed as one, and no coordinator is asked to narrow it.
+    if (steps.length > 0) return { ok: true, steps, route: EVERY_TEAM.test(text) ? 'named' : 'default' };
 
     const [first, second] = workingTeams(company);
     const example = second ? `"${first?.name} looks into …, then ${second.name} …"` : `"${first?.name} looks into …"`;

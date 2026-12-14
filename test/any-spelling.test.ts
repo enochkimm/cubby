@@ -144,6 +144,17 @@ describe('a brief for a picture, however it is written', () => {
     expect(findImageBriefs(`## Images\n\n${line}\n`)).toEqual([{ line, aspect, prompt: 'A kettle at dawn' }]);
   });
 
+  it('takes a brief written without brackets, when it is under an images heading and names a shape', () => {
+    for (const line of ['Image, 4:3: A kettle at dawn', '- Image (4:3): A kettle at dawn', '**Image 4:3** A kettle at dawn', '1. Image 1, 4x3 - A kettle at dawn']) {
+      expect(findImageBriefs(`# Window\n\nWords.\n\n## Image\n\n${line}\n\n## Still to check\n\n- Image, 4:3: not this one`), line).toEqual([{ line, aspect: '4:3', prompt: 'A kettle at dawn' }]);
+    }
+    // Not outside such a section, and not a sentence that only starts with the word.
+    expect(findImageBriefs('## Notes\n\nImage, 4:3: A kettle at dawn')).toEqual([]);
+    expect(findImageBriefs('## Images\n\nImage quality matters more than size here.')).toEqual([]);
+    // A bracketed brief in the same section is found once, in the order written.
+    expect(findImageBriefs('## Images\n\n- [image 16:9] A wide kettle\n- Image, 1:1: A square kettle').map((b) => b.aspect)).toEqual(['16:9', '1:1']);
+  });
+
   it('leaves alone a picture, a link and a marker with nothing after it', () => {
     expect(findImageBriefs('![image of a kettle](<./kettle.png>)\n- [Image credits](https://example.org/credits)\n- [image 4:3]\nSee the [image] above.')).toEqual([]);
   });
@@ -300,6 +311,15 @@ describe('a request written under "Needs approval" with no marker', () => {
       { kind: 'send', what: 'Post it on the devlog' },
       { kind: 'send', what: 'Colette sends the three sign options to the café for sign-off.' },
       { kind: 'spend', what: 'Pay an illustrator $40 for a chalk drawing.', usd: 40 },
+    ]);
+  });
+
+  it('is a request to spend when it starts by saying so, even with no sum yet', () => {
+    const work = '## Needs approval\n\n- Spend, amount to be set by Finance: developer time for the first playable.\n- Spending on tester incentives, if the policy allows.\n- Send: tester outreach messages.';
+    expect(findProposals(work)).toEqual([
+      { kind: 'spend', what: 'Spend, amount to be set by Finance: developer time for the first playable.' },
+      { kind: 'spend', what: 'Spending on tester incentives, if the policy allows.' },
+      { kind: 'send', what: 'Send: tester outreach messages.' },
     ]);
   });
 

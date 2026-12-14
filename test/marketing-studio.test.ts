@@ -76,14 +76,16 @@ describe('the marketing studio example', () => {
     expect(store.work.get(record.summary?.file ?? '')).toContain('team: front-desk');
   });
 
-  it('offers preset requests this company can read, one of which names no team', () => {
+  it('offers preset requests this company can read, one of which asks for every team', () => {
     const readings = presets.map((preset) => readRequest(preset.request, company));
     expect(readings.every((r) => r.ok)).toBe(true);
-    expect(readings.map((r) => (r.ok ? r.route : ''))).toEqual(['default', 'named', 'named', 'named']);
+    expect(readings.map((r) => (r.ok ? r.route : ''))).toEqual(['named', 'named', 'named', 'named']);
     const teams = (at: number) => {
       const reading = readings[at];
       return reading?.ok ? reading.steps.map((s) => s.team) : [];
     };
+    // The first names no team and asks for all of them, so it takes the whole route.
+    expect(teams(0)).toEqual(['research', 'strategy', 'design', 'writing', 'development', 'operations']);
     expect(teams(1)).toEqual(['research', 'writing']);
     expect(teams(2)).toEqual(['design', 'operations']);
     expect(teams(3)).toEqual(['strategy', 'writing']);
