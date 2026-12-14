@@ -1,9 +1,9 @@
-import { useState } from "react";
-import type { RunSummary } from "../../src/recording.ts";
-import { modelName } from "../../src/cost/estimate.ts";
-import { shortAbout } from "../../src/words.ts";
-import { groupsOf } from "./groups.ts";
-import type { Choice } from "./groups.ts";
+import { useState } from 'react';
+import type { RunSummary } from '../../src/recording.ts';
+import { modelName } from '../../src/cost/estimate.ts';
+import { shortAbout } from '../../src/words.ts';
+import { groupsOf } from './groups.ts';
+import type { Choice } from './groups.ts';
 
 interface Props {
   runs: RunSummary[];
@@ -19,24 +19,10 @@ interface Props {
  * visitor's own runs and the demos written by hand are marked here.
  */
 function notesOn(run: RunSummary): string {
-  if (run.source.kind === "scripted") return "Scripted demo";
-  const ending = {
-    done: "",
-    blocked: "stopped by a house rule",
-    stopped: "stopped at its spending limit",
-    failed: "did not finish",
-  }[run.status ?? "done"];
-  const teams = run.teams
-    ? `${run.teams} ${run.teams === 1 ? "team" : "teams"}`
-    : "";
-  return [
-    run.local ? "Your run" : "",
-    teams,
-    run.seconds ? shortAbout(run.seconds) : "",
-    ending,
-  ]
-    .filter(Boolean)
-    .join(", ");
+  if (run.source.kind === 'scripted') return 'Scripted demo';
+  const ending = { done: '', blocked: 'stopped by a house rule', stopped: 'stopped at its spending limit', failed: 'did not finish' }[run.status ?? 'done'];
+  const teams = run.teams ? `${run.teams} ${run.teams === 1 ? 'team' : 'teams'}` : '';
+  return [run.local ? 'Your run' : '', teams, run.seconds ? shortAbout(run.seconds) : '', ending].filter(Boolean).join(', ');
 }
 
 /**
@@ -56,15 +42,7 @@ function Short({ name }: { name: string }) {
 }
 
 /** One request that was run on several models: the request once, and a button for each model. */
-function ModelChoice({
-  choice,
-  first,
-  onPick,
-}: {
-  choice: Extract<Choice, { kind: "models" }>;
-  first: boolean;
-  onPick: (id: string) => void;
-}) {
+function ModelChoice({ choice, first, onPick }: { choice: Extract<Choice, { kind: 'models' }>; first: boolean; onPick: (id: string) => void }) {
   const title = `models-${choice.series}`;
   return (
     <div className="by-model" role="group" aria-labelledby={title}>
@@ -72,19 +50,8 @@ function ModelChoice({
       <small>Run once on each model. Pick one:</small>
       <div>
         {choice.runs.map((run, at) => (
-          <button
-            key={run.id}
-            type="button"
-            autoFocus={first && at === 0}
-            onClick={() => onPick(run.id)}
-          >
-            <Short
-              name={
-                run.source.kind === "model"
-                  ? modelName(run.source.model)
-                  : run.label
-              }
-            />
+          <button key={run.id} type="button" autoFocus={first && at === 0} onClick={() => onPick(run.id)}>
+            <Short name={run.source.kind === 'model' ? modelName(run.source.model) : run.label} />
           </button>
         ))}
       </div>
@@ -116,11 +83,7 @@ export function Requests({ runs, company, onPick }: Props) {
       <div className="company">
         <span id="requests-company">Company</span>
         {groups.length > 1 ? (
-          <div
-            className="switch"
-            role="group"
-            aria-labelledby="requests-company"
-          >
+          <div className="switch" role="group" aria-labelledby="requests-company">
             {groups.map((group) => (
               <button
                 key={group.key}
@@ -144,7 +107,7 @@ export function Requests({ runs, company, onPick }: Props) {
         {shown.choices.map((choice, nth) => {
           // The list takes the place of the button that opened it, so focus moves to its first choice.
           const first = opening && nth === 0;
-          if (choice.kind === "models") {
+          if (choice.kind === 'models') {
             return (
               <li key={choice.series}>
                 <ModelChoice choice={choice} first={first} onPick={onPick} />
@@ -154,15 +117,11 @@ export function Requests({ runs, company, onPick }: Props) {
           const { run } = choice;
           return (
             <li key={run.id}>
-              <button
-                type="button"
-                autoFocus={first}
-                onClick={() => onPick(run.id)}
-              >
+              <button type="button" autoFocus={first} onClick={() => onPick(run.id)}>
                 <b>{run.label}</b>
                 <span className="facts">
                   {/* Which model wrote it. */}
-                  {run.source.kind === "model" && (
+                  {run.source.kind === 'model' && (
                     <span className="model">
                       <span className="sr-only">Written by </span>
                       <Short name={modelName(run.source.model)} />
