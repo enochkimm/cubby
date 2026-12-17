@@ -97,6 +97,12 @@ describe('feed excerpts', () => {
     expect(excerpt.length).toBeLessThanOrEqual(40);
     expect(excerpt.endsWith('…')).toBe(true);
   });
+
+  it('cuts a long line between words, and a line with no space where the limit falls', () => {
+    expect(excerptOf('It lists what a first playable needs, marked as suggestions rather than facts.', 62)).toBe('It lists what a first playable needs, marked as suggestions…');
+    expect(excerptOf('Two prices were found, and the third was not listed anywhere.', 24)).toBe('Two prices were found…');
+    expect(excerptOf(`https://example.com/${'a'.repeat(80)}`, 30)).toBe(`https://example.com/${'a'.repeat(9)}…`);
+  });
 });
 
 describe('the preset requests', () => {

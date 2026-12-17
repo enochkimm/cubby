@@ -154,6 +154,21 @@ button:focus-visible {
   font-size: 0.78rem;
 }
 
+/* A long request shows its opening lines, so what the run is doing stays in view under it. */
+.request.cut {
+  display: -webkit-box;
+  margin-bottom: 0.15rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.quiet-link.whole {
+  margin-bottom: 0.75rem;
+  font-size: 0.82rem;
+}
+
 /* Where the words of a run came from, set small under the request and upright, to be read. */
 .source {
   margin: -0.3rem 0 0;
@@ -393,10 +408,8 @@ button:focus-visible {
 }
 
 .face.small {
-  float: left;
   width: 1.9rem;
   height: 1.9rem;
-  margin: 0.1rem 0.45rem 0 0;
 }
 
 .face.large {
@@ -426,10 +439,43 @@ button:focus-visible {
   margin-top: 0.3rem;
 }
 
+/*
+ * A line of activity: who did it in a narrow column, and what they did beside it, so the
+ * words keep one left edge however far they run. The face's ring carries the team's colour.
+ */
+.feed {
+  gap: 0.7rem;
+}
+
 .feed li {
-  padding: 0.15rem 0.6rem;
-  border-left: 3px solid var(--line);
+  display: grid;
+  grid-template-columns: 1.9rem minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: start;
   overflow-wrap: anywhere;
+}
+
+/* Something no one member did, such as a piece being saved, is marked with its team's colour. */
+.feed li > i {
+  width: 0.6rem;
+  height: 0.6rem;
+  margin: 0.4rem auto 0;
+  border-radius: 2px;
+}
+
+.feed p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Long lines give way after a few rows. The whole of each is in the work it belongs to. */
+.feed p,
+.feed q {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
 
 /* A new line in the feed eases in, so the eye is drawn to it without a jump. */
@@ -473,10 +519,18 @@ button:focus-visible {
 }
 
 .feed q {
-  display: block;
+  margin-top: 0.1rem;
   color: var(--quiet);
   font-size: 0.84rem;
+  line-height: 1.4;
   quotes: none;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* The welcome screen's side of the page: one line from a run, and nothing else. */
+.panel.pull .teaser {
+  margin: 0;
 }
 
 .lede {

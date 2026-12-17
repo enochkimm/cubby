@@ -128,14 +128,19 @@ export function plainWords(text: string): string {
     .replace(/\s+([.,;:])/g, '$1');
 }
 
-/** The first line of real content in a reply, shortened to fit the feed. */
+/** The first line of real content in a reply, shortened to fit the feed and cut between words. */
 export function excerptOf(text: string, limit = 150): string {
   const line =
     text
       .split('\n')
       .map((l) => plainWords(l.replace(/^[#>\-*\s]+/, '')).trim())
       .find((l) => l && !/^(?:verdict|grade)\s*:/i.test(l)) ?? '';
-  return line.length <= limit ? line : `${line.slice(0, limit - 1).trimEnd()}…`;
+  if (line.length <= limit) return line;
+  const cut = line.slice(0, limit - 1);
+  // A line with no space near the end, such as a long link, is cut where the limit falls.
+  const lastSpace = cut.lastIndexOf(' ');
+  const kept = lastSpace > limit / 2 ? cut.slice(0, lastSpace) : cut;
+  return `${kept.trimEnd().replace(/[,;:(“"]+$/u, '')}…`;
 }
 
 /** How many teams the coordinator chose, of how many it could have: "no team", "every team", "one team", "2 of the 6 teams". */

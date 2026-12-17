@@ -295,7 +295,7 @@ function Site({ runs, recording, watch, onLeave, playAtOnce, onPlaying, local, l
     ? `${live.running ? 'Running now' : 'Made just now'} on this computer, written by ${modelName(company.model)}`
     : summary.source.kind === 'scripted'
       ? 'Scripted demo: these replies were written by hand, not by a model'
-      : `${summary.local ? 'Your run' : 'A real run'}, made on ${dayInWords(summary.source.recordedOn)}${took ? ` in ${took}` : ''} and replayed here. Written by ${modelName(summary.source.model)}`;
+      : `${summary.local ? 'Your run' : 'A real run'}, made on ${dayInWords(summary.source.recordedOn)}${took ? ` in ${took}` : ''} by ${modelName(summary.source.model)}`;
 
   // The card's tab says at a glance what kind of run is on screen.
   const tab = isLive ? (live.running ? 'Running now' : 'Your run') : summary.source.kind === 'scripted' ? 'Scripted demo' : summary.local ? 'Your run, replayed' : 'Real run, replayed';
@@ -566,14 +566,30 @@ function Site({ runs, recording, watch, onLeave, playAtOnce, onPlaying, local, l
               <TeamPage team={touring} state={state} directory={directory} onOpen={open} brief />
             </aside>
           )
-        ) : (
-          <aside className="panel" data-tab={selected ? 'Team' : 'The job'} tabIndex={0} aria-label={selected ? `${selected.name} team` : 'This run'}>
-            {selected ? (
-              <TeamPage team={selected} state={state} directory={directory} onOpen={open} />
-            ) : (
-              <RunPanel state={state} directory={directory} request={request} source={source} {...(teaser ? { teaser } : {})} simulated={simulated !== ''} onOpen={open} />
-            )}
+        ) : selected ? (
+          <aside className="panel" data-tab="Team" tabIndex={0} aria-label={`${selected.name} team`}>
+            <TeamPage team={selected} state={state} directory={directory} onOpen={open} />
           </aside>
+        ) : !welcome ? (
+          <aside className="panel" data-tab="The job" tabIndex={0} aria-label="This run">
+            <RunPanel state={state} directory={directory} request={request} source={source} simulated={simulated !== ''} onOpen={open} />
+          </aside>
+        ) : (
+          // Before anything is played there is no run to report on. The welcome card says one
+          // thing about the run it would play, a line of its finished work, and the list of
+          // requests has the side of the page to itself.
+          teaser &&
+          summary.source.kind === 'model' &&
+          !choosing && (
+            <aside className="panel pull" aria-label="A line from a recorded run">
+              <figure className="teaser">
+                <blockquote>“{teaser}”</blockquote>
+                <figcaption>
+                  From a real run by {modelName(summary.source.model)}
+                </figcaption>
+              </figure>
+            </aside>
+          )
         )}
 
         {/* One button for each room. On a wide screen only the room on show is named, which keeps the bar short, and the rest are named on hover. A phone has no hover, so there every room is named and the row scrolls sideways. */}
